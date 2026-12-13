@@ -3,14 +3,37 @@
 Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo se construyó el laboratorio, cómo colaboran el investigador humano y dos sistemas de IA con roles separados, cuánto tiempo de cómputo/razonamiento ha tomado cada sesión y qué resultados formales (Lean 4) y experimentales se han verificado sobre la **conjetura de Carmichael**.
 
 > **Estado actual de la conjetura:** **ABIERTA**  
-> **Última actualización:** 13 de diciembre de 2026 (15:37 CST)
+> **Última actualización:** 13 de diciembre de 2026 (15:54 CST)
+
+---
+
+## Diario del investigador — Historia 1: Cómo comenzó todo
+**Fecha:** 12 de diciembre de 2026 · **Autor:** Licenciado en Matemáticas (México)
+
+### Origen personal y motivación
+Soy licenciado en matemáticas en México. Aunque mi interés principal siempre ha girado alrededor del álgebra y la teoría de números —con una atracción constante por la parte analítica—, mi trayectoria profesional se ha desarrollado en la ingeniería de software. No realicé tesis de investigación ni llegué a cursar una maestría (llegué a prepararme para el examen de admisión, pero no la inicié), por lo que nunca había conducido una investigación matemática formal completa.
+
+Durante los últimos dos años he estado estudiando, experimentando y construyendo con herramientas de inteligencia artificial aplicadas a la ingeniería de software. A partir de esa exploración, empecé a utilizar la IA para conversar sobre curiosidades de teoría de números. En una de esas conversaciones, el 12 de diciembre de 2026, ChatGPT me planteó la pregunta sobre qué enteros positivos no pueden obtenerse mediante la función $\varphi$ de Euler (los *números nontotientes*), el problema inverso $\varphi(x) = m$ y, finalmente, la **conjetura de Carmichael**.
+
+Me llamó profundamente la atención la historia del problema: cómo el propio Carmichael creyó haberlo demostrado en 1907, se dio cuenta años después de que su prueba contenía una brecha, lo reformuló como conjetura en 1922 y dio la primera cota inferior, dando pie a más de un siglo de investigación. Resultaba fascinante que un enunciado tan limpio y accesible para cualquiera que haya llevado un curso de teoría de números escondiera tanta profundidad bibliográfica detrás.
+
+### La decisión de construir el laboratorio y auditar el proceso
+Al ver la magnitud de los artículos y técnicas involucradas, decidí no quedarme en una conversación superficial: le pedí a la IA ayuda para estructurar un prompt de ingeniería científica y montar un entorno local en mi propia computadora (con Python para cotas, ejemplos y contraejemplos, Rust, PARI/GP y Lean 4 como verificador formal) donde yo asumiera el papel de **auditor** del proceso e iteráramos con disciplina.
+
+### Filosofía e ideal del proyecto
+Más allá de si logramos o no demostrar la conjetura de Carmichael, este proyecto tiene un propósito personal muy claro:
+
+1. **Entender lo que se construye:** tener conciencia real de cada resultado que queda escrito. En los tiempos libres —o mientras se reinicia la cuota de Astra— utilizaré libros de teoría de números más avanzada junto con ChatGPT y Gemini para estudiar a fondo la teoría que va emergiendo de nuestras propias sesiones.
+2. **Investigación en cadena y bifurcaciones:** concibo la demostración como una cadena de resultados ($R_1 \to R_2 \to \dots \to R_N$), donde cada lema, teorema o corolario no solo apunta al objetivo principal, sino que abre **bifurcaciones** que pueden explorarse, demostrarse de nuevo con mayor claridad e incluso convertirse en resultados y manuscritos independientes.
+3. **Rol de auditor y divulgador:** mi objetivo no es simplemente delegar en una IA, sino auditar, deducir, explicar y documentar cada paso para que este repositorio sirva tanto como mi propio mapa de aprendizaje en teoría de números como una guía honesta para otras personas interesadas en trabajar investigación formal asistida por IA. Se resuelva o no la conjetura principal, los teoremas ya verificados y la teoría aprendida permanecen.
 
 ---
 
 ## Tabla de índice de hitos
 
-| Hito | Hora (CST, 13 dic 2026) | Modelo / Rol | Duración | Entregable principal | Commit |
+| Hito | Hora (CST) | Modelo / Rol | Duración | Entregable principal | Commit |
 |---|---|---|---|---|---|
+| [Historia 1](#diario-del-investigador--historia-1-cómo-comenzó-todo) | 12 dic 2026 | Investigador humano (Auditor) | — | Descubrimiento del problema (nontotientes y Carmichael), concepción de `CarmichaelLab` y filosofía de auditoría e iteración | *Este commit* |
 | [Hito 0](#hito-0--infraestructura-científica-y-publicación-inicial) | 13:11 – 13:59 | Antigravity · Gemini 4 Neon (Medium) | ~48 min | Infraestructura completa (Python, Rust, PARI/GP, Lean 4 + Mathlib, 18 artículos, LaTeX) y publicación en GitHub | `f1025ab` |
 | [Hito 1](#hito-1--protocolo-de-investigación-y-diseño-del-prompt-para-astra) | 14:03 – 14:06 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | Protocolo de rigor epistémico (`AGENTS.md`) y prompt maestro de arranque para Astra | `f1025ab` |
 | [Hito 2](#hito-2--sesión-1-de-astra-soportes-barrera-de-pomerance-y-hyp-001) | ~14:08 – 14:24 | Astra 6.3 High | **15 min 13 s** | `STR-001..003`, `LEM-005..010`, `FAIL-001..004`, `HYP-001`, +29 teoremas Lean 4 | `b78990e` |
