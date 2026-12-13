@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Data.Nat.Totient
 
 /-- Carmichael's Totient Function Conjecture (1907 / 1922):
 For every positive integer `n`, there exists a positive integer `m ≠ n`

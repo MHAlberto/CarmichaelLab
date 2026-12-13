@@ -17,6 +17,12 @@ Use this index to locate exact definitions, theorems, equivalences, techniques, 
 - `LEM-002`: Elimination of odd $n$ and $2 \parallel n$ (forces $4 \mid n$) — *formalized in Lean 4*
 - `LEM-003`: Carmichael's prime-insertion principle (1922)
 - `LEM-004`: Klee's prime-square forcing lemma & Fermat prime square forcing (1947)
+- [LEM-005–008](research/lemmas/LEM-005-008.md) — Support descent, insertion, THM-003 and the squarefree reduction (Lean)
+- [LEM-009](research/lemmas/LEM-009.md) — Exact support exchange and divisibility of dropped factors (Lean)
+- [LEM-010](research/lemmas/LEM-010.md) — Least omitted prime obstruction (Lean). HYP-001 remains conditional.
+- [LEM-011–014](research/lemmas/LEM-011-014.md) — Quadratic case, first nondivisor, dyadic exclusion, progression count (Lean).
+- [LEM-015](research/failed_attempts/FAIL-005-006.md) — Obstruction to fixed finite multipliers (Lean).
+- [LEM-016](research/lemmas/LEM-016.md) — Weighted progression criterion with bounded prime powers (Lean). HYP-002 and HYP-003 are unproved.
 - `THM-001`: Carmichael's elementary forced divisors ($4, 9, 49, 43^2 \mid n$, $n > 10^{37}$)
 - `THM-002`: Klee's general forced-divisor theorem ($n > 10^{400}$)
 - `THM-003`: **Pomerance's sufficient condition** (1974) — critical proof barrier

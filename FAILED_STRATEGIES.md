@@ -10,4 +10,15 @@ Record every refuted proof strategy (`FAIL-xxx`) here with a 2-line summary and 
 
 ## Astra Research Attempts
 
-*(None recorded yet — infrastructure phase only.)*
+- [FAIL-001](research/failed_attempts/FAIL-001-004.md#fail-001--admisibilidad-individual). $p-1\mid\varphi(n)$ no garantiza un compañero múltiplo de $p$.
+  Para $n=36,p=5$ se exigiría un totiente impar igual a 3 o un múltiplo de 20.
+- [FAIL-002](research/failed_attempts/FAIL-001-004.md#fail-002--valuación-de-un-primo-simple). $p\parallel n$ no excluye $p\mid\varphi(n)$.
+  En $21$ el factor $7-1$ aporta 3. Se precisó TEC-003.
+- [FAIL-003](research/failed_attempts/FAIL-001-004.md#fail-003--cierre-por-predecesores-libres-de-cuadrados). El cierre por $p-1\mid a$ puede ser finito.
+  $a=1806$ lo certifica en Lean. Para $a^2$ sí hay un intercambio mixto.
+- [FAIL-004](research/failed_attempts/FAIL-001-004.md#fail-004--balance-sin-verificación-de-soporte). Un cociente entero no basta en LEM-009.
+  Para $n=36$ y soporte $\{2,5\}$, el cociente 3 reintroduce el primo eliminado.
+- [FAIL-005](research/failed_attempts/FAIL-005-006.md). Dos divisores menores que la primera falta no siempre tienen producto divisor.
+  El argumento de LEM-014 necesita $q\nmid k$ o un control separado de la valuación.
+- [FAIL-006](research/failed_attempts/FAIL-005-006.md). Ninguna lista fija de multiplicadores cubre las bases primas de HYP-002.
+  LEM-015 descarta incluso el uso simultáneo de todos los exponentes positivos.

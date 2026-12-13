@@ -14,7 +14,7 @@ Assuming $A(\varphi(n)) = 1$, iteratively deduce primes $p$ that must divide $n$
 ## TEC-003 — $p$-adic Valuation Balancing
 Analyze $v_q(\varphi(n)) = \max(0, v_q(n)-1) + \sum_{p \mid n} v_q(p-1)$ across primes $q$, especially $q = 2$ and the largest prime factor $P^+(n)$ or $P^+(\varphi(n))$.
 - **Key observation**: If $p = P^+(n)$ is the largest prime factor of $n$, then $p$ cannot divide $q - 1$ for any prime $q \mid n$. Thus $v_p(\varphi(n)) = v_p(n) - 1$.
-  - If $p \parallel n$, then $p \nmid \varphi(n)$, and $\varphi(n/p) = \varphi(n)/(p-1)$.
+  - For this largest prime, if $p \parallel n$, then $p \nmid \varphi(n)$ and $\varphi(n/p) = \varphi(n)/(p-1)$. For an arbitrary prime $p\parallel n$, the quotient formula still holds, but $p\nmid\varphi(n)$ requires that no prime $q\mid n$ satisfy $q\equiv1\pmod p$. For example, $3\parallel21$ but $3\mid\varphi(21)=12$ (FAIL-002).
   - Note: Even for $p = P^+(n)$, $p^2 \mid n$ is NOT automatically ruled out (Pomerance's condition requires $p^2 \mid n$ for all primes with $p-1 \mid \varphi(n)$).
 
 ## TEC-004 — Pomerance Barrier Test

@@ -4,4 +4,9 @@ import CarmichaelLab.PrimeFactorization
 import CarmichaelLab.Valuations
 import CarmichaelLab.ArithmeticIdentities
 import CarmichaelLab.KnownResults
+import CarmichaelLab.Exchange
+import CarmichaelLab.FirstGap
+import CarmichaelLab.Weighted
+import CarmichaelLab.Multipliers
+import CarmichaelLab.ClosureExample
 import CarmichaelLab.Conjecture
