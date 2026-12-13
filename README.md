@@ -19,7 +19,7 @@
 
 <p>
   <strong>Estado de la conjetura:</strong> Abierta &nbsp;|&nbsp;
-  <strong>Verificación formal:</strong> 80 teoremas auditados en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
+  <strong>Verificación formal:</strong> 95 teoremas auditados en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
 </p>
 
 </div>
@@ -121,13 +121,13 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
       <td>
         Suficiencia y reducción a $a^2$ (<code>LEM-007</code>, <code>LEM-008</code>); primer primo ausente (<code>LEM-010</code>);
         menor no-divisor $Q = q^a$ con $q$ primo impar y $a \ge 2$ (<code>LEM-012</code>, <code>LEM-013</code>);
-        cotas ponderadas en $\mathcal{C}_Q$ (<code>LEM-014</code>, <code>LEM-016</code>), cota por cadenas de primos
-        (<code>LEM-017</code>&ndash;<code>LEM-020</code>), criba finita y certificado corto (<code>LEM-025</code>, <code>LEM-027</code>).
+        cotas ponderadas en $\mathcal{C}_Q$ (<code>LEM-014</code>, <code>LEM-016</code>), cadenas de primos
+        (<code>LEM-017</code>&ndash;<code>LEM-020</code>), criba finita y certificado corto (<code>LEM-025</code>, <code>LEM-027</code>),
+        y transferencia de pesos/telescopado discreto (<code>LEM-028</code>, <code>LEM-029</code>).
       </td>
       <td>
-        Auditar de forma independiente los pasos analíticos en prosa de <code>STR-006</code> (criba ponderada para el
-        conductor excepcional de Siegel), determinar un umbral efectivo $Q_0$ y cubrir el conjunto finito $q^a < Q_0$
-        (70/70 pares con $Q \le 50\,000$ ya certificados en <code>EXP-003</code>).
+        Eliminar la dependencia de $(\alpha, x_*)$ de FLP 2.4 en <code>STR-007</code> mediante una estimación individual por
+        módulo primo, auditar de forma independiente la prosa analítica y cubrir el conjunto finito $q^a < R_*$.
       </td>
     </tr>
     <tr>

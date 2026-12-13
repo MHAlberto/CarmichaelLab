@@ -28,7 +28,9 @@ Use this index to locate exact definitions, theorems, equivalences, techniques, 
 - [LEM-021–022](research/lemmas/LEM-021-022.md) — Harmonic mass at a real zero (analytic draft, finite packing verified in Lean).
 - [LEM-023–024](research/lemmas/LEM-023-024.md) — Weighted sieve and exceptional progression (analytic draft, finite inequalities verified in Lean).
 - [LEM-025–026 / STR-006](research/strategies/STR-006.md) — Finite mass criterion (Lean) and two-scale asymptotic argument (prose, pending independent review).
-- [LEM-027](research/lemmas/LEM-027.md) — Short certificate for a remaining pair (Lean). The cutoff is unknown.
+- [LEM-027](research/lemmas/LEM-027.md) — Short certificate for a remaining pair (Lean).
+- [LEM-028–029](research/lemmas/LEM-028-029.md) — Explicit chain bound in prose. Lean verifies the finite transfer from column estimates, power weights and integer comparison.
+- [STR-007](research/strategies/STR-007.md) — Explicit thresholds for the two local conditions. The global cutoff still depends on FLP 2.4.
 - `THM-001`: Carmichael's elementary forced divisors ($4, 9, 49, 43^2 \mid n$, $n > 10^{37}$)
 - `THM-002`: Klee's general forced-divisor theorem ($n > 10^{400}$)
 - `THM-003`: **Pomerance's sufficient condition** (1974) — critical proof barrier

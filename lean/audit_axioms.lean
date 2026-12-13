@@ -6,6 +6,8 @@ import CarmichaelLab.Multipliers
 import CarmichaelLab.ClosureExample
 import CarmichaelLab.ChainApplications
 import CarmichaelLab.ShortScale
+import CarmichaelLab.ChainPower
+import CarmichaelLab.ChainComparison
 import CarmichaelLab.Conjecture
 
 #check CarmichaelConjecture
@@ -89,3 +91,18 @@ import CarmichaelLab.Conjecture
 #print axioms CarmichaelLab.short_scale_iff
 #print axioms CarmichaelLab.short_scale_of_witnesses
 #print axioms CarmichaelLab.remaining_pair_bounds
+#print axioms CarmichaelLab.chain_class_parent
+#print axioms CarmichaelLab.chain_class_mass
+#print axioms CarmichaelLab.chain_card_of_columns
+#print axioms CarmichaelLab.chain_column_gap
+#print axioms CarmichaelLab.obstruction_weight_bound
+#print axioms CarmichaelLab.obstruction_of_columns
+#print axioms CarmichaelLab.chainPower_weight
+#print axioms CarmichaelLab.chainPower_telescope
+#print axioms CarmichaelLab.chainPower_sum
+#print axioms CarmichaelLab.chainPower_tail
+#print axioms CarmichaelLab.chainPower_coprime
+#print axioms CarmichaelLab.chainPower_cutoff
+#print axioms CarmichaelLab.obstruction_power_of_columns
+#print axioms CarmichaelLab.chain_cost_comparison
+#print axioms CarmichaelLab.wins_of_chain_cost

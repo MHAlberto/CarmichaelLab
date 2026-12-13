@@ -11,4 +11,6 @@ import CarmichaelLab.Multipliers
 import CarmichaelLab.ClosureExample
 import CarmichaelLab.ChainApplications
 import CarmichaelLab.ShortScale
+import CarmichaelLab.ChainPower
+import CarmichaelLab.ChainComparison
 import CarmichaelLab.Conjecture

@@ -32,3 +32,5 @@ Record every refuted proof strategy (`FAIL-xxx`) here with a 2-line summary and 
   Dos términos negativos dan una falsa cota positiva. LEM-023 usa correcciones por bloque.
 - [FAIL-011](research/failed_attempts/FAIL-009-011.md). Un primo inerte de peso cero puede tener cuadrado de peso positivo.
   LEM-024 conserva el coste de sus múltiplos al cuadrado.
+- [FAIL-012](research/failed_attempts/FAIL-012-013.md). Los multiplicadores pares hasta 16 ya impiden contraer para $s=13/12$.
+- [FAIL-013](research/failed_attempts/FAIL-012-013.md). Una clase de llegada puede tener varios orígenes para el mismo multiplicador. LEM-028 cuenta todos.

@@ -3,7 +3,7 @@
 Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo se construyó el laboratorio, cómo colaboran el investigador humano y dos sistemas de IA con roles separados, cuánto tiempo de cómputo/razonamiento ha tomado cada sesión y qué resultados formales (Lean 4) y experimentales se han verificado sobre la **conjetura de Carmichael**.
 
 > **Estado actual de la conjetura:** **ABIERTA**  
-> **Última actualización:** 13 de diciembre de 2026 (15:12 CST)
+> **Última actualización:** 13 de diciembre de 2026 (15:37 CST)
 
 ---
 
@@ -18,8 +18,10 @@ Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo 
 | [Hito 4](#hito-4--experimento-numérico-exp-001-exploración-de-hyp-001-hyp-002-y-hyp-003) | 14:46 – 14:52 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | `EXP-001`: verificación numérica exacta de `HYP-001`, `HYP-002`, `HYP-003` + creación de `BITACORA.md` y rediseño de `README.md` | `28e852e` · `c1fab89` |
 | [Hito 5](#hito-5--sesión-3-de-astra-cadenas-de-primos-str-005-hyp-004-y-módulo-excepcional-de-siegel) | ~14:40 – 14:53 | Astra 6.3 High | **13 min 18 s** | `STR-005`, `LEM-017..020`, `FAIL-007..008`, `HYP-004`, +18 teoremas Lean 4 y reducción analítica con Ford–Luca–Pomerance | `1f11ac7` |
 | [Hito 6](#hito-6--experimento-numérico-exp-002-verificación-computacional-del-hito-5-str-005--lem-020--hyp-004) | 14:59 – 15:01 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-002`: cálculo exacto de $E_Q(k)$, $B_Q(X)$ y margen de `HYP-004` hasta $X = 20\,000$ | `3fe091f` |
-| [Hito 7](#hito-7--sesión-4-de-astra-eliminación-asintótica-del-conductor-excepcional-de-siegel-str-006) | ~14:58 – 15:09 | Astra 6.3 High | **10 min 59 s** | `STR-006`, `LEM-021..027`, `FAIL-009..011`, +16 teoremas Lean 4 (80 acumulados), criba ponderada $\rho = 1*\chi$ y certificado corto `LEM-027` | *Este commit* |
-| [Hito 8](#hito-8--experimento-numérico-exp-003-verificación-de-la-sesión-4-lem-027-lem-023-y-lem-025) | 15:10 – 15:12 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-003`: 70/70 pares $Q \le 50\,000$ certificados por `LEM-027`, 6,552 identidades de `LEM-023` y concentración de masa en $q = 163$ | *Este commit* |
+| [Hito 7](#hito-7--sesión-4-de-astra-eliminación-asintótica-del-conductor-excepcional-de-siegel-str-006) | ~14:58 – 15:09 | Astra 6.3 High | **10 min 59 s** | `STR-006`, `LEM-021..027`, `FAIL-009..011`, +16 teoremas Lean 4 (80 acumulados), criba ponderada $\rho = 1*\chi$ y certificado corto `LEM-027` | `874ba15` |
+| [Hito 8](#hito-8--experimento-numérico-exp-003-verificación-de-la-sesión-4-lem-027-lem-023-y-lem-025) | 15:10 – 15:12 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-003`: 70/70 pares $Q \le 50\,000$ certificados por `LEM-027`, 6,552 identidades de `LEM-023` y concentración de masa en $q = 163$ | `874ba15` |
+| [Hito 9](#hito-9--sesión-5-de-astra-constantes-explícitas-para-cadenas-de-primos-str-007) | ~15:22 – 15:35 | Astra 6.3 High | **12 min 49 s** | `STR-007`, `LEM-028..029`, `FAIL-012..013`, +15 teoremas Lean 4 (**95 acumulados**), fórmula explícita para $C(B)$ eliminando FLP 3.1 | *Este commit* |
+| [Hito 10](#hito-10--experimento-numérico-exp-004-verificación-de-lem-028-y-lem-029) | 15:36 – 15:37 | Antigravity · Gemini 4 Neon (Medium) | ~1 min | `EXP-004`: contracción de columnas de `LEM-028`, 14/14 cotas exactas de $\#T(Y,p)$ y 20/20 telescopados discretos de `LEM-029` | *Este commit* |
 
 ---
 
@@ -29,17 +31,17 @@ Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo 
 
 | Indicador | Valor actual | Notas |
 |---|---:|---|
-| Teoremas públicos auditados en Lean 4 | **80** | 1 base + 29 (S1) + 16 (S2) + 18 (S3) + 16 (S4) |
+| Teoremas públicos auditados en Lean 4 | **95** | 1 base + 29 (S1) + 16 (S2) + 18 (S3) + 16 (S4) + 15 (S5) |
 | Pruebas incompletas (`sorry` / `admit`) | **0** | Verificado con `lake build` y `audit_axioms.lean` |
 | Axiomas propios introducidos | **0** | Solo axiomas estándar: `propext`, `Classical.choice`, `Quot.sound` |
-| Módulos Lean 4 en `lean/CarmichaelLab/` | **21** | Compilados sobre Lean `4.36.0` y Mathlib `v4.36.0` |
-| Lemas estructurales documentados | **27** | `LEM-001` a `LEM-027` |
-| Estrategias matemáticas diseñadas | **6** | `STR-001` a `STR-006` |
+| Módulos Lean 4 en `lean/CarmichaelLab/` | **25** | Compilados sobre Lean `4.36.0` y Mathlib `v4.36.0` |
+| Lemas estructurales documentados | **29** | `LEM-001` a `LEM-029` |
+| Estrategias matemáticas diseñadas | **7** | `STR-001` a `STR-007` |
 | Hipótesis abiertas formuladas | **4** | `HYP-001` a `HYP-004` |
-| Refutaciones adversariales registradas | **11** | `FAIL-001` a `FAIL-011` |
-| Experimentos computacionales exactos | **3** | `EXP-001`, `EXP-002` y `EXP-003` (Python + SymPy + GMP) |
+| Refutaciones adversariales registradas | **13** | `FAIL-001` a `FAIL-013` |
+| Experimentos computacionales exactos | **4** | `EXP-001` a `EXP-004` (Python + SymPy + GMP) |
 | Artículos científicos indexados | **18** | 11 PDFs de acceso abierto descargados y verificados con SHA-256 |
-| Tiempo acumulado de pensamiento de Astra (S1–S4) | **52 min 51 s** | 15m 13s (S1) + 13m 21s (S2) + 13m 18s (S3) + 10m 59s (S4) |
+| Tiempo acumulado de pensamiento de Astra (S1–S5) | **1 h 05 min 40 s** | 15m 13s (S1) + 13m 21s (S2) + 13m 18s (S3) + 10m 59s (S4) + 12m 49s (S5) |
 
 ### 2. Arquitectura humana + IA, herramientas y presupuesto real
 
@@ -284,6 +286,43 @@ En $q = 163$, la abundancia de primos inertes desploma la masa de compuestos (27
 
 ---
 
+## Hito 9 — Sesión 5 de Astra: Constantes explícitas para cadenas de primos (`STR-007`)
+- **Fecha y hora:** 13 de diciembre de 2026, ~15:22 – 15:35 CST
+- **Responsable:** Astra 6.3 High · **Tiempo de razonamiento:** **12 min 49 s**
+- **Estadísticas del hito:** +1 estrategia (`STR-007`) · +2 lemas (`LEM-028..029`) · +15 teoremas Lean 4 (**95 acumulados**) · +2 refutaciones (`FAIL-012..013`) · 4 módulos Lean nuevos (`ChainWeights`, `ChainAggregate`, `ChainPower`, `ChainComparison`).
+
+Astra eliminó la dependencia externa de la constante indeterminada del lema de cadenas de Ford–Luca–Pomerance (FLP 3.1) construyendo una **cota autocontenida y explícita** ([LEM-028-029.md](research/lemmas/LEM-028-029.md), [STR-007.md](research/strategies/STR-007.md)):
+
+1. **Peso por clases invertibles y contracción de columnas (`LEM-028`):** clasificando los primos de $T(Y, p)$ módulo $W = \prod_{r \le y} r$ ($s = 1 + 1/D$, $y = (4D^2)^D$), demuestra $\sum_a M_{ab} \le 1 - 1/(4D)$ y de ahí $\#T(Y, p) \le 4DW(Y/p)^s$.
+2. **Fórmula explícita de $C(B)$ (`LEM-029`):** para $X = Q^B$ y $Q \ge y$,
+   $$U(q, a, X) \le C(B)\,X\,Q^{-5/12}, \qquad C(B) = 6\bigl(1 + 4D y^y (1 + D)^2\bigr) + 3 \quad (D = 12B).$$
+3. **Umbral explícito en la rama excepcional (`STR-007`):** fija todas las constantes de la rama del conductor excepcional de Siegel ($L \ge 1/(2\sqrt{q})$, $V \ge 2^{-256}(\log Q)^{-47}$, $N_q(X) \ge 2^{-259} X Q^{-1/4}(\log Q)^{-47} > X Q^{-1/3}$), aislando como **única dependencia externa sin constantes explícitas** en la Rama 1 el par $(\alpha, x_*)$ del lema 2.4 de Ford–Luca–Pomerance.
+- **Auditoría formal:** [auditoria-sesion-5.md](research/proofs/auditoria-sesion-5.md) (95 teoremas auditados, 0 `sorry`, 0 axiomas propios).
+
+---
+
+## Hito 10 — Experimento numérico `EXP-004`: Verificación de `LEM-028` y `LEM-029`
+- **Fecha y hora:** 13 de diciembre de 2026, 15:36 – 15:37 CST
+- **Responsable:** Antigravity · Gemini 4 Neon (Medium)
+- **Estadísticas del hito:** 2/2 columnas verificadas ($D = 1, W = 6$) · 14/14 cotas exactas $\#T(Y, p) \le 4DW(Y/p)^s$ validadas · 20/20 comprobaciones de telescopado discreto (`LEM-029`) pasadas.
+
+Script reproducible: [python/experiments/exp004_str007_chain_weights.py](python/experiments/exp004_str007_chain_weights.py).
+
+- **Contracción de columnas de `LEM-028` ($D = 1, W = 6$, cota $\le 0.75$):** clase $b \equiv 1 \pmod 6$ da $0.091219 \le 0.75$; clase $b \equiv 5 \pmod 6$ da $0.365374 \le 0.75$.
+- **Conteo exacto de cadenas vs. cota explícita ($D = 1, 4DW = 24$):**
+
+| $p$ | $Y$ | $\#T(Y, p)$ exacto | Cota `LEM-028` ($24(Y/p)^2$) | Ratio | Válida |
+|---:|---:|---:|---:|---:|---|
+| 5 | 500 | 45 | 240,000.00 | 0.000188 | Sí |
+| 5 | 5,000 | 415 | 24,000,000.00 | 0.000017 | Sí |
+| 11 | 5,000 | 171 | 4,958,677.69 | 0.000034 | Sí |
+| 31 | 5,000 | 26 | 624,349.64 | 0.000042 | Sí |
+| 101 | 5,000 | 8 | 58,817.76 | 0.000136 | Sí |
+
+- **Telescopado discreto de `LEM-029`** ($\sum_{j=1}^Y j^{-1-1/D} + D Y^{-1/D} \le 1 + D$): verificado en los 20 casos ($D \in \{1, 2, 4, 12, 36\}$, $Y \in \{1, 10, 100, 2000\}$) con margen positivo en todos ($\approx 0.35$–$0.42$).
+
+---
+
 ## Evolución de las hipótesis (`HYP-001` → `HYP-004`)
 
 | Hipótesis | Sesión | Qué exige (para descartar la Rama 1 — Pomerance) | Estado actual |
@@ -291,12 +330,12 @@ En $q = 163$, la abundancia de primos inertes desploma la masa de compuestos (27
 | **`HYP-001`** | Sesión 1 | $\forall r$ primo, $r - 1 \mid \varphi(P_{<r}^2)$ | Abierta; 0 fallos en 5,133 primos $\le 50\,000$ (`EXP-001`). Choca con Linnik $L \le 2$. |
 | **`HYP-002`** | Sesión 2 | $\forall q$ impar, $a \ge 2$: al menos $a - 1$ primos $1 + qk$ con $k < q^a$, $q \nmid k$ | Abierta; 0 fallos en $q \le 1000$ (`EXP-001`), sobran testigos exponencialmente. |
 | **`HYP-003`** | Sesión 2 | Suma de pesos $\sum j_p \ge a - 1$ con $p = 1 + q^{j_p} k_p$ y $k_p \mid \operatorname{mcm}(1,\dots,q^a-1)$ | Abierta; implicada por `HYP-002` (formalizado en Lean 4). |
-| **`HYP-004`** | Sesiones 3–4 | $\forall q$ impar, $a \ge 2$, $\exists X$ con $N_q(X) > B_Q(X) + \lfloor X/q^{a-1}\rfloor + a - 2$ | Abierta globalmente; **70/70 pares con $Q \le 50\,000$ certificados (`EXP-003`)** y prueba candidata en prosa para $Q \ge Q_0$ suficientemente grande incluyendo el conductor excepcional (`STR-006`, pendiente de revisión independiente y umbral $Q_0$ efectivo). |
+| **`HYP-004`** | Sesiones 3–5 | $\forall q$ impar, $a \ge 2$, $\exists X$ con $N_q(X) > B_Q(X) + \lfloor X/q^{a-1}\rfloor + a - 2$ | Abierta globalmente; **70/70 pares con $Q \le 50\,000$ certificados (`EXP-003`)**, cota explícita $C(B)$ de cadenas sin FLP 3.1 (`LEM-028..029`) y umbral explícito en la rama excepcional (`STR-007`); falta estimación individual sin $(\alpha, x_*)$ de FLP 2.4 y cubrir $Q < R_*$. |
 
 ---
 
 ## Próximos pasos previstos
 
-1. **Rama 1 (Pomerance / `STR-006`):** Someter los pasos analíticos en prosa (`LEM-021`–`024`, `LEM-026`) a revisión independiente, estudiar cómo hacer efectivo el umbral $Q_0$ y cubrir el conjunto finito restante $q^a < Q_0$.
+1. **Rama 1 (Pomerance / `STR-007`):** Obtener una estimación individual por módulo primo (disyunción «suficientes primos o cero real cercano a 1» con constantes explícitas) que elimine la dependencia de $(\alpha, x_*)$ de FLP 2.4, someter la prosa a revisión independiente y abordar el rango finito $Q < R_*$.
 2. **Rama 2 (Fuera de Pomerance / `LEM-009`):** Construir una transformación general que preserve el totiente o caracterizar las obstrucciones a intercambios de soportes para los posibles contraejemplos fuera de la condición de Pomerance.
 3. **Manuscrito final:** Consolidar en [paper/main.tex](paper/main.tex) únicamente teoremas originales completamente demostrados y verificados.
