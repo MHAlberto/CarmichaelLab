@@ -1,0 +1,595 @@
+                                                     COMMON VALUES OF THE ARITHMETIC FUNCTIONS φ AND σ
+
+                                                                   KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+arXiv:0906.3380v2 [math.NT] 26 Oct 2010
+
+
+
+
+                                                  A BSTRACT. We show that the equation φ(a) = σ(b) has infinitely many solutions, where φ is
+                                                  Euler’s totient function and σ is the sum-of-divisors function. This proves a 50-year old conjecture
+                                                  of Erdős. Moreover, we show that for some c > 0, there are infinitely many integers n such that
+                                                  φ(a) = n and σ(b) = n each have more than nc solutions. The proofs rely on the recent work of
+                                                  the first two authors and Konyagin on the distribution of primes p for which a given prime divides
+                                                  some iterate of φ at p, and on a result of Heath-Brown connecting the possible existence of Siegel
+                                                  zeros with the distribution of twin primes.
+
+
+
+
+                                                                                        1. I NTRODUCTION
+                                             Two of the oldest and most studied functions in the theory of numbers are the sum-of-divisors
+                                          function σ and Euler’s totient function φ. Over 50 years ago, Paul Erdős conjectured that the
+                                          ranges of φ and σ have an infinite intersection ([8, p. 172], [28, p. 198]). This conjecture follows
+                                          easily from some famous unsolved problems. For example, if there are infinitely many pairs of
+                                          twin primes p, p + 2, then φ(p + 2) = p + 1 = σ(p), and if there are infinitely many Mersenne
+                                          primes 2p − 1, then σ(2p − 1) = 2p = φ(2p+1). Results from [11] indicate that typical values taken
+                                          by φ and by σ have a similar multiplicative structure; hence, common values should be plentiful. A
+                                          short calculation reveals that there are 95145 common values of φ and σ between 1 and 106 . This
+                                          is to be compared with a total of 180184 φ-values and 189511 σ-values in the same interval. In
+                                          [9], the authors write that “it is very annoying that we cannot show that φ(a) = σ(b) has infinitely
+                                          many solutions. . . .” Annoying of course, since it is so obviously correct! Erdős knew (see [18,
+                                          sec. B38]) that φ(a) = k! is solvable for every positive integer k, so all one would have to do is
+                                          show that σ(b) = k! is solvable for infinitely many choices for k. In fact, this equation seems to be
+                                          solvable for every k 6= 2, but proving it seems difficult.
+                                             The heart of the problem is to understand well the multiplicative structure of shifted primes p−1
+                                          and p + 1.
+                                             In this note, we give an unconditional proof of the Erdős conjecture. Key ingredients in the
+                                          proof are a very recent bound on counts of prime chains from [14] (see §3 for a definition) and
+                                          estimates for primes in arithmetic progressions. The possible existence of Siegel zeros (see §2 for
+
+                                             Date: October 24, 2018.
+                                             2000 Mathematics Subject Classification. 11A25, 11N25, 11N64.
+                                             The research of K. Ford was supported in part by NSF grant DMS-0555367, that of F. Luca was supported in part
+                                          by projects PAPIIT 100508 and SEP-CONACyT 79685, and that of C. Pomerance was supported in part by NSF grant
+                                          DMS-0703850. This paper was begun while the first two authors were visiting Dartmouth College; they thank the
+                                          Mathematics Department for its hospitality. The authors thank Paul Pollack for some helpful conversations.
+                                                                                                   1
+2                        KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+
+a definition) creates a major obstacle for the success of our argument. Fortunately, Heath-Brown
+[20] showed that if Siegel zeros exist, then there are infinitely many pairs of twin primes. However,
+despite the influence of possible Siegel zeros, our methods are completely effective.
+Theorem 1. The equation φ(a) = σ(b) has infinitely many solutions. Moreover, for some positive
+α and all large x, there are at least exp ((log log x)α ) integers n ⩽ x which are common values of
+φ and σ.
+   We also show that there are infinitely many integers n which are common values of φ and σ
+in many ways. Let A(n) be the number of solutions of φ(x) = n, and let B(n) be the number
+of solutions of σ(x) = n. Pillai [25] showed in 1929 that the function A(n) is unbounded, and
+in 1935, Erdős [5] showed that the inequality A(n) > nc holds infinitely often for some positive
+constant c. The proofs give analogous results for B(n). Numerical values of c have been given by
+a number of people ([2], [15], [26] and [29]), the largest so far being c = 0.7039 which is due to
+Baker and Harman [1]. The key to these results is to show that there are many primes p for which
+p − 1 has only small prime factors. Erdős [6] conjectured that for any constant c < 1 the inequality
+A(n) > nc holds infinitely often.
+Theorem 2. For some positive constant c there are infinitely many n such that both inequalities
+A(n) > nc and B(n) > nc hold. Moreover, for some constant a > 0, there are at least (log log x)a
+such numbers n ⩽ x, for all large x.
+   Necessary results on the distribution of primes in progressions, twin primes, and prime chains
+are given in Sections 2 and 3. In Section 3, we prove Theorem 1. In Section 4, we present the
+additional arguments needed to deduce the conclusion of Theorem 2. Theorem 2 resolves another
+conjecture of Erdős (stated as Conjecture C8 in [28, p. 193]): for each number k, there is some
+number n with A(n) > k and B(n) > k. Later, in Section 5, we pose some additional problems
+                       Q of φandQ
+concerning common values              σ.
+   We consider n = σ       p∈S p =      p∈S (p + 1), where S is a set of primes p ⩽ x for which all
+prime factors of p + 1 are small, say ⩽ z. In this way, n should be the product of some of the
+primes ⩽ z, each to a possibly large power. We deduce that n is in the range of φ by exploiting the
+general implication
+                                                                      
+                                                           m·rad(m)
+(1.1)                      φ(rad(m)) | m =⇒ m = φ                         ,
+                                                           φ(rad(m))
+                                                           of m. Let vq (m) denote the exponent of
+where rad(m) is the product of the distinct prime factors 
+                                                   Q
+q in the factorization of m. We expect for n = σ     p∈S p that vq (φ(rad(n))) ⩽ vq (n) for q ⩽ z;
+hence, the hypothesis in (1.1) should hold. Turning this into a proof requires lower bounds of the
+expected order for the number of p ∈ S for which q | p + 1.
+   We remark that by our proofs below, the numbers n which are constructed for Theorems 1 and 2
+are also values taken by the Carmichael function λ(m), the largest order of an element of (Z/mZ)∗ .
+Moreover, for the n in Theorem 2, there are at least nc such values m. We thank Bill Banks for
+this observation.
+                       COMMON VALUES OF THE ARITHMETIC FUNCTIONS φ AND σ                                 3
+
+                                    2. P RIMES IN PROGRESSIONS
+  Throughout, constants implied by O, ≪, ≫, and ≍ notation are absolute unless otherwise noted.
+Bounds for implied constants, as well as positive quantities introduced later, are effectively com-
+putable. Symbols p, q, r always denote primes, and P (m) is the largest prime factor of an integer
+m > 1. Let π(x; m, a) be the number of primes p ⩽ x with p ≡ a (mod m), and let
+                                                   X
+                                 ψ(x; m, a) =              Λ(n),
+                                                       n⩽x
+                                                   n≡a (mod m)
+
+where Λ is the von Mangoldt function. The behavior of π(x; m, a) and ψ(x; m, a) are intimately
+connected to the distribution of zeros of Dirichlet L-functions. Of particular importance are possi-
+ble zeros near the point 1. Let C(m) denote the set of primitive characters modulo m. It is known
+Q [4, Ch. 14]) that for some constant c0 > 0 and every m ⩾ 3, there is at most one zero of
+(cf.
+   χ∈C(m) L(s, χ) in the region
+                                                       c0
+(2.1)                                ℜs ⩾ 1 −                    .
+                                                log(m(|ℑs| + 1))
+Furthermore, if this “exceptional zero” β exists, it is real, it is a zero of L(s, χ) for a real character
+χ ∈ C(m), and
+                                                        c1
+(2.2)                                 β ⩽ 1 − 1/2 2
+                                                 m log m
+for some positive constant c1 . Better upper bounds on β are known (Siegel’s Theorem, [4, Ch.
+21]), but these are ineffective. The “exceptional moduli” m, for which an exceptional β exists,
+must be quite sparse, as the following classical results show ([4, Ch. 14]).
+Lemma 2.1 (Landau). For some constant c2 > 0, if 3 ⩽ m1 < m2 , χ1 ∈ C(m1 ) and χ2 ∈ C(m2 ),
+then there is at most one zero β of L(s, χ1 )L(s, χ2 ) with β > 1 − c2 /log(m1 m2 ).
+  We immediately obtain
+Lemma 2.2 (Page). For any M ⩾ 3,
+                                           Y     Y
+                                                       L(s, χ)
+                                          m⩽M χ∈C(m)
+
+has at most one zero in the interval [1 − (c2 /2)/log M , 1].
+   It is known after McCurley [24] that c0 = 1/9.645908801 holds in (2.1), while Kadiri [22] has
+shown we may take c0 = 1/6.397, and in Lemmas 2.1, 2.2 we may take c2 = 1/2.0452.
+   The Riemann hypothesis for Dirichlet L-functions implies that no exceptional zeros can exist.
+If there is an infinite sequence of integers m and associated zeros β satisfying (1 − β) log m → 0,
+such zeros are known as Siegel zeros, and their existence would have profound implications on the
+distribution of primes in arithmetic progressions ([4, (9) in Ch. 20]). As mentioned before, Heath-
+Brown showed that the existence of Siegel zeros implies that there are infinitely many prime twins.
+4                          KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+
+Lemma 2.3 ([20, Corollary 2]). If χ ∈ C(m) and L(β, χ) = 0 for β = 1 − λ(log m)−1 , then for
+m300 < z ⩽ m500 , the number of primes p ⩽ z with p + 2 prime is
+                                                  Y
+              z             λz
+          C 2 +O             2     ,  where  C =  2     (1 − (p − 1)−2 ) = 1.32 . . . .
+            log z         log z                     p>2
+
+  If Siegel zeros do not exist, there still may be some Dirichlet L-function zeros with real part
+> 1/2, which would create irregularities in the distribution of primes in some progressions. Such
+progressions, however, would have moduli larger than a small power of x. We state here a character
+sum version of this result, due to Gallagher (see the proof of [16, Theorem 7]). Let
+                           X                                          X
+               ψ(x, χ) =       Λ(n)χ(n),       and      Ψ(x, m) =         |ψ(x, χ)|.
+                            n⩽x                                       χ∈C(m)
+
+Lemma 2.4. If c2 is as in Lemma 2.1, then for every λ ∈ (0, c2 /2] and ε > 0, there are constants
+1 ⩾ α > 0 and x0 so that for x ⩾ x0 ,
+                                      X
+                                            Ψ(x, m) ⩽ εx.
+                                        3⩽m⩽xα
+                                         m6=m0
+
+Here m0 corresponds to the conductor of a Dirichlet character χ for which L(β, χ) = 0 for some
+β > 1 − λ/ log(xα ). If there is no such zero, set m0 = 0.
+   We remark that m0 , if it exists, is unique by Lemma 2.2.
+   We also know that Ψ(x, m) is small for most m ∈ (xα , x1/2−δ ] if δ > 0 is fixed. This follows
+from the next lemma which is a key ingredient in the proof of the Bombieri-Vinogradov theorem.
+Lemma 2.5. For 1 ⩽ M ⩽ x,
+                    X                                  
+                        Ψ(x, m) ≪ x + x5/6 M + x1/2 M 2 log4 x.
+                           m⩽M
+
+Proof. This is [4, Ch. 28, (2)].                                                                
+    For positive reals δ, γ, y, x, with 1 ⩽ y ⩽ x1/2−δ , and a nonzero integer a, define
+              Sq (x; δ, a) = #{p ⩽ x : P (p + a) ⩽ x1/2−δ , q | p + a},
+                                                                                      
+                                                      γx                         γx
+             E(x, y; δ, γ) = q ⩽ y : Sq (x; δ, 1) ⩽         or Sq (x; δ, −1) ⩽           .
+                                                    q log x                    q log x
+   We say that a real number x is (α, ε)-good if Ψ(x; m) ⩽ εx for 3 ⩽ m ⩽ xα . Roughly speaking,
+this means that the exceptional modulus in Lemma 2.4 doesn’t exist (for appropriate λ).
+Lemma 2.6. There are absolute constants δ > 0 and γ > 0 so that the following holds. For every
+                                                                            1
+α > 0, there are constants η > 0 and x1 > 0 so that if x ⩾ x1 and x is (α, 10 )-good, then for all
+y ⩽ x1/2−δ ,
+                                    #E(x, y; δ, γ) ⩽ yx−η .
+                         COMMON VALUES OF THE ARITHMETIC FUNCTIONS φ AND σ                          5
+
+Proof. We may assume that 0 < δ < 1/6. Let k be a positive integer such that Q = 2−k x1/2−δ ⩾ 1.
+Let R1 = max{Q−1 x1/2−5δ/4 , xδ/4 }, and let R2 = R1 xδ/4 . By standard estimates ([4, (3) in Ch.
+20]), if q ∈ (Q, 2Q] and r ∈ (R1 , R2 ], then for a = ±1,
+                                x       1
+(2.3)        ψ(x; qr, a) −          ⩽       (Ψ(x, q) + Ψ(x, r) + Ψ(x, qr) + O(x/ log x)) .
+                              φ(qr)   φ(qr)
+                                                            1
+Let E1 (Q) = {q ∈ (Q, 2Q] : Ψ(x, q) > x/10}. Since x is (α, 10 )-good, we have E1 (Q) = ∅ when
+     1 α
+Q ⩽ 2 x . Otherwise, by Lemma 2.5,
+                                                
+              #E1 (Q) ≪ 1 + Qx−1/6 + Q2 x−1/2 log4 x ≪ Q(x−δ + x−α ) log4 x.
+Let E2 (Q) = {q ∈ (Q, 2Q] : Ψ(x, qr) > x/10 for at least R1 x−δ/8 primes r ∈ (R1 , R2 ]}. By
+Lemma 2.5 and the inequality R2 Q ⩽ x1/2−δ/2 ,
+                                  (x + x5/6 R2 Q + x1/2 (R2 Q)2 ) log4 x
+               #E2 (Q) ≪                                                 ≪ Qx−δ/8 log4 x.
+                                                R1 x1−δ/8
+Also, by Lemma 2.5,
+                                                                
+   #{r ∈ (R1 , R2 ] : Ψ(x, r) ⩾ x/10} ≪ 1 + x−1/6 R2 + x−1/2 R22 log4 x ≪ R1 x−δ/2 log4 x.
+For each q ∈ (Q, 2Q] with q 6∈ E1 (Q) ∪ E2 (Q), let
+                      R(q) = {r ∈ (R1 , R2 ] : Ψ(x, qr) ⩽ x/10, Ψ(x, r) ⩽ x/10}.
+By (2.3), for r ∈ R(q) and a = ±1,
+                                                      √
+                                      ψ(x; qr, a) − O( x)         x
+(2.4)                   π(x; qr, a) ⩾                      ⩾            .
+                                              log x           2qr log x
+Also, by the above estimates and Mertens’ formula,
+                           X 1         X 1                          δ
+(2.5)                              ⩾            − O(x−δ/8 log4 x) ⩾ .
+                                 r R <r⩽R r                         2
+                              r∈R(q)         1    2
+
+
+Since R1 ⩾ x  δ/4
+                    , a shifted prime p + a is divisible by at most ⌊ 4δ ⌋ primes in R(q). Hence,
+                                     δ X
+                      Sq (x; δ, a) ⩾         (π(x; qr, −a) − #U(q, r)) ,          where
+                                     4
+                                        r∈R(q)
+
+                        U(q, r) = {p ⩽ x : qr|p + a, P (p + a) > x1/2−δ }.
+Since r ⩽ R2 ⩽ x1/2−δ , if p ∈ U(q, r), then p + a = qrsb, where s > x1/2−δ is prime and
+                                           x+1       x+1
+                                      b⩽         ⩽ 1−9δ/4 ⩽ x3δ .
+                                            qrs     x
+For fixed b, q, r, a, we estimate the number of possible choices for s using the sieve ([19], Theorem
+3.12). We get
+                            X           x         b          x     X 1               δx
+            #U(q, r) ≪                  2             ≪        2              ≪            .
+                              3δ
+                                 bqr log (x/bqr) φ(b)    qr log x 3δ φ(b)         qr log x
+                            b⩽x                                       b⩽x
+6                         KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+
+For small enough δ, we then have #U(q, r) ⩽ 4qr xlog x , and we conclude from (2.4), (2.5) that
+                                                δx     X 1     δ2x
+                            Sq (x; δ, a) ⩾                 ⩾           .
+                                             16q log x   r   32q log x
+                                                      r∈R(q)
+
+Finally, #E1 (Q) + #E2 (Q) ⩽ 41 Qx−η for η = min{α/2, δ/9} and large x. Summing over choices
+of the dyadic interval (Q, 2Q] with Q ⩽ y and a ∈ {−1, 1} finishes the proof.             
+
+                       3. P RIME CHAINS AND THE PROOF OF T HEOREM 1
+   Suppose that n is a positive integer with φ(rad(n)) | n and that q is a prime with q ∤ n. Then
+n is not divisible by any prime t ≡ 1 (mod q), since otherwise q | φ(rad(n)), which would
+imply that q | n. Iterating, n is not divisible by any prime t′ ≡ 1 (mod t), where t is a prime
+with t ≡ 1 (mod q). And so on. Thus, the single nondivisibility assumption that q ∤ n, plus the
+assumption that φ(rad(n)) | n, forces any prime t in any prime chain for q to also not divide n.
+We define a prime chain as a sequence of primes q = t0 , t1 , t2 , . . . , where each tj+1 ≡ 1 (mod tj ).
+Alternatively, if φj is the j-fold iterate of φ, then a prime t is in a prime chain for q if t = q or
+q | φj (t) for some j.
+   Let T (y, q) be the set of primes t ⩽ y which are in a prime chain for q. Crucial to our proof is
+the following estimate.
+Lemma 3.1 ([14, Theorem 5]). For every ε > 0 there is a constant C(ε) so that if q is prime and
+y > q, then #T (y, q) ⩽ C(ε)(y/q)1+ε.
+More estimates for counts of prime chains with various properties may be found in [3, 10, 14, 23].
+
+   We now proceed to prove Theorem 1. There is an absolute constant λ0 > 0 so that if λ ⩽ λ0 ,
+then the error term in the conclusion of Lemma 2.3 is at most 0.1z/log2 z in absolute value. Let
+                                                                      1
+α > 0 and x0 be the constants from Lemma 2.4 corresponding to ε = 10    and λ = λ0 , and let δ, γ, η
+and x1 be the constants from Lemma 2.6.
+   Suppose x ⩾ max(x0 , x1 ). We show that there are many common values of φ and σ which are
+⩽ e2x by considering two cases. First, suppose that x is not (α, ε)-good. Then for some m ⩽ xα
+and χ ∈ C(m), L(β, χ) = 0 for some β ⩾ 1 − λ0 /log(xα ). By (2.2),
+                                                     log2 x
+                                             m≫                .
+                                                  (log log x)4
+Let z = m500 . By Lemma 2.3, the set T of primes p ⩽ z − 1 for which p + 2 is also prime satisfies
+#T ⩾ 1.2z/log2 z. Let 1/500 > θ > 0 be a sufficiently small constant and x large depending on
+θ. If q = P (p + 1) ⩽ z θ , then p + 1 = qb where b is free of prime factors in (q, z 1/4 ]. The number
+of such p ∈ T is, by an application of the large sieve [4, p. 159],
+                                       X z log q              θz
+                                    ≪          3        ≪          .
+                                          θ
+                                            log z q         log2 z
+                                       q⩽z
+                     COMMON VALUES OF THE ARITHMETIC FUNCTIONS φ AND σ                          7
+
+Let S = {p ∈ T : P (p + 1) > z θ }. Choose θ so small that #S ⩾ z/log2 z. For p ∈ S, we have
+                                                            z
+                     #{p′ ∈ S : P (p + 1) | p′ + 1} ⩽             < z 1−θ .
+                                                        P (p + 1)
+Hence, there is a set P of primes in S with #P = ⌊z θ /log2 z⌋, and such that forQ  each p ∈ P,
+             ′            ′
+P (p+1) ∤ p +1 for all p ∈ P different from p. For any subset M of P, let n(M) = p∈M (p+1),
+                       Q             Q
+so that n(M) = σ( p∈M p) = φ( p∈M (p + 2)). Furthermore, since each factor p + 1 in the
+product n(M) has the unique “marker prime” P (p + 1) which divides no other p′ + 1 in the
+                                                                                   500θα
+product, the numbers n(M) are distinct as M varies. Since n(M) ⩽ z #P ⩽ x500αx           ⩽ ex for
+x large, there are at least 2#P > exp{z θ/2 } common values of φ and σ which are ⩽ ex . Observing
+that z > (log x)999 completes the proof in this case.
+   Now assume that x is (α, ε)-good. Let E = E(x, x1/2−δ ; δ, γ) and let
+                                              [
+(3.1)                                 T =       T (x1/2−δ , q).
+                                                  q∈E
+
+Put
+(3.2)             S = {p ⩽ x : P (p + 1) ⩽ x1/2−δ and t ∤ p + 1 for all t ∈ T }.
+By partial summation and Lemmas 2.6, 3.1, we have for each ε > 0,
+                 X1 X           X        1     X x(1/2−δ)ε
+                        ⩽                  ≪ε          1+ε
+                                                             ≪ε x(1/2−δ)ε−η .
+                 t∈T
+                      t   q∈E    1/2−δ
+                                         t     q∈E
+                                                     q
+                                t∈T (x      ,q)
+
+Thus, if ε is small enough and x large, we have
+                                         X1         γ
+(3.3)                                          <          .
+                                         t∈T
+                                             t   20 log x
+
+Using Lemma 2.6, 2 6∈ E, so that #{p ⩽ x : P (p + 1) ⩽ x1/2−δ } > (γ/2)x/ log x. Thus,
+                                       γx      Xx         γx
+(3.4)                          #S >         −        ⩾          .
+                                     2 log x t∈T t      3 log x
+  Let pj be the j-th largest prime in S, and
+                                      Y                       Y
+                              nj = σ                    p =               (p + 1).
+                                         p∈S−{pj }            p∈S−{pj }
+
+Clearly B(nj ) ⩾ 1. Note that the prime factors of nj are ⩽ x1/2−δ , so that
+                                            φ(rad(nj )) | u!,
+where u = ⌊x1/2−δ ⌋. If q ⩽ x1/2−δ and q ∈ T , then q ∤ φ(rad(nj )). If q 6∈ T , we have
+                                                                     x1/2−δ
+(3.5)                           vq (φ(rad(nj ))) ⩽ vq (u!) ⩽                .
+                                                                     q−1
+8                       KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+
+On the other hand, for such q, Lemma 2.6 and (3.3) imply
+                                                       γx        X x        γx
+(3.6)      vq (nj ) ⩾ #{p ∈ S − {pj } : q | p + 1} ⩾         −1−        ⩾
+                                                     q log x     t∈T
+                                                                     qt   2q log x
+
+                                                             Q we see that (1.1) holds with m = nj
+for x sufficiently large. Therefore, comparing (3.5) with (3.6)
+and so A(nj ) ⩾ 1. By the prime number theorem, nj ⩽ p⩽x (p + 1) ⩽ e2x if x is large. The
+numbers nj are distinct, hence there are at least #S ⩾ (γ/3)x/ log x common values of φ and σ
+less than e2x . This completes the proof of Theorem 1.
+
+                          4. P OPULAR COMMON VALUES OF φ AND σ
+   In this section, we combine the proof of Theorem 1 with a method of Erdős [5]. A key estimate
+is [5, Lemma 2]:
+(4.1)                   #{n ⩽ x : P (n) ⩽ log x} = xo(1)        (x → ∞).
+More results about the distribution of integers n with P (n) small may be found in [21].
+   Define λ = λ0 , α, x0 , x1 and η as in the proof of Theorem 1. Without loss of generality,
+                1                                                                   1
+suppose α ⩽ 500   . Theorem 2 is proved by considering the two cases, x is not (α, 10 )-good and x
+       1
+is (α, 10 )-good. The next lemmas provide the necessary arguments.
+                                                                          1
+Lemma 4.1. For some absolute constants c > 0 and a > 0, if 0 < α ⩽ 500      , x is large (depending
+                   1                                       a              x
+on α) and not (α, 10 )-good then there are at least (log x) integers n ⩽ e for which both A(n) >
+nc and B(n) > nc .
+Proof. As in the proof of Theorem 1, by (2.2) there is an exceptional modulus m satisfying
+                                        log2 x
+                                                  ≪ m ⩽ xα
+                                     (log log x)4
+and so that
+                                                       z
+(4.2)                    #{p ⩽ z : p + 2 prime} ⩾           ,   z = m500 .
+                                                     log2 z
+Let δ be a positive, absolute constant. Let P be the set of primes p ⩽ z with p + 2 prime and
+P (p + 1) ⩽ z 1−δ . If p and p + 2 are both prime and P (p + 1) > z 1−δ , then p + 1 = qb for some
+prime q and some b ⩽ z δ . By sieve methods ([19, Theorem 2.4]), for small enough δ, we have
+                  z       X
+       #P ⩾            −        #{q ⩽ z/b : q, qb − 1, qb + 1 prime}
+               log2 z         δ
+                          b⩽z
+                                                       
+                                X                   2                        
+                  z                     z        b           z            δz            z
+            ⩾      2   −O                3
+                                                        ⩾
+                                                               2   −O       2     ⩾       2 .
+               log z              δ
+                                    b log   z   φ(b)       log   z      log   z     2 log  z
+                             b⩽z
+
+Let H = ⌊z 1−δ/2 ⌋ and J = ⌊#P/H⌋. Define sets Pj , 1 ⩽ j ⩽ J, as follows: P1 is the set
+of the smallest H primes in P, P2 is the set of the next H smallest primes from P, etc. Let
+                     COMMON VALUES OF THE ARITHMETIC FUNCTIONS φ AND σ                           9
+
+K = ⌈z 1−δ / log z⌉. We may assume that x is large enough that K ⩾ 2, so that if M is a set of K
+primes from some Pj , then
+                            !                    !
+                       Y             Y                                                   
+(4.3)     n(M) = σ         p =φ          (p + 2) ⩽ z K , P (n(M)) ⩽ z 1−δ ⩽ log z K .
+                       p∈M            p∈M
+
+By (4.1), the function n(·) maps sets M into a set of integers of cardinality ⩽ z δK/6 . But the
+number of K-element subsets M of some Pj is
+                                     K
+                                    H       H
+                                       ⩾           ⩾ z δK/2
+                                    K       K
+for x large. Thus, for each j ⩽ J there is some nj such that nj = n(M) for at least z δK/3 K-
+                                                                                       δ/3
+element subsets M of Pj . We conclude from (4.3) that both A(nj ), B(nj ) ⩾ z δK/3 ⩾ nj . Since
+n1 < n2 < · · · < nJ ⩽ z K < ex and J ⩾ z δ/2 /(2 log2 z) − 1, we conclude that the lemma holds
+with c = δ/3, a = 499δ once x is sufficiently large.                                         
+Lemma 4.2. There is an absolute constant c > 0, so that if α > 0, x is large (depending on α)
+        1
+and (α, 10 )-good, then there are ≫ log x integers n ⩽ ex satisfying A(n) > nc and B(n) > nc .
+Proof. Let ε = 1/10. Let δ, γ, and η be the constants from Lemma 2.6. Define T as in (3.1),
+                                              √
+S as in (3.2) and put Se = {p ∈ S : p ⩾ x}. Let N := #S,          e so that from (3.4) we have
+N ⩾ (γ/4)x/ log x for x large. Also, N ⩽ 2x/ log x. Let Q be the set of primes q ⩽ x1/2−δ with
+q 6∈ T . For q ∈ Q, by (3.6) and the Brun–Titchmarsh inequality, we have
+                                                               N
+(4.4)                          Nq := #{p ∈ Se : q | p + 1} ≍     .
+                                                               q
+Suppose k is an integer with N 1/2 ⩽ k ⩽ N 3/4 . For q ∈ Q, if we choose a k-element subset M
+of Se at random, we expect that the number of p ∈ M with q | p + 1 to be kNq /N. That is, we are
+viewing a prime p as corresponding to the random variable which is 1 if q | p + 1 and 0 otherwise.
+By a standard result in the theory of large deviations (see [17, Sec. 5.11, (5)]) we have that the
+number of choices of M with
+                                                    kNq
+(4.5)                     #{p ∈ M : q | p + 1} ⩾             for all q ∈ Q
+                                                    2N
+is at least, for some absolute positive constant ν,
+                                              !                   k
+                               X                 N     1 N         1 N
+                                     −νkNq /N
+                           1−      e                 ⩾         ⩾
+                               q∈Q
+                                                  k    2 k         2 k
+
+for large x. (That the probabilistic model has us choosing “with Q
+                                                                 replacement” is easily seen to be
+negligible). As in the proof of the previous lemma, n(M) = σ( p∈M p) < xk and P (n(M)) ⩽
+x1/2−δ < log(xk ). By (4.1), there are ⩽ xk/30 ⩽ N k/29 distinct values n(M). Hence, for large
+10                        KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+
+x there is some integer n < xk with many representations as n(M) where M satisfies (4.5); in
+particular
+                                          k
+                                       1 N
+                               B(n) ⩾           N −k/29 ⩾ xk/5 > n1/5 .
+                                       2 k
+  We next show that for each such n we have A(n) large. Note that generalizing (1.1), we have
+that if w is a positive integer with φ(w·rad(n)) | n, then
+                                                               
+                                                          n
+                                   n = φ w·rad(n)                 .
+                                                    φ(w·rad(n))
+Thus, we can show that A(n) is large if we can show that there are many such integers w with
+(w, n) = 1 (to ensure that the integers w·rad(n)·n/φ(w·rad(n)) are distinct for different w’s).
+Towards this end, let
+                                   √
+                S ′ = {p ⩽ x : p > x, q | p − 1 implies q ∈ Q}, N ′ = #S ′ .
+By Lemma 2.6 and (3.3) we have N ′ ≫ x/ log x, so that N ′ ≍ N. For each q j with q ∈ Q, let
+                                    Nq′ j := #{p ∈ S ′ : q j kp − 1}
+so that the Brun–Titchmarsh inequality implies that Nq′ j ≪ x/(q j log(ex/q j )) for q j ⩽ x. Put
+k ′ = ⌈ξk⌉, where
+               Q ξ is a small,      fixed positive number. For each k ′ -element            ′
+                                                                              P subset M of S ,
+                                                                                                  ′
+          ′                      ′
+let w(M ) = p∈M′ p. If M is chosen at random, the expected value of p∈M′ vq (p − 1) =
+                     P
+vq (φ(w(M′))) is k ′ j⩾1 jNq′ j /N ′ (we are now viewing our random variable as vq (p − 1)). By the
+                                              ′
+same result in [17], there are at least 12 Nk′ choices for M′ with
+                                               ′
+                                    ′  3 ′ X jNqj
+                        vq (φ(w(M ))) ⩽ k                       for all q ∈ Q.
+                                       2 j⩾1 N ′
+
+For such choices of M′ , we have vq (φ(w(M′))) ≪ k ′ /q, so if we choose ξ small enough, we have
+                                                      Nq  1
+                                 vq (φ(w(M′))) ⩽ k       ⩽ vq (n),
+                                                      4N  2
+by (4.4) and (4.5). Since (cf. (3.5))
+                                                   x1/2−δ  1
+                                vq (φ(rad(n))) ⩽          ⩽ vq (n),
+                                                   q−1     2
+and since each prime factor of w(M′ ) is > x1/2 ⩾ P (n), we deduce that φ(w(M′)·rad(n)) | n
+and that the numbers w(M′ )·rad(n)·n/φ(w(M′)·rad(n)) are distinct for different choices of M′ .
+It follows that
+                                             k′
+                                 1 N′        1 N′           k ′ /5
+                        A(n) ⩾            ⩾             >  x       ⩾ nξ/5 .
+                                 2 k′        2 k′
+Put c = min(1/5, ξ/5). Notice that our construction of n depends on k, and
+                                        xk/2 ⩽ n ⩽ xk ⩽ ex .
+                        COMMON VALUES OF THE ARITHMETIC FUNCTIONS φ AND σ                                    11
+
+Letting k run over the powers of 2 in [N 1/2 , N 3/4 ] produces ≫ log x distinct values of n, each
+⩽ ex , for which A(n) > nc and B(n) > nc .                                                      
+
+                                         5. F URTHER PROBLEMS
+    (1) It is known that for any integer k ⩾ 1, there are integers n with B(n) = k and for any
+        integer l ⩾ 2, there are integers n with A(n) = l, see [12], [13]. The famous Carmichael
+        conjecture states that A(n) is never 1, but this is still open.
+        Conjecture 1. For every k ⩾ 1 and l ⩾ 2, there are integers n with A(n) = l and
+        B(n) = k.
+        Schinzel has shown (private communication; see also [27]) that this conjecture follows
+        from his Hypothesis H.
+    (2) If, as conjectured by Hardy and Littlewood, the number of pairs of twin primes ⩽ x is
+        ∼ Cx/ log2 x, then the number of common values n ⩽ x of φ and σ is ≫ x/ log2 x. What
+        is the correct order of #{n ⩽ x : A(n) ⩾ 1 and B(n) ⩾ 1} ?
+    (3) Does φ(a) = σ(b) have infinitely many solutions with squarefree integers a, b? Our con-
+        struction, when using (α, ε)-good values of x, uses squarefree b while a is divisible by
+        large powers of primes.
+    (4) As mentioned, Erdős showed that A(k!) ⩾ 1 for every positive integer k [18, sec. B38].
+        Is B(k!) ⩾ 1 for every k 6= 2? How about at least infinitely often? Note that our proof in
+        Lemma 4.2 shows that there is some number c > 0 such that A(k!) ⩾ (k!)c for every k.
+
+  Remarks. There is an alternative approach to proving Theorems 1 and 2 (with a somewhat
+weaker conclusion about the number of common values below x), suggested to us by Sergei
+Konyagin. Namely, it is possible to prove, using Lemmas 2.1 and 2.2, that there is an α > 0
+                                                                         1
+such that for large u, there is a value of x ∈ [log u, u] which is (α, 10  )-good. Indeed, let λ > 0
+be small, and let α be the constant from Lemma 2.2. Let γ be a constant satisfying γ > 1/(10α).
+Let m1 , m2 , . . . be the (possibly empty) list of moduli for which there is a character χ ∈ C(mj )
+and zero βj ⩾ 1 − λ/log mj of L(s, χ). Let j be the largest index with mj ⩽ (log x)α . If there is
+                             1                                                               1
+no such j, then x is (α, 10    )-good. Otherwise, u = max(log x, exp{γ(1 − βj )−1 }) is (α, 10 )-good
+upon using the definition of j and applying Lemma 2.1.
+
+                                               R EFERENCES
+ [1] R. C. Baker and G. Harman, Shifted primes without large prime factors, Acta Arith. 83 (1998), 331–361.
+ [2] A. Balog, p + a without large prime factors, Sém. Théorie des Nombres Bordeaux (1983-84), exposé 31.
+ [3] J. Bayless, The Lucas–Pratt primality tree, Math. Comp. 77 (2008), 495–502.
+ [4] H. Davenport, Multiplicative number theory, third edition, Graduate Texts in Mathematics vol. 74, Springer-
+     Verlag, New York, 2000.
+ [5] P. Erdős, On the normal number of prime factors of p − 1 and some related problems concerning Euler’s φ-
+     function , Quart. J. Math. Oxford 6 (1935), 205–213.
+ [6] P. Erdős, Some remarks on Euler’s ϕ-function and some related problems, Bull. Amer. Math. Soc. 51 (1945),
+     540–544
+12                           KEVIN FORD, FLORIAN LUCA, AND CARL POMERANCE
+
+ [7] P. Erdős, Some remarks on Euler’s φ-function , Acta Arith. 4 (1958), 10–19.
+ [8] P. Erdős, Remarks on number theory, II. Some problems on the σ function, Acta Arith. 5 (1959), 171–177.
+ [9] P. Erdős and R. L. Graham, Old and new problems and results in combinatorial number theory, Monographies
+     de L’Enseignement Mathématique 28, Geneva, 1980.
+[10] P. Erdős, A. Granville, C. Pomerance, and C. Spiro, On the normal behavior of the iterates of some arithmetic
+     functions, Analytic number theory (Allerton Park, IL, 1989), 165-204, Progr. Math., 85, Birkhäuser Boston,
+     Boston, MA, 1990.
+[11] K. Ford, The distribution of totients, Paul Erdős (1913–1996). Ramanujan J. 2 (1998), no. 1-2, 67–151.
+[12] K. Ford, The number of solutions of φ(x) = n, Ann. Math. 150 (1999), 283–311.
+[13] K. Ford and S. Konyagin, On two conjectures of Sierpiński concerning the arithmetic functions σ and φ, Number
+     Theory in Progress (Zakopane, Poland, 1997), vol. II, de Gruyter (1999), 795–803.
+[14] K. Ford, S. V. Konyagin and F. Luca, Prime chains and Pratt trees, submitted (2009). ArXiv :
+     math/0904.0473
+[15] J. Friedlander, Shifted primes without large prime factors, in: Number Theory and Applications, 1989, Kluwer,
+     Berlin, 1990, 393–401.
+[16] P. X. Gallagher, A large sieve density estimate near σ = 1, Inv. Math. 11 (1970), 329–339.
+[17] G. R. Grimmett and D. R. Stirzaker, Probability and random processes, second edition, Oxford U. Press, Oxford,
+     1992.
+[18] R. K. Guy, Unsolved problems in number theory, third edition, Springer, New York, 2004.
+[19] H. Halberstam and H.-E. Richert, Sieve methods, LMS Monographs No. 4, Academic Press, London, 1974.
+[20] D. R. Heath-Brown, Prime twins and Siegel zeros, Proc. London Math. Soc. (3) 47 (1983), 193-224.
+[21] A. Hildebrand and G. Tenenbaum, Integers without large prime factors, J. Théorie Nombres Bordeaux 5 (1993),
+     411–484.
+[22] H. Kadiri, An explicit zero-free region for the Dirichlet L-functions, ArXiv : math.NT/0510570.
+[23] F. Luca and C. Pomerance, Irreducible radical extensions and Euler-function chains, Combinatorial number
+     theory (Proc. Integers Conf. 2005), 351-361, de Gruyter, Berlin, 2007. Also: Integers 7(2) (2007), A25.
+[24] K. McCurley, Explicit estimates for the error term in the prime number theorem for arithmetic progressions,
+     Math. Comp. 42 (1984), 265–285.
+[25] S. Pillai , On some functions connected with φ(n) , Bull. Amer. Math. Soc. 35 (1929), 832–836.
+[26] C. Pomerance, Popular values of Euler’s function, Mathematika 27 (1980), 84–89.
+[27] A. Schinzel, Remarks on the paper ‘Sur certaines hypothèses concernant les nombres premiers’, Acta Arith. 7
+     (1961), 1–8.
+[28] A. Schinzel and W. Sierpiński, Sur certaines hypothèses concernant les nombres premiers, Acta Arith. 4 (1958),
+     185–208. Corrigendum, ibid. 5 (1960), 259.
+[29] K. Wooldridge, Values taken many times by Euler’s phi-function, Proc. Amer. Math. Soc. 76 (1979), 229–234.
+
+   D EPARTMENT OF M ATHEMATICS , 1409 W. G REEN S T., U NIVERSITY OF I LLINOIS AT U RBANA -C HAMPAIGN ,
+U RBANA , IL 61801, USA
+   E-mail address: ford@math.uiuc.edu
+
+   I NSTITUTO DE M ATEM ÁTICAS , U NIVERSIDAD NACIONAL AUTONOMA DE M ÉXICO , C.P. 58089, M ORELIA ,
+M ICHOAC ÁN , M ÉXICO
+   E-mail address: fluca@matmor.unam.mx
+
+     D EPARTMENT OF M ATHEMATICS , DARTMOUTH COLLEGE , H ANOVER , NH 03755, USA
+     E-mail address: carl.pomerance@dartmouth.edu
+

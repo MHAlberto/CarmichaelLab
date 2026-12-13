@@ -1,0 +1,32 @@
+[package]
+name = "carmichaellab-rs"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance exact arithmetic and symbolic factorization engine for CarmichaelLab"
+
+[lib]
+name = "carmichaellab_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "carmichaellab-cli"
+path = "src/main.rs"
+
+[dependencies]
+num-bigint = { version = "0.4", features = ["serde"] }
+num-integer = "0.1"
+num-traits = "0.2"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "arithmetic_bench"
+harness = false
+
+# Note: `rug` (GMP/MPFR C bindings) requires MSYS2/autotools on Windows MSVC.
+# Pure-Rust `num-bigint` + symbolic `FactoredInt` provides exact arbitrary-precision
+# arithmetic natively on Windows MSVC; GMP is also available via Python `gmpy2`.

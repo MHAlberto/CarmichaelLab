@@ -1,0 +1,5 @@
+import CarmichaelLab.KnownResults
+import CarmichaelLab.Conjecture
+
+#check CarmichaelConjecture
+#print axioms CarmichaelLab.four_dvd_of_counterexample

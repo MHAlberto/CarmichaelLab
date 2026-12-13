@@ -1,0 +1,184 @@
+                   ON CARMICHAËL’S CONJECTURE
+                                     Florentin Smarandache
+                                   University of New Mexico
+                                       200 College Road
+                                    Gallup, NM 87301, USA
+                                   E-mail: smarand@unm.edu
+
+
+        Introduction.
+Carmichaël’s conjecture is the following: “the equation ϕ (x) = n cannot have a unique
+solution, (∀ )n ∈ N , where ϕ is the Euler’s function”. R. K. Guy presented in [1] some
+results on this conjecture; Carmichaël himself proved that, if n0 does not verify his
+conjecture, then n0 > 10 37 ; V. L. Klee [2] improved to n0 > 10 400 , and P. Masai & A.
+Valette increased to n0 > 1010000 . C. Pomerance [4] wrote on this subject too.
+        In this article we prove that the equation ϕ (x) = n admits a finite number of
+solutions, we find the general form of these solutions, also we prove that, if x0 is the
+unique solution of this equation (for a n ∈ N ), then x0 is a multiple of 2 2 ⋅ 32 ⋅ 7 2 ⋅ 432
+(and x0 > 1010000 from [3]).
+        In the last paragraph we extend the result to: x0 is a multiple of a product of a
+very large number of primes.
+
+           §1. Let x0 be a solution of the equation ϕ (x) = n . We consider n fixed. We’ll try
+to construct another solution y0 ≠ x0 .
+           The first method:
+           We decompose x0 = a ⋅ b with a, b integers such that (a, b) = 1.
+           we look for an a ' ≠ a such that ϕ (a ') = ϕ (a ) and (a’, b) = 1; it results that
+ y0 = a '⋅ b .
+           The second method:
+           Let’s consider x0 = q1β1 ...qrβr , where all βi ∈ N* , and q1 ,..., qr are distinct primes
+two by two; we look for an integer q such that (q, x0) = 1 and ϕ (q ) divides
+ x0 / (q1 ,..., qr ) ; then y0 = x0 q / ϕ (q ) .
+           We immediately see that we can consider q as prime.
+           The author conjectures that for any integer x0 ≥ 2 it is possible to find, by means
+of one of these methods, a y0 ≠ x0 such that ϕ ( y0 ) = ϕ ( x0 ) .
+
+        Lemma 1. The equation ϕ ( x ) = n admits a finite number of solutions, (∀ )n ∈ N .
+        Proof. The cases n = 0,1 are trivial.
+
+
+
+
+                                                 1
+       Let’s consider n to be fixed, n ≥ 2 . Let p1 < p2 < ... < ps ≤ n + 1 be the sequence
+of prime numbers. If x0 is a solution of our equation (1) then x0 has the form
+x0 = p1α1 ... psα s , with all α i ∈ N . Each α i is limited, because:
+        (∀)i ∈ {1, 2,..., s} , (∃)ai ∈ N : piαi ≥ n .
+Whence 0 ≤ α i ≤ ai + 1 , for all i . Thus, we find a wide limitation for the number of
+             s
+solutions: ∏ (ai + 2)
+            i =1
+        Lemma 2. Any solution of this equation has the form (1) and (2):
+                          ε              εs
+                 ⎛ p1 ⎞ 1 ⎛ ps ⎞
+        x0 = n ⋅ ⎜        ⎟ .... ⎜        ⎟ ∈Z ,
+                 ⎝ p1 − 1 ⎠      ⎝ ps − 1 ⎠
+        where, for 1 ≤ i ≤ s , we have ε i = 0 if α i = 0 , or ε i = 1 if α i ≠ 0 .
+                                               ε              εs
+                                    ⎛ p ⎞1 ⎛ p ⎞
+       Of course, n = ϕ ( x0 ) = x0 ⎜ 1 ⎟ .... ⎜ s ⎟ ,
+                                    ⎝ p1 − 1 ⎠ ⎝ ps − 1 ⎠
+       whence it results the second form of x0 .
+       From (2) we find another limitation for the number of the solutions: 2 s − 1
+because each ε i has only two values, and at least one is not equal to zero.
+
+          §2. We suppose that x0 is the unique solution of this equation.
+          Lemma 3. x0 is a multiple of 2 2 ⋅ 32 ⋅ 7 2 ⋅ 432 .
+          Proof. We apply our second method.
+          Because ϕ (0) = ϕ (3) and ϕ (1) = ϕ (2) we take x0 ≥ 4 .
+          If 2 /| x0 then there is y0 = 2x0 ≠ x0 such that ϕ (y0 ) = ϕ (x0 ) , hence 2 | x0 ; if
+4 /| x0 , then we can take y0 = x0 / 2 .
+          If 3 /| x0 then y0 = 3x0 / 2 , hence 3 | x0 ; if 9 /| x0 then y0 = 2x0 / 3 , hence 9 | x0 ;
+whence 4 ⋅ 9 | x0 .
+          If 7 /| x0 then y0 = 7 x0 / 6 , hence 7 | x0 ; if 49 /| x0 then y0 = 6 x0 / 7 hence 49 | x0 ;
+whence 4 ⋅ 9 ⋅ 49 | x0 .
+        If 43 /| x0 then y0 = 43x0 / 42 , hence 43 | x0 ; if         432 /| x0 then y0 = 42x0 / 43 ,
+hence 432 | x0 ; whence 2 2 ⋅ 32 ⋅ 7 2 ⋅ 432 | x0 .
+       Thus x0 = 2γ 1 ⋅ 3γ 2 ⋅ 7γ 3 ⋅ 43γ 4 ⋅ t , with all γ i ≥ 2 and (t, 2@3@7@43) = 1 and
+x0 > 1010000 because n0 > 1010000 .
+
+       §3. Let’s consider m1 ≥ 3. If 5 /| x0 then 5x0 / 4 = y0 , hence 5 | x0 ; if 25 /| x0 then
+y0 = 4x0 / 5 , whence 25 | x0 .
+       We construct the recurrent set M of prime numbers:
+       a) the elements 2, 3,5 ∈ M ;
+       b) if the distinct odd elements e1 ,..., en ∈M and bm = 1 + 2 m ⋅ e1 ,..., en is prime,
+            with m = 1 or m = 2 , then bm ∈M ;
+
+
+                                                   2
+        c) any element belonging to M is obtained by the utilization (a finite number of
+             times) of the rules a) or b) only.
+        The author conjectures that M is infinite, which solves this case, because it results
+that there is an infinite number of primes which divide x0 . This is absurd.
+        For example 2, 3, 5, 7, 11, 13, 23, 29, 31, 43, 47, 53, 61, … belong to M .
+
+                                                 *
+        The method from §3 could be continued as a tree (for γ 2 ≥ 3 afterwards γ 3 ≥ 3 ,
+etc.) but its ramifications are very complicated…
+
+       §4. A Property for a Counter-Example to Carmichael Conjecture.
+Carmichaël has conjectured that:
+(∀) n ∈ N, (∃) m ∈ N , with m ≠ n , for which ϕ (n) = ϕ (m) , where ϕ is Euler’s totient
+function.
+       There are many papers on this subject, but the author cites the papers which have
+influenced him, especially Klee’s papers.
+       Let n be a counterexample to Carmichaël’s conjecture.
+       Grosswald has proved that n0 is a multiple of 32, Donnelly has pushed the result
+to a multiple of 214 , and Klee to a multiple of 2 42 ⋅ 347 , Smarandache has shown that n is
+a multiple of 2 2 ⋅ 32 ⋅ 7 2 ⋅ 432 . Masai & Valette have bounded
+n > 1010000.
+
+        In this paragraph we will extend these results to: n is a multiple of a product of a
+very large number of primes.
+        We construct a recurrent set M such that:
+        a) the elements 2, 3 ∈ M ;
+        b) if the distinct elements 2, 3, q1 ,..., qr ∈ M and p = 1 + 2a ⋅ 3b ⋅ q1 ⋅⋅⋅ qr is a prime,
+where a ∈ {0,1, 2,..., 41} and b ∈ {0,1, 2,..., 46} , then p ∈ M ; r ≥ 0 ;
+       c) any element belonging to M is obtained only by the utilization (a finite
+number of times) of the rules a) or b).
+       Of course, all elements from M are primes.
+       Let n be a multiple of 2 42 ⋅ 347 ;
+       if 5 /| n then there exists m = 5n/4 … n such that ϕ (n ) = ϕ ( m ) ; hence
+        5 | n ; whence 5 ∈ M ;
+       if 5 2 /| n then there exists m = 4n/5 … n with our property; hence 5 2 | n ;
+       analogously, if 7 /| n we can take m = 7 n / 6 ≠ n , hence 7 | n ; if 7 2 /| n we can
+       take m = 6n / 7 ≠ n ; whence 7 ∈ M and 7 2 | n ; etc.
+       The method continues until it isn’t possible to add any other prime to M , by its
+construction.
+       For example, from the 168 primes smaller than 1000, only 17 of them do not
+belong to M (namely: 101, 151, 197, 251, 401, 491, 503, 601, 607, 677, 701, 727, 751,
+809, 883, 907, 983); all other 151 primes belong to M .
+
+
+
+
+                                                 3
+       Note M = {2,3, p1 , p2 ,..., ps ,...} , then n is a multiple of 2 42 ⋅ 347 ⋅ p12 ⋅ p22 ⋅ ⋅ ⋅ ps2 ⋅ ⋅ ⋅
+From our example, it results that M contains at least 151 elements, hence s ≥ 149 .
+         If M is infinite then there is no counterexample n , whence Carmichaël’s
+conjecture is solved.
+         (The author conjectures M is infinite.)
+         Using a computer it is possible to find a very large number of primes, which
+divide n , using the construction method of M , and trying to find a new prime p if
+ p − 1 is a product of primes only from M .
+
+
+                REFERENCES
+
+       [1]      R. K. Guy - Monthly unsolved problems - 1969-1983. Amer. Math.
+                Monthly, Vol. 90, No. 10/1983, p. 684.
+       [2]      V. L. Klee, Amer. Math. Monthly 76, (969), p. 288.
+       [3]      P. Masai & A. Valette - A lower bound for a counter-example to
+                Carmichaël’s conjecture - Boll. Unione Mat. Ital, (6) A1 (1982), pp. 313-
+                316.
+       [4]      C. Pomerance, Math. Reviews: 49:4917.
+       [5]      R. D. Carmichaël - Note on Euler’s φ function - Bull. Amer. Math. Soc.
+                28(1922), pp. 109-110.
+       [6]      H. Donnelly - On a problem concerning Euler’s phi-function - Amer.
+                Math. Monthly 80(1973), pp. 1029-1031.
+       [7]      E. Grosswald - Contribution to the theory of Euler’s function φ ( x ) - Bull.
+                Amer. Math. Soc. 79(1973), pp. 337-341.
+       [8]      R. K. Guy - Monthly Research Problems - 1969-1973, Amer. Math.
+                Monthly 80(1973), pp. 1120-1128.
+       [9]      R. K. Guy - Monthly Research Problems - 1969-1983, Amer. Math.
+                Monthly 90(1983), pp. 683-690.
+       [10]     R. K. Guy - Unsolved Problems in Number Theory - Springer-Verlag,
+                1981, problem B 39, 53.
+       [11]     V. L. Klee - On a conjecture of Carmichaël - Bull. Amer. Math. Soc 53
+                (1947), pp. 1183-1186.
+       [12]     V. L. Klee - Is there a n for which φ ( x ) has a unique solution? - Amer.
+                Math. Monthly 76(1969), p. 288-289.
+       [13]     P. Masai et A. Valette - A lower bound for a counterexample to
+                Carmichaël’s conjecture - Boll. Unione Mat. Ital. (6) A1(1982), pp. 313-
+                316.
+       [14]     F. Gh. Smarandache - On Carmichaël’s conjecture - Gamma, Brasov,
+                XXIV, Year VIII, 1986.
+
+
+       [First part published in “Gamma”, XXV, Year VIII, No. 3, June 1986, pp. 4-5;
+       and second part in “Gamma”, XXIV, Year VIII, No. 2, February 1986, pp. 13-
+               14.]
+
+
+                                                    4
+

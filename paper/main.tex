@@ -1,0 +1,56 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title[On Carmichael's Totient Function Conjecture]{Working Manuscript: Structural Approaches to Carmichael's Totient Function Conjecture}
+\author{CarmichaelLab Research Group}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+% Placeholder abstract: to be finalized ONLY after rigorous mathematical results
+% are obtained and verified.
+This working manuscript establishes the standardized notation, historical
+context, and structural framework for investigating Carmichael's totient
+function conjecture, which asserts that for every positive integer $n$ there
+exists a positive integer $m \neq n$ such that $\varphi(m) = \varphi(n)$.
+No claim of resolution of the conjecture is made in this template.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_historical_background}
+\input{sections/03_definitions_notation}
+\input{sections/04_preliminary_results}
+\input{sections/05_main_results}
+\input{sections/06_proofs}
+\input{sections/07_computational_methods}
+\input{sections/08_formal_verification}
+\input{sections/09_discussion}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\appendix
+\input{sections/10_appendices}
+
+\end{document}

@@ -1,0 +1,971 @@
+Florian LUCA et Paul POLLACK
+An arithmetic function arising from Carmichael’s conjecture
+Tome 23, no 3 (2011), p. 697-714.
+<http://jtnb.cedram.org/item?id=JTNB_2011__23_3_697_0>
+
+
+
+
+      © Société Arithmétique de Bordeaux, 2011, tous droits réservés.
+      L’accès aux articles de la revue « Journal de Théorie des Nom-
+      bres de Bordeaux » (http://jtnb.cedram.org/), implique l’accord
+      avec les conditions générales d’utilisation (http://jtnb.cedram.
+      org/legal/). Toute reproduction en tout ou partie cet article sous
+      quelque forme que ce soit pour tout usage autre que l’utilisation à
+      fin strictement personnelle du copiste est constitutive d’une infrac-
+      tion pénale. Toute copie ou impression de ce fichier doit contenir la
+      présente mention de copyright.
+
+
+
+
+                                   cedram
+                           Article mis en ligne dans le cadre du
+              Centre de diffusion des revues académiques de mathématiques
+                                http://www.cedram.org/
+Journal de Théorie des Nombres
+de Bordeaux 23 (2011), 697-714
+
+
+
+
+An arithmetic function arising from Carmichael’s
+                   conjecture
+
+                   par Florian LUCA et Paul POLLACK
+
+        Résumé. Soit φ la fonction indicatrice d’Euler. Une conjecture
+        de Carmichael qui a 100 ans affirme que pour chaque n, l’équation
+        φ(n) = φ(m) a au moins une solution m 6= n. Ceci suggère que
+        l’on définisse F (n) comme le nombre de solutions m de l’équation
+        φ(n) = φ(m). (Donc, la conjecture de Carmichael est équivalente
+        à l’inégalité F (n) ≥ 2 pour tout n.) Les résultats sur F sont
+        répandus dans la littérature. Par exemple, Sierpiński a conjecturé,
+        et Ford a démontré, que l’image de F contient tous les nombres
+        k ≥ 2. Aussi, l’ordre maximal de F a été recherché par Erdős et
+        Pomerance. Dans notre article, nous étudions l’ordre normal de
+        F . Soit
+                         K(x) := (log x)(log log x)(log log log x) .
+        On démontre que pour chaque ε > 0, l’inégalité
+                           K(n)1/2−ε < F (n) < K(n)3/2+ε
+        est vraie pour presque tous les entiers positifs n. Comme applica-
+        tion, on montre que φ(n) + 1 est sans facteur carré pour presque
+        tous les n. On conclut avec quelques remarques sur les valeurs de
+        n telles que F (n) est proche de sa valeur maximale conjecturée.
+
+        Abstract. Let φ denote Euler’s totient function. A century-old
+        conjecture of Carmichael asserts that for every n, the equation
+        φ(n) = φ(m) has a solution m 6= n. This suggests defining F (n)
+        as the number of solutions m to the equation φ(n) = φ(m). (So
+        Carmichael’s conjecture asserts that F (n) ≥ 2 always.) Results on
+        F are scattered throughout the literature. For example, Sierpiński
+        conjectured, and Ford proved, that the range of F contains every
+        natural number k ≥ 2. Also, the maximal order of F has been
+        investigated by Erdős and Pomerance. In this paper we study the
+        normal behavior of F . Let
+                         K(x) := (log x)(log log x)(log log log x) .
+        We prove that for every fixed  > 0,
+                           K(n)1/2− < F (n) < K(n)3/2+
+
+  Manuscrit reçu le 15 mai 2010.
+698
+
+
+        for almost all natural numbers n. As an application, we show that
+        φ(n) + 1 is squarefree for almost all n. We conclude with some
+        remarks concerning values of n for which F (n) is close to the
+        conjectured maximum size.
+
+                              1. Introduction
+   Let φ denote Euler’s totient function, so that φ(n) = #(Z/nZ)× . In
+1907, R. D. Carmichael [3] claimed to have shown for every n, the equation
+φ(n) = φ(m) has a solution m with m 6= n. This claim, which for a time
+appeared as an exercise in Carmichael’s introductory number theory text,
+was eventually retracted [4] and is now known as Carmichael’s conjecture.
+   Define F (n) as the number of solutions m to the equation φ(m) = φ(n).
+While Carmichael’s conjecture remains elusive, other aspects of F have
+succumbed to detailed study. For example, we know from the work of Ford
+[13] that every natural number > 1 belongs to the range of F . (This had
+been conjectured by Sierpiński in the 1950s.) In 1935, Erdős [7] showed
+the existence of a positive constant c for which F (n) > nc infinitely often.
+Work of Baker and Harman [1] implies that we may take c = 0.7038, and
+it is conjectured that any c < 1 is permissible. Erdős’s investigations were
+extended by Pomerance [20] (see also [22, §4], and cf. [21, p. 591–592]), who
+showed that
+                                                                   log log log x
+(1.1)        max F (n) ≤ x/L(x)1+o(1) ,     where L(x) := x log log x ,
+             n≤x
+
+and that equality holds in this estimate under a plausible (but seemingly
+difficult) hypothesis on the distribution of smooth shifted primes.
+   We study the normal behavior of F , i.e., how many solutions m there
+typically are to an equation of the form φ(m) = φ(n). Our main result is
+as follows:
+Theorem 1.1. Fix  > 0. For almost all natural numbers n (i.e., all n
+outside of a set of asymptotic density zero), we have
+
+  K(n)1/2− < F (n) < K(n)3/2+ ,
+                                 where    K(x) := (log x)(log log x)(log log log x) .
+   Let V denote the set of elements in the range of φ (so-called totients), and
+let V (x) = #V ∩[1, x] be the corresponding counting function. Theorem 1.1
+contrasts with Ford’s result (see [12, Theorem 3]) that if k = k(x) tends to
+infinity (however slowly), then only o(V (x)) totients v ≤ x are such that the
+equation φ(m) = v has more than k solutions m. This is one manifestation
+of the seeming paradox that φ(n), for a typical n, displays very different
+properties from a typical v ∈ V. Another example of this phenomenon is
+given by the theorem of Erdős and Pomerance mentioned in §3 below.
+            An arithmetic function arising from Carmichael’s conjecture     699
+
+
+   Theorem 1.1 can also be compared with [2, Theorem 4(i)]. In that paper,
+the analogue of F is defined with respect to the Carmichael λ-function.
+(Recall that λ(n) denotes the exponent of the group (Z/nZ)× .) It is shown
+there that λ(m) = λ(n) almost always has more than exp((log log n)10/3 )
+solutions m.
+   It seems that the method used to establish Theorem 1.1 may provide
+insight into other aspects of the Euler function. We offer the following
+application to the study of shifted totients:
+Theorem 1.2. For x ≥ 20, we have
+           X                                          (log log log x)5
+(1.2)            (Ω(φ(n) + 1) − ω(φ(n) + 1))2  x                      .
+           n≤x
+                                                         log log x
+
+   An immediate consequence of Theorem 1.2 is that the number φ(n) + 1
+is squarefree for almost all n. One might expect that this last result could
+be established by a routine argument, but it seems surprisingly difficult to
+estimate the frequency with which φ(n) + 1 is divisible by the square of a
+large prime. We work around this by observing that when this occurs, there
+are not many possibilities for φ(n); the proof of Theorem 1.1 then shows
+that there must be few corresponding values of n.
+   Our proof of Theorem 1.2 can be adapted to yield a similar estimate
+for the κth moment, for any κ > 0. (In the general case, the exponent of
+log log log x on the right-hand side of (1.2) may depend on κ.) We choose
+to deal only with the case κ = 2, which already involves all of the central
+ideas.
+   In addition to the normal order, is sensible to ask also about the aver-
+age order of F . If equality holds in (1.1), as we expect, then a superficial
+argument shows that
+                                 1 X
+(1.3)            x/L(x)2+o(1) ≤        F (n) ≤ x/L(x)1+o(1) ,
+                                 x n≤x
+as x → ∞. Of course the upper bound here is immediate from (1.1), but
+the lower bound is almost as trivial: Put x0 = x/(2 log log x), and pick an
+m ≤ x0 for which F (m) is as large as possible. Assuming equality in (1.1),
+                    F (m) ≥ x0 /L(x0 )1+o(1) = x/L(x)1+o(1) .
+Now F (n) = F (m) for any solution n to φ(n) = φ(m), and there are
+precisely F (m) such values of n. Moreover, all such n belong to [1, x] if x
+is large, by a well-known result on the minimal order of the Euler function
+(see the start of the proof of Lemma 2.1 below). So the contribution of these
+n to the sum is at least F (m)2 = x2 /L(x)2+o(1) , which gives the left-half of
+(1.3). We do not know which side of (1.3), if either, gives the truth about
+the average size of F .
+700                        Florian Luca, Paul Pollack
+
+   A natural way to attack this problem is to study the structure of those
+n for which equality is attained in (1.1). The examples of n of this type
+(conditionally) obtained by Pomerance are products of primes p for which
+p − 1 is (log x)-smooth (i.e., p − 1 has no prime factors > log x), where
+the number of distinct primes dividing n is about log x/(log log x)2 . The
+next theorem shows that whenever equality holds in (1.1), v := φ(n) has
+at least (log x)1−o(1) prime factors below (log x)1+o(1) , and almost all of the
+F (n) elements of φ−1 (v) have at least log x/(log log x)2+o(1) distinct prime
+factors:
+Theorem 1.3. Fix δ with 0 < δ < 1.
+     (i) If v ≤ x has fewer than (log x)1−δ distinct prime factors from the
+         interval [1, (log x)1+δ ], then #φ−1 (v) ≤ x/L(x)1+δ+o(1) .
+    (ii) For any v ≤ x, the number of preimages m of v with ω(m) ≤
+         log x/(log log x)2+δ is bounded by x/L(x)1+δ+o(1) .
+In both parts, the o(1) is as x → ∞ and is uniform in v.
+Notation. Most of our notation is standard in analytic number theory. We
+use the arithmetic
+        P
+                   functionsPω and Ω with their usual meanings, so that
+ω(n) := p|n 1 and Ω(n) := p` |n 1. We also use the function
+                                               X
+                              Ω(n, z) :=                1,
+                                           p≤z, p` |n
+
+which counts with multiplicity Qthe number of primes p dividing n not ex-
+ceeding z. We write rad(n) := p|n p for the radical of n, i.e., the largest
+squarefree divisor of n. We let P (n) denote the largest prime factor of n
+(with P (1) = 1) and put
+                       Ψ(x, y) := #{n ≤ x : P (n) ≤ y}.
+It is convenient to introduce abbreviated notation for iterated logarithms:
+For x > 0, we put log1 x := max{log x, 1} and define logk as the kth
+iterate of log1 . We use C1 , C2 , . . . for absolute positive constants, which are
+numbered consecutively in order of appearance.
+                             2. The key lemma
+  Define S(x; d) as the number of n for which φ(n) is a multiple of d
+belonging to [1, x], i.e.,
+                                               #φ−1 (v).
+                                        X
+                            S(x; d) =
+                                        v≤x
+                                         d|v
+
+In the case d = 1, the study of S(x; d) goes back to Erdős and Turán [8],
+who showed that x1 S(x; 1) tends to a nonzero limit as x → ∞; later Dressler
+[6] computed the limit as ζ(2)ζ(3)
+                             ζ(6) .
+             An arithmetic function arising from Carmichael’s conjecture          701
+
+
+  Our principal tool is a uniform upper bound for S(x; d). In what follows,
+we let Bk (the kth Bell number) denote the number of set partitions of a
+k-element set.
+Lemma 2.1 (cf. [19, Lemma 2.4]). Let x be sufficiently large. Then for
+each squarefree d ≤ x, we have
+                                                           x(log2 x)2
+                   S(x; d) ≤ Bω(d) (C1 log2 x)ω(d)                    ,
+                                                               d
+where C1 is an absolute positive constant.
+Proof. When d = 1, we have already remarked that a stronger estimate
+holds, so we assume that d > 1. Since φ(n) ≥ (e−γ + o(1))n/ log2 n as
+n → ∞ (see [16, Theorem 328]), we have that for large x, the relation
+φ(n) ≤ x implies that n ≤ 2x log2 x. Thus, S(x; d) is bounded above by
+the number of n ≤ 2x log2 x for Q  which d | φ(n). For each such n, write its
+unique factorization in the form i pei i . Since d | φ(n), it follows that there
+is a factorization of d of the form d = d1 d2 · · · for which each di | φ(pei i ). By
+discarding those di = 1 and reordering, we can assume d = d1 · · · dl , where
+each di > 1. Note that l ≤ ω(d).
+   Now consider the factorization ‘d = d1 . . . dl ’ as fixed and count the
+number of corresponding n. Clearly this number is bounded by
+                                                           
+                                       l  X
+                                       Y                  1
+                           2x log2 x                         .
+                                                            
+                                                          pe 
+                                         
+                                          e
+                                       i=1    p ≤x
+                                             di |φ(pe )
+
+The terms of the inner sum corresponding to primes p for which di | p − 1
+contribute
+                          1   1                      1    log2 x
+               X                           X
+        ≤                   + 2 + ···                          ,
+           p≡1 (mod d )
+                          p p           p≡1 (mod d )
+                                                     p    φ(di )
+                       i                                          i
+
+by the Brun–Titchmarsh inequality and partial summation (see [9, eq.
+(3.1)]). So, suppose that di - p − 1 but that di | φ(pe ) = (p − 1)pe−1 for
+some e ≥ 2. Then p | di . Moreover, since di is squarefree, we have that di /p
+is a divisor
+     p       of p − 1 in this case, so that di | p(p − 1) = φ(p2 ). In particular,
+p ≥ di /2. Since p | di , the number of possibilities for p is O(1), uniformly
+in di , and the powers of each such p contribute
+                          1     1               1        1
+                       ≤ 2 + 3 + ··· =                ≤ .
+                          p     p           p(p − 1)     di
+Hence, the inner sum is
+                                log2 x   1    log2 x
+                                      +            ,
+                                φ(di )   di   φ(di )
+702                               Florian Luca, Paul Pollack
+
+uniformly in 1 ≤ i ≤ l. Substituting this above, we obtain a bound for the
+number of such n of the form
+                        l 
+                            C1 log2 x             2x log2 x
+                        Y             
+            2x log2 x                         ≤             (C1 log2 x)ω(d)
+                        i=1
+                                    φ(di )          φ(d)
+                                      4x(log2 x)2
+                                              ≤   (C1 log2 x)ω(d) .
+                                           d
+   Now we sum over the Bω(d) (unordered) factorizations of the squarefree
+number d. This gives the estimate of the lemma, apart from an additional
+factor of 4, which can be absorbed into the constant C1 .              
+   Lemma 2.1 gives strong results when ω(d) is fairly small, which is all that
+is needed for our proof of Theorem 1.1. Nevertheless, it seems also worth
+highlighting what the method yields in more extremal cases. To state our
+results, let us define the roundness R(n) of the natural number n by the
+ratio
+                                        ω(n)
+                           R(n) :=                  .
+                                   log n/ log log n
+It is worthwhile to recall that lim sup R(n) = 1 (see, e.g., [15, p. 263]); in
+fact, it follows from the prime number theorem with error term that
+(2.1)                             R(n) ≤ 1 + O((log2 n)−1 ).
+(See, e.g., [23], where versions of this result are established with explicit
+constants.) One should also keep in mind that very round numbers are
+quite rare: A theorem of Erdős and Nicolas [10, Theorem 2] asserts that for
+each fixed η ∈ (0, 1), the number of n ≤ x with R(n) ≥ 1 − η is xη+o(1) .
+Theorem 2.1. Suppose that d ≤ x is squarefree and that
+                                   d ≥ exp((log x)1/ log3 x ).
+       (i) Fix η ∈ (0, 1). If R(d) ≤ 1−η, then S(x; d) ≤ x/dη+o(1) , as x → ∞.
+      (ii) S(x; d) ≤ x/L(d)1+o(1) , as x → ∞, uniformly in d. Here L(·) is as
+           in (1.1).
+Proof. We start with (i). Put Z(d) := b(1 − η) log d/ log log dc. To simplify
+notation, we write Z instead of Z(d) when d is understood. Hence, ω(d) ≤
+Z. Since the Bell numbers satisfy the crude upper bound Bk ≤ k k (by a
+straightforward combinatorial argument), we have
+                                                        x(log2 x)2
+                        S(x; d) ≤ (C1 Z log2 x)Z                   ,
+                                                            d
+and so
+               S(x; d)
+                             
+           log                    ≤ Z(log Z + log3 x + O(1)) + O(log3 x).
+                x/d
+               An arithmetic function arising from Carmichael’s conjecture             703
+
+
+Our hypothesized lower bound on d asserts that
+                               log3 d ≥ log3 x − log4 x.
+In particular, log3 x ∼ log3 d as x → ∞; also, for large x,
+               log Z + log3 x ≤ log2 d − log3 d + log3 x
+(2.2)                           ≤ log2 d + log4 x < log2 d + 2 log4 d.
+Inserting this bound and the definition of Z := Z(d) into our earlier esti-
+mate, we deduce that
+            S(x; d)                 log d
+                     
+        log               ≤ (1 − η)       (log2 d + O(log4 d)) + O(log3 x)
+             x/d                   log2 d
+                          = (1 − η)(1 + O(log4 d/ log2 d)) log d + O(log3 d)
+                          = (1 − η + o(1)) log d,
+as x → ∞, and now (i) follows upon exponentiating.
+   The proof of (ii) is similar, except that in place of the trivial upper bound
+BZ ≤ Z Z , we use the bound BZ ≤ Z Z /(log Z)Z(1+o(1)) , as Z → ∞ (see [5,
+p. 108]). Let C2 be a sufficiently large constant. We put
+                 Z(d) := blog d/ log log d + C2 log d/(log log d)2 c.
+Keeping with our previous convention of writing Z instead of Z(d), we have
+ω(d) ≤ Z uniformly in d, by (2.1). By (2.2),
+                                    log d
+                                                   
+    log Z + log3 x ≤ log                        + o(1) + log3 x < log2 d + 3 log4 d.
+                                   log2 d
+Hence,
+    S(x; d)
+              
+log                ≤ Z(log Z + log3 x + O(1)) + O(log3 x) − (1 + o(1))Z log2 Z
+     x/d
+                   ≤ Z(log2 d + O(log4 d)) + O(log3 d) − (1 + o(1))Z log2 Z
+                                 log d log4 d                log d log3 d
+                                             
+                   = log d + O                  − (1 + o(1))
+                                    log2 d                      log2 d
+                                        log d log3 d
+                   = log d − (1 + o(1))                 (as x → ∞).
+                                           log2 d
+Once again, exponentiating gives the result.                                           
+
+                              3. Proof of Theorem 1.1
+   Because the logarithm function grows so slowly, it is enough to show that
+all but o(x) of the natural numbers n ≤ x satisfy
+(3.1)                     K(x)1/2− < F (n) < K(x)3/2+ .
+704                      Florian Luca, Paul Pollack
+
+Our proof makes heavy use of the determination by Erdős and Pomerance
+[11] of the normal number of prime factors of φ(n): For each fixed δ > 0,
+                 1                               1
+                                                    
+                   − δ (log2 x)2 ≤ ω(φ(n)) ≤       + δ (log2 x)2
+                 2                               2
+for all but o(x) natural numbers n ≤ x (as x → ∞). Moreover, the same
+holds with Ω in place of ω. (By contrast, it is known that a typical totient
+v ∈ V ∩ [1, x] has about 2.186 log2 x prime divisors, counted with or without
+multiplicity; see [12, Theorem 10].)
+
+Lower bound: Set
+                                                  1−
+                                                                       
+                                      1/2−
+  V1 := φ(n) : n ≤ x, F (n) ≤ K(x)    , ω(φ(n)) ≥     (log log x)2 .
+                                                   2
+By the Erdős–Pomerance result with δ = /2,
+#{n ≤ x : F (n) ≤ K(x)1/2− } ≤ o(x) + #φ−1 (V1 ) ≤ o(x) + K(x)1/2− #V1 .
+But by a well-known result of Hardy and Ramanujan [15, Lemma B],
+         x X        1                                      1−
+                                                                          
+#V1 ≤                     (log2 x + C3 )l−1 , where Z :=       (log log x)2 .
+       log x l≥Z (l − 1)!                                   2
+The sum is dominated by its first term, and using the elementary inequality
+(Z − 1)! ≥ ((Z − 1)/e)Z−1 , we see that #V1 ≤ x/K(x)(1−)/2+o(1) . Substi-
+tuting above shows that the lower bound in (3.1) holds for all but o(x)
+values of n ≤ x.
+
+Upper bound: We prove what at first glance appears to be a stronger
+result. Observe that with V2 := {φ(n) : n ≤ x, F (n) > K(x)3/2+ }, we have
+                  K(x)3/2+ #V2 ≤ #φ−1 (V2 ) ≤ 2x log2 x
+for large x, so that
+                                     2x log2 x
+(3.2)                        #V2 ≤             .
+                                     K(x)3/2+
+Clearly
+(3.3)     #{n ≤ x : F (n) > K(x)3/2+ } ≤ #{n ≤ x : φ(n) ∈ V2 }.
+The upper bound aspect of (3.1) asserts that the left-hand side of (3.3) is
+o(x), as x → ∞. We now show that if V2 is any subset of [1, x] satisfying
+the upper bound (3.2), then #{n ≤ x : φ(n) ∈ V2 } = o(x), as x → ∞,
+uniformly in V2 .
+  We may suppose each v ∈ V2 satisfies the following four conditions:
+      (i) v ≥ x/(log2 x log3 x),
+     (ii) Ω(v) ≤ (1/2 + /6)(log2 v)2 ,
+    (iii) if p is a prime for which p2 | v, then p ≤ (log2 x)2 ,
+    (iv) Ω(v, (log2 x)2 ) ≤ 2 log2 x log4 x.
+            An arithmetic function arising from Carmichael’s conjecture               705
+
+
+Indeed, any n for which φ(n) < x/ log2 x log3 x satisfies n  x/ log3 x, and
+the number of such n is clearly o(x). The result of Erdős–Pomerance (with
+δ = /6) implies that we may assume (ii). In their paper [11], it is also
+shown explicitly that the number of n ≤ x for which φ(n) is divisible by
+p2 for some p > (log2 x)2 is o(x) (see [11, p. 350, middle]) and that the
+number of n ≤ x with Ω(φ(n), (log2 x)2 ) > 2 log2 x log4 x is o(x) (see [11, p.
+350, top]). So, we can assume (iii) and (iv).
+   Now fix v ∈ V2 . Clearly, the number of n ≤ x with φ(n) = v is bounded
+by S(x; rad(v)). We now apply Lemma 2.1. Notice that by (iii), (iv), and
+(i),
+                       Y                                           2
+     rad(v) ≥ v/                  pe ≥ v/((log2 x)2 )Ω(v,(log2 x) )
+                       pe kv
+                    p≤(log2 x)2
+
+                                     ≥ v((log2 x)4 log2 x log4 x )−1 ≥ x/K(x)o(1) ,
+
+and that by (ii),
+                                                                 1 
+                                                                             
+    ω(rad(v)) ≤ Ω(v) ≤ Z,             where now      Z :=         +  (log2 x)2 .
+                                                                 2 6
+Using again the inequality Bk ≤ k k , Lemma 2.1 shows that
+
+         S(x; rad(v)) ≤ (C1 Z log2 x)Z K(x)o(1) = K(x)3/2+/2+o(1) .
+Since this holds uniformly for v ∈ V2 , the result now follows from (3.2).
+
+                           4. Proof of Theorem 1.2
+  We let x be large and we start by eliminating some integers n ≤ x. Let
+N be the set of all positive integers n ≤ x which fulfill the following five
+conditions:
+     (i) P (n) > y, where y := L(x)1/4 .
+    (ii) P (n)2 - n;
+   (iii) Ω(n) < 10 log2 x;
+   (iv) Ω(φ(n)) < 110(log2 x)2 ;
+    (v) Ω(φ(n) + 1) < 10(log2 x)2 .
+We claim that
+                                                         x
+                          #{n ≤ x : n 6∈ N }                  .
+                                                      (log x)3
+The number of positive integers n ≤ x failing (i) is Ψ(x, y). From well-
+known estimates for smooth numbers (see, e.g., [14], esp. pp. 269–270), we
+have Ψ(x, y) = Ψ(x, L(x)1/4 ) ≤ x/(log x)4+o(1) . Positive integers n ≤ x
+passing (i) but failing (ii) have a prime factor p > y with p2 | n. The
+706                         Florian Luca, Paul Pollack
+
+number of such n is at most x p>y 1/p2  x/(log x)3 . Lemma 13 in [18]
+                                  P
+
+shows that uniformly for each positive integer Z we have
+                               X            Z
+(4.1)                                  1      x log x.
+                               n≤x
+                                            2Z
+                              Ω(n)≥Z
+
+
+Applying this with Z := b10 log2 xc, we get that the set of positive integers
+n ≤ x failing (iii) has cardinality  x/(log x)3 . If n ≤ x has passed (iii)
+but failed (iv), then, since
+                                                X
+                        Ω(φ(n)) ≤ Ω(n) +                  Ω(p − 1),
+                                                    p|n
+
+
+it follows that n ≤ x has a prime factor p for which Ω(p − 1) ≥ Z. The
+number of such n is at most
+      X    x       X         x    X x
+             <                  ≤
+   p≤x
+           p        p≤x
+                            p−1   d≤x
+                                      d
+Ω(p−1)≥Z         Ω(p−1)≥Z          Ω(d)≥Z
+
+                                                                 Z(log x)2
+                                         Z x
+                                  Z                 log t                       x
+                                x Z                      dt  x      Z
+                                                                                     ,
+                                  2         2         t             2        (log x)3
+
+by estimate (4.1) and Abel summation. Assume now that n ≤ x passes
+(i)–(iv) but fails (v). Then there are at least b9(log2 x)2 c prime factors of
+                                                          2
+φ(n) + 1 counting multiplicities not exceeding x1/(log2 x) . Writing d for the
+product of the first Z such prime factors of φ(n) + 1, we get that
+                                                2
+                             d < xZ/(log2 x) < y 1/2 ,
+
+where the last inequality holds for large values of x. We fix d. Now writing
+n = P m, where P = P (n), we have that φ(n) + 1 = (P − 1)φ(m) + 1. We
+fix m and observe that P ≤ x/m. Since d | φ(n) + 1, we get that φ(m) is
+invertible modulo d and P ≡ 1 − φ(m)−1 (mod d). Let ad,m ∈ {1, 2, . . . , d}
+be the first positive integer in the above progression modulo d. By the
+Brun–Titchmarsh theorem, for fixed d and m, the number of possibilities
+for P is
+(4.2)
+                               x                 x log2 x       x(log2 x)2
+   π(x/m; d, ad,m )                                                     ,
+                      mφ(d) log(x/(md))       md log(y 1/2 )     md log x
+
+where in the above chain of inequalities we use that x/(md) ≥ P/d ≥ y 1/2 .
+Summing (4.2) over all m ≤ x and all d ≤ x with Ω(d) = Z, we get that
+              An arithmetic function arising from Carmichael’s conjecture                       707
+
+
+the number of n ≤ x passing (i)–(iv) but failing (v) is
+                                                                                       
+                                                                 
+             X      X       x(log2 x)2   x(log2 x)2  X 1  
+                                                             X 1
+                                                                   
+                                                                
+             m≤x    d≤x
+                             md log x       log x    m≤x
+                                                         m  d≤x d 
+                   Ω(d)=Z                                                 Ω(d)=Z
+                                              Z                           x
+                                              Z
+                                                 x(log x)2 (log2 x)2           ,
+                                              2                        (log x)3
+which is what we wanted. Since Ω(φ(n) + 1)  log x for all n ≤ x, we have
+   X
+         (Ω(φ(n) + 1) − ω(φ(n) + 1))2
+   n≤x
+                                                                                         x
+                                  X                                                        
+                              =         (Ω(φ(n) + 1) − ω(φ(n) + 1))2 + O                     .
+                                  n∈N
+                                                                                       log x
+  Next we shrink N by throwing away those n ≤ x for which P (n) ≤ y1 ,
+where
+                                    log x log4 x
+                                                
+                        y1 := exp                  .
+                                      6 log3 x
+We denote the resulting set by N0 . Then
+                        # (N \N0 ) ≤ Ψ(x, y1 ) ≤ x/(log2 x)5
+for large x. Since Ω(φ(n) + 1)  (log2 x)2 holds for all n ∈ N , it follows
+that
+                                                         x
+                     (Ω(φ(n) + 1) − ω(φ(n) + 1))2 
+                X
+                                                              ,
+              n∈N \N
+                                                      log 2 x
+                        0
+
+so that
+   X
+         (Ω(φ(n) + 1) − ω(φ(n) + 1))2
+   n≤x
+                                                                    x
+                               X                                                           
+                                                                      2
+                            =     (Ω(φ(n) + 1) − ω(φ(n) + 1)) + O        .
+                              n∈N
+                                                                  log2 x
+                                   0
+
+We now look at the subset of n ∈ N0 for which φ(n) + 1 is not squarefree.
+We put
+                     C4 log2 x                                 1/5
+             z1 :=             ,      z2 := log x,      z3 := y1 ,
+                      log3 x
+where C4 > 0 is a constant to be specified later, and we let
+                                                                     √
+      I1 := [2, z1 ), I2 := [z1 , z2 ), I3 := [z2 , z3 ), I4 := [z3 , x].
+For i = 1, . . . , 4, write
+                               X
+              Ωi (n) :=                  (ap − 1),     for     i = 1, . . . , 4,
+                            pap kφ(n)+1
+                                p∈Ii
+708                           Florian Luca, Paul Pollack
+
+and let Ni be the subset of N0 such that Ωi (n) = max1≤j≤4 {Ωj (n)}. Clearly,
+                                                                 4
+              X                                                  X                   x
+(4.3)               (Ω(φ(n) + 1) − ω(φ(n) + 1))2                      Ω2i #Ni +          .
+              n≤x                                                i=1
+                                                                                   log2 x
+
+We now deal with the various i = 1, . . . , 4.
+   When i = 1, the proof of Lemma 2 in [17] shows that there exists a
+constant C4 > 0 such that the set of n ≤ x with the property that φ(n) is
+not a multiple of all primes p ≤ z1 has cardinality  x/(log2 x)10 . Let C4
+have the above value. Since Ω1  (log2 x)2 , it follows that
+                                             x
+(4.4)                      Ω21 #N1              .
+                                       (log2 x)6
+      Assume now that i = 2. Let n ∈ N2 . Put
+                                               Y
+                                  d :=                   pap .
+                                         pap kφ(n)+1
+                                            ap >1
+                                            p∈I2
+
+Observe that
+                          10(log2 x)2                                     1/2
+                     d < z2             = exp(10(log2 x)3 ) < y1 ,
+where the last inequality holds for all sufficiently large x. We now write
+again n = P m, so φ(n) + 1 = (P − 1)φ(m) + 1. We fix both m and d. Then,
+as in the argument used to bound the number of n ≤ x failing condition
+(v) from the definition of N , we have that the number of such n ≤ x when
+both m and d are fixed is at most
+                             x                     x            x log3 x
+π(x/m; d, ad,m )                                      1/2
+                                                                          .
+                    mφ(d) log(x/(md))      mφ(d) log(y )       mφ(d) log x
+                                                                          1
+
+Since ω(d) ≤ Ω(d) ≤ T := b10(log2              x)2 c, it follows that if we write 2 =
+p1 < p2 < · · · < pk < · · · for the increasing sequence of all prime numbers,
+we have that
+                              φ(d) s+T Y        1
+                                                   
+                                    ≥       1−       ,
+                                d      i=s
+                                                pi
+where s := π(z1 ). For large x, we have ps+T < (log2 x)3 , and so
+                        φ(d)                            1             1
+                                    Y                      
+                             ≥                     1−                     ,
+                         d                              p           log3 x
+                                 p≤(log2 x)3
+
+where the last inequality follows from Mertens’ formula. Hence, for our
+values of d and m, we in fact have
+                                                        x(log3 x)2
+                          π(x/m; d, ad,m )                        .
+                                                         md log x
+            An arithmetic function arising from Carmichael’s conjecture                         709
+
+
+Summing the above bound up over all values of m ≤ x, we get an upper
+bound of
+                                  x(log3 x)2
+                                            .
+                                      d
+Let D be the set of all allowable values for d. Observe that D consists of
+squarefull numbers. (Recall that a number d is squarefull if q 2 | d whenever
+q is a prime factor of d.) The above argument shows that
+                     X xΩ(d)2 (log3 x)2                               X            (log d)2
+(4.5)   Ω22 #N2                                 x(log3 x)2                                .
+                                    d                                                 d
+                    d∈D                                              d>z12
+                                                                  d squarefull
+
+The counting function of the set of squarefull positive integers d ≤ s is
+O(s1/2 ). By Abel’s summation formula, it follows immediately that
+                    X          (log d)2   (log z1 )2   (log3 x)3
+                                                               ,
+                                  d          z1          log2 x
+                   d>z12
+                d squarefull
+
+which together with estimate (4.5) implies that
+                                              x(log3 x)5
+(4.6)                           Ω22 #N2                 .
+                                                log2 x
+   We now deal with the case i = 3. In this case, Ω23  (log2 x)4 for all
+n ∈ N3 . Furthermore, for each such n, there is a prime p ∈ I3 such that
+p2 | φ(n) + 1. Fix the prime p. Write again n as n = P m, where P = P (n).
+Fix also m. Then φ(n) + 1 = (P − 1)φ(m) + 1 is a multiple of p2 . By an
+argument already used several times, the number of possibilities for P is
+bounded by
+                                     x                         x                    x log3 x
+π(x/m; p2 , ap2 ,m )                                                                       .
+                         mφ(p2 ) log(x/(mp2 ))                     1/2
+                                                          mp2 log(y1 )              mp2 log x
+                                                1/2
+Here, we use that x/(mp2 ) ≥ P/z32 > y1 . Summing up the above bound
+over all m ≤ x and over all p ∈ I3 , we get that
+                                                                                
+                           x(log2 x)4 log3 x  X 1   X 1 
+         Ω23 #N3 
+                                log x         m≤x
+                                                  m   z ≤p≤z
+                                                             p2
+                                                                  2       3
+
+                           x(log2   x)4 log
+                                         3x   x(log2         x)3 (log   3 x)
+(4.7)                                                                        .
+                               z2 log z2             log x
+   Finally, take i = 4. Let N40 consist of those n ∈ N4 ∩ [x/ log2 x, x] for
+which nφ(n) is not divisible by the square of a prime p > (log2 x)3 . From
+[18, Proposition 8], we have that
+(4.8)                          #(N4 \ N40 )  x/ log2 x.
+710                          Florian Luca, Paul Pollack
+
+We now turn our attention to #N40 . Suppose that n ∈ N40 , and say that p2 |
+                                     1/5
+φ(n)+1 for some p ∈ I4 (so that p > y1 ). Then the number of possibilities
+                                               1/5
+for m = φ(n) is clearly  x p>y1/5 p−2  x/y1 . For each fixed value of
+                            P
+                                             1
+m, the number of n ∈ N40 with φ(n) = m is at most S(x; rad(m)). We have
+
+                                                                            φ(n)
+                                                            p−ep ≥
+                      Y                          Y
+        rad(m) ≥                 p = φ(n)
+                      p|m                      pep kφ(n)
+                                                                     ((log2 x)3 )Ω(φ(n))
+                   p>(log2 x)3                p≤(log2 x)3
+
+                                          x/(2(log2 x)2 )          x
+                                  ≥                  2
+                                                              >          ;
+                                      exp(330(log2 x) log3 x)   K(x)O(1)
+
+here we use use that n ≥ x/ log2 x for n ∈ N40 , so that φ(n) ≥ x/(2(log2 x)2 )
+for large x. Moreover, ω(rad(m)) ≤ Ω(φ(n)) ≤ T . Hence, by Lemma 2.1,
+
+            S(x; rad(m)) ≤ Bω(m) (C1 log2 x)ω(m) K(x)O(1)
+                             ≤ T T (C1 log2 x)T K(x)O(1) ≤ K(x)O(1) .
+
+Summing over the possible values of m, we see that
+                                        1/5                          1/10
+                     #N40  (x/y1 )K(x)O(1)  x/y1                          .
+
+With (4.8), this shows that
+                                      1/10
+                    #N4  x/y1               + x/ log2 x  x/ log2 x.
+
+Since obviously Ω4  log3 x, it follows from the above analysis that
+
+                                                 x(log3 x)2
+(4.9)                            Ω24 #N4                   .
+                                                   log2 x
+
+   The estimate (1.2) in the statement of the theorem follows now by in-
+serting estimates (4.4), (4.6), (4.7) and (4.9) into estimate (4.3).
+
+
+                           5. Proof of Theorem 1.3
+   The proof uses the upper-bound technique of [20]. Put z := 2x log2 x, so
+that for large x, the set φ−1 ([1, x]) is a subset of [1, z]. If v ≤ x and c is a
+positive real number, we have
+(5.1)
+                                                   1
+   #φ−1 (v) ≤                                                      (1 − p−c )−1 ,
+                 X                        X                   Y
+                      (z/m)c ≤ z c                  c
+                                                      = zc
+                m≤z                 m : p|m⇒p−1|v
+                                                  m          p−1|v
+               φ(m)=v
+                 An arithmetic function arising from Carmichael’s conjecture                711
+
+
+where the product is over those primes p for which p−1 divides v. Assuming
+c ≥ 2/3 (say), we have
+                                                       
+                                          X 1
+                (1 − p−c )−1  exp 
+         Y
+                                                        
+        p−1|v                             p−1|v
+                                                pc
+                                                                    
+                                         X 1                         X 1
+(5.2)                         ≤ exp                 = exp exp O      .
+                                         d|v
+                                               dc                       p|v
+                                                                              pc
+
+For the proof of (i), we choose
+                               c := 1 − (1 + δ) log3 x/ log2 x.
+(So certainly c ≥ 2/3 for large x.) Then z c = x/L(x)1+δ+o(1) , and it suffices
+to show that the contribution from the product in (5.1) is L(x)o(1) . We will
+show that
+                            X 1                  2
+(5.3)                             c
+                                     (log2 x)1−δ ,
+                            p|v
+                                p
+                                                                    P         P         P
+which by (5.2) is enough. Write this sum in the form 1 +                           2+   3 , cor-
+responding to splitting p into three ranges:
+    (1) p ≤ (log x)1−δ ,
+    (2) (log x)1−δ < p ≤ (log x)1+δ ,
+    (3) p > (log x)1+δ .
+             P
+To estimate 1 , we use the estimate (see [22, eq. (2.4)])
+                 X 1
+                          = li(y 1−c ) (1 + O(1/ log y)) + O(| log (1 − c)|),
+                 p≤y
+                     pc
+
+valid with uniform implied constants whenever
+                                           P
+                                                  0 < c < 1 and y 1−c ≥ 2.
+(Since we require only a crude bound on 1 , this could be avoided, but
+this estimate will be needed in the proof of (ii).) Putting y := (log x)1−δ ,
+we find that
+                                                                              2
+                  y 1−c = (log x)(1−δ)(1+δ) log3 x/ log2 x = (log2 x)1−δ .
+                                                    2
+Thus, 1  li(y 1−c ) = o((log2 x)1−δ ), which
+         P
+                                              P
+                                                   fits nicely inside the right-
+hand side of (5.3). The contribution from 2 is more easily estimated; by
+our hypothesis on the number of prime factors of v in [1, (log x)1+δ ], we
+have
+        X             1
+             ≤                 #{p | v : (log x)1−δ < p ≤ (log x)1+δ }
+           2    ((log x)1−δ )c
+                      1                                         2
+             ≤                 (log x)1−δ = y 1−c = (log2 x)1−δ .
+                ((log x)1−δ )c
+712                               Florian Luca, Paul Pollack
+          P
+Finally, 3 = o(1), since the number of terms is trivially bounded by
+ω(v) = o(log x), while each term is smaller than (log x)−1 (for large x).
+Collecting our results gives (5.3) and completes the proof of (i).
+   To prove (ii), we modify the method slightly, in order to insert the con-
+dition ω(m) ≤ Z := blog x/(log2 x)2+δ c. By the multinomial theorem,
+                  X                         X        1
+                              1 ≤ zc
+           m : φ(m)=v                  m : p|m⇒p−1|v
+                                                     mc
+            ω(m)≤Z                       ω(m)≤Z
+
+                                                                               k
+                                                                              
+                                          1 X 1         1
+                                        X                       
+                               ≤ zc                  c
+                                                       + 2c + · · ·  .
+                                    0≤k≤Z
+                                          k! p−1|v p    p
+
+As in (i), we take
+                                c = 1 − (1 + δ) log3 x/ log2 x,
+so that z c = x/L(x)1+δ+o(1) , and we seek to show that the multiplicative
+contribution from the sums is L(x)o(1) . Since c > 2/3, we have
+          X 1          1
+                                                  X 1
+                      +    + ···               ≤                + O(1)
+          p−1|v
+                    pc p2c                         p−1|v
+                                                           pc
+                                                                                     
+                                                   X 1                       X 1
+                                               ≤            + O(1)  exp             .
+                                                   d|v
+                                                       dc                    p|v
+                                                                                 pc
+
+For a given value of ω(v), the remaining sum is largest when the primes are
+smallest. From the prime number theorem,
+              X 1               X       1                1−c     (log2 x)1+δ
+                        c
+                          ≤                 li((2 log x)    ) 
+              p|v
+                    p         p≤2 log x
+                                        pc                          log3 x
+
+for large x. It follows that for certain absolute constants C5 and C6 , we
+have
+                                                    k
+                                                   
+        1 X 1         1
+      X                  
+                   c
+                     + 2c + · · · 
+  0≤k≤Z
+        k! p−1|v p    p
+                                               X 1                                 k
+                                       ≤             C5 exp(C6 (log2 x)1+δ / log3 x) .
+                                           0≤k≤Z
+                                                 k!
+
+This sum is dominated by the term corresponding to k = Z, and so it is
+         1 Z
+          C exp (C6 log x/(log2 x log3 x)) = L(x)o(1)                       (as x → ∞),
+        Z! 5
+as desired.
+               An arithmetic function arising from Carmichael’s conjecture                    713
+
+
+                                  Acknowledgements
+   The authors would like to express their gratitude to Kevin Ford, Carl
+Pomerance, and the referee for helpful suggestions. This work began while
+the authors were visiting Dartmouth College in 2009 and continued during
+a visit in 2010. They thank the Dartmouth mathematics department for its
+hospitality. The first author is supported in part by grants SEP-CONACyT
+79685 and PAPIIT 100508. The second author is supported by an NSF
+postdoctoral fellowship (award DMS-0802970).
+
+                                        References
+ [1] R. C. Baker and G. Harman, Shifted primes without large prime factors. Acta Arith. 83
+     (1998), 331–361.
+ [2] W. D. Banks, J. B. Friedlander, F. Luca, F. Pappalardi, and I. E. Shparlinski, Co-
+     incidences in the values of the Euler and Carmichael functions. Acta Arith. 122 (2006),
+     207–234.
+ [3] R. D. Carmichael, On Euler’s φ-function. Bull. Amer. Math. Soc. 13 (1907), 241–243.
+ [4]         , Note on Euler’s φ-function. Bull. Amer. Math. Soc. 28 (1922), 109–110.
+ [5] N. G. de Bruijn, Asymptotic methods in analysis. Third ed., Dover Publications Inc., New
+     York, 1981.
+ [6] R. E. Dressler, A density which counts multiplicity. Pacific J. Math. 34 (1970), 371–378.
+ [7] P. Erdős, On the normal number of prime factors of p − 1 and some related problems
+     concerning Euler’s φ-function. Quart. J. Math. 6 (1935), 205–213.
+ [8]         , Some remarks on Euler’s φ-function and some related problems. Bull. Amer. Math.
+     Soc. 51 (1945), 540–544.
+ [9] P. Erdős, A. Granville, C. Pomerance, and C. Spiro, On the normal behavior of the
+     iterates of some arithmetic functions. Analytic number theory (Allerton Park, IL, 1989),
+     Progr. Math., vol. 85, Birkhäuser Boston, Boston, MA, 1990, pp. 165–204.
+[10] P. Erdős and J.-L. Nicolas, Sur la fonction: nombre de facteurs premiers de N . Enseign.
+     Math. (2) 27 (1981), 3–27.
+[11] P. Erdős and C. Pomerance, On the normal number of prime factors of φ(n). Rocky
+     Mountain J. Math. 15 (1985), 343–352.
+[12] K. Ford, The distribution of totients. Ramanujan J. 2 (1998), 67–151.
+[13]         , The number of solutions of φ(x) = m. Ann. of Math. (2) 150 (1999), 283–311.
+[14] A. Granville, Smooth numbers: computational number theory and beyond. Algorithmic
+     number theory: lattices, number fields, curves and cryptography, Math. Sci. Res. Inst. Publ.,
+     vol. 44, Cambridge Univ. Press, Cambridge, 2008, pp. 267–323.
+[15] G. H. Hardy and S. Ramanujan, The normal number of prime factors of a number n.
+     Quart. J. Math. 58 (1917), 76–92.
+[16] G. H. Hardy and E. M. Wright, An introduction to the theory of numbers. Fifth ed.,
+     Oxford University Press, New York, 1979.
+[17] F. Luca and C. Pomerance, On some problems of Makowski-Schinzel and Erdős concerning
+                                                           ‘
+     the arithmetical functions φ and σ. Colloq. Math. 92 (2002), 111–130.
+[18]         , Irreducible radical extensions and Euler-function chains. Combinatorial number
+     theory, de Gruyter, Berlin, 2007, pp. 351–361.
+[19] P. Pollack, On the greatest common divisor of a number and its sum of divisors. Michigan
+     Math. J. 60 (2011), 199–214.
+[20] C. Pomerance, Popular values of Euler’s function. Mathematika 27 (1980), 84–89.
+[21]         , On the distribution of pseudoprimes. Math. Comp. 37 (1981), 587–593.
+[22]         , Two methods in elementary analytic number theory. Number theory and applica-
+     tions (Banff, AB, 1988), NATO Adv. Sci. Inst. Ser. C Math. Phys. Sci., vol. 265, Kluwer
+     Acad. Publ., Dordrecht, 1989, pp. 135–161.
+714                           Florian Luca, Paul Pollack
+
+[23] G. Robin, Estimation de la fonction de Tchebychef θ sur le k-ième nombre premier et
+     grandes valeurs de la fonction ω(n) nombre de diviseurs premiers de n. Acta Arith. 42
+     (1983), 367–389.
+
+
+Florian Luca
+Instituto de Matemáticas
+Universidad Nacional Autónoma de México
+C.P. 58089, Morelia, Michoacán, México
+E-mail: fluca@matmor.unam.mx
+
+Paul Pollack
+University of Illinois at Urbana-Champaign
+Department of Mathematics
+Urbana, Illinois 61801, USA
+E-mail: pppollac@illinois.edu
+

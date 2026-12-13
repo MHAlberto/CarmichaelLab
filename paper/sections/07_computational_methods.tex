@@ -1,0 +1,8 @@
+\section{Computational Methods}
+
+All computational explorations in \textsc{CarmichaelLab} use exact arbitrary-precision
+integer arithmetic and symbolic factorized representations (\texttt{FactoredInt})
+in Python (\texttt{sympy}, \texttt{gmpy2}), Rust (\texttt{num-bigint}, \texttt{rayon}),
+and PARI/GP. Probabilistic primality tests are strictly separated from deterministic
+proofs and Pratt primality certificates. No floating-point approximations are used
+in place of exact integer identities.

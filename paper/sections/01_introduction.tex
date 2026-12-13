@@ -1,0 +1,17 @@
+\section{Introduction}
+
+Let $\varphi : \Z_{>0} \to \Z_{>0}$ denote Euler's totient function, defined by
+$\varphi(n) = \#\{1 \le a \le n : \gcd(a, n) = 1\}$. For every positive integer $k$,
+let $A(k) = \#\varphi^{-1}(k) = \#\{n \in \Z_{>0} : \varphi(n) = k\}$ denote the
+totient multiplicity of $k$.
+
+\begin{conjecture}[Carmichael's Totient Function Conjecture~\cite{carmichael1907,carmichael1922}]
+\label{conj:carmichael}
+For every positive integer $n$, there exists a positive integer $m \neq n$ such that
+$\varphi(m) = \varphi(n)$. Equivalently, $A(k) \neq 1$ for every $k \in \Z_{>0}$.
+\end{conjecture}
+
+This document is a publication-ready manuscript template prepared for the
+\textsc{CarmichaelLab} research environment. Original theorems and proofs will
+be populated strictly after rigorous mathematical derivation and independent
+formal verification in Lean~4.

@@ -1,0 +1,1091 @@
+                                                SPARSE SUBSETS OF THE NATURAL NUMBERS AND
+                                                         EULER’S TOTIENT FUNCTION
+arXiv:1907.09847v2 [math.NT] 4 Apr 2020
+
+
+
+
+                                              MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+
+
+                                                  Abstract. In this article, we investigate sparse subsets of the natural numbers
+                                                  and study the sparseness of some sets associated to the Euler’s totient function
+                                                  φ via the property of ‘Banach Density’. These sets related to the totient
+                                                  function are defined as follows: V := φ(N) and Ni := {Ni (m) : m ∈ V } for
+                                                  i = 1, 2, 3, where N1 (m) = max{x ∈ N : φ(x) ≤ m}, N2 (m) = max(φ−1 (m))
+                                                  and N3 (m) = min(φ−1 (m)) for m ∈ V . Masser and Shiu call the elements
+                                                  of N1 as ‘sparsely totient numbers’ and construct an infinite family of these
+                                                  numbers. Here we construct several infinite families of numbers in N2 \ N1
+                                                  and an infinite family of composite numbers in N3 . We also study (i) the ratio
+                                                  N2 (m)
+                                                  N3 (m)
+                                                         , which is linked to the Carmichael’s conjecture, namely, |φ−1 (m)| ≥
+                                                  2 ∀ m ∈ V , and (ii) arithmetic and geometric progressions in N2 and N3 .
+                                                     Finally, using the above sets associated to the totient function, we gener-
+                                                  ate an infinite class of subsets of N, each with asymptotic density zero and
+                                                  containing arbitrarily long arithmetic progressions.
+                                            Euler’s function; Sparsely totient numbers; Banach density
+
+                                                                              1. Introduction
+                                             Euler’s totient function φ(n), which enumerates the number of positive integers
+                                          which are co-prime to and less than or equal to n, is a classical arithmetical function.
+                                          It is a well known fact that the number of solutions to the equation φ(x) = m is
+                                          finite for each m ∈ N (N is the set of positive integers). It is natural, then, to ask
+                                          the following questions:
+                                                (i) For a given m ∈ N, what is the largest integer n such that φ(n) ≤ m?
+                                               (ii) What are the largest and the smallest integers satisfying φ(x) = m?
+                                          We denote the set {x : φ(x) = m} by φ−1 (m) and the image of φ by V , i.e.
+                                          V = {φ(m) : m ∈ N}. The elements of V are called totients. For m ∈ V , we
+                                          define the following quantities with the above questions in view:
+                                                                N1 (m) = max{x : φ(x) ≤ m}
+                                                                N2 (m) = max φ−1 (m)
+                                                                                     
+
+                                                                N3 (m) = min φ−1 (m)
+                                                                                     
+
+                                                                     Ni = {Ni (m) : m ∈ V } for i = 1, 2, 3.
+                                          Note that N2 (m), N3 (m) are defined only on V whereas N1 (m) can be defined on
+                                          the whole of N. But this doesn’t contribute any new elements to the image N1 of
+                                          N1 (m), since N1 (m) = N1 (m − 1) if m ∈ / V . Hence, from here on, we study N1 (m)
+                                          only for m ∈ V . In 1986, Masser and Shiu [10] studied many properties of N1 and
+                                          called its elements as ‘sparsely totient numbers’. They gave the following criteria
+                                          to find examples of sparsely totient numbers.
+                                                                                         1
+2      MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+Proposition 1.1 (Masser-Shiu, [10]). Let (pi )∞ i=1 be the enumeration of the primes
+in ascending order. Suppose k ≥ 2, d ≥ 1, l ≥ 0 satisfy conditions d < pk+1 − 1 and
+d(pk+l − 1) < (d + 1)(pk − 1). Then dp1 · · · pk−1 pk+l is a sparsely totient number.
+    They also found some nice patterns among sparsely totient numbers.
+Proposition 1.2 (Masser-Shiu, [10]). For n ∈ N1 , let n′ represent the smallest
+sparsely totient number greater than n. Then
+          ′
+    (i) nn → 1 as n → ∞ and n ∈ N1 .
+   (ii) For a given prime p, ∃ m(p) ∈ N such that m) ≡ 0 (mod p) for all m ≥
+        m(p).
+   This proposition suggests that the distribution of elements of N1 may be very
+sparse. To study the notion of sparseness of a subset of integers, we use properties
+like asymptotic density or Banach density. Asymptotic density gives the fraction of
+the number of elements of a set in N whereas Banach density gives an idea about
+how locally sparse or dense a set is. For example, the set ∪n∈N [10n , 10n + n] has
+asymptotic density zero but it has, in fact, maximum Banach density of 1. The
+notion of Banach density will be defined in Section 2. The first theorem in this
+paper measures the densities of sets N1 , N2 , N3 etc.
+Theorem 1.3.
+   (i) The Banach density of N1 is zero.
+  (ii) If f : V → N is such that f (m) ∈ φ−1 (m), then the asymptotic density of
+       f (V ) is 0. In particular, the asymptotic density of N2 and N3 is zero.
+   More generally, we also look at the Banach density of sets that are images of
+injective-increasing functions on N.
+Theorem 1.4. Let A ⊂ N. Suppose f : A → N is an injective and increasing
+function.
+                         f (n)                                f (n)
+   (a) If the function         is increasing on A and n→∞ lim       = ∞, then the
+                           n                             n∈A
+                                                                n
+        Banach density of f (A) is zero.
+    (b) For A = N, if there exists n0 ∈ N and positive absolute constants c1 and c2
+        such that c1 n ≤ f (n) ≤ c2 n for n ≥ n0 , then the Banach density of f (N)
+        is positive.
+   In (a) above, the hypothesis ‘increasing’ for f (n)
+                                                   n is only a sufficient condition. For
+instance, if BN1 = {m ∈ V : N1 (m) = N2 (m)}, then the function h : BN1 → N1
+given by h(m) = N1 (m) doesn’t satisfy this condition but nevertheless, the Banach
+density of N1 is zero .
+   In Section 3, we observe that N2 ⊃ N1 and N3 ⊃ P \ {2} where P denotes the
+set of primes. Therefore we look for infinite families of elements in N2 \ N1 and an
+infinite family of composite numbers in N3 . This leads to our next theorem:
+   For r, r1 , r2 ∈ N and a prime q ≡ 3 (mod 4), define
+                                                 (
+                   r1 r2           r+1              q r (q − 1) + 1 if q r (q − 1) + 1 ∈ P
+R(r1 , r2 ) := 2.3 .5 , Kq,r := 2q , kq,r :=
+                                                    q r+1           otherwise.
+                           l
+   A prime of the form 22 + 1 with l ∈ N ∪ {0} is called a Fermat prime. We denote
+the jth Fermat prime by Fj . The only known Fermat primes are
+                F1 = 3, F2 = 5, F3 = 17, F4 = 257 and F5 = 65537.
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 3
+
+
+Existence of F6 is not known.
+Theorem 1.5. Kmax , R and F are infinite subsets of N2 in which only finitely
+many elements are in N1 . Moreover, Kmin is an infinite subset of N3 in which
+infinitely many elements are composite. Here,
+Kmax = {Kq,r : q ≡ 3 (mod 4), r ∈ N},
+Kmin = {kq,r : q ≡ 3 (mod 4), r ∈ N},
+   R = {R(r1 , r2 ) : r1 , r2 ∈ N, r2 > 2},
+       (    k
+                                                                                  )
+           Y
+         a
+   F= 2         Fi : k ∈ H; a ≤ log2 (Fk+1 − 1) if Fk+1 exists and a ∈ N otherwise ,
+             i=1
+where Fj denotes the jth Fermat prime and H = {k ∈ N : Fk exists} .
+From this theorem, we observe that N2 contains infinitely many elements divisible
+by powers of n where n is 2, 5 or a prime q with q ≡ 3 (mod 4). The infinite
+family F of elements of N2 shows the importance of Fermat primes to generate
+many elements in N2 . The family Kmin of elements of N3 shows that N3 contains
+infinitely many elements divisible by powers of some prime q where q ≡ 3 (mod 4).
+   Though we have given examples of infinite families in N2 and N3 , there may
+still be other elements in these sets. So, we give bounds for general N2 (m) and
+N3 (m) in the case when m 6≡ 0 (mod 8). We also study properties of the ratio
+N2 (m)                                                                     N2 (m)
+N3 (m) and geometric progressions contained inside N2 and N3 . The ratios N3 (m)
+                                                  N2 (m)
+are important in the sense that the statement “ N  3 (m)
+                                                         > 1 for each m ∈ V” is
+equivalent to Carmichael’s conjecture which asserts that |φ−1 (m)| ≥ 2 ∀ m ∈ V .
+Theorem 1.6. Let m ∈ V .
+   (i) If m ≡ 2 (mod 4) or 4 (mod 8), then m < N3 (m) < 2m and 2m <
+       N2 (m) < 4m.
+                                                 2 (m)
+  (ii) There exist infinitely many m such that N
+                                               N3 (m) = 2. Further, if m ≡ 2
+                          N2 (m)
+        (mod 4), then 2 ≤ N 3 (m)
+                                  ≤ 3.
+  (iii) N2 and N3 contain an infinite geometric progression.
+   In Section 4, we discuss about the existence of arithmetic progressions in infinite
+subsets of natural numbers. The famous Szemerédi’s Theorem [7] gives a sufficient
+condition for the existence of arbitrarily long arithmetic progressions in a subset
+of the integers, namely, a positive asymptotic density. But this is no necessary
+condition. Therefore we give a class of subsets of the integers having zero asymp-
+totic density and containing arbitrarily long arithmetic progressions. These sets
+are formed by taking exactly one element from each pre-image φ−1 (m), m ∈ V .
+Theorem 1.7 below follows as a consequence by using results due to Green-Tao [6]
+and Erdős [3, Theorem 4]. Therefore
+Theorem 1.7. If f : V → N is such that f (m) ∈ φ−1 (m), then f (V ) contains
+arbitrarily long arithmetic progressions.
+   Indeed, we observe that these sets satisfy the hypothesis of the so-called Erdős-
+Turán conjecture [7, page 4] which asserts that if a set X of positive integers such
+that the sum of reciprocals of elements of X diverges, then X contains arbitrarily
+long arithmetic progressions.
+4      MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+   Finally, in Section 5, we pose some questions about elements of N2 and Banach
+density of N2 and N3 arising from the present work.
+   We use the following notation in this paper. Let N, P, R+ and Z denote, respec-
+tively, the set of positive integers, the set of prime numbers, the set of positive real
+numbers and the set of integers. p, q will always represent prime numbers unless
+                                                        (x)
+otherwise mentioned. We write f (x) = o(g(x)) if fg(x)      → 0 as x → ∞. ⌊x⌋ denotes
+the greatest integer less than or equal to x, [a, b] denotes the set {x ∈ N : a ≤ x ≤ b}
+and similarly for the sets (a, b], [a, b) and (a, b) and finally W (x) denotes the set of
+prime divisors of x. By convention, we assume empty products and empty sums
+to take the values 1 and 0 respectively. By “a divergent sequence (xn )”, we mean
+that xn → ∞ as n → ∞.
+
+    2. Sparse subsets of natural numbers and sparsely totient numbers
+  It is well-known that the set of totients V is sparsely distributed, i.e., has as-
+ymptotic density zero (see, for example, [4] and the references therein).
+Proposition 2.1 (Kevin Ford [4]). If V (x) is the number of totients less than or
+equal to x, then
+                           x
+                 V (x) =       exp{(C + o(1))(log log log x)2 },
+                         log x
+where 0.81 < C < 0.82.
+   Here, we study the sparseness of the set of totients V , the set of sparsely totient
+numbers N1 and other subsets of natural numbers using a generalized version of
+asymptotic density called Banach density. We will define Banach density using
+Følner sequences.
+Definition 2.2 (Følner sequence). A Følner sequence in a countable commutative
+semigroup (G, +) is a sequence (Fn )n∈N of finite subsets of G such that ∀ g ∈ G,
+                                     |(g + Fn ) ∩ Fn |
+                               lim                     = 1.
+                              n→∞          |Fn |
+Example 2.3. In the semigroup (N, +), let Fn = [αn , βn ], with βn − αn → ∞ as
+n → ∞, then (Fn )n∈N is a Følner sequence.
+Definition 2.4 (Density of a Subset of N). Let (Fn )n∈N be a Følner sequence in
+N and A ⊂ N. Then the upper density of A with respect to the Følner sequence
+(Fn )n∈N is defined by
+                                               |Fn ∩ A|
+                            dFn (A) = lim sup
+                                        n→∞       |Fn |
+and the lower density of A with respect to the Følner sequence (Fn )n∈N is defined
+by
+                                              |Fn ∩ A|
+                            dFn (A) = lim inf           .
+                                       n→∞       |Fn |
+If the upper density and the lower density are equal, then we say that the density
+of A with respect to the Følner sequence exists and it equals
+                                                |Fn ∩ A|
+                               dFn (A) = lim             .
+                                          n→∞     |Fn |
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 5
+
+
+Definition 2.5 (Asymptotic density). The density with respect to the Følner se-
+quence ([1, n])n∈N is called Asymptotic density. In this case, the upper asymptotic
+density, the lower asymptotic density and the density of a subset A are denoted by
+d(A), d(A) and d(A) respectively.
+Definition 2.6 (Banach density). The Banach density d∗ (A) of A ⊂ N is defined
+by
+           d∗ (A) = sup{dFn (A) : (Fn )n∈N is a Følner sequence in N}.
+Example 2.7. Banach density of the set of primes is zero. (See [5, p. 194])
+    Using Fn = [1, n] ∀n ∈ N in the following proposition, one can observe that the
+Banach density of a subset of N is equal to density of that subset with respect to the
+Følner sequence ([tn + 1, tn + n])n∈N for some sequence (tn )n∈N in N. Therefore it
+is enough to consider Følner sequences formed by intervals in N to evaluate Banach
+density.
+Proposition 2.8 (Beiglböck et al., p. 418, [1]). Given a subset A of N and any
+Følner sequence (Fn )n∈N , there is a sequence (tn )n∈N such that
+                                 d∗ (A) = d(Fn +tn ) (A).
+2.1. Proof of Theorem 1.3. We now evaluate the densities of the sets N1 , N2 , N3
+and more generally, for sets of the form f (V ) where f : V → N is an injective map
+such that f (m) ∈ φ−1 (m). For this, we start with some necessary lemmas.
+Lemma 2.9. Suppose that (Fn )n∈N is a Følner sequence on N defined by
+                                 Fn = (xn , xn (1 + αn )],
+where (xn )∞                               ∞
+           n=1 is a sequence in N and (αn )n=1 is a sequence of positive reals such
+that αn > α0 > 0 for each n ∈ N. Then dFn (V ) = 0.
+Proof. Since |Fn | = xn αn → ∞ as n → ∞, we can choose n0 ∈ N such that
+log log log(1 + αn )xn > 0 ∀ n ≥ n0 . For n ≥ n0 , we get
+      |V ∩ Fn |   |V ∩ [1, xn (1 + αn )]| − |V ∩ [1, xn ]|   |V ∩ [1, xn (1 + αn )]|
+                =                                          ≤                         .
+        |Fn |                      |Fn |                              |Fn |
+Using the estimate of V (x) from Proposition 2.1 (with the same constant C ap-
+pearing there), we get
+    |V ∩ Fn |        (1 + αn )
+                                     exp((C + o(1))(log log log(1 + αn )xn )2 ) .
+                                                                               
+              ≤
+      |Fn |     αn log((1 + αn )xn )
+Since αn > α0 for each n ∈ N, applying the inequality y 2 < ey for y > 0 gives us
+                                                         !
+                                                  C+o(1)
+        |V ∩ Fn |   (1 + α0 ) (log((1 + αn )xn ))
+                  ≤                                        → 0 as n → ∞,
+          |Fn |        α0          log((1 + αn )xn )
+
+as C < 1. Hence dFn (V ) = 0.                                                            
+
+Lemma 2.10. Suppose A, B ⊂ N and g : A → B is an injective map satisfying
+g(x) ≤ x ∀ x ∈ A. Let (Fn )n∈N be a Følner sequence in N such that Fn = (an , xn ]
+and (an )∞
+         n=1 is bounded. Then dFn (B) = 0 implies dFn (A) = 0.
+6     MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+Proof. Since g : A → B is an injective map and g(x) ≤ x ∀ x ∈ A, we have
+g : Fn ∩ A → g(A) ∩ [1, xn ] is injective for each n ∈ N. It follows that |Fn ∩ A| ≤
+|g(A) ∩ [1, xn ]| ∀ n ∈ N. Since g(A) ∩ [1, xn ] ⊂ (g(A) ∩ Fn ) ∪ [1, an ], we get that
+|Fn ∩ A| ≤ |g(A) ∩ Fn | + |[1, an ]|. Therefore
+               |Fn ∩ A|   |Fn ∩ g(A)|    an     |Fn ∩ g(A)|     a
+                        ≤             +       ≤             +       ,
+                 |Fn |        |Fn |     |Fn |       |Fn |     |Fn |
+where a is an upper bound of the sequence (an )∞
+                                               n=1 . Since g(A) ⊂ B and dFn (B) =
+0, we conclude that dFn (A) = 0.                                                
+
+Corollary 2.11. Let (Fn )n∈N be a Følner sequence on N defined by Fn = (an , xn ],
+where (an )∞ n=1 is bounded. If f : V → N is such that f (m) ∈ φ
+                                                                        −1
+                                                                           (m), then
+dFn (f (V )) = 0. In particular, the asymptotic density of N1 , N2 and N3 is zero.
+Proof. Consider g : f (V ) → V defined by g(n) = φ(n). This is an injective map
+satisfying g(x) ≤ x ∀ x ∈ f (V ). Since dFn (V ) = 0, by Lemma 2.9, it follows that
+dFn (f (V )) = 0 by applying Lemma 2.10. In particular, dFn (Ni ) = 0 for i = 2, 3.
+Also, N1 ⊂ N2 so that dFn (N1 ) = 0.                                             
+
+Proposition 2.12. Banach density of N1 is zero.
+Proof. Let (Fn )n∈N be a Følner sequence on N defined by Fn = (xn , xn + yn ], where
+(xn )∞              ∞
+     n=1 and (yn )n=1 are sequences in N with yn → ∞. To show that the Banach
+density of N1 is zero, it is enough to prove that dFn (N1 ) = 0 for the two cases when
+(i) (xn )∞                             ∞
+         n=1 is bounded, and (ii) (xn )n=1 is divergent.
+           ∞
+   If (xn )n=1 is a bounded sequence, then Corollary 2.11 establishes that dFn (N1 ) =
+0. So we can assume that (xn )∞  n=1 is a divergent sequence. If p is a prime number,
+then Proposition 1.2(ii) gives the existence of an element m0 (p) ∈ N such that
+N1 (m) ≡ 0 (mod p) for each m ≥ m0 (p). Since (xn )∞         n=1 is divergent, we can
+choose n0 (p) ∈ N such that xn > N1 (m0 (p)) for each n > n0 (p). Then Fn contains
+at most |Fpn | + 1 elements of N1 for n > n0 (p). So, given a prime p, there exists
+n0 (p) ∈ N such that
+                                        |Fn ∩ N1 |  1  1
+                         n > n0 (p) ⇒              ≤ + .
+                                           |Fn |    p yn
+Since yn → ∞ as n → ∞, this means that dFn (N1 ) ≤ p1 . As this holds for
+each prime p, we conclude that dFn (N1 ) = 0 if (xn )∞
+                                                     n=1 is divergent. Therefore,
+d∗ (N1 ) = 0.
+                                                                               
+
+  Hence, proof of Theorem 1.3 is complete by collecting Propositions 2.12 and
+Corollary 2.11.
+
+2.2. Some criteria for sparse sets in N. We have studied the Banach densities
+of specific sets like V and N1 . Now, we are going to investigate the behavior of
+sparse sets which are the images of injective, increasing functions on N. We proceed
+to the proof of Theorem 1.4.
+
+Proof of Theorem 1.4(a). Let (a,b] be an interval in N such that a, b ∈ f (A). Since
+f is injective and increasing, it follows that {x ∈ A : f (x) ∈ (a, b]} = {x ∈ A : x ∈
+   SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 7
+
+
+(f −1 (a), f −1 (b)]}.
+Therefore,
+
+                                    f −1 (b) − f −1 (a)
+                                                                                         
+                 |(a, b] ∩ f (A)|                          1             b    a
+                                  ≤                     =                   −                 ,
+                      b−a                  b−a            b−a            mb   ma
+
+               a                    b                 f (n)
+where ma =           and mb = −1 . Since the function       is increasing on
+            f −1 (a)             f (b)                  n
+A, we get ma ≤ mb . It follows that
+
+                                       |(a, b] ∩ f (A)|   1
+                                                        ≤    .
+                                            b−a           mb
+ Suppose that ((an , bn ])n∈N is a Følner sequence with |(an , bn ] ∩ A| > 1. Then for
+each n ∈ N, there exist a′n , b′n ∈ f (A) such that (an , bn ] ∩ f (A) = [a′n , b′n ] ∩ f (A)
+and an < a′n < b′n ≤ bn . So,
+
+                |(an , bn ] ∩ f (A)|            |(a′n , b′n ] ∩ f (A)|             1
+       lim sup                       ≤ lim sup          ′       ′
+                                                                       ≤ lim sup       .
+      bn −an →∞      b n − an         bn −an →∞       b n − an          bn −an →∞ mb′n
+
+Note that bn − an → ∞ ⇒ bn → ∞. We claim that b′n → ∞. If not, there exists
+a subsequence {b′nk } of {b′n } such that b′nk ≤ l ∀ k ∈ N. By the definition of b′n ,
+we know that (b′nk , bnk ] ∩ f (A) = ∅ for each k. In particular, (l, bnk ] ∩ f (A) = ∅
+for all k. Since bnk → ∞ as k → ∞, this implies that f (x) ≤ l ∀ x ∈ A. But this
+is a contradiction since f is strictly increasing and hence grows indefinitely. Thus,
+b′n → ∞. Therefore,
+
+                                   |(an , bn ] ∩ f (A)|            1
+                          lim sup                       ≤ lim sup      = 0,
+                         bn −an →∞      b n − an           b′n →∞ mb′n
+
+                                                                                     
+                                                                              f (n)
+since (mb′n )∞
+             n=1 is a subsequence of the divergent sequence                     n               .
+                                                                                          n∈A
+    Hence, dFn (f (A)) = 0 for all Følner sequences (Fn )n∈N with Fn = (an , bn ]. So,
+d∗ (f (A)) = 0.                                                                     
+
+Proof of Theorem 1.4(b). Choose r ∈ N \ {1} such that c2 < (r − 1)c1 and consider
+the Følner sequence (Fn )n∈N given by Fn = (n, rn]. Since f (N) is an infinite set,
+there exists k ′ ∈ N such that for each n ≥ k ′ , one can choose integers an , bn ∈ f (N)
+such that (an , bn ) ∩ f (N) = (n, rn] ∩ f (N) and an ≤ n < rn ≤ bn . Since f is
+injective and increasing, it follows that {x ∈ N : f (x) ∈ (an , bn )} = {x ∈ N : x ∈
+(f −1 (an ), f −1 (bn ))}. We now have
+
+                             |Fn ∩ f (N)|   f −1 (bn ) − f −1 (an ) − 1
+(1)                                       =                             .
+                                 |Fn |               (r − 1)n
+
+From the hypothesis, we have
+
+(2)                                 c1 x ≤ f (x) ≤ c2 x ∀ x ≥ n0 .
+
+   Choose positive integer k ≥ k ′ such that f −1 (an ), f −1 (bn ) ≥ n0 for all n ≥ k.
+Inserting the values of f −1 (an ), f −1 (bn ) obtained from inequality (2) in the equation
+8      MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+(1) for n ≥ k, we get
+                                        
+    |Fn ∩ f (N)|        1      bn    an           1
+                 ≥                 −       −
+        |Fn |      (r − 1)n c2        c1      (r − 1)n
+                                               
+                        1          rn        n          1
+                 >                        −       −          (since c2 < (r − 1)c1 )
+                   (r − 1)n (r − 1)c1        c1     (r − 1)n
+                         1            1
+                 =             −           .
+                   c1 (r − 1)2    (r − 1)n
+Therefore,
+                                    |Fn ∩ f (N)|         1
+                          lim sup                ≥             .
+                           n→∞          |Fn |      c1 (r − 1)2
+Hence, dFn (f (N)) > 0 and therefore d∗ (f (N)) > 0.                                   
+
+   We drop the ‘increasing function’ hypothesis on f (n)
+                                                     n   in Theorem 1.4(a) and
+through the two examples given below show that the conclusion on Banach density
+may or may not hold.
+Example 2.13. Given k, l ≥ 2, we define a map fk,l : N → N by
+                        (
+                          k 2nl + (l − 1)x if k 2n ≤ x < k 2n+1 ,
+             fk,l (x) =
+                          xl               if k 2n+1 ≤ x < k 2n+2 .
+                                                                   f   (n)
+One can see that fk,l is injective and increasing. The function k,ln is divergent but
+                                    2n   2n+1
+                                               
+not increasing. Note that fk,l [k , k         ) is an arithmetic progression of length
+k 2n+1 − k 2n and common difference l − 1. Therefore, fk,l (N) contains arbitrarily
+long arithmetic progressions with common difference l − 1. Hence, it has positive
+Banach density.
+   The above example suggests that the ‘increasing’ hypothesis on f (n)
+                                                                     n is necessary.
+However, this is not always the case as the next example shows.
+   Suppose BN1 = {m ∈ V : N1 (m) = N2 (m)}. Then the function h : BN1 → N1
+defined by h(m) = N1 (m), is both bijective and increasing. By a result of Sanna [11,
+                                                                         N1 (m)
+Lemma 2.1] on the asymptotic of N1 (m), it is readily seen that h(m)
+                                                                  m =      m    →∞
+as m → ∞.
+Lemma 2.14 (Sanna [11]). N1 (m) ∼ eγ m log log m as m → ∞, where γ is the
+Euler-Mascheroni constant.
+    The next proposition tells us that h(m)
+                                        m is not an increasing function.
+
+                     h(n)
+Proposition 2.15.         : BN1 → N1 is not an increasing function.
+                       n
+Proof. For p ∈ P, define
+                                        Y
+                                Xp =         q.
+                                            q∈P,q≤p
+   Let p1 and p2 be two consecutive primes such that 3 < p1 < p2 . Let a = Xp1 ,
+    X
+b = pp12 , Ma = φ(a) and Mb = φ(b). Then by Proposition 1.1 and the definition of
+h, we get
+                 h(Ma ) = N1 (Ma ) = a and h(Mb ) = N1 (Mb ) = b.
+     SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 9
+
+
+The proof of the equation h(Mb ) = b uses a result of Nagura which states that
+(n, 1.2n) ∩ P 6= ∅ ∀ n > 25. This gives us
+                                                        
+               h(Ma )     Y        q         p1      p2 − 1 h(Mb )
+                      =                =                           .
+                 Ma             q−1        p1 − 1      p2    Mb
+                         q∈P,q≤p1
+
+Since p1 < p2 , it follows that
+                   h(Ma )   h(Mb )          p1 − 1
+                          >        but Ma =        Mb < Mb .
+                    Ma       Mb             p2 − 1
+Therefore h(n)
+           n is not an increasing function.                                        
+
+   In contrast to fk,l , though h(n)                                   ∗
+                                 n is not increasing, we know that d (h(BN1 )) =
+ ∗
+d (N1 ) = 0. Therefore we observe that if we remove the condition of ‘increasing
+map’ on f (n)
+          n , then both the possibilities, namely, Banach density is zero or positive
+may occur.
+
+             3. Explicit construction of elements of N2 and N3
+3.1. Proof of Theorem 1.5. Now we move on to the study of N2 and N3 . As
+we know that N1 N2 , we give explicit examples of infinite families of elements in
+N2 \ N1 . Since φ(p) = p − 1 and φ(p − 1) < p − 1 for an odd prime p, this implies
+that N3 (p − 1) = p. So, P \ {2} ⊂ N3 . We are going to show that infinitely many
+composite numbers also lie in N3 . First, we give the following useful definitions:
+Definition 3.1 (kq,r and Kq,r ). For q ∈ P and r, r1 , r2 ∈ N, define
+                       (
+                         q r (q − 1) + 1 if q r (q − 1) + 1 is a prime,
+              kq,r : =
+                         q r+1           otherwise .
+               Kq,r : = 2q r+1 ,    R(r1 , r2 ) = 2 · 3r1 · 5r2 .
+   The following lemma gives a description of the elements of φ−1 (m) for m ≡ 2
+(mod 4). This will be useful to construct families of elements in N2 and N3 as
+indicated above.
+Lemma 3.2. Let A(m) denote the number of solutions to the equation φ(x) = m.
+Suppose m > 2 and m ≡ 2 (mod 4). Then,
+    (i) Every element of φ−1 (m) is of the form pα or 2pα where p ≡ 3 (mod 4).
+   (ii) A(m) = 0, 2 or 4.
+  (iii) If A(m) = 2, then φ−1 (m) = {pα , 2pα } for some p ≡ 3 (mod 4), α ≥
+        1 and if A(m) = 4, then φ−1 (m) = {pβ , 2pβ , q, 2q} for some p, q ≡ 3
+        (mod 4), with p < q, β > 1.
+Proof. For the proof of (i) and (ii), see [9]. (iii) If p ∈ P, p ≡ 3 (mod 4), then
+φ(pα ) = φ(2pα ) for α ≥ 0. If A(m) = 2, then from (i), φ−1 (m) = {pα , 2pα } for
+some prime p ≡ 3 (mod 4). On the other hand, if A(m) = 4, then φ−1 (m) =
+{pβ , 2pβ , q γ , 2q γ } for some p, q ≡ 3 (mod 4) and β, γ ≥ 1. Now, pβ 6= q γ and
+φ(pβ ) = φ(q γ ) ⇒ p 6= q. Without loss of generality, let us assume that p < q. This
+means that β > γ. Now, φ(pβ ) = φ(q γ ) ⇒ pβ−1 (p − 1) = q γ−1 (q − 1). If γ > 1,
+then it means that q | (p − 1), a contradiction to p < q. Thus, γ = 1.
+   Therefore, φ−1 (m) = {pβ , 2pβ , q, 2q} for some p, q ≡ 3 (mod 4), with p < q, β >
+1 in the case of A(m) = 4.                                                          
+10      MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+Lemma 3.3. Let q be a prime greater than 7. Then there exists a unique odd
+integer n ∈ {q + 2, q + 4} such that n ≡ 0 (mod 3), gcd(n, q) = 1 and φ(n) < q.
+
+Proof. Since q is a prime and q > 7, one can choose the unique integer n ∈ {q +
+2, q + 4} such that n ≡ 0 (mod 3). Since q is odd, gcd(q, n) = 1. Let n = 3r l with
+                                                                       2q+8
+r, l ∈ N and 3 6| l. Hence φ(n) = 2 × 3r−1 φ(l) ≤ 2 × 3r−1 l = 2n 3 ≤    3  < q if
+q ≥ 11.                                                                          
+
+Proposition 3.4. Suppose that r ∈ N and q is a prime satisfying q ≡ 3 (mod 4).
+Then
+      (i) N2 (q r (q − 1)) = Kq,r and N3 (q r (q − 1)) = kq,r .
+     (ii) Kq,r ∈ / N1 except when (q, r) = (3, 1).
+
+Proof. Let m = q r (q−1). Then q ≡ 3 (mod 4) ⇒ m ≡ 2 (mod 4). Since φ(q r+1 ) =
+q r (q − 1), it follows that φ−1 (m) is non-empty. Hence, applying Lemma 3.2 we get
+φ−1 (m) = {q1α , 2q1α } or {q2β , 2q2β , q3 , 2q3 }, where q2 < q3 , m > 2, α ≥ 1 and β > 1.
+     If φ−1 (m) = {q1α , 2q1α }, then q1 = q and α = r + 1 as φ(q r+1 ) = q r (q − 1) =
+φ(2q r+1 ). Hence N2 (q r (q − 1)) = Kq,r and N3 (q r (q − 1)) = q r+1 in this case. Since
+φ−1 (m) doesn’t contain primes, this means that m + 1 = q r (q − 1) + 1 is composite
+and hence kq,r = q r+1 = N3 (m).
+     If suppose φ−1 (m) = {q2β , 2q2β , q3 , 2q3 }, where q2 , q3 ≡ 3 (mod 4), q2 < q3 and
+β > 1. If q r (q − 1) + 1 is a prime, then q r (q − 1) + 1 ∈ φ−1 (m). It follows that
+N3 (q r (q − 1)) = kq,r in this case. Since the only prime in φ−1 (m) is q3 , we get
+q3 = q r (q − 1) + 1 = N3 (q r (q − 1)). This means that q2β > q3 . Now, note that
+q r+1 > q r (q − 1) + 1 and q r+1 is the only odd composite number in φ−1 (m). Thus,
+q2β = q r+1 , i.e., q2 = q and β = r + 1. Therefore, N2 (q r (q − 1)) = 2q r+1 . On the
+other hand, if q r (q − 1)+ 1 is not a prime, then no element of φ−1 (m) can be prime.
+But this contradicts the fact that q3 ∈ φ−1 (m). Therefore,
+
+                    N2 (q r (q − 1)) = Kq,r and N3 (q r (q − 1)) = kq,r .
+
+   Coming to the proof of (ii), If q > 7, then Lemma 3.3 gives the odd integer
+n ∈ {q + 2, q + 4} such that n ≡ 0 (mod 3), gcd(n, q) = 1 and φ(n) < q. Now we
+observe that 2nq r−1 > 2q r but φ(2nq r−1 ) ≤ φ(2q r ). Hence 2q r 6∈ N1 ∀ q > 7. If
+q = 7, then 2 × 32 × 7r−1 > 2 × 7r but φ(2 × 32 × 7r−1 ) ≤ φ(2 × 7r ) and hence
+2 × 7r 6∈ N1 ∀ r ≥ 1. If q = 5, then 12 × 5r−1 > 2 × 5r but φ(12 × 5r−1 ) ≤ φ(2 × 5r ).
+Hence 2 × 5r 6∈ N1 ∀ r ≥ 1. Since φ(20 × 3r−2 ) < φ(2 × 3r ) but 20 × 3r−2 > 2 × 3r
+for r ≥ 3, it follows that 2 × 3r 6∈ N1 ∀ r ≥ 3.                                    
+
+   From Proposition 3.4, we see that Kq,r ∈ N2 \ N1 ∀ r ≥ 3. So, for each q ≡ 3
+(mod 4), this gives an infinite family of elements in N2 \ N1 . But the proposition
+does not ensure the presence of infinitely many composite numbers in N3 . For this,
+we require that kq,r is composite for infinitely many (q, r). If q = 3, note that
+2.3r + 1 is divisible by 5 when r ≡ 3 (mod 4). In other words, k3,r is composite
+for infinitely many r. So, from Proposition 3.4, we see that N3 contains infinitely
+many composite numbers.
+   Now, we give another infinite family of elements in N2 \ N1 . First, we state some
+definitions, four preliminary lemmas and then prove the two main lemmas which
+together construct an infinite two-parameter family of elements in N2 \ N1 .
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 11
+
+
+Definition 3.5 (D(A,B)). Let A and B be two finite subsets of P. Then D(A, B)
+is defined by
+                                                    
+                                Y q−1        Y q
+                   D(A, B) :=                       .
+                                     q           q−1
+                                           q∈A               q∈B
+
+Lemma 3.6. Suppose that y, x ∈ N \ {1}. If φ(y) ≤ φ(x) and y > x, then
+D(W (y), W (x)) < 1.
+Proof. We know that
+                        Y q − 1              Y q − 1
+               φ(y) = y           and φ(x) = x           .
+                             q                      q
+                        q∈W (y)                                    q∈W (x)
+
+This gives us
+                       φ(y)   yD(W (y), W (x))
+                  1≥        =                  > D(W (y), W (x)),
+                       φ(x)         x
+since φ(y) ≤ φ(x) and y > x.                                                               
+
+Lemma 3.7. Let A and B be two finite subsets of P such that |B| ≤ |A|. If
+min(B \ A) > max(A) or B ⊂ A, then D(B, A) ≥ 1.
+                                    Q            
+                                               q
+Proof. If B ⊂ A, then D(B, A) =         q∈A\B q−1   ≥ 1. In the case when B 6⊂ A,
+define an injective map f : B → A such that f (x) = x for x ∈ A∩B. If min(B\A) >
+max(A), it follows that f (x) ≤ x ∀ x ∈ B. Therefore,
+                       Y  (x − 1)f (x)       Y  xf (x) − f (x) 
+            D(B, A) ≥                       =                       ≥ 1.
+                             x(f (x) − 1))            xf (x) − x
+                         x∈B                             x∈B
+
+                                                                                           
+
+Lemma 3.8. Let a, k ∈ N \ {1} and k ≤ a. Suppose that x1 , x2 , . . . , xk are non-
+negative integers such that at least two of them are postive. Then
+                                   k
+                                   X
+                                         axi ≤ ax1 +x2 +···+xk .
+                                   i=1
+
+Proof. Since atleast two of the k integers x1 , x2 , . . . , xk are positive, it follows that
+axi ≤ ax1 +x2 +···+xk −1 ∀ i ∈ [1, k]. Therefore
+                      k
+                      X
+                            axi ≤ kax1 +x2 +···+xk −1 ≤ ax1 +x2 +···+xk ,
+                      i=1
+
+since k ≤ a.                                                                               
+
+Lemma 3.9. Let x, y, k ∈ N such that x, y, k ≥ 2 and k ≤ min{x, y}. Suppose
+that for each i ≤ k, ai and bi are non-negative integers such that ai + bi 6= 0. If
+a1 + a2 + · · · + ak = t and b1 + b2 + · · · + bk = u, then
+                                      k
+                                      X
+                                            xai y bi ≤ xt y u .
+                                      i=1
+12    MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+Proof. Given k ≥ 2. If possible, suppose that both the sequences (ai )ki=1 , (bi )ki=1
+contain at most one positive integer. If k ≥ 3, then there exists j ∈ [1, k] such that
+aj + bj = 0, a contradiction. Hence, k = 2 and exactly one of {a1 , a2 } and one
+of {b1 , b2 } are positive with ai + bi 6= 0 for i ∈ [1, 2]. Therefore, we can assume
+a1 , b2 > 0 without loss of generality. We need to show that
+                                      xa1 + y b2 ≤ xa1 y b2
+in this case. Since x, y ≥ 2 and a1 , b2 ∈ N, it is enough to show that v + w ≤ vw
+for v, w ∈ N \ {1}. This happens iff v ≤ w(v − 1) iff v/(v − 1) ≤ w which is true
+since the left hand side is not greater than 2.
+   On the other hand, if one of the sequences, say (ai ), has at least two positive
+elements, then by Lemma 3.8, we have
+                           k              k
+                                                !
+                         X               X
+                             xai y bi ≤     xai y u ≤ xt y u ,
+                          i=1                   i=1
+
+since k ≤ min{x, y} ≤ x.                                                                                    
+
+Definition 3.10 (Valuation). Let p be a prime number. Then the p-valuation on
+the integers Z is the map vp : Z → N ∪ {0, ∞} defined by vp (0) = ∞ and vp (n) = r
+for n 6= 0, where r is the largest non-negative integer such that pr | n.
+Lemma 3.11. Suppose r1 , r2 , y ∈ N satisfy φ(y) = φ(R(r1 , r2 )), |W (y)| = 4,
+v2 (y) = 1, v3 (y) = 0 and v5 (y) = 0. Then y ≤ R(r1 , r2 ).
+Proof.Since |W (y)| = 4,v2 (y) = 1, v3 (y) = 0 and v5 (y) = 0, we can write
+        v (y) v (y) v (y)
+y = 2 q1 q1 q2 q2 q3 q3    where q1 , q2 , q3 are distinct primes greater than 6 and
+vq (y) ≥ 1 for q ∈ {q1 , q2 , q3 }. Since φ(y) = φ(R(r1 , r2 )), it follows that vq1 (y) =
+vq2 (y) = vq3 (y) = 1 and hence
+                                                
+                       q1 − 1       q2 − 1    q3 − 1
+                                                       = 5r2 −1 3r1 −1 .
+                          2            2         2
+Therefore, for each i ∈ {1, 2, 3}, we can write qi = 2 · 3ai 5bi + 1 such that
+                    a1 + a2 + a3 = r1 − 1, b1 + b2 + b3 = r2 − 1,
+                        a1 + b1 6= 0, a2 + b2 6= 0, a3 + b3 6= 0,
+                               a1 , a2 , a3 , b1 , b2 , b3 ≥ 0.
+
+ ∴ y = 2 2 · 3a1 5b1 + 1 2 · 3a2 5b2 + 1 2 · 3a3 5b3 + 1
+                                                              
+
+                                   3                              3
+                                                              !            !    !
+                                 X                                X
+     = 2 23 3r1 −1 5r2 −1 + 22        3r1 −ai −1 5r2 −bi −1 + 2     3ai 5bi + 1
+                                      i=1                                      i=1
+                                                      3                            3
+                                                                          !                      !     !
+                                                      X                            X
+             3 r1 −1 r2 −1         2 r1 −1 r2 −1                −ai −bi                  ai bi
+(3)   =2 2 3        5        +2 3           5               3      5          +2         3 5         +1 .
+                                                      i=1                          i=1
+
+Since ai + bi ≥ 1 for each i = 1, 2, 3, we have
+                             3
+                             X                     3
+                                                   X
+(4)                                3−ai 5−bi ≤           3−(ai +bi ) ≤ 1.
+                             i=1                   i=1
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 13
+
+
+Applying Lemma 3.9, we have
+                                       3
+                                       X
+(5)                                          3ai 5bi ≤ 3r1 −1 5r2 −1 .
+                                       i=1
+Inserting the inequalities (4) and (5) into the right side of (3), we get
+             y ≤ 2 23 3r1 −1 5r2 −1 + 22 3r1 −1 5r2 −1 + 2 · 3r1 −1 5r2 −1 + 1
+                                                                               
+
+                ≤ 2 · 3r1 −1 5r2 −1 (8 + 4 + 2 + 1) = R(r1 , r2 ).
+                                                                                           
+Lemma 3.12. Suppose r1 , r2 , y ∈ N and r2 > 2 satisfy φ(y) = φ(R(r1 , r2 )),
+|W (y)| = 4, v2 (y) = 1, v3 (y) ≥ 1 and v5 (y) = 0. Then y ≤ R(r1 , r2 ).
+       Since |W (y)| = 4, v2 (y) = 1, v3 (y) ≥ 1 and v5 (y) = 0, we can write
+Proof. 
+               v (y) v (y)
+y = 2 3v3 (y) q1 q1 q2 q2   where q1 , q2 are distinct primes greater that 6 and
+vq (y) ≥ 1 for q ∈ {q1 , q2 , 3}. Since φ(y) = φ(R(r1 , r2 )), it follows that vq1 (y) =
+vq2 (y) = 1, v3 (y) ≤ r1 and hence
+                                          
+                           q1 − 1     q2 − 1
+                                               = 5r2 −1 3r1 −v3 (y) .
+                              2          2
+Therefore we can write q1 = 2 · 3a1 5a2 + 1 and q2 = 2 · 3b1 5b2 + 1 such that
+a1 + b1 = r1 − v3 (y), a2 + b2 = r2 − 1, a1 + a2 6= 0, b1 + b2 6= 0 and a1 , a2 , b1 , b2 ≥ 0.
+    ∴ y = 2 · 3v3 (y) (2 · 3a1 5a2 + 1) 2 · 3b1 5b2 + 1
+                                                        
+                                                                                     
+        = 2 22 · 3a1 +b1 +v3 (y) 5a2 +b2 + 2 3a1 +v3 (y) 5a2 + 3b1 +v3 (y) 5b2 + 3v3 (y) .
+Inserting a1 + b1 = r1 − v3 (y) and a2 + b2 = r2 − 1 in the above equation, we get
+                                                                         
+             y = 2 22 · 3r1 5r2 −1 + 2 3r1 −b1 5a2 + 3r1 −a1 5b2 + 3v3 (y) .
+                                                                
+(6)
+   From Lemma 3.8, we have
+                                                (
+                             a2        b2           5r2 −1       if a2 , b2 > 0,
+(7)                      5        +5        ≤
+                                                    1 + 5r2 −1   else.
+We are now going to consider the following cases depending on the value of a1 and
+b1 .
+     Case 1: If a1 and b1 are positive, then a1 + b1 ≥ 2. Using this along with the
+conditions a1 + b1 + v3 (y) = r1 and v3 (y) ≥ 1, we get r1 ≥ 3 and v3 (y) ≤ r1 − 2.
+Applying these in the right side of equation (6), we have
+                 y ≤ 2 22 · 3r1 5r2 −1 + 2 · 3r1 −1 5a2 + 5b2 + 3r1 −2 .
+                                                                     
+
+Inserting the value of 5a2 + 5b2 from (7) in the above inequality, we have
+                    y ≤ 2 · 3r1 −2 36 · 5r2 −1 + 6 1 + 5r2 −1 + 1
+                                                                 
+
+                      ≤ 2 · 3r1 −2 45 · 5r2 −1 − 3 · 5r2 −1 + 7
+                                                                
+
+                        ≤ 2 · 3r1 5r2 = R (r1 , r2 ) for each r2 ≥ 2.
+   Case 2: If a1 = 0 and b1 = 0, then v3 (y) = r1 due to the fact that a1 + b1 =
+r1 − v3 (y). Applying these in equation (6), we have
+                     y ≤ 2 · 3r1 4 · 5r2 −1 + 2 5a2 + 5b2 + 1 .
+                                                            
+14      MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+Since a1 + a2 6= 0 and b1 + b2 6= 0, it follows that a2 , b2 > 0. Hence a2 , b2 ≤ r2 − 2
+because a2 + b2 = r2 − 1. Using this in the previous inequality gives us
+                     y ≤ 2 · 3r1 4 · 5r2 −1 + 4 · 5r2 −2 + 1
+                                                             
+
+                       ≤ 2 · 3r1 5r2 − 5r2 −2 + 1 ≤ R (r1 , r2 ) ,
+                                                   
+
+since r2 = 1 + a2 + b2 ≥ 3.
+   Case 3: The remaining cases are in which exactly one of a1 and b1 is zero.
+Without loss of generality, assume that a1 = 0 and b1 6= 0.
+   If b2 ≥ 1, we get r2 ≥ 2 and a2 ≤ r2 − 2, because a2 + b2 = r2 − 1. Since a1 = 0
+and a1 + a2 6= 0, we have a2 ≥ 1 and hence b2 ≤ r2 − 2. Equation (6) above gives
+us
+               y ≤ 2 22 · 3r1 5r2 −1 + 2 3r1 −1 5r2 −2 + 3r1 5r2 −2 + 3r1
+                                                                         
+
+                 ≤ 2 · 3r1 22 · 5r2 −1 + 4 · 5r2 −2 + 1
+                                                        
+
+                 ≤ 2 · 3r1 22 · 5r2 −1 + 5r2 −1 − 5r2 −2 + 1
+                                                             
+
+                 ≤ 2 · 3r1 5r2 − 5r2 −2 + 1
+                                             
+
+                   ≤ 2 · 3r1 5r2 , since r2 ≥ 2.
+   Now, in the case b2 = 0, we have a2 = r2 − 1. Since a1 = 0 and a2 + a1 6= 0, it
+follows that a2 ≥ 1 and hence r2 ≥ 2. Then (6) gives us
+          y ≤ 2 22 · 3r1 5r2 −1 + 2 3r1 −1 5r2 −1 + 3r1 + 3r1
+                                                              
+
+            ≤ 2 3r1 5r2 − 3r1 −1 5r2 −1 + 3r1 +1 ≤ R (r1 , r2 ) , since r2 > 2.
+                                                
+
+     Hence y ≤ R(r1 , r2 ) for r1 , r2 ∈ N, r2 > 2.                                   
+Proposition 3.13. R(r1 , r2 ) lies in N2 for each r1 , r2 ∈ N, r2 > 2.
+Proof. Let y be an even number such that φ(y) = φ(R(r1 , r2 )). Since v2 (φ(R(r1 , r2 ))) =
+3, it follows that v2 (φ(y)) = 3. This means that y can have atmost 4 prime factors.
+If |W (y)| ≤ 3, then
+                              D(W (y), W (R(r1 , r2 ))) ≥ 1
+by Lemma 3.7. This gives y ≤ R(r1 , r2 ) by Lemma 3.6. Now, we consider the case
+|W (y)| = 4. Since v2 (φ(y)) = 3, it follows in this case that v2 (y) = 1.
+    Suppose v5 (y) ≥ 1, then v2 (φ(y)) ≥ 4. It follows that v2 (φ(R(r1 , r2 ))) ≥ 4 which
+contradicts the fact that v2 (φ(R(r1 , r2 ))) = 3. Therefore v5 (y) = 0.
+    If v3 (y) ≥ 1, then Lemma 3.12 ensures that y ≤ R(r1 , r2 ). If v3 (y) = 0, then
+Lemma 3.11 gives y ≤ R(r1 , r2 ). Therefore R(r1 , r2 ) ∈ N2 in any case.              
+Remark 3.14. From Proposition 1.2(ii), we get that any element in N1 , all of
+whose prime factors are less than some prime p, has bounded exponents for its
+prime factors. But, as seen above from Proposition 3.13, this is not the case for
+elements in N2 . Infact, R(r1 , r2 ) ∈ N2 for r1 , r2 ∈ N, r2 > 2.
+   So, this raises the following question: For a given odd prime p, do there exist
+non-negative integers dq corresponding to each odd prime q < p such that
+                                                     Y
+                     rq > dq for each q < p ⇒ 2           q rq ∈ N 2 ?
+                                                      2<q<p
+
+The numbers R(r1 , r2 ) and K3,r answer this question in the affirmative for p = 7
+and p = 5 respectively.
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 15
+
+
+  Now we are going to give another infinite family of elements in N2 in which the
+odd prime factors of elements are Fermat primes.
+Lemma 3.15. If φ(x) = 2r for some x, r ∈ N, then there exist b, n ∈ N ∪ {0} and
+a sequence of distinct Fermat primes (Fij )j=n
+                                           j=1 such that
+                                                n
+                                                Y
+                                       x = 2b         Fij .
+                                                j=1
+
+Proof. We observe that if φ(x) = 2r and if an odd prime q | x, then (q − 1) | 2r
+which implies that q is of the form 2l + 1 for some l ∈ N. But it is well-known
+that if 2l + 1 is a prime, then l = 2α for some α ≥ 0 (see [8, Theorem 17]). Hence,
+        α
+q = 22 + 1, a Fermat prime. Also, vq (x) = 1 for each such q | x. If not, then
+               r
+q | φ(x)Qn= 2 , a contradiction since q is odd. Therefore x will be of the form
+x = 2b j=1 Fij where ij ∈ N, b, n ∈ N ∪ {0}.
+                                                                                 
+Proposition 3.16. Let Fj denote the jth Fermat prime for j ∈ N. Suppose F1 ,
+                                                                         Qk
+F2 , . . . , Fk exist. If Fk+1 also exists, then 2a F ∈ N2 where F = i=1 Fi and
+1 ≤ a ≤ log2 (Fk+1 − 1). If Fk+1 does not exist, then 2a F ∈ N2 for each a ∈ N.
+                          Qk
+Proof. Define y := 2a i=1 Fi with a ∈ N. To prove y ∈ N2 , it is enough to show
+that if x is any even integer satisfying φ(y) = φ(x) then x ≤ y. This can be observed
+using the fact that elements of N2 are even.
+    Let x be an even integer satisfying φ(x) = φ(y). Since φ(y) = 2r for someQnr ∈ N,
+it follows that φ(x) = 2r for some r ∈ N. Then Lemma 3.15 gives x = 2b j=1 Fij
+for some b ∈ N and n ∈ N ∪ {0}. Since φ(x) = φ(y), we have
+                              n
+                              X                         k
+                                                        X
+(8)                 a=b+            log2 (Fij − 1) −          log2 (Fj − 1).
+                              j=1                       j=1
+
+If Fk+1 exists, then
+                            n
+                            X                         k
+                                                      X
+      |W (x)| > |W (y)| ⇒         log2 (Fij − 1) −          log2 (Fj − 1) ≥ log2 (Fk+1 − 1)
+                            j=1                       j=1
+                       ⇒ a ≥ b + log2 (Fk+1 − 1) by equation (8)
+                       ⇒ a ≥ 1 + log2 (Fk+1 − 1) since b ∈ N.
+Therefore
+            a ≤ log2 (Fk+1 − 1) ⇒ |W (x)| ≤ |W (y)|
+                                    ⇒ D(W (x), W (y)) ≥ 1 using Lemma 3.7
+                                    ⇒ x ≤ y by Lemma 3.6.
+On the other hand, if Fk+1 doesn’t exist, then W (x) ⊂ W (y) for each a ∈ N. It
+follows that D(W (x), W (y)) ≥ 1 using Lemma 3.7. Then Lemma 3.6 gives x ≤ y.
+                                                                             
+  Only five Fermat primes are known to date. From the above proposition, one
+can see that there exist elements in N2 \ N1 which are divisible by arbitrarily large
+powers of 2. In all the earlier results, the elements obtained were divisible by 2 but
+not by 4.
+16      MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+Corollary 3.17. For a positive integer r, there exist infinitely many integers l such
+that l ≡ 0 (mod 2r ) and l ∈ N2 \ N1 .
+Definition 3.18. Let Fj denote the jth Fermat prime for j ∈ N and let H =
+{k ∈ N : Fk exists} . Define
+Kmax = {Kq,r : q ≡ 3 (mod 4), r ∈ N}, Kmin = {kq,r : q ≡ 3      (mod 4), r ∈ N},
+     R = {R(r1 , r2 ) : r1 , r2 ∈ N, r2 > 2},
+         (    k
+                                                                                    )
+             Y
+     F = 2a       Fi : k ∈ H; a ≤ log2 (Fk+1 − 1) if Fk+1 exists and a ∈ N otherwise .
+              i=1
+
+   By collecting Propositions 3.4, 3.13 and 3.16, we get that (i) Kmax , R and F are
+infinite subsets of N2 and (ii) Kmin is an infinite subset of N3 in which infinitely
+many elements are composite. Proposition 1.2(ii) gives that only finitely many
+elements of Kmax , R and F belong to N1 .
+Theorem 1.5. Kmax , R and F are infinite subsets of N2 in which only finitely
+many elements are in N1 . Kmin is an infinite subset of N3 in which infinitely many
+elements are composite.
+3.2. Proof of Theorem 1.6. In the previous results, we looked at several families
+of elements in N2 and N3 . Now, we would like to compare the values of N2 (m) and
+N3 (m). In the following proposition, we are going to give upper and lower bounds
+for N2 (m) and N3 (m) and also look at the ratio N2 (m)/N3 (m).
+Lemma 3.20. Let m be an odd integer. If u is an odd integer satisfying φ(u) = 4m,
+then
+                       (2z1 + 1)(2z2 + 1)         (4z3 + 1)
+                   u=                     m, or             m,
+                              z1 z2                  z3
+where z1 z2 | m, z3 | m, z1 6= z2 and 2z1 + 1, 2z2 + 1, 4z3 + 1 are primes. Also
+4m < u ≤ 7m.
+Proof. Any odd integer u satisfying φ(u) = 4m can have at most two prime factors.
+If u has two distinct prime factors q1 and q2 , such that q1 < q2 and q1 , q2 ≡ 3
+(mod 4) (since v2 (φ(u)) = 2), then
+                                    
+                    (q1 − 1)(q2 − 1)                        4q1 q2
+                u                      = 4m, i.e., u =                  m.
+                          q1 q2                        (q1 − 1)(q2 − 1)
+Since u, q1 , q2 and m are all odd, we have q1 = 2z1 + 1, q2 = 2z2 + 1 for some odd
+integers z1 , z2 , with z1 < z2 . Moreover, q1 q2 | u ⇒ (q1 − 1)(q2 − 1) | φ(u) = 4m,
+i.e., z1 z2 | m. Using this in the value of u, we have
+                                  (2z1 + 1)(2z2 + 1)
+                              u=                     m,
+                                         z1 z2
+where z1 z2 divides m. Clearly u > 4m and it can take a maximum value of 7m if
+z1 = 1, z2 = 3. Therefore u ≤ 7m. If u has only one prime factor q with q ≡ 5
+(mod 8) (since v2 (φ(u)) = 2), then
+                                          4qm
+                                     u=        .
+                                          q−1
+Now, q ≡ 5 (mod 8), so q = 4z3 + 1 for some odd integer z3 . Therefore
+                                        (4z3 + 1)
+                                   u=             m.
+                                           z3
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 17
+
+
+Note that z3 , 4z3 + 1 are co-prime integers and hence z3 | m. Clearly u > 4m and
+it can take a maximum value of 5m if z3 = 1.                                    
+
+   Now we proceed to prove Theorem 1.6(i) and 1.6(ii).
+
+Proof of Theorem 1.6(i). If m ≡ 2 (mod 4) and φ(x) = m is solvable, then by
+Lemma 3.2, m = q r (q−1) for some q ≡ 3 (mod 4) . Since q r (q−1)+1 ≤ q r+1 ≤ 3m2 ,
+we have m < N3 (m) ≤ 3m   2  and 2m  < N 2 (m) ≤ 3m by  Proposition  3.4.
+   We move onto the next case, i.e., m ≡ 4 (mod 8). Firstly, note that the propo-
+sition is true for m = 4 since N3 (4) = 5 and N2 (4) = 12. So, we can assume that
+m ≥ 12. If φ(x) = m for m ≡ 4 (mod 8), then v2 (x) ≤ 2.
+   Suppose that there exists an integer z such that v2 (z) = 2 and φ(z) = m where
+m = 4m0 , m0 being an odd integer. If z = 4y, then y is an odd integer satisfying
+φ(x) = 2m0 . Then by Lemma 3.2, y = pα for some α ≥ 1 and prime p ≡ 3
+(mod 4). Therefore z = 4pα . If p > 3, then 3pα < z < 6pα and φ(3pα ) = φ(z) =
+φ(6pα ). If p = 3 and α > 1, then 7 × 3α−1 < z < 14 × 3α−1 and again they
+have the same φ value. Hence, if φ(z) = m, m ≡ 4 (mod 8) and v2 (z) = 2,
+then z ∈ / {N2 (m), N3 (m)}. Moreover, an odd integer l ∈ φ−1 (m) iff 2l ∈ φ−1 (m).
+Therefore, v2 (N3 (m)) = 0 and v2 (N2 (m)) = 1. Now, note that N3 (m) and N22(m)
+are odd integers satisfying φ(x) = m = 4m1 where m1 is odd. Therefore, by Lemma
+3.20, we have m < N3 (m) and N22(m) ≤ 7m   4 and the result follows.             
+
+Proof of Theorem 1.6(ii). By Lemma 3.2, if m ∈ V , then m ≡ 2 (mod 4) ⇐⇒
+m = q r (q − 1) for some prime q ≡ 3 (mod 4), r ≥ 0. Now, by Proposition 3.4, if
+q r (q − 1) + 1 is composite, then
+
+                                   N2 (q r (q − 1))
+                                                    = 2.
+                                   N3 (q r (q − 1))
+Else, if q r (q − 1) + 1 is prime, then
+                     N2 (q r (q − 1))       2q r+1          2q
+                                      =               =             .
+                           r
+                     N3 (q (q − 1))      r
+                                        q (q − 1) + 1   q − 1 + q1r
+   It is readily seen that the rightmost quantity lies between 2 and 3 since r ≥
+0, q ≥ 3.                                                                      
+
+   To prove Theorem 1.6(iii), we give examples of infinite length geometric pro-
+gressions in N2 and N3 . For each prime q ≡ 3 (mod 4), note that {Kq,r }r∈N is a
+geometric progression in N2 with common ratio q. Also, we see that {R(r0 , r)}∞
+                                                                              r=3
+is a geometric progression in N2 with common ratio 5.
+   Now, we turn our attention to geometric progressions in N3 . We construct an
+infinite geometric progression in N3 with the help of the following lemma.
+Lemma 3.21. Let q be a prime satisfying q ≡ 3 or 7 (mod 20). Then the set
+{r : q r (q − 1) + 1 is composite} contains an infinite arithmetic progression.
+Proof. Suppose that q ≡ 3 (mod 20). We observe that q r (q − 1) + 1 is divisible by
+5 for r ≡ 3 (mod 4). Now, if q ≡ 7 (mod 20), we see that q r (q − 1) + 1 is divisible
+by 5 for r ≡ 2 (mod 4). So, in any case, the set {r : q r (q − 1) + 1 is composite}
+contains an infinite arithmetic progression.                                       
+18    MITHUN KUMAR DAS1 , PRAMOD EYYUNNI2 AND BHUWANESH RAO PATIL3
+
+
+  If q ≡ 3 or 7 (mod 20), then kq,r ∈ N3 for each r ∈ N. As the set S = {r : q r (q −
+1)+1 is composite} contains an infinite arithmetic progression, the set {kq,r : r ∈ S}
+contains an infinite geometric progression. So corresponding to each such q, there is
+an infinite geometric progression. This implies an infinite family of such geometric
+progressions in N3 due to the following result of Dirichlet [8, Theorem 15, page 16]:
+Proposition 3.22 (Dirichlet’s Theorem). Suppose (a, q) = 1. Then there are
+infinitely many primes p satisfying p ≡ a (mod q).
+
+                  4. Arithmetic progressions in sparse sets
+   Szemerédi’s Theorem assures the existence of arbitrarily long arithmetic progres-
+sions in a set having positive asymptotic density. But the converse isn’t necessarily
+true. For example, the set of prime numbers has zero asymptotic density but con-
+tains arbitrarily long arithmetic progressions, as proved by Green and Tao [6].
+Definition 4.1. Let A ⊂ P. Then, Rd(A) = lim supN →∞ |A∩[1,N    π(N )
+                                                                      ]|
+                                                                         defines the
+relative density of A with respect to P, where π(N ) denotes the number of primes
+less than or equal to N .
+Proposition 4.2 (Green-Tao [6]). Let A be any subset of the prime numbers of
+positive relative upper density Rd(A). Then A contains infinitely many arithmetic
+progressions of length k for all k.
+   Let f : V → N be such that f (m) ∈ φ−1 (m). By Corollary 2.11, d(f (V )) = 0.
+We observe that it satisfies the hypothesis of the following famous conjecture of
+Erdős and Turán:
+Conjecture 4.3 (Erdős-Turán). If A ⊂ N is such that n∈A n−1 diverges, then
+                                                         P
+A contains arbitrarily long arithmetic progressions.
+                                                                       X 1
+Proposition 4.4. Let f : V → N be such that f (m) ∈ φ−1 (m). Then
+                                                                           f (m)
+                                                                      m∈V
+diverges.
+Proof. We have
+                           X 1           X        1    X 1
+                                     ≤               ≤     .
+                                 n             f (m)     n
+                          n∈N2           m∈V         n∈N3
+If m ≡ 2 (mod 4), then N2 (m) ≤ 3N3 (m) by Proposition 1.6(ii). So, it follows that
+             X       1          X          1           X         1
+                         ≥                      ≥                  ,
+                  N2 (m)                3N3 (m)                 3p
+              m∈V             m≡2     (mod 4)           p≡3    (mod 4)
+                                     m∈V
+
+since N3 contains each odd prime. The right most series is divergent (see [2, Chapter
+4]) and the result follows.                                                        
+   Hence we may expect arbitrarily long arithmetic progressions in f (V ). Indeed,
+the following result due to Erdős [3, p. 15] and Proposition 4.2 above, together
+confirm our intuition.
+Proposition 4.5 (Erdős, [3]). Suppose m ∈ V with φ−1 (m) = k for k ≥ 2. Then
+there exists a set P ⊂ P such that Rd(P ) > 0 and for each p ∈ P , φ−1 (m(p − 1)) =
+pφ−1 (m).
+  SPARSE SUBSETS OF THE NATURAL NUMBERS AND EULER’S TOTIENT FUNCTION 19
+
+
+Proof of Theorem 1.7. Consider the set V1 = {m ∈ V : |φ−1 (m)| = 2} and let
+m′ ∈ V1 . Then, by Proposition 4.5, there exists P1 ⊂ P such that Rd(P1 ) > 0 and
+m′ (p − 1) ∈ V1 for each p ∈ P1 . Now, consider the sets P2 = {p ∈ P1 : pN2 (m′ ) ∈
+f (V )} and P3 = {p ∈ P1 : pN3 (m′ ) ∈ f (V )}. By the definition of the set f (V ), we
+have P2 ∩ P3 = ∅ and P2 ∪ P3 = P1 . Therefore at least one of the sets P2 or P3
+has positive relative density in P and thus, by Proposition 4.2, contains arbitrarily
+long arithmetic progressions. Therefore one of the subsets N2 (m′ )P2 or N2 (m′ )P3
+of f (V ) contains arbitrarily long arithmetic progressions and the result follows. 
+
+                                       5. Questions
+  As discussed in Remark 3.14, we raise the following question about elements in
+N2 .
+Question 1. For a given odd prime p, do there exist non-negative integers dq for
+each prime q < p such that
+                                                 Y
+                rq > dq for each prime q < p ⇒ 2      q rq ∈ N 2 .
+                                                          2<q<p
+
+   In relation to densities of N2 and N3 , we ask:
+Question 2. What is the Banach density of N2 and N3 ?
+   In fact, except for Følner sequences of the type (an , an (1 + αn )], where αn →
+0, an → ∞, and αn an → ∞, one can see that the upper density with respect to
+other Følner sequnces is zero.
+
+                                       References
+ [1] Beiglböck M, Bergelson V and Fish A, Sumset phenomenon in countable amenable groups,
+     Adv. Math., 223 (2010), no. 2, 416-432.
+ [2] Davenport H, Multiplicative number theory. Third edition. Revised and with a preface by
+     Hugh L. Montgomery. Graduate Texts in Mathematics, 74, Springer-Verlag (2000).
+ [3] Erdős P, Some remarks on Euler’s φ function, Acta Arith., 4 (1958), 10-19.
+ [4] Ford K, The distribution of totients. Paul Erdős (1913-1996), Ramanujan J., 2 (1998), no.
+     1-2, 67-151.
+ [5] Geroldinger A and Ruzsa I Z, Combinatorial number theory and additive group theory.
+     Advanced Courses in Mathematics. CRM Barcelona, Birkhuser Verlag (2009).
+ [6] Green B and Tao T, The primes contain arbitrarily long arithmetic progressions, Ann. of
+     Math., 167 (2008), no. 2, 481-547.
+ [7] Gowers W T, A new proof of Szemerdi’s theorem, Geom. Funct. Anal. 11 (2001), no. 3,
+     465-588.
+ [8] Hardy G H and Wright E M, An Introduction to the Theory of Numbers, 6th ed., Revised
+     by D. R. Heath-Brown and J. H. Silverman. With a foreword by Andrew Wiles, Oxford
+     University Press, Oxford, 2008, xxii+621 pp.
+ [9] Klee V L, Jr. On the equation φ(x) = 2m, Amer. Math. Monthly, 53 (1946), 327-328.
+[10] Masser D W and Shiu P, On sparsely totient numbers, Pacific J. Math., 121 (1986), no. 2,
+     407-426.
+[11] Sanna C, On the sum of digits of the factorial, J. Number Theory, 147 (2015), 836-841.
+
+    Harish-Chandra Research Institute, HBNI, Chhatnag Road, Jhunsi, Allahabad - 211019,
+Uttar Pradesh, India., Email: 1 das.mithun3@gmail.com, 2 pramodeyy@gmail.com and,
+3 bhuwanesh1989@gmail.com
+

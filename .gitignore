@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+python/.venv/
+python/dist/
+python/build/
+
+# Rust
+rust/target/
+**/*.rs.bk
+
+# Lean 4 / Lake
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/sections/*.aux
+
+# Large binaries, caches, logs, and temporary data
+logs/*.log
+data/cache/
+data/*.tmp
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Downloaded PDFs (kept locally, excluded if large or restricted; track metadata & notes)
+# Note: open-access PDFs may optionally be tracked or kept out of git; ignore >20MB or local caches
+literature/pdf/*.tmp
+environment/tools/
+
+# Secrets / environment files
+.env
+.env.*
+*.pem
+*.key

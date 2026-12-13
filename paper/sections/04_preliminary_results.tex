@@ -1,0 +1,19 @@
+\section{Preliminary Results}
+
+We recall two classical foundational results.
+
+\begin{lemma}[Carmichael~\cite{carmichael1922}]
+\label{lem:four-dvd}
+Every counterexample $n$ to Conjecture~\ref{conj:carmichael} satisfies $4 \mid n$.
+\end{lemma}
+
+\begin{proof}
+If $n$ is odd, then $2n \neq n$ and $\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)$.
+If $2 \parallel n$, then $n/2$ is odd, $n/2 \neq n$, and $\varphi(n/2) = \varphi(n)$.
+\end{proof}
+
+\begin{theorem}[Pomerance~\cite{pomerance1974}]
+\label{thm:pomerance}
+If $n \in \Z_{>0}$ satisfies the condition that for every prime $p$,
+$(p - 1) \mid \varphi(n)$ implies $p^2 \mid n$, then $A(\varphi(n)) = 1$.
+\end{theorem}

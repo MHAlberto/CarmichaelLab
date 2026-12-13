@@ -1,0 +1,15 @@
+\section{Definitions and Notation}
+
+Throughout this manuscript:
+\begin{itemize}
+  \item $p, q, r$ denote prime numbers.
+  \item $v_p(n) = \max\{e \ge 0 : p^e \mid n\}$ denotes the $p$-adic valuation of $n$, and $p^a \parallel n$ means $v_p(n) = a$.
+  \item $\rad(n) = \prod_{p \mid n} p$ denotes the radical of $n$.
+  \item $\varphi(n) = \prod_{p^a \parallel n} p^{a-1}(p-1)$ denotes Euler's totient function.
+  \item $A(k) = \#\{n \in \Z_{>0} : \varphi(n) = k\}$ denotes the preimage multiplicity of $k$.
+\end{itemize}
+
+\begin{definition}
+A positive integer $n$ is called a \emph{counterexample} to Carmichael's
+conjecture (or a \emph{unique-totient integer}) if $A(\varphi(n)) = 1$.
+\end{definition}

@@ -1,0 +1,2189 @@
+                                                                      Diophantine equations
+                                                            involving Euler’s totient function
+arXiv:1711.00180v1 [math.NT] 1 Nov 2017
+
+
+
+
+                                                                      Yong-Gao Chen∗and Hao Tian
+
+                                                         School of Mathematical Sciences and Institute of Mathematics,
+
+                                                             Nanjing Normal University, Nanjing 210023, P. R. China
+
+
+
+
+                                                                                      Abstract
+
+                                                       In this paper, we consider the equations involving Euler’s totient func-
+                                                    tion φ and Lucas type sequences. In particular, we prove that the equation
+                                                    φ(xm − y m ) = xn − y n has no solutions in positive integers x, y, m, n except
+                                                    for the trivial solutions (x, y, m, n) = (a + 1, a, 1, 1), where a is a positive
+                                                    integer, and the equation φ((xm − y m )/(x − y)) = (xn − y n )/(x − y) has
+                                                    no solutions in positive integers x, y, m, n except for the trivial solutions
+                                                    (x, y, m, n) = (a, b, 1, 1), where a, b are integers with a > b ≥ 1.
+
+                                                    2010 MR Subject Classification: 11A25, 11D61, 11D72
+                                                    Keywords: Diophantine equations; Euler’s totient function; primitive
+                                                    divisors; applications of sieve methods
+
+
+
+                                          1         Introduction
+                                          There are many famous problems on Euler’s totient function φ. For example,
+                                          the equation φ(n) = φ(n + k) has brought many interests (see Ballew, Case and
+                                          Higgins [2], Holt [16], Lal and Gillard [17], Schinzel [27]). In 1932, Lehmer [18]
+                                              ∗
+                                                  Corresponding author, E-mail: ygchen@njnu.edu.cn(Y.-G. Chen)
+
+
+                                                                                           1
+asked whether there are composite numbers n for which n−1 is divisible by φ(n).
+In 1922, Carmichael [5] conjectured that, for every positive integer n, there exists
+a positive integer m 6= n such that φ(m) = φ(n). For related progress, one may
+see Banks etc [3], Bateman [4], Contini, Croot and Shparlinski [7], Erdős [8] and
+[9], Erdős and Hall [10, 11, 12], Ford [13], Guderson [14], Guy [15, B36-B42],
+Pomerance [24], and Rotkiewicz [25].
+  In this paper, we consider the equations involving Euler’s totient function φ
+and Lucas type sequences. In particular, we consider the following equations
+
+                               φ (xm − y m ) = xn − y n                          (1.1)
+
+and                              m
+                                  x − ym        xn − y n
+                                            
+                              φ               =                                  (1.2)
+                                   x−y           x−y
+in positive integers x, y, m, n.
+    Luca [20] proved that, if b ≥ 2 is a fixed integer, then the equation
+                   m
+                                    bn − 1
+                             
+                     b −1
+                φ x              =y        , x, y ∈ {1, 2, . . . , b − 1}
+                      b−1            b−1
+has only finitely many positive integer solutions (x, y, m, n). In 2015, Faye and
+Luca [21] proved that, if (m, n, x) is a solution of
+                                                m
+                                                             xn − 1
+                                                       
+                    m         n                  x −1
+                φ (x − 1) = x − 1 or φ                    =                  (1.3)
+                                                  x−1        x−1
+in positive integers x, m, n with m > n, then
+                                               8000
+                                      x < ee          .
+
+Currently, even for a given odd number x > 2, there is no method to know
+rapidly whether the equations of (1.3) have solutions in positive integers m, n
+with m > n. In 2015, Faye, Luca and Tall [22] proved that the equation
+
+                                 φ(5m − 1) = 5n − 1
+
+has no solutions in positive integers m, n. This solves a problem in [19].
+   In this paper, the following results are proved.
+
+Theorem 1.1. The equation (1.1) has no solutions in positive integers x, y, m, n
+except for the trivial solutions (x, y, m, n) = (a + 1, a, 1, 1), where a is a positive
+integer.
+
+                                          2
+Theorem 1.2. The equation (1.2) has no solutions in positive integers x, y, m, n
+except for the trivial solutions (x, y, m, n) = (a, b, 1, 1), where a, b are integers
+with a > b ≥ 1.
+
+
+
+2     Generalization and Crucial Reduction
+In this paper we will concern the following equation:
+                             m
+                               x − ym         xn − y n
+                                        
+                          φ z              =z                                     (2.1)
+                                 x−y           x−y
+in positive integers x, y, z, m, n with x > y. Now Theorems 1.1 and 1.2 are two
+special cases for z = x − y and z = 1, respectively.
+    It is clear that
+
+                (x, y, z, m, n) = (a, b, 1, 1, 1),   a, b ∈ Z+ , a > b ≥ 1
+
+are solutions of (2.1). Such solutions are called the trivial solutions of (2.1).
+Since φ(k) = k if and only if k = 1, it follows that m > n if (x, y, z, m, n) is a
+nontrivial solution of (2.1).
+   For the equation (2.1), we have the following result.
+Theorem 2.1. The equation (2.1) has no nontrivial solutions in positive integers
+x, y, z, m, n with 1 ≤ z ≤ x − y.
+    Theorems 1.1 and 1.2 follow from Theorem 2.1 by taking z = x − y and
+z = 1, respectively. It is interesting that it is difficult directly to give proofs of
+Theorems 1.1 and 1.2. But general Theorem 2.1 is “easily” proved. Our another
+key observation is to find that we may assume that gcd(m, n) = 1. Theorem 2.1
+is equivalent to the following theorem.
+Theorem 2.2. The equation (2.1) has no nontrivial solutions in positive integers
+x, y, z, m, n with 1 ≤ z ≤ x − y and gcd(m, n) = 1.
+    Now we prove that Theorem 2.1 and Theorem 2.2 are equivalent each other.
+It is clear that Theorem 2.1 implies Theorem 2.2.
+    Suppose that Theorem 2.2 is true and (x, y, z, m, n) is a nontrivial solution
+of the equation (2.1) in positive integers x, y, z, m, n with 1 ≤ z ≤ x − y. Then
+m > n ≥ 1. Let
+                                                              ′          ′
+           gcd(m, n) = d′ ,    m = d′ m′ ,    n = d′ n′ ,   xd = x′ ,   yd = y′
+
+                                             3
+and                                         ′           ′
+                                          xd − y d
+                                      z            = z′.
+                                           x−y
+Then gcd(m′ , n′ ) = 1, m′ > n′ ≥ 1,
+                              ′ m′          ′        ′ n′       ′ n′
+                                    − (y ′)m
+                       
+                          ′ (x )                  ′ (x ) − (y )
+                     φ z                       =z                                        (2.2)
+                                 x′ − y ′               x′ − y ′
+
+and                                   ′         ′
+                             ′xd − y d     ′     ′
+                       1≤z =z          ≤ xd − y d = x′ − y ′.
+                               x−y
+Thus (x′ , y ′, z ′ , m′ , n′ ) is a nontrivial solution of the equation (2.1) in positive
+integers x′ , y ′, z ′ , m′ , n′ with 1 ≤ z ′ ≤ x′ −y ′ and gcd(m′ , n′ ) = 1. This contradicts
+Theorem 2.2. Now we have proved that Theorem 2.1 and Theorem 2.2 are
+equivalent each other.
+   In the following, our task is to prove Theorem 2.2. One may see that the
+condition gcd(m, n) = 1 plays a key role in our proof.
+    From now on, we always assume that (x, y, z, m, n) is a nontrivial solution
+of the equation (2.1) in positive integers x, y, z, m, n with 1 ≤ z ≤ x − y and
+gcd(m, n) = 1. Since (x, y, z, m, n) is a nontrivial solution of the equation (2.1),
+it follows that m > n. Let
+
+                        gcd(x, y) = d1 ,        x = x1 d1 ,   y = y1 d1 .
+
+In this paper, p, q, r and γ always denote odd primes. Let p(m) be the least
+prime divisor of m. For each prime p ≥ 3 with p ∤ x1 y1 , let ℓp be the least
+positive integer ℓ such that p | xℓ1 − y1ℓ . Then p | xm    m
+                                                       1 − y1 if and only if ℓp | m.
+For the convenience of the reader, we will repeat some statements in the proof.
+   In Section 3, we solve the equation (2.1) in positive integers x, y, z, m, n with
+x1 and y1 having different parities and no constrains on the size of z. It fol-
+lows that Theorem 2.2 is true for x1 and y1 having different parities. Since
+gcd(x1 , y1 ) = 1, we may assume that x1 and y1 are both odd. In Section 4, we
+give the preliminary lemmas. We prove Theorem 2.2 in two sections. In Section
+5, we prove Theorem 2.2 for x > 80. For this, we divide into two subsections:
+p(m) ≤ x and p(m) > x. In Section 6, we prove Theorem 2.2 for x ≤ 80.
+
+
+
+
+                                                    4
+3      The equation without constrains on z
+For any prime p and any positive integer a, let νp (a) denote the integer k with
+
+                                       pk | a,     pk+1 ∤ a.
+
+Theorem 3.1. The only nontrivial solutions of the equation (2.1) in positive
+integers x, y, z, m, n with ν2 (x) 6= ν2 (y) are
+
+                          (x, y, z, m, n) = (2, 1, 2β pu , q, q − 1),
+
+where q, p = 2q − 1 are both primes and β, u are two integers with β ≥ 1 and
+u ≥ 0.
+
+Proof. Suppose that (x, y, z, m, n) is a nontrivial solution of the equation (2.1)
+in positive integers x, y, z, m, n. Then m > n ≥ 1. As in the previous section,
+first we reduce the problem to the case gcd(m, n) = 1.
+    Let
+                                                                       ′           ′
+           gcd(m, n) = d′ ,      m = d′ m′ ,       n = d′ n′ ,      xd = x′ ,     yd = y′
+
+and                                          ′        ′
+                                          xd − y d
+                                        z          = z′.
+                                           x−y
+Then
+                               ′ m′          ′        ′ n′       ′ n′
+                                     − (y ′)m
+                        
+                           ′ (x )                  ′ (x ) − (y )
+                       φ z                      =z                                          (3.1)
+                                  x′ − y ′               x′ − y ′
+and ν2 (x′ ) = d′ ν2 (x) 6= d′ ν2 (y) = ν2 (y ′). Suppose that the only nontrivial solu-
+tions of the equation (3.1) in positive integers x′ , y ′, z ′ , m′ , n′ with gcd(m′ , n′ ) = 1
+are
+                        (x′ , y ′ , z ′ , m′ , n′ ) = (2, 1, 2β pu , q, q − 1),
+where q, p = 2q −1 are both primes and β, u are nonnegative integers with β ≥ 1.
+        ′
+Then xd = x′ = 2. So d′ = 1 and x = 2. Thus the only nontrivial solutions of
+the equation (2.1) in positive integers x, y, z, m, n are
+
+                          (x, y, z, m, n) = (2, 1, 2β pu , q, q − 1),
+
+where q, p = 2q −1 are both primes and β, u are nonnegative integers with β ≥ 1.
+Now we have reduced the problem to the case gcd(m, n) = 1. Without loss of
+generality, we may assume that gcd(m, n) = 1.
+
+                                                  5
+   Let
+                      gcd(x, y) = d1 ,     x = x1 d1 ,     y = y1 d1 .
+
+Now (2.1) becomes
+                               m     m
+                                                 xn − y1n
+                                      
+                          m−1 x1 − y1
+                      φ zd1              = zd1n−1 1       .                      (3.2)
+                               x1 − y1           x1 − y1
+
+Since ν2 (x) 6= ν2 (y), it follows that x1 and y1 have different parities. Let
+
+                         z = 2β t1 ,   d 1 = 2α w1 ,     2 ∤ t1 w1 .
+
+Now (3.2) becomes
+                                m     m                        n    n
+                                       
+              β+α(m−1)     m−1 x1 − y1       β+α(n−1)     n−1 x1 − y1
+          φ 2          t1 w1              =2          t1 w1           .
+                                x1 − y1                       x1 − y1
+
+Since x1 and y1 have different parities, it follows that
+                                         xm
+                                          1 − y1
+                                                m
+
+                                          x1 − y1
+and
+                                         xn1 − y1n
+                                         x1 − y1
+are both odd. Let
+                               xm − y1m                     xn − y1n
+                   A = t1 w1m−1 1       ,       B = t1 w1n−1 1       .           (3.3)
+                                x1 − y1                     x1 − y1
+Then A and B are both odd and
+
+                           φ 2β+α(m−1) A = 2β+α(n−1) B.
+                                        
+                                                                                 (3.4)
+
+By m > n ≥ 1 and (3.3), we have
+                                  xm − y1m  xm − y1m
+                      A = t1 w1m−1 1       ≥ 1       > 1.
+                                   x1 − y1   x1 − y1
+Noting that A is odd, φ(A) is even. We divide into two cases:
+   Case 1: α = β = 0. Then (3.4) becomes φ(A) = B. Since A and B are both
+odd, it follows that A = B = 1, a contradiction with A > 1.
+   Case 2: α + β > 0. Then (3.4) becomes
+
+                          2β+α(m−1)−1 φ(A) = 2β+α(n−1) B.                        (3.5)
+
+                                            6
+Since 2 | φ(A) and B is odd, it follows that
+
+                            β + α(m − 1) ≤ β + α(n − 1).
+
+Noting that m > n, we have α = 0. Thus β = α + β ≥ 1 and (3.5) becomes
+φ(A) = 2B. Hence there exist an odd prime p and a positive integer t such that
+
+                              A = pt ,     2B = pt−1 (p − 1).
+
+By
+                         xm − y1m                                       xn − y1n
+        pt = A = t1 w1m−1 1       ,        pt−1 (p − 1) = 2B = 2t1 w1n−1 1       ,
+                          x1 − y1                                       x1 − y1
+there exist nonnegative integers u, v, k such that
+                                    xm
+                                     1 − y1
+                                           m
+           t1 = pu ,   w 1 = pv ,            = pk ,          t = u + (m − 1)v + k,
+                                     x1 − y1
+                                              xn − y1n
+                     pt−1−u−(n−1)v (p − 1) = 2 1       .
+                                              x1 − y1
+By m > n ≥ 1, we have k ≥ 1 and t − 1 − u − (n − 1)v ≥ 0. So p | xm    m
+                                                                  1 − y1 . If
+
+
+                               t − 1 − u − (n − 1)v ≥ 1,
+
+then
+                                         p | xn1 − y1n .
+Thus
+                                          (m,n)      (m,n)
+                                    p | x1        − y1       .
+That is, p | x1 − y1 . By gcd(x1 , y1 ) = 1, p ∤ x1 y1 . Since
+                                xm
+                                 1 − y1
+                                       m
+                         pk =
+                                 x1 − y1
+                              = xm−1
+                                 1   + xm−2
+                                         1  y1 + · · · + y1m−1
+                              ≡ my1m−1         (mod p)
+
+and
+
+                              pt−1−u−(n−1)v (p − 1)
+                               xn − y1n
+                            = 2 1
+                                x1 − y1
+                            = 2(x1n−1 + x1n−2 y1 + · · · + y1n−1)
+                            ≡ 2ny1n−1        (mod p),
+
+                                               7
+it follows that p | m and p | n, a contradiction with gcd(m, n) = 1. So
+
+                                 t − 1 − u − (n − 1)v = 0.
+
+Noting that t = u + (m − 1)v + k, we have
+
+                        u + (m − 1)v + k − 1 − u − (n − 1)v = 0.
+
+That is, (m − n)v + k − 1 = 0. Since m > n and k ≥ 1, it follows that v = 0 and
+k = 1. Thus d1 = 2α w1 = 1,
+                                      xm
+                                       1 − y1
+                                             m
+                                                 xm − y m
+                                p=             =          ,
+                                       x1 − y1    x−y
+and
+                                   xn − y1n    xn − y n
+                              p−1=2 1       =2          .
+                                   x1 − y1      x−y
+It follows that
+                         xm − y m       xn − y n
+                                  −1 =2          .
+                          x−y            x−y
+By m > n and x > y ≥ 1, we have
+                      xn − y n   xm − y m
+                  2            =           −1
+                       x−y          x−y
+                                     (x/y)m − 1
+                               = ym              −1
+                                        x−y
+                                       (x/y)n+1 − 1
+                               ≥ y n+1                −1
+                                          x−y
+                                 xn+1 − y n+1
+                               =              −1
+                                     x−y
+                               = xn + xn−1 y + · · · + xy n−1 + y n − 1
+                                ≥ xn + xn−1 y + · · · + xy n−1
+                                    xn − y n
+                                = x
+                                     x−y
+                                    xn − y n
+                                ≥ 2          .
+                                     x−y
+It follows that x = 2, y = 1 and m = n + 1. Since
+                                       xm − y m
+                                  p=            = 2m − 1
+                                        x−y
+is a prime, it follows that m is a prime. Write m = q. Then
+
+                           (x, y, z, m, n) = (2, 1, 2β pu , q, q − 1),
+
+                                               8
+where q, p = 2q −1 are both primes and β, u are nonnegative integers with β ≥ 1.
+It is easy to verify that these are solutions of the equation (2.1). This completes
+the proof of Theorem 3.1.
+
+
+
+4    Preliminary Lemmas
+In this section, we give some preliminary lemmas.              We always assume that
+(x, y, z, m, n) is a nontrivial solution of the equation (2.1) in positive integers
+x, y, z, m, n with 1 ≤ z ≤ x − y and gcd(m, n) = 1. Then m > n ≥ 1. Recall that
+
+                     gcd(x, y) = d1 ,     x = x1 d1 ,    y = y1 d1 .
+
+If x1 and y1 have different parities, then ν2 (x) 6= ν2 (y). By Theorem 3.1, there
+exist two primes q, p = 2q − 1 and two integers β ≥ 1 and u ≥ 0 such that
+(x, y, z, m, n) = (2, 1, 2β pu , q, q − 1). This contradicts 1 ≤ z ≤ x − y. Hence x1
+and y1 have the same parity. Since gcd(x1 , y1 ) = 1, it follows that x1 and y1 are
+both odd. Noting that x1 > y1 ≥ 1, we have x1 ≥ 3.
+
+Lemma 4.1. Let (x, y, z, m, n) be a nontrivial solution of the equation (2.1) in
+positive integers x, y, z, m, n with 1 ≤ z ≤ x − y and gcd(m, n) = 1. Then 2 ∤ m.
+
+Proof. We prove the lemma by a contradiction. Suppose that 2 | m. Let
+
+                       m = 2α m1 ,      d 1 = 2β w1 ,   z = 2δ t1 ,
+
+where α, β, δ, m1, w1 , t1 are nonnegative integers with 2 ∤ m1 w1 t1 and α ≥ 1. Let
+                               xm − y1m                       xn − y1n
+                  A′ = t1 w1m−1 1       ,       B ′ = t1 w1n−1 1       .
+                                x1 − y1                       x1 − y1
+
+Since 2 | m, we have 2 ∤ n. It follows that B ′ is odd. Since x1 and y1 are odd,
+                             xm − y1m           xm − y1m
+                A′ = t1 w1m−1 1       = t1 w1m−1 12       (x1 + y1 )
+                              x1 − y1            x1 − y12
+
+is even and more than 2. Let A′ = 2µ A1 with 2 ∤ A1 and µ ≥ 1. By A′ > 2, we
+have either µ ≥ 2 or A1 ≥ 3. Hence
+              m
+               x − ym
+                        
+           φ z            = φ(2δ+β(m−1)+µ A1 ) = 2δ+β(m−1)+µ−1 φ(A1 )
+                 x−y
+
+                                            9
+is divisible by
+                                                        2δ+β(m−1)+1 .
+
+By (2.1) and
+                                         xn − y n
+                                     z            = 2δ+β(n−1) B ′ ,
+                                          x−y
+we have δ + β(m − 1) + 1 ≤ δ + β(n − 1), a contradiction with m > n.
+   Therefore, 2 ∤ m. This completes the proof of Lemma 4.1.
+
+Lemma 4.2. Let q be a prime divisor of m. Then
+                                         1
+                                     q 2 αq d(m)−1 | x1q−1 − y1q−1,
+
+where d(m) is the number of positive divisors of m and αq is the integer with
+q αq | m and q αq +1 ∤ m.
+     Furthermore, if q ∤ z, then
+                                             1
+                                         q 2 αq d(m) | x1q−1 − y1q−1.
+
+Proof. Let m = q αq mq and let l1 , l2 , . . . , lt be all positive divisors of mq . Then
+q i lj (1 ≤ i ≤ αq , 1 ≤ j ≤ t) are αq t distinct positive divisors of m. By Lemma
+4.1, q i lj 6= 2, 6. By Carmichael’s primitive divisor theorem (see [6]), each of
+ qi l     qi l
+x1 j − y1 j has a primitive prime divisor pi,j ≡ 1 (mod q i lj ). It is clear that
+                              qi l               qi l         qi l        qil
+                          x j − y1 j                         x1 j − y1 j xm  − y1m
+                    pi,j | 1         ,                                  | 1        .
+                            x1 − y1                            x1 − y1    x1 − y1
+It follows that
+                                             Y                    xm
+                                                                   1 − y1
+                                                                         m
+                                                         pi,j |            .
+                                         1≤i≤αq
+                                                                   x1 − y1
+                                          1≤j≤t
+
+Let
+                            z = q δq tq ,                d1 = q βq dq ,         q ∤ tq dq .
+
+Noting that
+                          xm − y m                          xm
+                                                             1 − y1
+                                                                   m
+                      z            = q δq +βq (m−1) tq dm−1
+                                                        q            ,
+                           x−y                               x1 − y1
+we have
+                                                          Y                  xm − y m
+                            q δq +βq (m−1)                        pi,j | z            .
+                                                        1≤i≤αq
+                                                                              x−y
+                                                         1≤j≤t
+
+
+
+                                                             10
+So                                                                 m
+                                                                     x − ym
+                                                                            
+                          δq +βq (m−1)
+                                          Y
+                   φ q                              (pi,j − 1) | φ z          .
+                                              1≤i≤α
+                                                                      x−y
+                                                       q
+                                               1≤j≤t
+
+It follows from (2.1) that
+                                                   Y                             xn − y n
+                         φ q δq +βq (m−1)                       (pi,j − 1) | z             .
+                                                      1≤i≤αq
+                                                                                   x−y
+                                                       1≤j≤t
+
+So
+                                                        Y                    xn − y n
+                               φ q δq +βq (m−1)                      qi | z            .
+                                                           1≤i≤αq
+                                                                               x−y
+                                                            1≤j≤t
+
+That is,
+                              1                                       xn − y1n
+             φ q δq +βq (m−1) q 2 αq (αq +1)t | q δq +βq (n−1) tq dqn−1 1       .
+                                                                       x1 − y1
+Noting that d(m) = (αq + 1)t, we have
+                                  1
+                 φ q δq +βq (m−1) q 2 αq d(m) | q δq +βq (n−1) tq dqn−1 (xn1 − y1n ).                  (4.1)
+
+     We divide into three cases:
+     Case 1: q | d1 . Then βq ≥ 1. By (4.1),
+                                                  1
+                         q δq +βq (m−1)−1 q 2 αq d(m) | q δq +βq (n−1) (xn1 − y1n ).
+
+That is,
+                                                           1
+                                   q βq (m−n)−1+ 2 αq d(m) | xn1 − y1n .
+Since m > n and βq ≥ 1, it follows that
+                                                  1
+                                              q 2 αq d(m) | xn1 − y1n .                                (4.2)
+
+Since gcd(x1 , y1 ) = 1, it follows from (4.2) that q ∤ x1 y1 . By Euler’s theorem,
+                                              1                             1
+                           1                 q 2 αq d(m)−1 (q−1)         q 2 αq d(m)−1 (q−1)
+                         q 2 αq d(m) | x1                            − y1                      .       (4.3)
+
+In view of (4.2) and (4.3),
+                                         1                                    1
+                     1               (q 2 αq d(m)−1 (q−1),n)             (q 2 αq d(m)−1 (q−1),n)
+                   q 2 αq d(m) | x1                                  − y1                          .
+
+By gcd(m, n) = 1, we have gcd(q, n) = 1. It follows that
+                                     1                     (q−1,n)       (q−1,n)
+                                   q 2 αq d(m) | x1                  − y1          .
+
+                                                               11
+Noting that (q − 1, n) | q − 1, we have
+                                     1
+                                 q 2 αq d(m) | x1q−1 − y1q−1.
+
+   Case 2: q ∤ d1 and q ∤ z. Then δq = βq = 0. By (4.1),
+                                             1
+                                     q 2 αq d(m) | xn1 − y1n .
+
+Similar to Case 1, we have
+                                     1
+                                 q 2 αq d(m) | x1q−1 − y1q−1.
+
+   Case 3: q ∤ d1 and q | z.
+   By (4.1),
+                                             1
+                             q δq −1 q 2 αq d(m) | q δq (xn1 − y1n ).
+
+It follows that
+                                         1
+                                  q 2 αq d(m)−1 | xn1 − y1n .
+
+If 12 αq d(m) − 1 ≥ 1, then, similar to Case 1, we have
+                                 1
+                               q 2 αq d(m)−1 | x1q−1 − y1q−1.                   (4.4)
+
+It is clear that (4.4) also holds if 21 αq d(m) − 1 = 0.
+   This completes the proof of Lemma 4.2.
+
+Remark 4.3. In 1943, Guderson [14] proved that, if a > b ≥ 1 are two integers
+and n is a positive integer, then n2 (rad(n))−1 | φ(an −bn ), where rad(n) is the rad-
+ical of n, i.e, the product of all distinct prime divisors of n. In 1961, Rotkiewicz
+[25] proved that nd(n)/2 | φ(an − bn ), where d(n) is the number of positive divisors
+of n.
+
+Lemma 4.4. Let Qm be the set of all prime divisors of m and let d(m) be defined
+as in Lemma 4.2. Then
+
+                               d(m) < 2 max{p(m), x}
+
+and
+                                                 log(2 max{p(m), x})
+                            |Qm | <                                  .
+                                                        log 2
+
+
+                                                      12
+Proof. By Lemma 4.1, p(m) ≥ 3.
+   If p(m) | z, then, by p(m) | m and Lemma 4.2, we have
+                              1                    p(m)−1            p(m)−1
+                        p(m) 2 αp(m) d(m)−1 | x1              − y1            .
+
+Noting that 1 ≤ z ≤ x − y < x, for p(m) | z, we have
+                               1                          1
+                        p(m) 2 d(m)−1 ≤ p(m) 2 αp(m) d(m)−1
+                                                   p(m)−1            p(m)−1
+                                            ≤ x1               − y1
+                                                   p(m)−1
+                                            < x1
+                                            ≤ xp(m)−1
+                                            < z −1 xp(m)
+                                            ≤ p(m)−1 xp(m) .
+
+So
+                                             2p(m)
+                                   d(m) <            log x.
+                                            log p(m)
+     If p(m) ∤ z, then, by p(m) | m and Lemma 4.2, we have
+                                  1             p(m)−1           p(m)−1
+                         p(m) 2 αp(m) d(m) | x1               − y1        .
+
+Hence
+                                   1                  1
+                           p(m) 2 d(m) ≤ p(m) 2 αp(m) d(m)
+                                                p(m)−1           p(m)−1
+                                           ≤ x1               − y1
+                                           < xp(m) .
+
+So
+                                             2p(m)
+                                   d(m) <            log x.
+                                            log p(m)
+     In any way, we have
+                                             2p(m)
+                                   d(m) <            log x.                       (4.5)
+                                            log p(m)
+     If p(m) ≥ x, then log p(m) ≥ log x. It follows from (4.5) that
+
+                                        d(m) < 2p(m).
+
+If p(m) < x, then, by p(m) ≥ 3,
+                                        2p(m)      2x
+                                                <       .
+                                       log p(m)   log x
+
+                                              13
+It follows from (4.5) that
+                                        d(m) < 2x.
+
+In any way, we have
+                               d(m) < 2 max{p(m), x}.
+
+Noting that
+                                       2|Qm| ≤ d(m),
+
+we have
+                                       log(2 max{p(m), x})
+                             |Qm | <                       .
+                                              log 2
+This completes the proof of Lemma 4.4.
+
+Lemma 4.5. ([21, Lemma 1.2]) For N ≥ 3, we have
+
+                         N                         2.5
+                             ≤ 1.79 log log N +           .
+                        φ(N)                    log log N
+
+Lemma 4.6. Let (x, y, z, m, n) be a nontrivial solution of the equation (2.1) in
+positive integers x, y, z, m, n with 1 ≤ z ≤ x − y and gcd(m, n) = 1. Then
+                                                       
+                                     Y               1
+                           x<                  1+         .
+                                   m  m
+                                                   p−1
+                               p|z(x −y )/(x−y)
+
+
+Proof. We follow the proof of [21, Lemma 2.1]. Since (x, y, z, m, n) is a nontrivial
+solution of the equation (2.1), it follows that m > n. By (2.1),
+
+                       x ≤ xm−n
+                           z(xm − y m )/(x − y)
+                         <
+                            z(xn − y n )/(x − y)
+                              z(xm − y m )/(x − y)
+                         =
+                           φ(z(xm − y m )/(x − y))
+                                                     −1
+                                   Y                1
+                         =                       1−
+                                                    p
+                           p|z(xm −y m )/(x−y)
+                                                         
+                                   Y                  1
+                         =                       1+         .
+                                m    m
+                                                    p−1
+                                p|z(x −y )/(x−y)
+
+
+This completes the proof of Lemma 4.6.
+
+
+
+
+                                            14
+Lemma 4.7. Let d be a divisor of m with d ≥ 40 and let
+                                                   X1
+                                           Sd =             .
+                                                   ℓ =d
+                                                        p
+                                                    p
+
+
+Then
+                          1       1        2 log log d 2 log log x
+                  Sd <      +            +            +            .
+                         4d d log(d + 1)      φ(d)      φ(d) log d
+Proof. We follow the proof of [21, Lemma 2.1]. For the convenience of the reader,
+we give the details here. Recall that, for p ∤ x1 y1 , ℓp is the least positive integer
+ℓ such that p | xℓ1 − y1ℓ . By Fermat’s theorem, p | xp−1
+                                                      1   − y1p−1 for p ∤ x1 y1 . It
+follows that ℓp | p − 1. Let
+                                   Pd = {p : ℓp = d}.
+
+Then d | p − 1 for all p ∈ Pd . Hence
+                                           Y
+                     (d + 1)|Pd | ≤             p ≤ xd1 − y1d < xd1 ≤ xd .
+                                       p∈Pd
+
+
+It follows that
+                                                   d log x
+                                   |Pd | ≤                  .                           (4.6)
+                                                 log(d + 1)
+Let π(X; d, 1) denote the number of primes p ≤ X with d | p − 1. By the
+Brun-Titchmarsh theorem due to Montgomery and Vaughan [23],
+
+                                       2X
+                  π(X; d, 1) <                                  for all X > d ≥ 2.
+                                 φ(d) log(X/d)
+
+Let Ad = {p ≤ 4d : d | p − 1}. We split Sd as follows:
+                               X1                  X             1       X          1
+                    Sd     =               +                       +
+                                       p                         p                  p
+                               p≤4d            4d<p≤d2 log x           p>d2 log x
+                               ℓp =d              ℓp =d                  ℓp =d
+                               X 1                 X             1        X         1
+                           ≤               +                       +
+                                       p                         p                  p
+                               p∈Ad            4d<p≤d2 log x           p>d2 log x
+                                                  d|p−1                  p∈Pd
+                           := T1 + T2 + T3 .
+
+
+
+
+                                                  15
+For T2 , we have
+             Z d2 log x
+                        1
+    T2 =                  dπ(t; d, 1)
+              4d        t
+                                   Z d2 log x
+             π(t; d, 1) d2 log x              π(t; d, 1)
+         =                       +                       dt
+                 t        t=4d       4d          t2
+                                                 Z d2 log x
+                    2          π(4d; d, 1)    2                  1
+         ≤                   −             +                           dt
+           φ(d) log(d log x)      4d         φ(d) 4d        t log(t/d)
+                                                                             
+           2 log log(d log x) π(4d; d, 1)     2           1
+         =                   −             +                       − log log 4 .
+                  φ(d)            4d         φ(d) log(d log x)
+Since d ≥ 40 and x ≥ x1 ≥ 3, it follows that
+                          1                       1
+                                  − log log 4 ≤        − log log 4 < 0.
+                     log(d log x)               log 40
+Hence
+                               2 log log(d log x) π(4d; d, 1) X 1
+                  T1 + T2 ≤                      −           +       .
+                                      φ(d)           4d        p∈A
+                                                                   p
+                                                                          d
+
+By Lemma 4.1, 2 ∤ m. So d is odd. Thus
+
+                         Ad ⊆ {2d + 1},        π(4d; d, 1) = |Ad | ≤ 1.
+
+It follows that
+                         π(4d; d, 1) X 1       1   1      1
+                     −              +       ≤− +        < .
+                            4d        p∈A
+                                          p   4d 2d + 1  4d
+                                           d
+
+
+So
+                                          1   2 log log(d log x)
+                             T1 + T2 <      +                    .
+                                         4d          φ(d)
+For T3 , by (4.6),
+                                        |Pd |          1
+                               T3 <            <              .
+                                      d2 log x   d log(d + 1)
+Therefore,
+                              1       1        2 log log(d log x)
+                      Sd <      +            +                    .
+                             4d d log(d + 1)          φ(d)
+Noting that
+
+                  log log(d log x) = log(log d + log log x)
+                                                                      
+                                                             log log x
+                                   = log log d + log 1 +
+                                                               log d
+                                                 log log x
+                                   < log log d +           ,
+                                                   log d
+
+                                                16
+we have
+                     1         1       2 log log d 2 log log x
+                  Sd < +             +            +            .
+                    4d d log(d + 1)       φ(d)      φ(d) log d
+This completes the proof of Lemma 4.7.
+
+Lemma 4.8. The function f (x) = log log x is sub-multiplicative on [78, +∞),
+that is, for any x1 , x2 ≥ 78, we have
+
+                         log log(x1 x2 ) ≤ (log log x1 )(log log x2 ).
+
+Proof. Suppose that x1 , x2 ≥ 78. Then
+                                  1      1
+                                      +       < 0.4591.
+                                log x1 log x2
+It follows that
+                         log x1 + log x2 < 0.4591(log x1 )(log x2 ).
+Therefore,
+
+       log log(x1 x2 ) = log(log x1 + log x2 )
+                         < log (0.4591(log x1 )(log x2 ))
+                         = log log x1 + log log x2 + log 0.4591
+                         = (log log x1 )(log log x2 )
+                              −(log log x1 − 1)(log log x2 − 1) + 1 + log 0.4591
+                         < (log log x1 )(log log x2 ).
+
+The last inequality holds since
+
+                     −(log log x1 − 1)(log log x2 − 1) + 1 + log 0.4591
+                  ≤ −(log log 78 − 1)2 + 1 + log 0.4591 < 0.
+
+This completes the proof of Lemma 4.8.
+
+
+
+5     Proof of Theorem 2.2 for x > 80
+In this section, we always assume that (x, y, z, m, n) is a nontrivial solution of
+the equation (2.1) in positive integers x, y, z, m, n with x > 80, 1 ≤ z ≤ x − y
+and gcd(m, n) = 1. Then m > n ≥ 1. Recall that
+
+                         gcd(x, y) = d1 ,    x = x1 d1 ,   y = y1 d1 .
+
+                                              17
+Then x1 and y1 are both odd (see Section 4). For each prime p ≥ 3 with p ∤ x1 y1 ,
+let ℓp be the least positive integer ℓ such that p | xℓ1 − y1ℓ . Then p | xm    m
+                                                                           1 − y1 if
+and only if ℓp | m. Let p(m) be the least prime divisor of m.
+   We divide into two subsections: p(m) ≤ x and p(m) > x.
+
+
+5.1    p(m) ≤ x
+In this subsection, we always assume that p(m) ≤ x and x > 80.
+   By Lemma 4.6, we have
+                                                                     
+                                         Y                     1
+                            x<                             1+             .
+                                                              p−1
+                                 p|z(xm −y m )/(x−y)
+
+
+It follows that
+                                                  
+                              X                 1
+          log x <                     log 1 +
+                                               p−1
+                  p|z(xm −y m )/(x−y)
+                                                         
+                       15             X                1
+                ≤ log     +                   log 1 +
+                       4           m    m
+                                                      p−1
+                                   p|z(x −y )/(x−y)
+                                          p≥7
+                            15            X               1
+                   ≤ log       +
+                            4                            p−1
+                                   p|z(xm −y m )/(x−y)
+                                           p≥7
+                            15 X        1                       X              1
+                   ≤ log      +              +
+                            4       p(p − 1)                                   p
+                                p≥7                      p|z(xm −y m )/(x−y)
+                                                                 p≥7
+                            15     X         1     1                           X            1
+                   < log       +                 +    +
+                            4            p(p − 1) 546                                       p
+                                 7≤p<547                              p|z(xm −y m )/(x−y)
+                                                                              p≥7
+                                       X             1
+                   < 1.38 +
+                                                     p
+                               p|z(xm −y m )/(x−y)
+                                       p≥7
+                                 X 1                     X          1
+                   ≤ 1.38 +           +                               .
+                                    p                               p
+                                  4
+                               7≤p≤x          p|z(xm −y m )/(x−y)
+                                                     p>x4
+
+
+By [26], for t ≥ 286,
+            X1                                        1
+                       < log log t + 0.2615 +               < log log t + 0.2772.
+             p≤t
+                   p                               2 log2 t
+
+
+                                                18
+It follows that
+                    X 1                         1 1 1
+                         < log log x4 + 0.2772 − − −
+                     4
+                       p                        2 3 5
+                   7≤p≤x
+                             < log log x + 0.6302.
+
+Hence
+                                                                              X              1
+              log x < log log x + 1.38 + 0.6302 +
+                                                                                             p
+                                                                       p|z(xm −y m )/(x−y)
+                                                                              p>x4
+                                                                  X             1
+                     < log log x + 2.011 +                                        .
+                                                                                p
+                                                     p|z(xm −y m )/(x−y)
+                                                            p>x4
+
+
+It is clear that, if p > x4 , then p ∤ x1 y1 . Recall that ℓp is the least positive
+integer ℓ with p | xℓ1 − y1ℓ . If p > x4 , then ℓp ≥ 5. Otherwise, ℓp ≤ 4 and
+       ℓ     ℓ
+p ≤ x1p − y1p < x41 ≤ x4 , a contradiction. If p > x4 , then, by x = d1 x1 and
+1 ≤ z ≤ x − y, we have p ∤ d1 z. Hence, if p | z(xm − y m )/(x − y) and p > x4 ,
+then p | xm    m
+          1 − y1 . It follows that ℓp | m. Thus
+
+                                    X                1 X
+                                                       = Td ,
+                                                     p
+                             p|z(xm −y m )/(x−y)                 d|m
+                                    p>x4                         d≥5
+
+
+where
+                                                 X1
+                                        Td =                 .
+                                                 ℓp =d
+                                                         p
+                                                 p>x4
+
+Let
+                             Pd′ = {p : ℓp = d, p > x4 }.
+
+Then
+                               ′
+                                       Y
+                           x4|Pd | <           p ≤ xd1 − y1d < xd .
+                                       p∈Pd′
+
+It follows that
+                                                 1
+                                         |Pd′ | < d.
+                                                 4
+If d ≤ x2 , then
+                                       |Pd′ |   d   1
+                              Td ≤       4
+                                              < 4 ≤ 2.
+                                        x      4x  4x
+
+
+                                                19
+Thus
+                                X                  1
+                                        Td < x2       = 0.25.
+                                                  4x2
+                                 d|m
+                               5≤d≤x2
+
+   Now we estimate
+                                          X
+                                                 Td .
+                                           d|m
+                                          d>x2
+
+   By Lemma 4.7, for d > x2 > 802 , we have
+                            1       1        2 log log d 2 log log x
+               Td ≤ Sd <      +            +            +            .
+                           4d d log(d + 1)      φ(d)      φ(d) log d
+
+By Lemma 4.5,
+                             d                         2.5
+                                 ≤ 1.79 log log d +           .
+                            φ(d)                    log log d
+It follows that
+                       1           1          3.58(log log d)2
+               Td <       +                +
+                      4d d log(d + 1)                 d
+                         3.58 log log d             5        5 log log x
+                      +                 log log x + +                     .         (5.1)
+                            d log d                 d d(log d)(log log d)
+
+For d > x2 , by (5.1), we have
+
+                   1             1           3.58(log log x2 )2
+         Td <         +                   +
+                  4x2 x2 log(x2 + 1)                x2
+                    3.58 log log x2              5           5 log log x
+                  +     2      2
+                                    log log x + 2 + 2                           .
+                       x log x                  x      x (log x2 )(log log x2 )
+
+By Lemma 4.4 and p(m) ≤ x, we have d(m) < 2x. Hence
+
+                           |{d : d | m, d > x2 }| < d(m) < 2x.
+
+Hence, by x > 80, we have
+        X              1       2         7.16(log log x2 )2
+               Td <      +             +
+                      2x x log(x2 + 1)          x
+         d|m
+        d>x2
+                      7.16 log log x2             10       10 log log x
+                      +          2
+                                      log log x +    +
+                         x log x                  x    x(log x2 )(log log x2 )
+                  < 0.6.
+
+
+                                            20
+Therefore,
+                                                                   X               1
+                   log x < log log x + 2.011 +
+                                                                                   p
+                                                            p|z(xm −y m )/(x−y)
+                                                                   p>x4
+                                                            X
+                           = log log x + 2.011 +                  Td
+                                                            d|m
+                                                            d≥5
+                                                             X                  X
+                           ≤ log log x + 2.011 +                       Td +            Td
+                                                              d|m                d|m
+                                                            5≤d≤x2              d>x2
+                           ≤ log log x + 2.011 + 0.25 + 0.6
+                           = log log x + 2.861.
+
+Since x > 80, it follows that
+
+                       log x − log log x > log 80 − log log 80 > 2.9,
+
+a contradiction.
+
+
+5.2    p(m) > x
+In this subsection, we always assume that p(m) > x > 80. Since p(m) is a prime,
+it follows that p(m) ≥ 83.
+   By Lemma 4.6, we have
+                                                                       
+                                        Y                       1
+                            x<                              1+              .
+                                                               p−1
+                                 p|z(xm −y m )/(x−y)
+
+Similar to the arguments in the previous subsection, by 1 ≤ z ≤ x − y < x, we
+have
+                                                   X               1
+                       log x < 1.38 +
+                                                                   p
+                                           p|z(xm −y m )/(x−y)
+                                                   p≥7
+                                            X 1                    X              1
+                             < 1.38 +                   +                           .
+                                                    p                             p
+                                           7≤p≤x            p|(xm −y m )/(x−y)
+                                                                   p>x
+
+By [26], for t ≥ 286,
+             X1                                     1
+                       < log log t + 0.2615 +             < log log t + 0.2772.
+             p≤t
+                   p                             2 log2 t
+
+                                               21
+A simple calculation shows that, for 80 ≤ t ≤ 286,
+                                 X1
+                                          < log log t + 0.2965.
+                                  p≤t
+                                      p
+
+It follows from x > 80 that
+           X 1                                    1 1 1
+                      < log log x + 0.2965 −       − − < log log x − 0.7368.
+          7≤p≤x
+                  p                               2 3 5
+
+It is clear that, if p > x, then p ∤ x1 y1 , and by the definition of ℓp , we have ℓp > 1.
+Hence
+                                                                            X              1
+               log x < 1.38 + log log x − 0.7368 +
+                                                                                           p
+                                                                      p|(xm −y m )/(x−y)
+                                                                             p>x
+                                                                X              1
+                          = log log x + 0.6432 +
+                                                                               p
+                                                        p|(xm −y m )/(x−y)
+                                                               p>x
+                                                        X
+                          ≤ log log x + 0.6432 +               Sd ,
+                                                        d|m
+                                                        d>1
+
+where
+                                                  X1
+                                           Sd =            .
+                                                  ℓ =d
+                                                       p
+                                                   p
+
+
+For d | m and d > 1, we have d ≥ p(m) > x > 80. By Lemma 4.7, we have
+
+                            1            1          2 log log d 2 log log x
+              Sd <             +                +                +
+                           4d d log(d + 1)             φ(d)         φ(d) log d
+                            1        1       2 log log d 2 log log x
+                      <        +           +               +
+                           4d d log x           φ(d)          φ(d) log x
+                              1            1           2 log log d 2 log log 80
+                      <            +               +               +
+                           4φ(d) φ(d) log 80              φ(d)        φ(d) log 80
+                            1.2     2 log log d
+                      <          +
+                           φ(d)         φ(d)
+                           3 log log d
+                      <                .
+                              φ(d)
+
+It follows that
+                                   X              X log log d
+                                         Sd < 3                       .
+                                                         φ(d)
+                                   d|m            d|m
+                                   d>1            d>1
+
+
+
+                                                  22
+   By Lemma 4.4 and p(m) > x,
+                                            log(2p(m))
+                             |Qm | <                   := g(m),
+                                               log 2
+where Qm is the set of all prime divisors of m.
+   Since p(m) ≥ 83, it follows from Lemma 4.8 that
+                        Y         log log q log log q 2
+     X log log d                                             
+                   <           1+           +       2)
+                                                         +··· −1
+           φ(d)        q∈Q
+                                     φ(q)       φ(q
+     d|m                         m
+     d>1
+                           Y         log log q (log log q)2
+                                                                      
+                     ≤            1+            +               +··· −1
+                           q∈Qm
+                                        φ(q)          φ(q 2 )
+                            Y        log log q         1
+                                                                   
+                     =            1+                                 −1
+                           q∈Qm
+                                        q − 1   1 − (log log  q)/q
+                                                                       g(m)
+                                log log p(m)                1
+                     ≤       1+                                               −1
+                                  p(m) − 1 1 − (log log p(m))/p(m)
+                    :=     T − 1.
+
+By p(m) ≥ 83,
+                                                                     
+                                   log log p(m)           1
+      log T =     g(m) log 1 +
+                                     p(m) − 1 1 − (log log p(m))/p(m)
+                        log log p(m)            1
+             <    g(m)
+                          p(m) − 1 1 − (log log p(m))/p(m)
+                  log(2p(m)) log log p(m)         p(m)
+             =
+                      log 2      p(m) − 1 p(m) − log log p(m)
+                    1 log(2p(m)) log log p(m) p(m)               p(m)
+             =            p             p
+                  log 2      p(m)         p(m) p(m) − 1 p(m) − log log p(m)
+                    1 log 166 log log 83 83           83
+             ≤            √        √
+                  log 2     83        83 83 − 1 83 − log log 83
+             <    0.137
+
+It follows that
+                          X log log d
+                                              < e0.137 − 1 < 0.147.
+                                     φ(d)
+                           d|m
+                           d>1
+
+By x > 80 we have
+                  X              X log log d
+                        Sd < 3                   < 3 × 0.147 < 0.45.
+                                        φ(d)
+                  d|m            d|m
+                  d>1            d>1
+
+
+                                                23
+It follows that
+                                                               X
+                         log x < log log x + 0.6432 +                Sd
+                                                               d|m
+                                                               d>1
+                                    < log log x + 0.6432 + 0.45
+                                    < log log x + 1.1.
+
+Since x > 80, it follows that
+
+                      log x − log log x > log 80 − log log 80 > 2.9,
+
+a contradiction.
+
+
+
+6     Proof of Theorem 2.2 for x ≤ 80
+In this section, we always assume that (x, y, z, m, n) is a nontrivial solution of
+the equation (2.1) in positive integers x, y, z, m, n with x ≤ 80, 1 ≤ z ≤ x − y
+and gcd(m, n) = 1. Then m > n ≥ 1. Recall that
+
+                        gcd(x, y) = d1 ,     x = x1 d1 ,    y = y1 d1 .
+
+Then x1 and y1 are both odd (see Section 4). For each prime p ≥ 3 with p ∤ x1 y1 ,
+let ℓp be the least positive integer ℓ such that p | xℓ1 − y1ℓ . Then p | xm    m
+                                                                           1 − y1 if
+and only if ℓp | m. Let p(m) be the least prime divisor of m. Now (2.1) becomes
+                                 m     m
+                                                   xn − y1n
+                                        
+                           m−1 x1 − y1
+                      φ zd1                = zd1n−1 1       .              (6.1)
+                                x1 − y1            x1 − y1
+    First, we give the following lemmas.
+
+Lemma 6.1. If q is a prime factor of m, then q ∤ x1 − y1 .
+
+Proof. Suppose that q is a prime with q | m and q | x1 − y1 . We will derive a
+contradiction. By Lemma 4.1, q ≥ 3. Let
+
+              m = q α m1 ,      x1 − y1 = q β w0 ,    z = q µ z1 ,    d1 = q δ t1 ,
+
+                  α, β, m1 , w0, z1 , t1 ∈ Z+ , q ∤ m1 w0 z1 t1 , µ, δ ∈ Z≥0 .
+By induction on k,
+                                k       k
+                             xq1 = y1q + q k+β wk ,      wk ∈ Z.
+
+                                              24
+It follows that
+                                  α       α
+                                xq1 − y1q = q α+β wα ,           wα ∈ Z.
+
+So                                                   α       α
+                                             xq − y1q
+                                          q | 1
+                                              α
+                                                      .                        (6.2)
+                                              x1 − y1
+In view of q α | m and (6.2), we have
+                                                   xm
+                                                    1 − y1
+                                                          m
+                                          qα |              .
+                                                    x1 − y1
+By Carmichael’s primitive divisor theorem (see [6]), the integer xq1 − y1q has a
+primitive prime divisor p ≡ 1 (mod q). Since q | m, it follows that
+
+                                        xq1 − y1q xm − y1m
+                                                 | 1       .
+                                        x1 − y1 x1 − y1
+So
+                                                   xm
+                                                    1 − y1
+                                                          m
+                                              p|            .
+                                                    x1 − y1
+Thus
+                                                    xm
+                                                     1 − y1
+                                                           m
+                                          qαp |              .
+                                                     x1 − y1
+So
+                                                        xm
+                                                         1 − y1
+                                                               m
+                                 q α+µ+δ(m−1) p | zdm−1
+                                                    1            .
+                                                         x1 − y1
+Hence                                                          m     m
+                                                                        
+                      α+µ+δ(m−1)−1                         m−1 x1 − y1
+                  q                   (q − 1)(p − 1) | φ zd1              .
+                                                                x1 − y1
+Since q | p − 1, it follows that
+                                                         m     m
+                                                                
+                                α+µ+δ(m−1)          m−1 x1 − y1
+                            q                 | φ zd1              .           (6.3)
+                                                         x1 − y1
+
+By (6.1) and (6.3),
+                                                       xn − y1n
+                                  q α+µ+δ(m−1) | zd1n−1 1       .
+                                                       x1 − y1
+So
+                                                                 xn1 − y1n
+                                q α+µ+δ(m−1) | q µ+δ(n−1)                  .   (6.4)
+                                                                 x1 − y1
+By gcd(m, n) = 1, we have q ∤ n. It follows from x1 − y1 = q β x0 (q ∤ x0 , β ≥ 1)
+that
+                                                   xn1 − y1n
+                                              q∤             .
+                                                   x1 − y1
+
+                                                     25
+In view of (6.4),
+                          α + µ + δ(m − 1) ≤ µ + δ(n − 1).
+
+Noting that m > n, we have α = 0, a contradiction with α > 0. Therefore,
+q ∤ x1 − y1 .
+
+Lemma 6.2. We have
+                                                              
+                             φ(zd1 )   Y                    1
+                          x1         <             1+            .
+                               z                           p−1
+                                          ℓp |m
+                                          ℓp >1
+
+
+Proof. By Lemma 4.6, we have
+                                                  
+                             Y                1
+                x <                   1+
+                          m  m
+                                           p−1
+                    p|z(x −y )/(x−y)
+                    Y           1
+                                              Y            
+                                                                  1
+                                                                     
+                  ≤         1+                               1+
+                               p−1                               p−1
+                    p|zd1              p|(xm
+                                           1 −y m )/(x −y )
+                                                1     1  1
+                                                            
+                       zd1         Y                    1
+                  =                              1+            .
+                    φ(zd1 ) m m                        p−1
+                              p|(x1 −y1 )/(x1 −y1 )
+
+
+It follows from x = d1 x1 that
+                                                                       
+                       φ(zd1 )             Y                       1
+                    x1         <                               1+           .          (6.5)
+                         z                                        p−1
+                                   p|(xm   m
+                                       1 −y1 )/(x1 −y1 )
+
+
+    Now we prove that, if
+                                              xm
+                                               1 − y1
+                                                     m
+                                        p|             ,                               (6.6)
+                                               x1 − y1
+then ℓp | m and ℓp > 1.
+   Suppose that (6.6) holds. Then p | xm    m
+                                       1 − y1 . Noting that gcd(x1 , y1 ) = 1, we
+have p ∤ x1 y1 . By the properties of ℓp and p | xm    m
+                                                  1 − y1 , we have ℓp | m. Now we
+prove ℓp > 1 by a contradiction. Suppose that ℓp = 1. Then p | x1 − y1 . So
+
+     xm
+      1 − y1
+            m
+              = xm−1
+                 1   + xm−2
+                        1   y1 + · · · + x1 y1m−2 + y1m−1 ≡ my1m−1              (mod p).
+      x1 − y1
+
+It follows from (6.6) that p | m. This contradicts Lemma 6.1 since p | m and
+p | x1 − y1 .
+    Now we have proved that, if (6.6) holds, then ℓp exists, ℓp | m and ℓp > 1.
+Lemma 6.2 follows from (6.5).
+
+                                                  26
+Lemma 6.3. If x ≤ 80 and d is a divisor of m with d ≥ 173, then
+                        Y        1
+                                      
+                                           3.3 log log d
+                   log      1+          <                .
+                       ℓ =d
+                                p−1            φ(d)
+                             p
+
+
+Proof. Suppose that p is a prime with ℓp = d. By the definition of ℓp , we have
+p ∤ x1 y1 . By Fermat’s theorem, p | xp−1
+                                      1   − y1p−1. It follows that d | p − 1 when
+ℓp = d. So p ≥ d + 1 when ℓp = d. It is clear that
+                    Y        1
+                                         X        
+                                                          1
+                                                             
+               log       1+           =         log 1 +
+                            p−1                         p−1
+                   ℓp =d                  ℓp =d
+                                          X 1
+                                      <
+                                          ℓp =d
+                                                p−1
+                                          X         1     X1
+                                      =                 +
+                                          ℓ =d
+                                                p(p − 1) ℓ =d p
+                                                p            p
+                                                ∞
+                                                X       1      X1
+                                         <                   +
+                                               n=d+1
+                                                     n(n − 1) ℓ =d p
+                                                                 p
+
+                                               1
+                                         =       + Sd ,
+                                               d
+where
+                                             X1
+                                     Sd =                .
+                                             ℓp =d
+                                                     p
+
+Since d ≥ 173 and x ≥ x1 ≥ 3, it follows from Lemma 4.7 that
+                        1       1        2 log log d 2 log log x
+                Sd <      +            +            +            .
+                       4d d log(d + 1)      φ(d)      φ(d) log d
+
+Noting that d ≥ 173 and x ≤ 80, we have
+      Y         1
+                    
+                            5         1      2 log log d 2 log log x
+  log      1+           ≤     +            +            +
+               p−1         4d d log(d + 1)      φ(d)      φ(d) log d
+        ℓp =d
+                                  5             1     2 log log d   2 log log 80
+                            ≤         +             +             +
+                               4φ(d) φ(d) log 174        φ(d)       φ(d) log 173
+                                2.1     2 log log d
+                             <       +
+                               φ(d)        φ(d)
+                               3.3 log log d
+                             <               .
+                                    φ(d)
+
+This completes the proof of Lemma 6.3.
+
+                                          27
+Lemma 6.4. If x ≤ 80 and d is a divisor of m with p(d) ≥ 173, where p(d) is
+the least prime divisor of d, then
+                               Y      1
+                                          
+                          log      1+       < 0.032.
+                              ℓ =d
+                                      p−1
+                                       p
+
+
+Proof. Let
+                                             d = p1 p2 · · · pt ,
+where p1 ≤ p2 ≤ · · · ≤ pt are primes. It is easy to see that
+
+                               φ(p1 p2 · · · pt ) ≥ (p1 − 1) · · · (pt − 1).               (6.7)
+
+By Lemma 4.8 and p(d) ≥ 173,
+
+             log log d = log log(p1 p2 · · · pt ) ≤ (log log p1 ) · · · (log log pt ).     (6.8)
+
+In view of Lemma 6.3, (6.7) and (6.8),
+                  Y         1
+                                
+                                       3.3 log log d
+              log     1+            <
+                           p−1             φ(d)
+                       ℓp =d
+                                                           log log p1     log log pt
+                                                   ≤ 3.3              ···            .
+                                                             p1 − 1         pt − 1
+Since pi ≥ p(d) ≥ 173 (1 ≤ i ≤ t), it follows that
+                          log log pi   log log 173
+                                     ≤             < 1,             1 ≤ i ≤ t.
+                            pi − 1         172
+Therefore,
+               Y           1
+                                      
+                                                   log log p1       log log 173
+         log            1+                 < 3.3              ≤ 3.3             < 0.032.
+               ℓp =d
+                           p−1                       p1 − 1             172
+
+This completes the proof of Lemma 6.4.
+
+Lemma 6.5. If q is a prime factor of m with q < 173, then q 6 ∤ x1q−1 − y1q−1 .
+
+Proof. By Lemma 6.1, q ∤ x1 − y1 . Since x ≤ 80, it follows that x1 ≤ 80. By
+Lemma 4.1, q ≥ 3. A simple calculation by a computer shows that, for any
+integers 1 ≤ y1 < x1 ≤ 80, there are no odd primes p < 173 such that
+
+                                  p ∤ x1 − y1 ,      p6 | xp−1
+                                                           1   − y1p−1.
+
+Hence q 6 ∤ x1q−1 − y1q−1. This completes the proof of Lemma 6.5.
+
+                                                     28
+Lemma 6.6. If q is a prime factor of m and k is a positive integer such that
+
+                                          q k ∤ x1q−1 − y1q−1 ,
+
+then there are at most k distinct primes p with ℓp | m and q | ℓp .
+
+Proof. We prove the lemma by a contradiction. Suppose that there are at least
+k + 1 primes p with ℓp | m and q | ℓp . Let p1 , p2 , . . . , pk+1 be k + 1 distinct primes
+with ℓpi | m and q | ℓpi (1 ≤ i ≤ k + 1). Then, for 1 ≤ i ≤ k + 1,
+                                                  ℓp         ℓp
+                                                 x i − y1 i
+                                             pi | 1
+                                                  x1 − y1
+and
+                                        ℓp       ℓp
+                                      x1 i − y1 i xm  − y1m
+                                                 | 1        .
+                                       x1 − y1     x1 − y1
+It follows that
+                                                           xm
+                                                            1 − y1
+                                                                  m
+                                     p1 p2 · · · pk+1 |             .
+                                                            x1 − y1
+Let
+                                      z = q µ z1 ,     d1 = q δ t1 ,
+
+                                z1 , t1 ∈ Z+ , q ∤ z1 t1 , µ, δ ∈ Z≥0 .
+
+Then
+                                                                xm
+                                                                 1 − y1
+                                                                       m
+                            q µ+(m−1)δ p1 p2 · · · pk+1 | zdm−1
+                                                            1            .
+                                                                 x1 − y1
+It follows that
+                                                                      m     m
+                                                                             
+             µ+(m−1)δ                                            m−1 x1 − y1
+       φ(q              )(p1 − 1)(p2 − 1) · · · (pk+1 − 1) | φ zd1              .     (6.9)
+                                                                      x1 − y1
+
+By the definition of ℓp , p ∤ x1 y1 . Thus pi ∤ x1 y1 (1 ≤ i ≤ k + 1). By Fermat’s
+theorem, pi | xp1i −1 − y1pi−1 . So ℓpi | pi − 1 (1 ≤ i ≤ k + 1). Since q | ℓpi , it follows
+that q | pi − 1 (1 ≤ i ≤ k + 1). By (6.9),
+                                                m     m
+                                                       
+                          µ+(m−1)δ+k       m−1 x1 − y1
+                        q            | φ zd1              .
+                                                x1 − y1
+
+It follows from (6.1) that
+                                                       xn − y1n
+                                  q µ+(m−1)δ+k | zd1n−1 1       .
+                                                       x1 − y1
+
+                                                      29
+So
+                                                            xn1 − y1n
+                          q µ+(m−1)δ+k | q µ+(n−1)δ                   .     (6.10)
+                                                            x1 − y1
+Noting that m > n, we have µ + (m − 1)δ ≥ µ + (n − 1)δ. It follows from (6.10)
+that
+                                    xn − y1n
+                                qk | 1       .
+                                     x1 − y1
+So
+                                        q k | xn1 − y1n .
+
+It follows from gcd(x1 , y1 ) = 1 that q ∤ x1 y1 . By Euler’s theorem,
+                                     q k−1 (q−1)      q k−1 (q−1)
+                             q k | x1              − y1             .
+
+It follows that
+                                (n,q k−1 (q−1))       (n,q k−1 (q−1))
+                          q k | x1                 − y1                 .   (6.11)
+
+Since gcd(m, n) = 1 and q | m, we have q ∤ n. By (6.11),
+                                        (n,q−1)       (n,q−1)
+                                q k | x1           − y1         .
+
+Noting that (n, q − 1) | q − 1, we have
+
+                                     q k | x1q−1 − y1q−1 ,
+
+a contradiction. This completes the proof of Lemma 6.6.
+
+Lemma 6.7. If a and b are two positive integers with b ≥ 2, then
+
+                                      φ(ab) ≥ φ(2a).
+
+Proof. If 2 | a, then φ(2a) = 2φ(a). If 2 ∤ a, then φ(2a) = φ(a). In any way, we
+have 2φ(a) ≥ φ(2a) ≥ φ(a).
+   If p is an odd prime and p ∤ a, then
+
+                       φ(ap) = φ(a)(p − 1) ≥ 2φ(a) ≥ φ(2a).
+
+     If p is an odd prime and p | a, then
+
+                          φ(ap) = pφ(a) > 2φ(a) ≥ φ(2a).
+
+
+
+                                              30
+   In any way, if p is a prime, then
+
+                                 φ(ap) ≥ φ(2a) ≥ φ(a).
+
+   Let b = p1 p2 · · · pt , where p1 ≤ p2 ≤ · · · ≤ pt are primes. Then
+
+     φ(ab) = φ(ap1 p2 · · · pt ) ≥ φ(ap1 p2 · · · pt−1 ) ≥ · · · ≥ φ(ap1 ) ≥ φ(2a).
+
+This completes the proof of Lemma 6.7.
+
+Lemma 6.8. If m has a prime divisor q < 173, then d(m) ≤ 12, where d(m) is
+defined as in Lemma 4.2.
+
+Proof. In view of Lemma 6.5,
+
+                                     q 6 ∤ x1q−1 − y1q−1.
+
+By Lemma 4.2,
+                                 1
+                                q 2 αq d(m)−1 | x1q−1 − y1q−1,                        (6.12)
+
+where αq is defined as in Lemma 4.2. Hence
+                                     1
+                                       αq d(m) − 1 ≤ 5.
+                                     2
+That is, αq d(m) ≤ 12. Therefore, d(m) ≤ 12. This completes the proof of
+Lemma 6.8.
+
+Lemma 6.9. If q is a prime factor of m with q < 173, then q 3 ∤ x1q−1 − y1q−1 .
+
+Proof. We prove the lemma by a contradiction. Suppose that
+
+                                     q 3 | x1q−1 − y1q−1.
+
+By Lemma 6.1, q ∤ x1 − y1 . Hence
+
+                            q ∤ x1 − y1 ,    q 3 | x1q−1 − y1q−1.                     (6.13)
+
+It is clear that x1 ≤ x ≤ 80. A simple calculation by a computer shows that,
+    (i) for 1 ≤ y1 < x1 ≤ 9, there is no prime γ < 173 satisfying (6.13);
+    (ii) for 1 ≤ y1 < x1 and 10 ≤ x1 ≤ 80, there are at most two primes γ < 173
+satisfying (6.13).
+   Since q < 173, it follows from (i) and (ii) that 10 ≤ x1 ≤ 80.
+
+                                             31
+   In order to derive a contradiction, we divide all positive divisors of m into
+two classes: D1 is the set of all positive divisors of m which have at least one
+prime divisor < 173 and
+
+                                                         / D1 }.
+                               D2 = {d : d | m, d > 1, d ∈
+
+By Lemma 6.2, we have
+                 φ(zd1 )    Y       1
+                                          Y 
+                                                    1
+                                                        
+              x1         <      1+             1+         .
+                   z       ℓ ∈D
+                                   p − 1  ℓ ∈D
+                                                  p − 1
+                                p     1                   p   2
+
+
+   By Lemma 4.1, 2 ∤ m. It follows that, if ℓp > 1 and ℓp | m, then, by ℓp | p − 1,
+we have p ≥ 7. Let pi be the i-th prime. If ℓpi > 1 and ℓpi | m, then i ≥ 4. By
+Lemmas 6.5 and 6.6, there are at most 6 primes p with ℓp | m and q | ℓp . So, for
+any given prime q < 173,
+
+                                    |{p : ℓp ∈ D1 , q | ℓp }| ≤ 6.                    (6.14)
+
+By (ii) and (6.14),
+                                      |{p : ℓp ∈ D1 }| ≤ 11.
+
+It follows that
+                       Y                        14                      
+                                       1          Y                  1
+                          1+                    ≤     1+                       < 2.
+                      ℓp ∈D1
+                                      p−1           i=4
+                                                                  pi − 1
+
+                         / D2 . Noting that 1 ∈
+   By q < 173, we have q ∈                    / D2 , by Lemma 6.8 we have
+|D2 | ≤ d(m) − 2 ≤ 10. By Lemma 6.4 and p(d) ≥ 173 for d ∈ D2 ,
+                                                                 
+            Y          1
+                                Y              Y    
+                                                            1
+                                                                 
+                  1+          =      exp log          1+         
+           ℓp ∈D2
+                      p − 1     d∈D2           ℓp =d
+                                                          p −  1
+                                 Y
+                              ≤      e0.032 ≤ e10×0.032 < 1.4.
+                                             d∈D2
+
+Hence
+           φ(zd1 )    Y       1
+                                    Y 
+                                              1
+                                                  
+        x1         <      1+             1+         < 2 × 1.4 < 3.
+             z       ℓ ∈D
+                             p − 1  ℓ ∈D
+                                            p − 1
+                      p   1                     p    2
+
+
+   It is clear that z ≤ x − y < x ≤ 80. Since 10 ≤ x1 ≤ 80 and x1 is odd, it
+follows that x1 ≥ 11.
+
+                                                    32
+    If d1 ≥ 2, then, by Lemma 6.7, we have φ(zd1 ) ≥ φ(2z). A simple calculation
+gives that, for 1 ≤ z ≤ 80,
+
+                                  φ(zd1 )      φ(2z)
+                             x1           ≥ 11       > 3,
+                                    z            z
+a contradiction. Hence d1 = 1. If x1 ≥ 13, then, by a simple calculation, for
+1 ≤ z ≤ 80,
+                             φ(zd1 )      φ(z)
+                          x1         ≥ 13      > 3,
+                               z           z
+a contradiction. So x1 = 11. Then x = 11 and z ≤ x − y ≤ 10. A simple
+calculation gives that, for 1 ≤ z ≤ 10,
+
+                                    φ(zd1 )      φ(z)
+                              x1            = 11      > 3,
+                                      z           z
+a contradiction.
+   This completes the proof of Lemma 6.9.
+
+Lemma 6.10. We have p(m) ≥ 173.
+
+Proof. Suppose that p(m) < 173. We will derive a contradiction. Let q be a
+prime divisor of m with q < 173. By Lemma 6.9,
+
+                                     q 3 ∤ x1q−1 − y1q−1.
+
+By Lemma 4.2,
+                                1
+                              q 2 αq d(m)−1 | x1q−1 − y1q−1,               (6.15)
+
+where αq and d(m) are defined as in Lemma 4.2. Hence
+
+                                    1
+                                      αq d(m) − 1 ≤ 2.
+                                    2
+That is, αq d(m) ≤ 6. So m ∈ {q, q 2, qγ, qγ 2 }.
+   We divide all positive divisors of m into two classes: D1 is the set of all
+positive divisors of m which have at least one prime divisor < 173 and
+
+                                                    / D1 }.
+                          D2 = {d : d | m, d > 1, d ∈
+
+By Lemma 4.1, 2 ∤ m. It follows that, if ℓp > 1 and ℓp | m, then, by ℓp | p − 1,
+we have p ≥ 7. Let pi be the i-th prime. If ℓpi > 1 and ℓpi | m, then i ≥ 4.
+
+
+                                             33
+     By Lemma 6.2, we have
+               φ(zd1 )    Y       1
+                                       Y 
+                                                1
+                                                   
+            x1         <      1+            1+       .
+                 z       ℓ ∈D
+                                 p − 1 ℓ ∈D    p−1
+                           p        1                  p   2
+
+
+Since x1 and y1 are odd and x1 > y1 ≥ 1, it follows that x1 ≥ 3. So x ≥ 3.
+   We divide into two cases:
+     Case 1: x > 3. Then either x1 ≥ 5 or d1 ≥ 2.
+     If d1 ≥ 2, then, by Lemma 6.7, we have φ(zd1 ) ≥ φ(2z). It is clear that
+z ≤ x − y < x ≤ 80. A simple calculation shows that, for x1 ≥ 3, 1 ≤ z ≤ 80
+and d1 ≥ 2,
+                             φ(zd1 )    φ(2z)
+                          x1         ≥3       > 1.59.
+                               z          z
+   If d1 = 1 and x1 = 5, then x = x1 d1 = 5 and z ≤ x − y ≤ 4. It is easy to see
+that, for 1 ≤ z ≤ 4,
+                           φ(zd1 )    φ(z)
+                               x1  =5      > 1.59.
+                             z         z
+     If d1 = 1 and x1 ≥ 7. A simple calculation shows that, for x1 ≥ 7 and
+1 ≤ z ≤ 80,
+                                    φ(zd1 )    φ(z)
+                               x1           ≥7      > 1.59.
+                                      z         z
+     In any way, we have
+                                        φ(zd1 )
+                                         x1     > 1.59.
+                                          z
+   Now we divide into two subcases:
+   Subcase 1.1: All prime factors of m are less than 173. Then, D2 = ∅ and
+D1 ⊆ {q, q 2 , qγ, γ, γ 2, qγ 2 }. By Lemmas 6.6 and 6.9, there are at most 3 primes p
+with ℓp | m and q | ℓp and at most 3 primes p′ with ℓp′ | m and γ | ℓp′ . It follows
+that
+                                        |{p : ℓp ∈ D1 }| ≤ 5.
+So
+                   Y                           8                 
+                                1                Y            1
+                      1+                       ≤    1+                  < 1.56.
+                  ℓp ∈D1
+                               p−1              i=4
+                                                           pi − 1
+Thus 1.59 < 1.56, a contradiction.
+    Subcase 1.2: Only one of prime factors of m is less than 173. Then D1 ⊆
+{q, q 2 , qγ, qγ 2} and D2 ⊆ {γ, γ 2 }. By Lemmas 6.6 and 6.9, there are at most 3
+primes p with ℓp | m and q | ℓp . It follows that
+
+                                        |{p : ℓp ∈ D1 }| ≤ 3.
+
+                                                 34
+So
+                      Y                          6                   
+                                   1               Y              1
+                               1+                ≤    1+                    < 1.4.
+                     ℓp ∈D1
+                                  p−1                i=4
+                                                               pi − 1
+
+By Lemma 6.4 and p(d) ≥ 173 for d ∈ D2 ,
+                                                                               
+             Y                1
+                                                Y                Y        1
+                                                                               
+                      1+                 =           exp log           1+      
+            ℓp ∈D2
+                              p−1             d∈D2              ℓp =d
+                                                                           p−1
+                                                 Y
+                                         ≤           e0.032 ≤ e2×0.032 < 1.1.
+                                              d∈D2
+
+Thus 1.59 < 1.4 × 1.1 = 1.54, a contradiction.
+  Case 2: x = 3. Then x1 = 3, y1 = 1, d1 = 1 and z ≤ x − y ≤ 2. By q | m
+and m being odd (Lemma 4.1), we have q ∤ z. By Lemma 4.2,
+                                         1
+                                        q 2 αq d(m) | 3q−1 − 1,                      (6.16)
+
+where αq and d(m) are defined as in Lemma 4.2. A simple calculation shows
+that, there are no odd primes p < 173 with
+
+                                             p3 | 3p−1 − 1.
+
+So 21 αq d(m) ≤ 2. It follows that m ∈ {q, qγ}.
+     Now we divide into two subcases:
+     Subcase 2.1: m = qγ. Then 21 αq d(m) = 2. By (6.16),
+
+                                             q 2 | 3q−1 − 1.
+
+Since q < 173, it follows from a simple calculation that q = 11. This implies that
+γ ≥ 173, otherwise γ = 11, a contradiction. So D1 = {11, 11γ} and D2 = {γ}.
+Since 311 − 1 = 2 × 23 × 3851, it follows that
+
+                                {p : ℓp = 11} = {23, 3851}.
+
+By Carmichael’s primitive divisor theorem (see [6]), the integer 311γ − 1 has at
+least one primitive prime divisor p′ ≡ 1 (mod 11γ). By the definition of ℓp′ , we
+have ℓp′ = 11γ. Hence
+                                        |{p : ℓp ∈ D1 }| ≥ 3.
+
+
+
+                                                   35
+Let p′1 , p′2 , p′3 be three distinct primes with ℓp′i ∈ D1 . Since
+                                     ℓ p′                ℓ ′
+                                 3      i    −1         3 pi − 1 3 m − 1
+                           p′i |                ,               |        ,
+                                            2               2       2
+it follows that
+                                                 3m − 1
+                                            p′1 p′2 p′3 | z
+                                                        .
+                                                    2
+So                                                      m       
+                          ′         ′        ′              3 −1
+                       (p1 − 1)(p2 − 1)(p3 − 1) | φ z              .
+                                                              2
+Since 11 | ℓp′i and ℓp′i | p′i − 1, it follows that
+                                              m      
+                                        3       3 −1
+                                     11 | φ z             .
+                                                   2
+In view of (2.1),
+                                        3n − 1
+                                              113 | z
+                                               .
+                                           2
+By z ≤ 2, 113 | 3n − 1. Noting that 35 − 1 = 2 × 112 , we have 112 | 3(5,n) − 1. It
+follows that gcd(5, n) = 5. Let n = 5n1 . Then
+
+      3n − 1 = 35n1 − 1 = (2 × 112 + 1)n1 − 1
+                                                     
+                 n1        2    n1          2 2          n1
+             =       2 × 11 +       (2 × 11 ) + · · · +     (2 × 112 )n1 .
+                 1               2                       n1
+By 113 | 3n − 1, we have 11 | n1 and then 11 | n. Since 11 = q | m, it contradicts
+gcd(m, n) = 1.
+   Subcase 2.2: m = q. Then D1 = {q} and D2 = ∅. By Lemmas 6.6 and 6.9,
+|{p : ℓp = q}| ≤ 3. Noting that x1 = 3 and d1 = 1, we have
+                   φ(z)      Y           1
+                                              Y 
+                                                           1
+                                                             
+                 3      <           1+               1+
+                    z       ℓp ∈D1
+                                       p − 1 ℓ ∈D        p−1
+                                                p  2
+                                                    
+                                   1         1         1
+                        ≤      1+        1+        1+
+                                   2q        4q       6q
+                                                   
+                                   1        1         1
+                        ≤      1+      1+         1+
+                                   6        12       18
+                        < 1.4.
+
+But, for z ∈ {1, 2},
+                                                   φ(z)
+                                               3        ≥ 1.5,
+                                                    z
+a contradiction.
+   This completes the proof of Lemma 6.10.
+
+                                                        36
+   Now we prove Theorem 2.2 for x ≤ 80.
+   By Lemma 6.10, p(m) ≥ 173. It follows that p(m) > x. For d | m and d > 1,
+we have d ≥ p(m) ≥ 173.
+   In view of Lemma 6.2 and Lemma 6.3, we have
+                                     Y          
+                       φ(zd1 )                  1
+                log x1           < log      1+
+                         z             ℓ >1
+                                               p−1
+                                              p
+                                              ℓp |m
+                                        X             Y          1
+                                                                       
+                                    =         log             1+
+                                                      ℓp =d
+                                                                 p−1
+                                        d|m
+                                        d>1
+                                              X log log d
+                                    < 3.3                      .                        (6.17)
+                                                        φ(d)
+                                              d|m
+                                              d>1
+
+   By Lemma 4.4 and p(m) > x,
+
+                                    log(2p(m))
+                          |Qm | <              := g(m),
+                                       log 2
+where Qm is the set of all prime divisors of m.
+   Since p(m) ≥ 173, similar to the arguments in the previous section, we have
+
+       X log log d                                                        g(m)
+                                 log log p(m)     p(m)
+                      <       1+                                                   −1
+             φ(d)                  p(m) − 1 p(m) − log log p(m)
+       d|m
+       d>1
+                     := T − 1.
+
+By p(m) ≥ 173,
+                                                                
+                                  log log p(m)       p(m)
+     log T =     g(m) log 1 +
+                                    p(m) − 1 p(m) − log log p(m)
+                       log log p(m)          p(m)
+             <   g(m)
+                         p(m) − 1 p(m) − log log p(m)
+                 log(2p(m)) log log p(m)          p(m)
+             =
+                     log 2      p(m) − 1 p(m) − log log p(m)
+                   1 log(2p(m)) log log p(m) p(m)              p(m)
+             =
+                                         p(m) p(m) − 1 p(m) − log log p(m)
+                         p             p
+                 log 2      p(m)
+                   1 log 346 log log 173 173        173
+             ≤          √         √
+                 log 2 173           173 172 173 − log log 173
+             <   0.082.
+
+
+                                        37
+It follows that
+                       X log log d
+                                         < e0.082 − 1 < 0.086.
+                                  φ(d)
+                       d|m
+                       d>1
+
+By (6.17), we have
+                                   
+                            φ(zd1 )         X log log d
+                     log x1           < 3.3
+                              z                 φ(d)
+                                                   d|m
+                                                   d>1
+                                            < 3.3 × 0.086
+                                            < 0.3.
+
+Hence
+                             φ(zd1 )
+                              x1     < e0.3 < 1.35.
+                                z
+   Since x1 and y1 are odd and x1 > y1 ≥ 1, it follows that x1 ≥ 3.
+   If d1 ≥ 2, then, by Lemma 6.7, we have φ(zd1 ) ≥ φ(2z). For x1 ≥ 3,
+1 ≤ z ≤ 80 and d1 ≥ 2, we have
+
+                                  φ(zd1 )    φ(2z)
+                             x1           ≥3       > 1.4,
+                                    z          z
+a contradiction. Hence d1 = 1. If x1 ≥ 7, then, by 1 ≤ z ≤ x − y ≤ 80, we have
+
+                                  φ(zd1 )    φ(z)
+                             x1           ≥7      > 1.4,
+                                    z         z
+a contradiction. Hence x1 < 7. Since x1 is odd and x1 > 1, we have x1 ∈ {3, 5}.
+So x ≤ 5 and z ≤ x − y ≤ 4. It is easy to see that, for 1 ≤ z ≤ 4,
+
+                                  φ(zd1 )    φ(z)
+                             x1           ≥3      > 1.4,
+                                    z         z
+a contradiction.
+   This completes the proof of Theorem 2.2.
+
+
+
+Acknowledgments
+This work was supported by the National Natural Science Foundation of China,
+Grant No. 11371195 and a project funded by the Priority Academic Program
+Development of Jiangsu Higher Education Institutions.
+
+
+                                           38
+References
+ [1] W. R. Alford, A. Granville, and C. Pomerance, There are infinitely many
+     Carmichael numbers, Ann. of Math. (2) 139 (1994), 703–722.
+
+ [2] D. Ballew, J. Case, and R. N. Higgins, Table of φ(n) = φ(n + 1), Math.
+     Comp. 29 (1975), 329–330.
+
+ [3] William D. Banks, John B. Friedlander, F. Luca, F. Pappalardi, and Igor E.
+     Shparlinski, Coincidences in the values of the Euler and Carmichael func-
+     tions, Acta Arith. 122 (2006), 207–234.
+
+ [4] P. T. Bateman, The distribution of values of the Euler function, Acta Arith.
+     21(1972), 329–345.
+
+ [5] R. D. Carmichael, Note on Euler’s φ-function, Bull. Amer. Math. Soc. 28
+     (1922), 109–110.
+
+ [6] R. D. Carmichael, On the numerical factors of the arithmetic forms αn ±β n ,
+     Ann. of Math. (2) 15 (1913/14), 30–70.
+
+ [7] S. Contini, E. Croot, and Igor E. Shparlinski, Complexity of inverting the
+     Euler function, Math. Comp. 75 (2006), 983–996.
+
+ [8] P. Erdős, Some remarks on Euler’s φ-function and some related problems,
+    Bull. Amer. Math. Soc. 51 (1945), 540–545.
+
+ [9] P. Erdős, Some remarks on Euler’s φ function, Acta Arith. 4 (1958), 10–19.
+
+[10] P. Erdős and R. R. Hall, On the values of Euler’s φ-function, Acta Arith.
+     22 (1973), 201–206.
+
+[11] P. Erdős and R. R. Hall, Distinct values of Euler’s φ-function, Mathematika
+     23 (1976), 1-3.
+
+[12] P. Erdős and R. R. Hall, Euler’s φ-function and its iterates, Mathematika
+     24 (1977), 173–177.
+
+[13] K. Ford, The number of solutions of φ(x) = m, Ann. of Math. 150 (1999),
+     283–311.
+
+
+                                       39
+[14] N. G. Guderson, Some theorems of Euler φ-function, Bull. Amer. Math. Soc.
+     49 (1943), 278–280
+
+[15] R. K. Guy, Unsolved problems in number theory, Third Ed., Springer-Verlag,
+     2004.
+
+[16] J. J. Holt, The minimal number of solutions to φ(n) = φ(n + k), Math.
+    Comp. 72 (2003), 2059–2061.
+
+[17] M. Lal and P. Gillard, On the equation φ(n) = φ(n + k), Math. Comp. 26
+    (1972), 579–583.
+
+[18] D. H. Lehmer, On Euler’s totient function, Bull. Amer. Math. Soc. 38 (1932),
+    745–751.
+
+[19] F. Luca, Problem 10626, Amer. Math. Monthly 104 (1997), 871.
+
+[20] F. Luca, On the Euler function of repdigits, Czechoslovak Math. J. 58 (2008),
+     51–59.
+
+[21] B. Faye and F. Luca, On the equation φ(X m − 1) = X n − 1, Int. J. Number
+    Theory 11 (2015), 1691–1700.
+
+[22] B. Faye, F. Luca and A. Tall, On the equation φ(5m − 1) = 5n − 1, Bull.
+    Korean Math. Soc. 52 (2015), 513–524.
+
+[23] H. L. Montgomery and R. C. Vaughan, The large sieve, Mathematika 20
+    (1973), 119–134.
+
+[24] C. Pomerance, Popular values of Euler’s function, Mathematika 27 (1980),
+    84–89
+
+[25] A. Rotkiewicz, On the numbers φ(an ±bn ), Proc. Amer. Math. Soc. 12(1961),
+    419–421.
+
+[26] J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of
+     prime numbers, Illinois J. Math. 6 (1962), 64–94.
+
+[27] A. Schinzel, Sur l’équation φ(x + k) = φ(x), Acta Arith. 4 (1958), 181–184.
+
+
+
+                                       40
+

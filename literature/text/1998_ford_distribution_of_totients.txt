@@ -1,0 +1,2544 @@
+                                                                                 THE DISTRIBUTION OF TOTIENTS
+
+                                                                                                    KEVIN FORD
+
+                                                                                Dedicated to the memory of Paul Erdős (1913–1996)
+arXiv:1104.3264v2 [math.NT] 14 Jul 2013
+
+
+
+
+                                                   A BSTRACT. This paper is a comprehensive study of the set of totients, i.e. the set of values taken by Euler’s
+                                                   φ-function. We fist determine the true order of magnitude of V (x), the number of totients ⩽ x. We also show
+                                                   that if there is a totient with exactly k preimages under φ (a totient with “multiplicity“ k), then the counting
+                                                   function for such totients, Vk (x), satisfies Vk (x) ≫k V (x). Sierpiński conjectured that every multiplicity
+                                                   k ⩾ 2 is possible, and we deduce this from the Prime k-tuples Conjecture. We also make some progress toward
+                                                   an older conjecture of Carmichael, which states that no totient has multiplicity 1. The lower bound for a possible
+                                                                                          10
+                                                   counterexample is extended to 1010 and the bound lim inf x→∞ V1 (x)/V (x) ⩽ 10−5,000,000,000 is shown.
+                                                   Determining the order of V (x) and Vk (x) also provides a description of the “normal” multiplicative structure
+                                                   of totients. This takes the form of bounds on the sizes of the prime factors of a pre-image of a typical totient.
+                                                   One corollary is that the normal number of prime factors of a totient ⩽ x is c log log x, where c ≈ 2.186.
+                                                   Similar results are proved for the set of values taken by a general multiplicative arithmetic function, such as the
+                                                   sum of divisors function, whose behavior is similar to that of Euler’s function.
+
+
+
+
+                                          1 Introduction
+                                             Let V denote the set of values taken by Euler’s φ-function (totients), i.e.
+                                                                        V = {1, 2, 4, 6, 8, 10, 12, 16, 18, 20, 22, 24, 28, 30, · · · }.
+                                          Let
+                                                                                         V (x) = V ∩ [1, x],
+                                                                                         V (x) = |V (x)|,
+                                          (1.1)                                      φ−1 (m) = {n : φ(n) = m},
+                                                                                        A(m) = |φ−1 (m)|,
+                                                                                        Vk (x) = |{m ⩽ x : A(m) = k}|.
+
+                                             We will refer to A(m) as the multiplicity of m. This paper is concerned with the following problems.
+
+                                                    1. What is the order of V (x)?
+                                                    2. What is the order of Vk (x) when the multiplicity k is possible?
+                                                    3. What multiplicities are possible?
+                                                    4. What is the normal multiplicative structure of totients?
+
+
+
+                                             1991 Mathematics Subject Classification. Primary 11A25, 11N64.
+                                             Keywords: Euler’s function, totients, Carmichael’s Conjecture, Sierpiński’s Conjecture.
+                                             Much of the early work for this paper was completed while the author was enjoying the hospitality of the Institute for Advanced
+                                          Study, supported by National Science Foundation grant DMS 9304580.
+                                                                                                           1
+2                                                       KEVIN FORD
+
+1.1 The order of V (x)
+   The fact that φ(p) = p − 1 for primes p implies V (x) ≫ x/ log x by the Prime Number Theorem. Pillai
+[28] gave the first non-trivial upper bound on V (x), namely
+                                                          x
+                                          V (x) ≪                    .
+                                                    (log x)(log 2)/e
+Using sieve methods, Erdős [8] improved this to
+                                                                   x
+                                                   V (x) ≪ε
+                                                              (log x)1−ε
+for every ε > 0. Upper and lower bounds for V (x) were sharpened in a series of papers by Erdős [9], Erdős
+and Hall [11, 12], Pomerance [29], and finally by Maier and Pomerance [26], who showed that
+                                            x
+(1.2)                           V (x) =         exp{(C + o(1))(log 3 x)2 }
+                                          log x
+for a constant C defined below. Here logk x denotes the kth iterate of the logarithm. Let
+                                 ∞
+                                 X
+(1.3)                  F (x) =         an x n ,      an = (n + 1) log(n + 1) − n log n − 1.
+                                 n=1
+Since an ∼ log n and an > 0, it follows that F (x) is defined and strictly increasing on [0, 1), F (0) = 0 and
+F (x) → ∞ as x → 1− . Thus, there is a unique number ̺ such that
+(1.4)                        F (̺) = 1            (̺ = 0.542598586098471021959 . . .).
+In addition, F ′ (x) is strictly increasing, and
+                                       F ′ (̺) = 5.69775893423019267575 . . .
+Let
+                                            1
+(1.5)                            C=               = 0.81781464640083632231 . . .
+                                        2| log ̺|
+and
+                                   D = 2C(1 + log F ′ (̺) − log(2C)) − 3/2
+(1.6)
+                                     = 2.17696874355941032173 . . .
+    Our main result is a determination of the true order of V (x).
+Theorem 1. We have
+                 x
+       V (x) =       exp{C(log3 x − log4 x)2 + D log3 x − (D + 1/2 − 2C) log4 x + O(1)}.
+               log x
+1.2 The order of Vk (x)
+  Erdős [10] showed by sieve methods that if A(m) = k, then for most primes p, A(m(p − 1)) = k. If the
+multiplicity k is possible, then Vk (x) ≫ x/ log x. Applying the machinery used to prove Theorem 1, we
+show that if there exists m with A(m) = k, then a positive proportion of totients have multiplicity k.
+Theorem 2. For every ε > 0, if A(d) = k, then
+                                    Vk (x) ≫ε d−1−ε V (x)            (x ⩾ x0 (d)).
+Conjecture 1. For k ⩾ 2,
+                                                        Vk (x)
+                                                     lim       = Ck .
+                                                    x→∞ V (x)
+                                        THE DISTRIBUTION OF TOTIENTS                                           3
+
+        x        V (x)         V2 /V     V3 /V      V4 /V       V5 /V           V6 /V       V7 /V
+        1M       180,184       0.380727 0.140673 0.098988 0.042545              0.062730    0.020790
+        5M       840,178       0.379462 0.140350 0.102487 0.042687              0.063193    0.020373
+        10M      1,634,372     0.378719 0.140399 0.103927 0.042703              0.063216    0.020061
+        25M      3,946,809     0.378198 0.140233 0.105466 0.042602              0.063414    0.019819
+        125M     18,657,531    0.377218 0.140176 0.107873 0.042560              0.063742    0.019454
+        300M     43,525,579    0.376828 0.140170 0.108933 0.042517              0.063818    0.019284
+        500M     71,399,658    0.376690 0.140125 0.109509 0.042493              0.063851    0.019194
+                                   TABLE 1. Vk (x)/V (x) for 2 ⩽ k ⩽ 7
+
+
+   Table 1 lists values of V (x) and the ratios Vk (x)/V (x) for 2 ⩽ k ⩽ 7. Numerical investigations seem
+to indicate that Ck ≍ 1/k2 . In fact, at x = 500, 000, 000 we have 1.75 ⩽ Vk (x)/V (x) ⩽ 2.05 for
+20 ⩽ k ⩽ 200. This data is very misleading, however. Erdős [8] showed that there are infinitely many
+totients for which A(m) ⩾ mc4 for some positive constant c4 . The current record is c4 = 0.7039 [1].
+Consequently, by Theorem 2, for infinitely many k we have
+                               Vk (x)
+                                      ≫ k−1/c4 +ε ≫ k−1.42        (x > x0 (k)).
+                               V (x)
+Erdős has conjectured that every c4 < 1 is admissible.
+   We also show that most totients have “essentially bounded” multiplicity.
+Theorem 3. Uniformly for x ⩾ 2 and N ⩾ 2, we have
+                 |{m ∈ V (x) : A(m) ⩾ N }|     X Vk (x)
+                                            =           ≪ exp{− 41 (log2 N )2 }.
+                            V (x)                 V (x)
+                                                      k⩾N
+
+   Remark. The proof of [14, Theorem 3] contains an error, and the corrected proof (in Sec. 7.1 below)
+gives the weaker estimate given in Theorem 3.
+   In contrast, the average value of A(m) over totients m ⩽ x is clearly ⩾ x/V (x) = (log x)1+o(1) .
+The vast differences between the “average” behavior and the “normal” behavior is a result of some totients
+having enormous multiplicity.
+   A simple modification of the proof of Theorems 1 and 2 also gives bounds for totients in short intervals.
+A real number θ is said to be admissible if π(x + xθ ) − π(x) ≫ xθ / log x with x sufficiently large. Here,
+π(x) is the number of primes ⩽ x. The current record is due to Baker, Harman and Pintz [2], who showed
+that θ = 0.525 is admissible.
+Theorem 4. If θ is admissible, y ⩾ xθ and the multiplicity k is possible, then
+                                                                      y
+                       Vk (x + y) − Vk (x) ≍ V (x + y) − V (x) ≍           V (x + y).
+                                                                    x+y
+Consequently, for every fixed c > 1, V (cx) − V (x) ≍c V (x).
+   Erdős has asked if V (cx) ∼ cV (x) for each fixed c > 1, which would follow from an asymptotic formula
+for V (x). The method of proof of Theorem 1, however, falls short of answering Erdős’ question.
+   It is natural to ask what the maximum totient gaps are, in other words what is the behavior of the function
+M (x) = maxvi ⩽x (vi − vi−1 ) if v1 , v2 , · · · denotes the sequence of totients? Can it be shown, for example,
+that for x sufficiently large, that there is a totient between x and x + x1/2 ?
+1.3 The conjectures of Carmichael and Sierpiński
+   In 1907, Carmichael [4] announced that for every m, the equation φ(x) = m has either no solutions x
+or at least two solutions. In other words, no totient can have multiplicity 1. His proof of this assertion was
+4                                                    KEVIN FORD
+
+flawed, however, and the existence of such numbers remains an open problem. In [5], Carmichael did show
+that no number m < 1037 has multiplicity 1, and conjectured that no such m exists (this is now known as
+Carmichael’s Conjecture). Klee [23] improved the lower bound for a counterexample to 10400 , Masai and
+Valette [27] improved it to 1010,000 and recently Schlafly and Wagon [34] showed that a counterexample
+must exceed 1010,000,000 . An immediate corollary of Theorem 2 (take d = 1, k = 2 for the first part) is
+
+Theorem 5. We have
+                                                           V1 (x)
+                                                lim sup           < 1.
+                                                  x→∞      V (x)
+Furthermore, Carmichael’s Conjecture is equivalent to the bound
+                                                           V1 (x)
+                                                 lim inf          = 0.
+                                                  x→∞      V (x)
+   Although this is a long way from proving Carmichael’s Conjecture, Theorem 5 show that the set of
+counterexamples cannot be a “thin” subset of V . Either there are no counterexamples or a positive fraction
+of totients are counterexamples.
+   The basis for the computations of lower bounds for a possible counterexample is a lemma of Carmichael
+and Klee (Lemma 7.2 below), which allows one to show that if A(m) = 1 then x must be divisible by the
+squares of many primes. Extending the method outlined in [34], we push the lower bound for a counterex-
+ample to Carmichael’s Conjecture further.
+                                            10
+Theorem 6. If A(m) = 1, then m ⩾ 1010 .
+
+    As a corollary, a variation of an argument of Pomerance [30] gives the following.
+
+Theorem 7. We have
+                                           V1 (x)
+                                      lim inf     ⩽ 10−5,000,000,000 .
+                                       x→∞ V (x)
+
+   The proof of these theorems motivates another classification of totients. Let V (x; k) be the number of
+totients up to x, all of whose pre-images are divisible by k. A trivial corollary to the proof of Theorem 2 is
+
+Theorem 8. If d is a totient, all of whose pre-images are divisible by k, then
+
+                                          V (x; k) ≫ε d−1−ε V (x).
+
+Thus, for each k, either V (x; k) = 0 for all x or V (x; k) ≫k V (x).
+
+   In the 1950’s, Sierpiński conjectured that all multiplicities k ⩾ 2 are possible (see [31] and [10]), and
+in 1961, Schinzel [32] deduced this conjecture from his well-known Hypothesis H. Schinzel’s Hypothesis
+H [33], a generalization of Dickson’s Prime k-tuples Conjecture [7], states that any set of polynomials
+F1 (n), . . . , Fk (n), subject to certain restrictions, are simultaneously prime for infinitely many n. Using a
+much simpler, iterative argument, we show that Sierpiński’s Conjecture follows from the Prime k-tuples
+Conjecture.
+
+Theorem 9. The Prime k-tuples Conjecture implies that for each k ⩾ 2, there is a number d with A(d) = k.
+
+   Shortly after [14] was published, the author and S. Konyagin proved Sierpiński’s conjecture uncondition-
+ally for even k [15]. The conjecture for odd k was subsequently proved by the author [16] using a variant of
+Lemma 7.1 below.
+                                               THE DISTRIBUTION OF TOTIENTS                                     5
+
+1.4 The normal multiplicative structure of totients
+   Establishing Theorems 1 and 2 requires a determination of what a “normal” totient looks like. This will
+initially take the form of a series of linear inequalities in the prime factors of a pre-image of a totient. An
+analysis of these inequalities reveals the normal sizes of the prime factors of a pre-image of a typical totient.
+To state our results, we first define
+(1.7)                                     L0 = L0 (x) = ⌊2C(log 3 x − log4 x)⌋.
+In a simplified form, we show that for all but o(V (x)) totients m ⩽ x, every pre-image n satisfies
+(1.8)                              log2 qi (n) ∼ ̺i (1 − i/L0 ) log2 x   (0 ⩽ i ⩽ L0 ),
+where qi (n) denotes the (i + 1)st largest prime factor of n. For brevity, we write V (x; C ) for the number of
+totients m ⩽ x which have a pre-image n satisfying condition C . Also, let
+                                         βi = ̺i (1 − i/L0 )     (0 ⩽ i ⩽ L0 − 1).
+Theorem 10. Suppose 1 ⩽ i ⩽ L0 . (a) If 0 < ε ⩽ 3Li 0 , then
+                                                                                  
+                  log2 qi (n)                                L0 (L0 − i) 2         i
+           V x;               − 1 ⩾ ε ≪ V (x) exp −                     ε + log          .
+                   βi log2 x                                      4i              εL0
+(b) If 3Li 0 ⩽ ε ⩽ 18 , then
+                                                            
+                                          log2 qi (n)                     1
+                               V       x;             − 1 ⩾ ε ≪ V (x) exp − 13 L0 ε .
+                                           βi log2 x
+   Using Theorem 10, we obtain a result about simultaneous approximation of q1 (n), q2 (n), . . ..
+                                               q
+Theorem 11. Suppose L0 = L0 (x), 0 ⩽ g ⩽ 13 logL0L0 and 0 ⩽ h ⩽ 21 L0 . The number of totients m ⩽ x
+with a pre-image n not satisfying
+                                           s
+                        log2 qi (n)           i log(L0 − i)
+(1.9)                               −1 ⩾g                      (1 ⩽ i ⩽ L0 − h)
+                         βi log2 x             L0 (L0 − i)
+is
+                                                                       1 √
+                                                       1 2
+                                                                                  
+                                    ≪ V (x) e−h/96 + e− 2 g log g + e− 14 g log L0 .
+
+   Notice that the intervals in (1.9) are not only disjoint, but the gaps between them are rather large. In
+particular, this “discreteness phenomenon” means that for any ε > 0 and most totients m ⩽ x, no pre-image
+n has any prime factors p in the intervals
+                                   log2 p                      log2 p
+                          1−ε⩾            ⩾ ̺ + ε, ̺ − ε ⩾            ⩾ ̺2 + ε, etc.
+                                   log2 x                      log2 x
+This should be compared to the distribution of the prime factors of a normal integer n ⩽ x (e.g. Theorem
+12 of [19]; see also subsection 1.5 below).
+   For a preimage n of a typical totient, we expect each qi (n) to be “normal”, that is, ω(qi (n) − 1) ≈
+log2 qi (n), where ω(m) is the number of distinct prime factors of m. This suggests that for a typical totient
+v ⩽ x,
+                                                                           log2 x
+                             Ω(v) ≈ ω(v) ≈ (1 + ̺ + ̺2 + · · · ) log2 x =         .
+                                                                           1−̺
+Theorem 12. Suppose η = η(x) satisfies 0 ⩽ η ⩽ 1/3. Then
+                                                        
+                                        Ω(m)      1            V (x)
+                     # m ∈ V (x) :            −        ⩾η ≪              .
+                                        log2 x 1 − ̺        (log2 x)η/10
+6                                                   KEVIN FORD
+
+Consequently, if g(x) → ∞ arbitrarily slowly, then almost all totients m ⩽ x satisfy
+                                           Ω(m)     1      g(x)
+                                                 −      ⩽        .
+                                           log2 x 1 − ̺   log3 x
+Moreover, the theorem holds with Ω(m) replaced by ω(m).
+Corollary 13. If either g(m) = ω(m) or g(m) = Ω(m), then
+                                                                   
+                             X           V (x) log2 x           1
+                                 g(m) =                 1+O             .
+                                            1−̺               log3 x
+                              m∈V (x)
+
+  By contrast, Erdős and Pomerance [13] showed that the average of Ω(φ(n)), where the average is taken
+over all n ⩽ x, is 12 (log2 x)2 + O((log2 x)3/2 ).
+
+1.5 Heuristic arguments
+   As the details of the proofs of these results are very complex, we summarize the central ideas here. For
+most integers m, the prime divisors of m are “nicely distributed”, meaning the number of prime factors of
+m lying between a and b is about log2 b − log2 a. This is a more precise version of the classical result of
+Hardy and Ramanujan [21] that most numbers m have about log2 m prime factors. Take an integer n with
+prime factorization p0 p1 · · · , where for simplicity we assume n is square-free, and p0 > p1 > · · · . By
+sieve methods it can be shown that for most primes p, the prime divisors of p − 1 have the same “nice”
+distribution. If p0 , p1 , . . . are such “normal” primes, it follows that φ(n) = (p0 − 1)(p1 − 1) · · · has about
+log2 n − log2 p1 prime factors in [p1 , n], about 2(log2 p1 − log2 p2 ) prime factors in [p2 , p1 ], and in general,
+φ(n) will have k(log2 pk−1 − log2 pk ) prime factors in [pk , pk−1 ]. That is, n has k times as many prime
+factors in the interval [pk , pk−1 ] as does a “normal” integer of its size. If n has many “large” prime divisors,
+then the prime factors of m = φ(n) will be much denser than normal, and the number, N1 , of such integers
+m will be “small”. On the other hand, the number, N2 of integers n with relatively few “large” prime factors
+is also “small”. Our objective then is to precisely define these concepts of “large” and “small” so as to
+minimize N1 + N2 .
+   The argument in [26] is based on the heuristic that a normal totient is generated from a number n satisfying
+(1.10)                                        log2 qi (n) ≈ ̺i log2 x
+for each i (compare with (1.8)). As an alternative to this heuristic, assuming all prime factors of a pre-image
+n of a totient are normal leads to consideration of a series of inequalities among the prime factors of n.
+We show that such n generate “most” totients. By mapping the L largest prime factors of n (excluding the
+largest) to a point in RL , the problem of counting the number of such n ⩽ x reduces to the problem of
+finding the volume of a certain region of RL , which we call the fundamental simplex. Our result is roughly
+                                                  x
+                                      V (x) ≈         max TL (log2 x)L ,
+                                                log x L
+where TL denotes the volume of the simplex. It turns out that the maximum occurs at L = L0 (x) + O(1).
+Careful analysis of these inequalities reveals that “most” of the integers n for which they are satisfied satisfy
+(1.8). Thus, the heuristic (1.10) gives numbers n for which the smaller prime factors are slightly too large.
+The crucial observation that the Lth largest prime factor (L = L0 − 1) satisfies log2 pL ≈ L1 ̺L log2 x is a
+key to determining the true order of V (x).
+   In Section 2 we define “normal” primes and show that most primes are “normal”. The set of linear
+inequalities used in the aforementioned heuristic are defined and analyzed in Section 3. The principal result
+is a determination of the volume of the simplex defined by the inequalities, which requires excursions into
+linear algebra and complex analysis. Section 4 is devoted to proving the upper bound for V (x), and in
+section 5, the lower bound for Vk (x) is deduced. Together these bounds establish Theorems 1 and 2, as well
+                                              THE DISTRIBUTION OF TOTIENTS                                        7
+
+as Theorems 4, 5 and 8 as corollaries. The distribution of the prime factors of a pre-image of a typical totient
+are detailed in Section 6, culminating in the proof of Theorems 10–12 and Corollary 13.
+   In Section 7, we summarize the computations giving Theorem 6, present very elementary proofs of The-
+orems 7 and 9, prove Theorem 3 and discuss other problems about V (x; k). Lastly, Section 8 outlines an
+extension of all of these results to more general multiplicative arithmetic functions such as σ(n), the sum of
+divisors function. Specifically, we prove
+
+Theorem 14. Suppose f : N → N is a multiplicative function satisfying
+
+(1.11)                        {f (p) − p : p prime} is a finite set not containing 0,
+                                  X       hδ
+(1.12)                                         ≪ 1,        for some δ > 0.
+                                         f (h)
+                              h square-full
+
+Then the analogs of Theorems 1–4, 8, 10–13 and 16 hold with f (n) replacing φ(n), with the exception of
+the dependence on d in Theorems 2 and 8, which may be different.
+
+   Some functions appearing in the literature which satisfy the conditions of Theorem 14 are σ(n), the sum
+of divisors function, φ∗ (n), σ ∗ (n) and ψ(n). Here φ∗ (n) and σ ∗ (n) are the unitary analogs of φ(n) and
+σ(n), defined by φ∗ (pk ) = pk − 1 and σ ∗ (pk ) = pk + 1 [6], and ψ(n) is Dedekind’s function, defined
+by ψ(pk ) = pk + pk−1 . Now consider, for fixed a 6= 0, the function defined by f (pk ) = (p + a)k for
+p ⩾ p0 := min{p : p + a ⩾ 2} and f (pk ) = (p0 + a)k for p < p0 . Then the range of f is the multiplicative
+semigroup generated by the shifted primes p + a for p > 1 − a.
+
+Corollary 15. For a fixed nozero a, let V (a) (x) be the counting function of the multiplicative semigroup
+generated by the shifted primes {p + a : p + a ⩾ 2}. Then
+                             x
+            V (a) (x) ≍a         exp{C(log3 x − log4 x)2 + D log3 x − (D + 1/2 − 2C) log4 x}.
+                           log x
+  One further theorem, Theorem 16, depends on the definition of the fundamental simplex, and is not stated
+until Section 6.
+
+Acknowledgement: The author is grateful to Paul Pollack for carefully proofreading of the manuscript and
+for catching a subtle error in the proof of the lower bound in Theorem 1.
+
+
+2 Preliminary lemmata
+   Let P + (n) denote the largest prime factor of n and let Ω(n, U, T ) denote the total number of prime
+factors p of n such that U < p ⩽ T , counted according to multiplicity. Constants implied by the Landau
+O and Vinogradov ≪ and ≫ symbols are absolute unless otherwise specified, and c1 , c2 , . . . will denote
+absolute constants, not depending on any parameter. Symbols in boldface type indicate vector quantities.
+   A small set of additional symbols will have constant meaning throughout this paper. These include the
+constants V , ̺, C, D, ai , defined respectively in (1.1), (1.4), (1.5), (1.6), and (1.3), as well as the constants
+SL , TL , gi and gi∗ , defined in section 3. Also included are the following functions: the functions defined
+in (1.1), L0 (x) (1.7), F (x) (1.3); the functions Q(α) and W (x) defined respectively in Lemma 2.1 and
+(2.5) below; and SL (ξ), TL (ξ), RL (ξ; x), RL (ξ; x) and xi (n; x) defined in section 3. Other variables are
+considered “local” and may change meaning from section to section, or from lemma to lemma.
+   A crucial tool in the proofs of Theorems 1 and 2 is a more precise version of the result from [26] that for
+most primes p, the larger prime factors of p − 1 are nicely distributed (see Lemma 2.6 below). We begin
+with three basic lemmas.
+8                                                          KEVIN FORD
+
+Lemma 2.1. If z > 0 and 0 < α < 1 < β then
+                          X zk                                      X zk
+                                 < e(1−Q(α))z ,                                 < e(1−Q(β))z ,
+                              k!                                           k!
+                                 k⩽αz                               k⩾βz
+                Rλ
+where Q(λ) =     1 log t dt = λ log(λ) − λ + 1.
+Proof. We have
+             X zk              X (αz)k  1 k            αz X
+                                                         1      (αz)k    e αz
+                           =                          ⩽               <         = e(1−Q(α))z .
+                      k!               k!     α          α        k!      α
+               k⩽αz            k⩽αz                                 k⩽αz
+The second inequality follows in the same way.                                                              
+Lemma 2.2. The number of integers n ⩽ x for which Ω(n) ⩾ α log2 x is
+                                 (
+                                   x(log x)−Q(α)            1<α<2
+                             ≪α            1−α log 2
+                                   x(log x)          log2 x α ⩾ 2.
+Proof. This can be deduced from the Theorems in Chapter 0 of [19].                                          
+Lemma 2.3. The number of n ⩽ x divisible by a number m ⩾ exp{(log 2 x)2 } with P + (m) ⩽ m2/ log2 x is
+≪ x/ log2 x.
+Proof. Let Ψ(x, y) denote the number of integers ⩽ x which have no prime factors > y. For x large,
+standard estimates ([22], Theorem 1.1 and Corollary 2.3) give
+                                      Ψ(z, z 2/ log2 x ) ≪ z exp{−(log2 x log3 x)/3}
+uniformly for z ⩾ exp{(log 2 x)2 }. The lemma follows by partial summation.                                 
+    We also need basic sieve estimates ([18], Theorems 4.1, 4.2).
+Lemma 2.4. Uniformly for 1.9 ⩽ y ⩽ z ⩽ x, we have
+                                                                                    log y
+                                       |{n ⩽ x : p|n =⇒ p 6∈ (y, z]}| ≪ x                 .
+                                                                                    log z
+Lemma 2.5. Suppose a1 , . . . , ah are positive integers and b1 , . . . , bh are integers such that
+                                               h
+                                               Y            Y
+                                         E=          ai         (ai bj − aj bi ) 6= 0.
+                                               i=1        1⩽i<j⩽h
+Then
+                                                                                 x(log2 (|E| + 10))h
+                      #{n ⩽ x : ai n + bi prime (1 ⩽ i ⩽ h)} ≪h                                      .
+                                                                                      (log z)h
+    Next, we examine the normal multiplicative structure of shifted primes p − 1.
+Definition 1. When S ⩾ 2, a prime p is said to be S-normal if
+(2.1)                                           Ω(p − 1, 1, S) ⩽ 2 log2 S
+and, for every pair of real numbers (U, T ) with S ⩽ U < T ⩽ p − 1, we have
+                                                                  p
+(2.2)                     |Ω(p − 1, U, T ) − (log2 T − log2 U )| < log2 S log2 T .
+    We remark that (2.1) and (2.2) imply that for an S-normal prime p ⩾ S,
+(2.3)                                                Ω(p − 1) ⩽ 3 log2 p.
+This definition is slightly weaker than, and also simpler than, the definition of S-normal given in [14].
+                                                THE DISTRIBUTION OF TOTIENTS                                  9
+
+Lemma 2.6. Uniformly for x ⩾ 3 and S ⩾ 2, the number of primes p ⩽ x which are not S-normal is
+                                                     x(log2 x)5
+                                                 ≪              (log S)−1/6 .
+                                                        log x
+Proof. Assume x is sufficiently large and S ⩾ log1000 x, otherwise the lemma is trivial. Also, if log S >
+(log x)6 , then (2.1) implies that the number of p in question is
+                         X (3/2)Ω(n)−2 log2 S            (log x)3/2                x
+                    ⩽x                          ≪x            2 log(3/2)
+                                                                         ≪               0.3
+                                                                                             .
+                        n⩽x
+                                      n               (log S)              (log x)(log S)
+                                                                                                         √
+Next, assume log S ⩽ (log x)6 . By Lemmas 2.2 and 2.3, the number of primes p ⩽ x with either p < x,
+q := P + (p − 1) ⩽ x2/ log2 x , Ω(p − 1) ⩾ 10 log2 x or p − 1 divisible by the square of a prime ⩾ S, is
+O(x/ log2 x). Let p be a prime not in these categories, which is also not S-normal. Write p − 1 = qb. By
+             p either (i) Ω(b, 1, S) ⩾ 2 log2 S − 1 or (ii) for some S ⩽ U < T ⩽ x, |Ω(b, U, T )− (log 2 T −
+(2.1) and (2.2),
+log2 U )| ⩾ log2 S log2 T − 1. By Lemma 2.5, for each b, the number of q is
+                                                        x           x(log2 x)3
+                                            ≪                     ≪            .
+                                                 φ(b) log 2 (x/b)    b log2 x
+  If S ⩽ x, the sum of 1/b over b satisfying (i) is
+                                                      log x 3 1−2 log2 S
+                                                                                                         ′
+                                                                                                 (3/2)Ω(b )
+                                                          
+                    X         1 Y              1                                      X
+             ⩽                            1+        ≪
+                              b′               p      log S 2                                        b′
+                   + ′
+                     P (b )⩽S            S<p⩽x                                     P + (b′ )⩽S
+                  Ω(b′ )⩾2 log2 S−1
+
+               ≪ (log x)(log S)1/2−2 log(3/2) ≪ (log x)(log S)−0.3 ,
+and otherwise the sum is
+                                          1−2 log2 S X         ′
+                 X                1       3              (3/2)Ω(b )      (log x)3/2          log x
+         ⩽                           ≪                              ≪                   ≪            .
+                                  b′      2                  b ′      (log S)2 log(3/2)   (log S)0.3
+                    b′ ⩽x                              ′ b ⩽x
+             Ω(b′ )⩾2 log2 S−1
+                                                                                                   k
+   Consider b satisfying (ii). In particular, S ⩽ x. For positive integers k, let tk = ee . For some integers
+j, k satisfying log2 S − 1 ⩽ j < k ⩽ log2 x + 1, we have
+                                                            p
+(2.4)                       |Ω(b, tj , tk ) − (k − j + 1)| ⩾ (k − 1) log2 S − 4,
+for otherwise if tj ⩽ U ⩽ tj+1 and tk p ⩽ T < tk+1 , then Ω(b, tj+1 , tk ) ⩽ Ω(b, U, T ) ⩽ Ω(b, tj , tk+1 ),
+implying (2.2). Now fix j, k and let h = (k − 1) log2 S − 4. For any integer l ⩾ 0,
+                                                                  !l
+                       Y                                                            (k − j + 1)l
+                                     Y           
+          X        1              1              1 1      X 1
+                     ⩽        1+            1+                         ≪ ej−k log x               .
+                   b p⩽t          p t <p⩽x       p l! t <p⩽t p                            l!
+       Ω(b,tj ,tk )=l         j              k                       j     k
+
+Summing over |l − (k − j + 1)| ⩾ h using Lemma 2.1, we see that for each pair (j, k), there are
+                                                     x(log2 x)3 −(k−j)Q(β)
+                                                 ≪             e
+                                                        log x
+                                        h
+primes satisfying (ii), where β = 1+ k−j+1  . Here we used the fact that Q(1−λ) > Q(1+λ) for 0 < λ ⩽ 1.
+By the integral representation of Q(x), we have Q(1+λ) ⩾ λ2 log(1+λ). Also, h ⩾ 0.99 k log2 S ⩾ 990.
+                                                                                      p
+
+If h ⩾ k − j + 1, then
+                                                     h(k − j) log 2   h log 2   log2 S
+                                  (k − j)Q(β) ⩾                     ⩾         ⩾        ,
+                                                     2(k − j + 1)        4        6
+10                                                  KEVIN FORD
+
+and if h < k − j + 1, then
+                                                                 2
+                                                                               h2
+                                                 
+                                (k − j) log 2          h                                 log2 S
+                  (k − j)Q(β) ⩾                                       ⩾                ⩾        .
+                                     2               k−j+1                3(k − j + 1)      4
+As there are ⩽ (log2 x)2 choices for the pair (j, k), the proof is complete.                                
+                             x log2 x
+Lemma 2.7. There are O(         Y     ) numbers m ∈ V (x) with either m or some n ∈ φ−1 (m) divisible by d2
+for some d > Y .
+Proof. If φ(n) ⩽ x, then from a standard estimate, n ≪ x log2 x. Now                      2                 
+                                                                               P
+                                                                                   d>Y z/d ≪ z/Y .
+
+  Our next result says roughly that most totients have a preimage which is S-normal for an appropriate S,
+and that neither the totient nor preimage has a large square factor or a large number of prime factors.
+Definition 2. A totient m is said to be S-nice if
+      (a) Ω(m) ⩽ 5 log2 m,
+      (b) d2 |m or d2 |n for some n ∈ φ−1 (m) implies d ⩽ S 1/2 ,
+      (c) for all n ∈ φ−1 (m), n is divisible only by S-normal primes.
+     Now let
+                                                           V (y) log y
+(2.5)                                    W (x) = max                   .
+                                                     2⩽y⩽x     y
+Lemma 2.8. Uniformly for x ⩾ 3 and 2 ⩽ S ⩽ x, the number of m ∈ V (x) which are not S-nice is
+                                    xW (x)(log2 x)6
+                                                               
+                                                           −1/6
+                                O                   (log S)       .
+                                         log x
+Proof. We may suppose S ⩾ exp{(log 2 x)36 }, for otherwise the lemma is trivial. By Lemmas 2.2 and
+2.7, the number of totients failing (a) or failing (b) is O(x/ log 2 x). Suppose p is a prime divisor of n for
+some n ∈ φ−1 (m). If n = n′ p then either φ(n) = (p − 1)φ(n′ ) or φ(n) = pφ(n′ ), so in either case
+φ(n′ ) ⩽ x/(p − 1). Let G(t) denote the number of primes p ⩽ t which are not S-normal. By Lemma 2.6,
+the number of m failing (c) is at most
+              X  x                X xW (x/(p − 1))
+            2     V              ≪
+               p
+                       p−1           p
+                                         (p − 1) log(x/p)
+                                             Z x/2
+                                                       G(t)dt       xW (x)(log2 x)6
+                                 ≪ xW (x)             2 log(x/t)
+                                                                 ≪                  (log S)−1/6 .           
+                                              2     t                     log x
+
+3 The fundamental simplex
+   For a natural number n, write n = q1 q2 · · · , where q1 ⩾ q2 ⩾ · · · , qi are prime for i ⩽ Ω(n) and qi = 1
+for i > Ω(n). For S ⊆ [0, 1]L , let RL (S ; y) denote the set of integers n with Ω(n) ⩽ L and
+                                                                          
+                               max(0, log 2 qi )         max(0, log2 qL )
+                                                   ,...,                      ∈ S,
+                                    log2 y                   log2 y
+where max(0, log 2 1) is defined to be 0. Also set
+                                                           X           1
+(3.1)                                   RL (S ; y) =                       .
+                                                                      φ(n)
+                                                       n∈RL (S ;y)
+                                            THE DISTRIBUTION OF TOTIENTS                                       11
+
+Heuristically, RL (S ; x) ≈ (log2 y)L Vol(S ). Our result in this direction relates RL (S ; y) to the volume
+of perturbations of S . Specifically, letting S + v denote the translation of S by the vector v, for ε > 0 let
+                                    [                                 \
+                        S +ε =              (S + v) ,    S −ε =             (S + v) .
+                                   v∈[−ε,ε]L                             v∈[−ε,ε]L
+
+Lemma 3.1. Let y ⩾ 2000, ε = 1/ log 2 y and suppose S ⊆ {x ∈ RL : 0 ⩽ xL ⩽ · · · ⩽ x1 ⩽ 1}. Then
+                       (log2 y)L Vol S −ε ≪ RL (S ; y) ≪ (log2 y)L Vol S +ε .
+                                                                                 
+
+Proof. For positive integers m1 , . . . , mL , let B(m) = L
+                                                         Q
+                                                           i=1 [(mi − 1)ε, mi ε). If B is the set of boxes
+B(m) entirely contained in S , then the union of these boxes contains S −ε . Moreover, for each box,
+m1 > m2 > . . . > mL ⩾ 1. For m ⩾ 1, there is at least one prime in Im := [exp(em−1 ), exp(em )), thus
+                                 L
+                         X       Y              X          1
+       RL (S ; y) ⩾
+                                                          p−1
+                       B(m)∈B i=1 mi −1⩽log2 p<mi
+
+                         X       L
+                                 Y
+                                     max exp{−emi }, 1 + O(e−mi ) ≫ |B| ⩾ (log2 y)L Vol(S −ε ).
+                                                                 
+                   =
+                       B(m)∈B i=1
+
+For the second part, suppose S is nonempty and let B be the set of boxes B(m) which intersect S , so that
+their union is contained in S +ε . For B(m) ∈ B, let jm = |{i : mi = m}|. Then
+                              X Y                                            X                1
+              RL (S ; y) ⩽               U (m, jm ),     U (m, j) =                                      .
+                                                                                         φ(r1 · · · rj )
+                            B(m)∈B m⩾1                                r1 ⩽···⩽rj ,ri ∈Im
+
+Here each ri is prime, except that when m = 0 we allow ri = 1 also. We have U (0, j) ⩽ P + (n)⩽13 1/φ(n) ≪
+                                                                                               P
+
+1. Now suppose m ⩾ 1 and let j = jm . For each r1 , . . . , rj , write r1 · · · rj = kh, where (k, h) = 1, k is
+squarefree and h is squarefull. Also let ℓ = ω(k). Setting
+                                 X         1                X 1
+                       tm =                   ,      sm =                = 1 + O(e−m ),
+                                         φ(h)                    p−1
+                                 h squarefull                     p∈Im
+                               p|h =⇒ p∈Im
+
+we have
+                                                    j−2
+                                       sjm      X sℓ
+                                                    m   sjm
+                        U (m, j) ⩽         + tm       ⩽     + tm esm ⩽ 1 + O(e−m ).
+                                       j!          ℓ!   j!
+                                                    ℓ=0
+We conclude that
+                                     X          Y
+                 RL (S ; y) ≪                       (1 + O(e−m )) ≪ |B| ⩽ (log2 y)L Vol(S +ε ).                
+                                   B(m)∈B m⩾1
+
+  Suppose ξi > 0 for 0 ⩽ i ⩽ L − 1. Recall (1.3) and let SL∗ (ξ) be the set of (x1 , . . . , xL ) ∈ RL satisfying
+                       (I0 )                          a1 x1 + a2 x2 + · · · + aL xL ⩽ ξ0 ,
+                       (I1 )                        a1 x2 + a2 x3 + · · · + aL−1 xL ⩽ ξ1 x1 ,
+                        ..                                                         ..
+                         .                                                          .
+                   (IL−2 )                                        a1 xL−1 + a2 xL ⩽ ξL−2 xL−2 ,
+                   (IL−1 )                                                 0 ⩽ xL ⩽ ξL−1 xL−1 .
+and let SL (ξ) be the subset of SL∗ (ξ) satisfying 0 ⩽ xL ⩽ · · · ⩽ x1 ⩽ 1. Define
+                               TL∗ (ξ) = Vol(SL∗ (ξ)),          TL (ξ) = Vol(SL (ξ)).
+12                                                     KEVIN FORD
+
+For convenience, let 1 = (1, 1, . . . , 1), SL = SL (1) (the “fundamental simplex”), TL = Vol(SL ), SL∗ =
+SL∗ (1), and TL∗ = Vol(SL∗ ). We first relate SL (ξ) to SL . The next lemma is trivial.
+Lemma 3.2. If ξi ⩾ 1 for all i, and x ∈ SL (ξ), then y ∈ SL , where yi = (ξ0 · · · ξi−1 )−1 xi . If 0 < ξi ⩽ 1
+for all i and y ∈ SL , then x ∈ SL (ξ), where xi = (ξ0 · · · ξi−1 )yi .
+Corollary 3.3. Define H(ξ) = ξ0L ξ1L−1 · · · ξL−2
+                                              2   ξL−1 . We have TL ⩽ TL (ξ) ⩽ H(ξ)TL when ξi ⩾ 1 for all
+i, and H(ξ)TL ⩽ TL (ξ) ⩽ TL when 0 < ξi ⩽ 1 for all i.
+     In applications, H(ξ) will be close to 1, so we concentrate on bounding TL .
+Lemma 3.4. We have
+                                                         ̺L(L+3)/2 ′
+                                         TL∗ ≍ TL ≍               (F (̺))L .
+                                                            L!
+Corollary 3.5. If H(ξ) ≍ 1, then
+                                                 ̺L(L+3)/2 ′
+                                     TL (ξ) ≍ TL (ξ) ≍    (F (̺))L .
+                                                     L!
+Furthermore, if L = 2C(log3 x − log4 x) − Ψ, where 0 ⩽ Ψ ≪ log3 x, then
+                                                           p
+
+     (log2 x)L TL (ξ) = exp{C(log3 x − log4 x)2 + D log3 x − (D + 1/2 − 2C) log4 x
+                                                                                − Ψ2 /4C − (D/2C − 1)Ψ + O(1)}.
+If L = [2C(log3 x − log4 x)] − Ψ > 0, then
+     (log2 x)L TL (ξ) ≪ exp{C(log3 x − log4 x)2 + D log3 x − (D + 1/2 − 2C) log4 x
+                                                                                            − Ψ2 /4C − (D/2C − 1)Ψ}.
+Proof. The second and third parts follow from (1.5), (1.6) and Stirling’s formula.                                     
+   To prove Lemma 3.4, we first give a variant of a standard formula for the volume of tetrahedra, then an
+asymptotic for a sequence which arises in the proof.
+Lemma 3.6. Suppose v0 , v1 , . . . , vL ∈ RL , any L of which are linearly independent, and
+                                                         L
+                                                         X
+(3.2)                                             v0 +         bi vi = 0,
+                                                         i=1
+where bi > 0 for every i. Also suppose α > 0. The volume, V , of the simplex
+                                 {x ∈ RL : vi · x ⩽ 0 (1 ⩽ i ⩽ L), v0 · x ⩽ α}
+is
+                                                               αL
+                                     V =                                                .
+                                            L!(b1 b2 · · · bL )| det(v1 , . . . , vL )|
+Proof. We may assume that α = b1 = b2 = · · · = bL = 1, for the general case follows by suitably scaling
+the vectors vi . The vertices of the simplex are 0, p1 , · · · , pL , where pi satisfies
+                                     (
+                                       pi · vj = 0 (1 ⩽ j ⩽ L, j 6= i);
+                                       pi · v0 = 1.
+Taking the dot product of pi with each side of (3.2) yields vi · pi = −1, so pi lies in the region {vi · x ⩽ 0}.
+Also, 0 lies in the half-plane v0 · x ⩽ α. The given region is thus an L-dimensional “hyper-tetrahedron”
+with volume | det(p1 , · · · , pL )|/L!, and (p1 , · · · , pL )(v1 , · · · , vL )T = −I, where I is the identity matrix.
+Taking determinants gives the lemma.                                                                                  
+                                          THE DISTRIBUTION OF TOTIENTS                                       13
+
+   Having 2L − 2 inequalities defining SL creates complications estimating TL , so we devise a scheme
+where only L + 1 inequalities are considered at a time, thus allowing the use of Lemma 3.6. The numbers
+bi occurring in that lemma will come from the sequence {gi }, defined by
+                                                          i
+                                                          X
+(3.3)                                g0 = 1,       gi =         aj gi−j     (i ⩾ 1).
+                                                          j=1
+
+Lemma 3.7. For every i ⩾ 1, |gi − λ̺−i | ⩽ 5, where λ = ̺F 1′ (̺) .
+
+Proof. Write 1 − F (z) = (1 − z/̺)l(z) and l(z) = ∞           n
+                                                  P
+                                                      n=0 ln z . By (1.4),
+                                              n             ∞
+                                                      !
+                                            X              X
+                                   −m               k
+                            ln = ̺      1−      ak ̺    =       ̺k an+k > 0.
+                                                   k=1              k=1
+                                         P∞
+Next consider k(z) = (1 − z)2 l(z) =                n
+                                            n=0 kn z . We have k0 = 1, k1 = l1 − 2 = ̺
+                                                                                       −1 − a − 2 < 0 and
+                                                                                             1
+                                           ∞
+                                           X
+             kn = ln − 2ln−1 + ln−2 =            ̺k (an+k − 2an+k−1 + an+k−2 ) < 0                (n ⩾ 2).
+                                           k=1
+
+          = O(1/n2 ), and     n⩾1 kn = −1. Thus, k(z) is analytic for |z| < 1, continuous on |z| ⩽ 1, and
+                             P
+Also, kn
+nonzero for |z| ⩽ 1, z 6= 1. Further,
+                                 ℜk(z) ⩾ 1 + k1 ℜz − (1 + k1 ) = |k1 |ℜ(1 − z),
+so that for |z| < 1,
+                             1       |1 − z|2      1          |1 − z|2    2
+                                ⩽               ⩽       max            =       < 3.7.
+                           l(z)   |k1 |ℜ(1 − z)   |k1 | |z|=1 ℜ(1 − z)   |k1 |
+Now let
+                           ∞
+                           X                            1        λ      1/l(z) − 1/l(̺)
+                                 gn − λ̺−i z n =
+                                          
+                  e(z) =                                     −        =                 .
+                                                    1 − F (z) 1 − z/̺       1 − z/̺
+                           n=0
+From the preceding arguments, we see that e(z) is analytic for |z| < 1 and continuous on |z| ⩽ 1. By the
+maximum modulus principle, max|z|=1 |e(z)| ⩽ (3.7 + λ)/|1/̺ − 1| ⩽ 5. By Cauchy’s integral formula,
+the Taylor coefficients of e(z) are all bounded by 5 in absolute value.                               
+Remark 1. The above proof is based on [24], and is much simpler than the original proof given in [14].
+With more work, one can show that for i ⩾ 1, the numbers gi − λ̺−i are negative, increasing and have sum
+−1 + λ/(1 − ̺) = −0.2938 . . .
+Proof of Lemma 3.4. The basic idea is that SL∗ is only slightly larger than SL . In other words, the inequal-
+ities 1 ⩾ x1 ⩾ · · · ⩾ xL−1 are relatively insignificant. Set
+                  U0 = SL∗ ∩ {x1 > 1},            Ui = SL∗ ∩ {xi < xi+1 }              (1 ⩽ i ⩽ L − 2)
+and Vi = Vol(Ui ). Evidently
+                                                   L−2
+                                                   X
+(3.4)                                      TL∗ −         Vi ⩽ TL ⩽ TL∗ .
+                                                   i=0
+
+  Let e1 , · · · , eL denote the standard basis for RL , i.e. ei · x = xi . For 1 ⩽ i ⩽ L − 2, set
+                                                            L−i
+                                                            X
+(3.5)                                          vi = −ei +         aj ei+j
+                                                            j=1
+14                                                        KEVIN FORD
+
+and also
+                               L
+                               X
+                        v0 =         aj e j ,       vL−1 = −eL−1 + eL ,                vL = −eL .
+                               j=1
+For convenience, define
+(3.6)                          g0∗ = 1,         gi∗ = gi + (1 − a1 )gi−1             (i ⩾ 1).
+  Thus, for 1 ⩽ j ⩽ L − 2, inequality (Ij ) may be abbreviated as vj · x ⩽ 0. Also, inequality (I0 ) is
+equivalent to v0 · x ⩽ 1 and (IL−1 ) is represented by vL−1 · x ⩽ 0 and vL · x ⩽ 0. By (3.3), (3.5) and (3.6),
+                                                        L−1
+                                                        X
+                                                                          ∗
+(3.7)                                       ei = −             gj−i vj − gL−i vL .
+                                                         j=i
+
+It follows that
+                                                       L−1
+                                                       X
+(3.8)                                           v0 +         gj vj + gL∗ vL = 0.
+                                                       j=1
+
+Since | det(v1 , · · · , vL )| = 1, Lemma 3.6 and (3.8) give
+                                                                   1
+(3.9)                                            TL∗ =                         .
+                                                         L!(g1 · · · gL−1 )gL∗
+Lemma 3.7 now implies the claimed estimate for TL∗ .
+  For the remaining argument, assume L is sufficiently large. We shall show that
+                                                       L−2
+                                                       X
+(3.10)                                                       Vi < 0.61TL∗ ,
+                                                       i=0
+which, combined with (3.4), (3.9) and Lemma 3.7, proves Lemma 3.4.
+  Combining x1 ⩾ 1 with v0 · x ⩽ 1 gives u · x ⩽ 0, where u = v0 − e1 . By (3.7) and (3.8),
+                                          L−1
+                                          X
+                                                                    ∗
+                                  u=             (gj−1 − gj )vj + (gL−1 − gL∗ )vL .
+                                           j=1
+
+Thus
+                                                                     L
+                                                  a1      X
+                                           v0 +        u+   bj vj = 0,
+                                                1 − a1
+                                                                    j=2
+where
+                                         a1
+                             bj = gj +        (gj − gj−1 )                 (2 ⩽ j ⩽ L − 1),
+                                       1 − a1
+                                         a1
+                            bL = gL∗ +                ∗
+                                              (g∗ − gL−1   ).
+                                       1 − a1 L
+Lemma 3.7 implies bj > (9/7)gj for large j, In addition, | det(u, v2 , . . . , vL )| = (1 − a1 ). By Lemma 3.6,
+                                                               L
+                                                1              7
+(3.11)                          V0 ≪                        ≪        TL∗ .
+                                        L!(b2 b3 · · · bL )    9
+We next show that
+                                                        L−1
+                                                        Y              
+                                     1                           1            1
+(3.12)            Vi =                                                                 ,
+                       (1 − a1 )L!(g1 · · · gi−1 )Ai Bi                   ∗
+                                                            gj + Bi hj−i gL + Bi h∗L−i
+                                                                 j=i+2
+                                             THE DISTRIBUTION OF TOTIENTS                                               15
+
+where
+                         gi+1              gi+1
+              Ai = gi +        , Bi =            ,          hl = gl − gl−1 ,    h∗l = hl + (1 − a1 )hl−1 .
+                        1 − a1            1 − a1
+In Ui we have (Ii ) and xi ⩽ xi+1 , hence
+                           1
+               xi+1 ⩾           (a2 xi+2 + · · · + aL−i xL ) ⩾ xi+2 + a2 xi+3 + · · · + aL−i−1 xL .
+                         1 − a1
+The condition vi+1 · x ⩽ 0 is therefore implied by the other inequalities defining Ui , which means
+               Vi = Vol{v0 · x ⩽ 1; vj · x ⩽ 0 (1 ⩽ j ⩽ L, j 6= i + 1); (ei − ei+1 ) · x ⩽ 0}.
+We note | det(v1 , · · · , vi , ei − ei+1 , vi+2 , · · · , vL )| = (1 − a1 ). It is also easy to show from (3.8) that
+                                       i−1
+                                       X                                           L
+                                                                                   X
+                           0 = v0 +          gj vj + Ai vi + Bi (ei − ei+1 ) +              bj vj ,
+                                       j=1                                        j=i+2
+
+where bj = gj + Bi hj−i for i + 2 ⩽ j ⩽ L − 1, and bL = gL∗ + Bi h∗L−i . An application of Lemma 3.6
+completes the proof of (3.12).
+  We now deduce numerical estimates for Vi /TL∗ . Using Lemma 3.7, plus explicit computation of gi for
+small i, gives Ai > 4 for all i and
+                              gj + Bi hj−i > 1.44gj              (i large, say i ⩾ L − 100),
+                              gj + Bi hj−i > 1.16gj              (i ⩾ 1, j ⩾ i + 2),
+                              gL∗ + Bi h∗L−i > 1.44gL∗           (i < L − 2),
+                             gL∗ + BL−2 h∗2 > 1.19gL∗ .
+From these bounds, plus (3.9) and (3.12), it follows that
+                        VL−2 /TL∗ < (4 · 1.19)−1 ,
+                           Vi /TL∗ < (4 · 1.44L−i−1 )−1           (L − 99 ⩽ i ⩽ L − 3),
+                           Vi /TL∗ < (4 · 1.4499 · 1.16L−i−100 )−1           (1 ⩽ i ⩽ L − 100).
+Combining these bounds with (3.11) yields
+               L−2
+                                                               1.44−2        1.44−99
+                                                                                                 
+               X                             1            1
+                      Vi /TL∗ < O((4/5)L ) +                +           +                             < 0.61,
+                                                4       1.19 1 − 1.44−1   (1 − 1/1.16)
+                i=0
+which implies (3.10). This completes the proof of Lemma 3.4.                                                            
+   Important in the study of SL and SL∗ are both global bounds on the numbers xi (given below) as well as
+a determination of where “most” of the volume lies (given below in Lemma 3.10 Section 6).
+Lemma 3.8. Let x0 = 1. If x ∈ SL∗ , then xi ⩾ gj−i xj for 0 ⩽ i ⩽ j ⩽ L. If x ∈ SL (ξ) and ξi ⩾ 1 for all
+i, then xj ⩽ 4.771ξi · · · ξj−1 ̺j−i xi for 0 ⩽ i < j ⩽ L.
+Proof. Fix i and note that the first inequality is trivial for j = i. Assume k ⩽ i−2 and it holds for j ⩾ k +1.
+Then by (Ik ) and the induction hypothesis,
+                                        L−k
+                                        X                  i−k
+                                                           X
+                                 xk ⩾         ah xk+h ⩾          ah gi−k−h xi = gi−k xi .
+                                        h=1                h=1
+
+By Lemma 3.7, the maximum of ̺−i /gi is 4.7709 . . ., occurring at i = 2. The second inequality follows by
+Lemma 3.2.                                                                                              
+16                                                    KEVIN FORD
+
+   Careful analysis of SL reveals that most of the volume occurs with xi ≈ L−i        i
+                                                                                  L ̺ for each i, with the
+“standard deviation” from the mean increasing with i. This observation plays an important role in subsequent
+arguments. For now, we restrict our attention to the variable xL , which will be useful in estimating sums
+over numbers n, whose L largest prime factors lie in a specific set, and whose other prime factors are
+unconstrained. Results concerning the size of xi for i < L will not be needed until section 6.
+Lemma 3.9. Let L ⩾ 3, α ⩾ 2ε > 0 and ξi ⩾ 1 for each i. If x ∈ [SL∗ (ξ) ∩ {xL ⩾ α}]+ε , then
+                                                     ′
+y ∈ SL∗ ∩ {yL ⩾ α′ }, where α′ = (α − ε)/(ξ0′ · · · ξL−1     ′
+                                                         ), ξL−1 = 3ξL−1 and for 1 ⩽ i ⩽ L − 2,
+
+                                                 10̺L−i (1 + a1 + · · · + aL−i )ξ0 · · · ξL−1
+                                                                                             
+                      xi          ′
+            yi = ′        ′   ,  ξi = ξi 1 +                                                    .
+                ξ0 · · · ξi−1                                       α/ε
+
+Proof. By assumption, for some x′ ∈ SL∗ (ξ) with x′L ⩾ α, |xi − x′i | ⩽ ε for all i. By Lemma 3.8,
+
+                                     x′i     ̺i−L x′L           ̺i−L α
+                  xi ⩾ x′i − ε ⩾         ⩾                 ⩾                        (i ⩽ L − 1).
+                                     2     10ξ1 · · · ξL−1   10ξ0 · · · ξL−1
+Hence, by (Ii ), if i ⩽ L − 2 then
+                       L−i
+                       X                 L−i
+                                         X
+                             aj xi+j ⩽         aj (x′i+j + ε) ⩽ ξi x′i + ε(a1 + · · · + aL−i )
+                       j=1               j=1
+                                     ⩽ ξi (xi + ε(a1 + · · · + aL−i )) ⩽ ξi′ xi .
+Lastly,
+                                                                                       xL     xL
+                                  −1
+              xL−1 ⩾ x′L−1 − ε ⩾ ξL−1            −1
+                                      x′L − ε ⩾ ξL−1 max(ε, xL − 2ε) ⩾                      = ′ .
+                                                                                      3ξL−1  ξL−1
+This shows that x ∈ SL∗ (ξ ′ ) and xL ⩾ α − ε. Finally, by Lemma 3.2, y ∈ SL∗ and yL ⩾ α′ .               
+
+   The next lemma shows that xL ≈ ̺L /L for most of SL , significantly smaller than the global upper bound
+given by Lemma 3.8.
+Lemma 3.10. (i) If α ⩾ 0, then
+                                      Vol(SL∗ ∩ {xL ⩽ α}) ≪ TL αL̺−L
+and
+                                      Vol(SL∗ ∩ {xL ⩾ α}) ≪ e−αLgL TL .
+(ii) If α ⩾ 0, ξi ⩾ 1 for each i, H(ξ) ⩽ 2 and ε ⩽ 10̺L /L, then
+
+                                Vol([SL∗ (ξ) ∩ {xL ⩾ α}]+ε ) ≪ e−C0 αLgL TL
+for some absolute constant C0 > 0.
+Proof. Consider first x ∈ SL∗ ∩ {xL ⩽ α}. Since (x1 , . . . , xL−1 ) ∈ SL−1  ∗ , the volume is ⩽ αT ∗ .
+                                                                                                   L−1
+                                                                        ∗
+Applying Lemma 3.4 gives the first part of (i). Next, suppose x ∈ SL ∩ {xL ⩾ α}. If α ⩾ 1/gL , the
+volume is zero by Lemma 3.8. Otherwise, set yi = xi − αgL−i for each i. We have yL−1 ⩾ yL ⩾ 0,
+vj · y ⩽ 0 for 1 ⩽ j ⩽ L − 2, and v0 · y ⩽ 1 − αgL . By Lemmas 3.4 and 3.6, the volume of such y is
+⩽ (1 − αgL )L TL∗ ≪ (1 − αgL )L TL . The second part of (i) now follows.
+   For (ii), first suppose α ⩾ 2ε. By Lemma 3.9, Corollary 3.3 and part (i),
+                                                                                                 ′
+               Vol([SL∗ (ξ) ∩ {xL ⩾ α}]+ε ) ⩽ H(ξ ′ ) Vol(SL∗ ∩ {yL ⩾ α′ }) ≪ TL e−α LgL ,
+                                             THE DISTRIBUTION OF TOTIENTS                                   17
+
+where α′ is defined in Lemma 3.9. Since H(ξ) ⩽ 2, H(ξ ′ ) ≪ 1 and hence α′ ≫ α. Next, assume α < 2ε.
+Without loss of generality suppose α = 0, since e−2εLgL ≫ 1 by Lemma 3.7, (3.6) and the assumed upper
+bound on ε. For x in question, let r = max{i ⩽ L : xi ⩾ 2ε}. Using Lemma 3.4 and part (i),
+                                                  L
+                                                  X
+          Vol([SL∗ (ξ) ∩ {xL ⩾ α}]+ε ) ≪                (2ε)L−r Vol (Sr∗ ((ξ0 , . . . , ξr−1 )))
+                                                  r=0
+                                                  L                   L            h
+                                                                          2εL̺10−L
+                                                              
+                                                        h TL−h
+                                                  X                   X
+                                             ≪ TL   (2ε)         ≪ TL                  ≪ TL .               
+                                                           TL               F ′ (̺)
+                                                       h=0                             h=0
+
+
+4 The upper bound for V (x)
+     In this section, we prove that
+                  xZ(x)
+(4.1)     V (x) ≪         , Z(x) = exp{C(log3 x − log4 x)2 + D(log3 x) − (D + 1/2 − 2C) log4 x}.
+                   log x
+We begin with the basic tools needed for the proof, which show immediately the significance of the set
+SL (ξ). First, recall the definition of an S-normal prime (2.1)–(2.2). Also, factor each positive integer
+                                 n = q0 (n)q1 (n) · · · ,         q0 (n) ⩾ q1 (n) ⩾ · · · ,
+qi (n) is prime for i < Ω(n) and qi (n) = 1 for i ⩾ Ω(n). Define
+                                                             max(0, log 2 qi (n))
+(4.2)                                       xi (n; x) =                           .
+                                                                  log2 x
+Lemma 4.1. Suppose y is sufficiently large, k ⩾ 2 and
+                                                                          log2 S
+                                             1 ⩾ θ1 ⩾ · · · ⩾ θk ⩾               ,
+                                                                          log2 y
+where S ⩾ exp{(log2 y)36 }. Let log2 Ej = θj log2 y for each j. The number of S-nice totients v ⩽ y with
+a pre-image satisfying
+                                     qj (n) ⩾ Ej      (1 ⩽ j ⩽ k)
+is
+                                                                                        y
+                                ≪ y(log y)A+B (log2 y)(log S)k log k +                        ,
+                                                                                     (log y)2
+where                                                              s
+                                      k                                        k+1
+                                      X                                log2 S X 1/2
+                             A=−            aj θ j ,       B=4                 θj−1 j log j.
+                                                                       log2 y
+                                      j=1                                      j=2
+
+Proof. Let F = min(E1 , y 1/(20 log2 y) ), Ek+1 = S, and θk+1 = log2 S/ log2 y. Let m be the part of v
+composed of primes in (S, F ]. Then m ⩽ F Ω(v) ⩽ y 1/2 . By Lemma 2.4, the number of totients with a
+given m is
+                                      y log S     y
+                                  ≪             ⩽ (log y)θk+1 −θ1 (log2 y).
+                                      m log F    m
+Let                                             p
+                                                  log2 S log2 Ej−1
+                                           δj =
+                                                      log2 y
+for each j. Since the primes qi (n) are S-normal, by (2.2)
+                    Ω(m, Ej , Ej−1 ) ⩾ j(θj−1 − θj − δj ) log2 y =: Rj                   (2 ⩽ j ⩽ k + 1).
+18                                                          KEVIN FORD
+
+Therefore, the total number, N , of totients counted satisfies
+                                                                                k+1
+                                                          θk+1 −θ1
+                                                                                Y X         trj
+                                      N ≪ y(log y)                   (log2 y)                   ,
+                                                                                            r!
+                                                                                j=2 r⩾Rj
+
+where
+                                             X          1
+                                  tj =                    ⩽ (θj−1 − θj ) log2 y + 1 := sj .
+                                                        p
+                                         Ej <p⩽Ej−1
+
+If δj ⩽ 12 (θj−1 − θj ), then
+                                                                                   
+                                                  sj   1               3δj
+                                                     ⩽           1+
+                                                  Rj   j            θj−1 − θj
+and Lemma 2.1 implies
+                      X srj           
+                                          esj
+                                                Rj
+                                  ⩽                   ⩽ (log y)j(θj−1 −θj −δj )(1−log j+3δj /(θj−1 −θj ))
+                             r!           Rj
+                      r⩾Rj
+
+                                                      ⩽ (log y)(j−j log j)(θj−1 −θj )+(j log j+2j)δj .
+If δj > 12 (θj−1 − θj ), then the sum on r is
+                                    ⩽ esj ⩽ e(log y)(j−j log j)(θj−1 −θj )+(2j log j)δj .
+Therefore,
+                                N ≪ y(log y)A+B (log2 y)(log S)(k+1) log(k+1)−k ek .
+                                                                                                            
+Lemma 4.2. Recall definitions (1.3). Suppose k ⩾ 2, 0 < ω < 1/10 and y is sufficiently large (say y ⩾ y0 ).
+Then the number of totients v ⩽ y with a pre-image n satisfying
+                                          a1 x1 (n; y) + · · · + ak xk (n; y) ⩾ 1 + ω
+is
+                                                                                2       3
+                                      ≪ y(log2 y)6 W (y)(log y)−1−ω /(600k log k) .
+Proof. Assume that
+                                                                 log 3 y 3
+(4.3)                                             ω 2 > 3600             k log k,
+                                                                 log 2 y
+for otherwise the lemma is trivial. Define S by
+                                                                  ω2
+(4.4)                                            log2 S =                 log2 y,
+                                                              100k3 log k
+so that S ⩾ exp{(log2 y)36 }. Let U (y) denote the number of totients in question which are S-nice. By (4.4)
+and Lemma 2.8, the number of totients not counted by U (y) is
+             y(log2 y)6 W (y)               y log2 y                              2      3
+         ≪                    (log S)−1/6 +          ≪ y(log2 y)6 W (y)(log y)−1−ω /(600k log k) .
+                  log y                         S
+Let ε = ω/10, α = a1 + · · · + ak < k log k, and suppose n is a pre-image of a totient counted in U (y). Let
+xi = xi (n; y) for 1 ⩽ i ⩽ k. Then there are numbers θ1 , . . . , θk so that θi ⩽ xi for each i, each θi is an
+integral multiple of ε/α, θ1 ⩾ · · · ⩾ θk , and
+(4.5)                                  1 + ω − ε ⩽ a1 θ1 + · · · + ak θk ⩽ 1 + ω.
+                                           THE DISTRIBUTION OF TOTIENTS                                     19
+
+For each admissible k-tuple θ, let T (θ; y) denote the number of totients counted in U (y) which have some
+pre-image n satisfying xi (n; y) ⩾ θi for 1 ⩽ i ⩽ k. Let j be the largest index with θj ⩾ log2 S/ log2 y. By
+Lemma 4.1,
+                       T (θ; y) ≪ y(log y)A+B (log2 y)(log S)k log k + y(log y)−2 ,
+where, by (4.5),
+                                            j
+                                            X                               log2 S
+                                   A=−            ai θi ⩽ −(1 + 0.9ω) + α
+                                                                            log2 y
+                                            i=1
+and, by (4.4), (4.5) and the Cauchy-Schwartz inequality,
+                                                       1/2
+                                          k+1 2     2            3             1/2
+                          log 2 S         X  j  log   j          k log k log2 S        3ω
+                B⩽4              (1 + ω)                   ⩽6                      ⩽    .
+                          log2 y               aj−1                  log2 y             5
+                                            j=2
+
+Also
+                                                             2     2
+                              (log S)2k log k = (log y)ω /(50k ) ⩽ (log y)ω/2000 .
+Using (4.3), the number of vectors θ is trivially at most
+                  α k  10k log k k                             2
+                       ⩽                   ⩽ (log2 y)k/2 ⩽ (log y)ω /3000 ⩽ (log y)ω/30000 .
+                   ε            ω
+Therefore,
+                                              X
+                                   U (y) ⩽            T (θ; y) ≪ y(log y)−1−ω/4 ,
+                                                  θ
+which finishes the proof.                                                                                   
+   Before proceeding with the main argument, we prove a crude upper bound for V (x) to get things started
+using the method of Pomerance [29]. For a large x let x′ ⩽ x be such that V (x′ ) = x′ W (x)/ log x′ .
+Let v √⩽ x′ be a totient with pre-image n. By Lemma 2.7, the number of v with p2 |n for some prime
+p > e log x is O(x′ / log x′ ). By Lemma 4.2, the number of v with a1 x1 (n; x′ ) + a2 x2 (n; x′ ) > 1.01 is
+             ′
+
+
+O(x′ W (x′ )(log x′ )−1−c ) for some c > 0. On the other hand, if a1 x1 (n; x′ ) + a2 x2 (n; x′ ) ⩽ 1.01, then
+x2 (n; x′ ) ⩽ 0.8. Write v = φ(q0 q1 )m, so that m ⩽ exp{(log x′ )0.8 }, p20 ∤ n and p21 ∤ n. Therefore,
+                               W (x)       XX          1
+               W (x) ≪ 1 +               +                   ≪ (log2 x)2 W (exp{(log x)0.8 }).
+                              (log x′ )c   q   m
+                                                  (q 1 − 1)m
+                                              1
+
+Iterating this inequality yields
+(4.6)                                       W (x) ≪ exp{9(log 3 x)2 }.
+
+
+
+Lemma 4.3. We have
+                              X         1
+                                          ≪ W (y log2 y ) log2 y ≪ exp{10(log 3 y)2 }.
+                                        v
+                              v∈V
+                            P + (v)⩽y
+
+Proof. Let f (z) denote the number of totients v ⩽ z with P + (v) ⩽ y, and set y ′ = y log2 y . First suppose
+z ⩾ y ′ . If v > z 1/2 , then P + (v) < v 2/ log2 y , so Lemma 2.3 gives f (z) ≪ z/ log2 z. For z < y ′ ,
+use the trivial bound f (z) ⩽ V (z). The lemma follows from log2 y ′ = log2 y + log3 y, (4.6) and partial
+summation.                                                                                                 
+20                                                    KEVIN FORD
+
+Proof of (4.1). Let L = L0 (x) and for 0 ⩽ i ⩽ L − 1, let
+                                                       
+                                     1           L−i
+(4.7)                        ωi =         exp −           ,             ξi = 1 + ω i .
+                                   10000          40
+
+Then H(ξ) ⩽ 1.1. Let v be a generic totient ⩽ x with a pre-image n satisfying n ⩾ x/ log x and Ω(n) ⩽
+10 log2 x, and set xi = xi (n; x) and qi = qi (n) for i ⩾ 0. By Lemma 2.2,
+                                             L−2                                   
+                                             X                                x
+                                  V (x) ⩽          Mj (x) + N (x) + O                   ,
+                                                                            log x
+                                             j=0
+
+where Mj (x) denotes the number of such totients ⩽ x with a pre-image satisfying inequality (Ii ) for i <
+j but not satisfying inequality (Ij ), and N (x) denotes the number of such totients with every pre-image
+satisfying x ∈ SL (ξ). By Lemma 4.2 (with ω = ω0 ) and (4.6), M0 (x) ≪ x/ log x. Now suppose 1 ⩽ j ⩽
+L − 2, and set k = L − j. Let n be a pre-image of a totient counted in Mj (x), and set w = qj qj+1 · · · , m =
+φ(w). Since (I0 ) holds, x2 ⩽ ξ0 /(a1 + a2 ) < 0.9. It follows that q0 > x1/3 , whence m < x2/3 . By the
+definition of Mj (x) and (4.7),
+                                                           −1
+                 xj ⩽ ξj−1 (a1 xj+1 + a2 xj+2 + · · · ) < ξj−1 (a1 xj + a2 xj+1 + · · · ) ⩽ xj−1 ,
+
+whence qj−1 > qj and φ(n) = φ(q0 · · · qj−1 )m. For each m, the number of choices for q0 , . . . , qj−1 is
+                                          x
+                                   ≪           Rj−1 (Sj−1 (ξ0 , . . . , ξj−3 ); x),
+                                       m log x
+
+where we set S0 = {0}, S1 = [0, 1] and S2 = [0, 1]2 . Let f (y) be the number of m ⩽ y. Define Yj by
+log3 Yj = k/20 + 1000. Since m is a totient, we have f (y) ⩽ V (y), but when y > Yj we can do much
+better. First note that w ≪ y log2 y. By Lemma 2.3, the number of such w with P + (w) < y 1/ log2 y is
+O(y/(log y)3 ). Otherwise, we have qj = P + (w) ⩾ y 1/ log2 y and
+                                                                            
+                               log2 y − log3 y   log2 y          k/20 + 1000
+                          xj ⩾                 ⩾            1 − k/20+1000      .
+                                    log2 x       log2 x           e
+For 0 ⩽ i ⩽ k, let
+                                                              log2 x
+                                          zi = xi (w; y) =           xi+j .
+                                                              log2 y
+Since (Ij ) fails and y > Yj , it follows that
+                                                      log2 x
+                            a1 z1 + · · · + ak zk ⩾          (1 + ωj )xj ⩾ (1 + ωj /2).
+                                                      log2 y
+By Lemma 4.2 and (4.6), when y ⩾ max(y0 , Yj ) we have
+                                           (                      )
+                        yW (y)(log2 y)6             ωj2                     y
+              f (y) ≪                   exp −               log2 y ≪                .
+                             log y              600k3 log k          log y(log2 y)2
+
+By partial summation and Lemma 4.3,
+                     X 1               X 1
+                              ≪1+          ≪ W (Yj ) log2 Yj ≪ exp{k2 /40 + O(k)}.
+                      m
+                          m              m
+                                      m⩽Yj
+                                         THE DISTRIBUTION OF TOTIENTS                                            21
+
+Therefore, by Lemma 3.1, Corollary 3.5 (with Ψ = k + 1) and Lemma 3.10 (ii) with α = 0,
+                                   x
+                     Mj (x) ≪          Rj−1 (Sj−1 (ξ0 , . . . , ξj−1 ); x) exp{k2 /40}
+                                 log x
+                                   x
+(4.8)                        ≪         Tj−1 (log2 x)j−1 exp{k2 /40}
+                                 log x
+                                   x
+                             ≪         exp{−k2 /4 − ((D + 1)/2C − 1)k}Z(x).
+                                 log x
+Thus
+                                       L−1
+                                       X                  x
+(4.9)                                      Mj (x) ≪             Z(x).
+                                                       log x
+                                           j=0
+
+   Next, suppose n is a pre-image of a totient counted in N (x). By Lemma 3.8, xL ⩽ 5̺L ⩽ 20log    log3 x
+                                                                                                          . If b is
+                                                                                                     2x
+a nonnegative integer, let Nb (x) be the number of totients counted in N (x) with a pre-image n > x/ log2 x
+satisfying b/ log2 x ⩽ xL ⩽ (b + 1)/ log 2 x. Let w = qL+1 · · · and q = q1 · · · qL w. Since x2 < 0.9 we
+have q < x2/3 . As φ(q) ⩾ φ(q1 · · · qL )φ(w), for a fixed q the number of possibilities for q0 is
+                                      x    1        x          1
+                               ≪               ⩽                         , v = φ(w).
+                                    log x φ(q)    log x φ(q1 · · · qL )v
+By Lemma 3.1 and Lemma 3.10 (ii),
+                  X         1
+                                      ≪ RL (SL (ξ) ∩ {xL ⩾ b/ log2 x}; x) ≪ Z(x)e−C0 b/4 .
+                      φ(q1 · · · qL )
+                           P1                    2
+By Lemma 4.3 and (4.6),         v ≪ exp{10 log b}. Combining these estimates gives
+                                             x
+(4.10)                          Nb (x) ≪         Z(x) exp{−C0 b/4 + 10 log 2 b}.
+                                           log x
+Summing on b gives N (x) ≪ logx x Z(x), which together with (4.9) gives (4.1).                                  
+
+5 The lower bound for Vκ (x)
+   Our lower bound for Vκ (x) is obtained by constructing a set of numbers with multiplicative structure
+similar to the numbers counted by N (x) in the upper bound argument. At the core is the following estimate,
+which is proved using the lower bound method from [26].
+Lemma 5.1. Let y be large, k ⩾ 1, eep       ⩽ S ⩽ vk < uk−1 < vk−1 < uk−2 < · · · < u0 < v0 = y, v1 ⩽
+y 1/10 log2 y , l ⩾ 0, 1 ⩽ r ⩽ y 1/10 , δ = log2 S/ log2 y. Set νj = log2 vj / log2 y and µj = log2 uj / log2 y
+for each j. Suppose also that νj−1 − νj ⩾ 2δ for 2 ⩽ j ⩽ k, 1 ⩽ d ⩽ y 1/100 and P + (d) ⩽ vk . The number
+of solutions of
+(5.1)               (p0 − 1) · · · (pk−1 − 1)f1 · · · fl d = (q0 − 1) · · · (qk−1 − 1)e ⩽ y/r,
+in p0 , . . . , pk−1 , f1 , . . . , fl , q0 , . . . , qk−1 , e satisfying
+    (1) pi and qi are S-normal primes, neither pi − 1 nor qi − 1 is divisible by r 2 for a prime r ⩾ vk ;
+    (2) pi 6= qi and ui ⩽ P + (pi − 1), P + (qi − 1) ⩽ vi for 0 ⩽ i ⩽ k − 1;
+    (3) P + (ef1 · · · fl ) ⩽ vk ; Ω(fi ) ⩽ 10 log2 vk for all i;
+    (4) p0 − 1 has a divisor ⩾ y 1/2 which is composed of primes ⩾ v1 ;
+is                                                                                       Pk−1
+                        y
+                   ≪ (c4 log2 y)6k (k + 1)Ω(d) (log vk )20(k+l) log(k+l)+1 (log y)−2+ i=1 ai νi +E ,
+                        dr
+where c4 is a positive constant and E = δ ki=2 (i log i + i) + 2 i=1
+                                                              P           Pk−1
+                                                                               (νi − µi ).
+22                                                                 KEVIN FORD
+
+Proof. We consider separately the prime factors of each shifted prime lying in each interval (vi , vi+1 ]. For
+0 ⩽ j ⩽ k − 1 and 0 ⩽ i ⩽ k, let
+                          Y                                        Y                                         k−1
+                                                                                                             Y                 k−1
+                                                                                                                               Y
+          si,j (n) =                 pa ,      s′i,j (n) =                   pa ,        si = df1 · · · fl          si,j = e         s′i,j .
+                       pa k(pj −1)                             pa k(qj −1)                                   j=0               j=0
+                          p⩽vi                                    p⩽vi
+
+Also, for 0 ⩽ j ⩽ k − 1 and 1 ⩽ i ⩽ k, let
+                                                                                           k−1            k−1
+                                       si−1,j                      s′i−1,j                 Y              Y
+                            ti,j =            ,          t′i,j =           ,        ti =         ti,j =         t′i,j .
+                                        si,j                         s′i,j
+                                                                                           j=0            j=0
+
+For each solution A = (p0 , . . . , pk−1 , f1 , . . . , fl , q0 , . . . , qk−1 , e) of (5.1), let
+                             σi (A ) = {si ; si,0 , . . . , si,k−1 , f1 , . . . , fl ; s′i,0 , . . . , s′i,k−1 , e},
+                             τi (A ) = {ti ; ti,0 , . . . , ti,k−1 , 1, . . . , 1; t′i,0 , . . . , t′i,k−1 , 1}.
+Defining multiplication of (2k + l + 2)-tuples by component-wise multiplication, we have
+(5.2)                                                 σi−1 (A ) = σi (A )τi (A ).
+Let Si denote the set of σi (A ) arising from solutions A of (5.36) and Ti the corresponding set of τi (A ).
+By (5.2), the number of solutions of (5.1) satisfying the required conditions is
+                                                     X X
+(5.3)                                       |S0 | =             1.
+                                                                     σ∈S1 τ ∈T1
+                                                                         στ ∈S0
+
+We will apply an iterative procedure based on the identity
+                                     X        1      X 1                                 X         1
+(5.4)                                             =                                                   .
+                                            si−1           si                                      ti
+                                            σi−1 ∈Si−1                 σi ∈Si          τi ∈Ti
+                                                                                    σi τi ∈Si−1
+
+  First, fix σ1 ∈ S1 . By assumption (4) in the lemma, t1,0 ⩾ y 1/2 . Also, t1 = t1,0 = t′1,0 ⩽ y/(rs1 ), t1 is
+composed of primes > v1 , and also s1,0 t1 + 1 and s′1,0 t1 + 1 are different primes. Write t1 = t′1 Q, where
+                                                                               1/Ω(t )
+Q = P + (t1 ). Since p0 − 1 is an S-normal prime, Q ⩾ t1      1
+                                                                 ⩾ y 1/6 log2 y by (2.3). Given t′1 , Lemma 2.5
+                                                          3
+implies that the number of Q is O(y(log2 y) /(rs1 t1 log y)). Using Lemma 2.4 to bound the sum of 1/t′1 ,
+                                            6      ′
+
+we have for each σ1 ∈ S1 ,
+                                        X              y(log2 y)6
+(5.5)                                          1≪                    .
+                                                     rs1 (log y)2+ν1
+                                                      τ1 ∈T1
+                                                     σ1 τ1 ∈S0
+
+     Next, suppose 2 ⩽ i ⩽ k, σi ∈ Si , τi ∈ Ti and σi τi ∈ Si−1 . By assumption (2),
+                                                  ti = ti,0 · · · ti,i−1 = t′i,0 · · · t′i,i−1 .
+In addition, si,i−1 ti,i−1 + 1 = pi−1 and s′i,i−1 t′i,i−1 + 1 = qi−1 are different primes. Let Q1 = P + (ti,i−1 ),
+Q2 = P + (t′i,i−1 ), b = ti,i−1 /Q1 and b′ = t′i,i−1 /Q2 .
+   We consider separately Ti,1 , the set of τi with Q1 = Q2 and Ti,2 , the set of τi with Q1 6= Q2 . First,
+                                            X 1            X h(t)        X 1
+                                  Σ1 :=                  ⩽         max           ,
+                                                      ti    t
+                                                                t b,b′        Q1
+                                                     τi ∈Ti,1                                Q1
+                                                   σi τi ∈Si−1
+                                               THE DISTRIBUTION OF TOTIENTS                                              23
+
+where h(t) denotes the number of solutions of ti,0 · · · ti,i−2 b = t = t′i,0 · · · t′i,i−2 b′ , and in the sum on
+Q1 , si,i−1 bQ1 + 1 and s′i,i−1 b′ Q1 + 1 are unequal primes. By Lemma 2.5, the number of Q1 ⩽ z is
+≪ z(log z)−3 (log2 y)3 uniformly in b, b′ . By partial summation,
+                                      X 1
+                                                ≪ (log2 y)3 (log y)−2µi−1 .
+                                            Q1
+                                         Q1 ⩾ui−1
+
+Also, h(t) is at most the number of dual factorizations of t into i factors each, i.e. h(t) ⩽ i2Ω(t) . By (2.2),
+Ω(t) ⩽ i(νi−1 − νi + δ) log2 y =: I. Also, by assumption (1), t is squarefree. Thus
+                                          X h(t) X i2j H j
+                                                    ⩽             ,
+                                           t
+                                                t             j!
+                                                              j⩽I
+
+where
+                                         X        1
+                                                    ⩽ (νi−1 − νi ) log2 y + 1 =: H.
+                                     vi <p⩽vi−1
+                                                  p
+By assumption, νi−1 − νi ⩾ 2δ, hence I ⩽ 32 iH ⩽ 43 i2 H. Applying Lemma 2.1 (with α ⩽ 43 ) yields
+                     X h(t)  eHi2 I
+(5.6)                          ⩽             ⩽ (ei)I = (log y)(i+i log i)(νi−1 −νi +δ) .
+                       t
+                           t         I
+This gives
+                              Σ1 ≪ (log2 y)3 (log y)−2µi−1 +(i+i log i)(νi−1 −νi +δ) .
+   For the sum over Ti,2 , set ti = tQ1 Q2 . Note that
+                                 tQ2 = ti,0 · · · ti,i−2 b,     tQ1 = t′i,0 · · · t′i,i−2 b′ ,
+so Q1 |t′i,0 · · · t′i,i−2 b′ and Q2 |ti,0 · · · ti,i−2 b. If we fix the factors divisible by Q1 and by Q2 , then the number
+of possible ways to form t is ⩽ i2Ω(t) as before. Then
+                                                  X 1           X i2Ω(t)+2           X       1
+                                   Σ2 :=                      ⩽                max               ,
+                                                           ti     t
+                                                                          t     b,b′       Q1 Q2
+                                           τi ∈Ti,2                            Q1 ,Q2
+                                         σi τi ∈Si−1
+
+where si,i−1 bQ1 + 1 and s′i,i−1 b′ Q2 + 1 are unequal primes. By Lemma 2.5, the number of Q1 ⩽ z
+(respectively Q2 ⩽ z) is ≪ z(log z)−2 (log2 y)2 . By partial summation, we have
+                         X       1      X 1 X 1
+                                      =                  ≪ (log2 y)4 (log y)−2µi−1 .
+                              Q1 Q2         Q1       Q2
+                            Q1 ,Q2               Q1     Q2
+
+Combined with (5.6) this gives
+                               Σ2 ≪ i2 (log2 y)4 (log y)−2µi−1 +(i+i log i)(νi−1 −νi +δ) .
+By assumption, i2 ⩽ k2 ⩽ (log2 y)2 . Adding Σ1 and Σ2 shows that for each σi ,
+                        X 1
+(5.7)                              ≪ (log2 y)6 (log y)−2µi−1 +(i log i+i)(νi−1 −νi +δ) .
+                                ti
+                              τi ∈Ti
+                           σi τi ∈Si−1
+
+Using (5.3) and (5.4) together with the inequalities (5.5) and (5.7), the number of solutions of (5.1) is
+                    y                             Pk                               X 1
+                 ≪ (c4 log2 y)6k (log y)−2−ν1 + i=2 (νi−1 −νi +δ)(i log i+i)−2µi−1           ,
+                    r                                                                     sk
+                                                                                                 σk ∈Sk
+                                                                                                 Pk−1
+where c4 is some positive constant. Note that the exponent of (log y) is ⩽ −2 +                     i=1 ai νi + E.
+24                                                    KEVIN FORD
+
+   It remains to treat the sum on σk . Given s′k = sk /d, the number of possible σk is at most the number of
+factorizations of s′k into k + l factors times the number of factorizations of ds′k into k + 1 factors, which is
+                      ′           ′
+at most (k + 1)Ω(dsk ) (k + l)Ω(sk ) . By assumptions (1) and (3), Ω(s′k ) ⩽ 10(k + l) log2 vk . Thus,
+      X 1    (k + 1)Ω(d) (k + l)20(k+l) log2 vk           X           1     (k + 1)Ω(d) (log vk )20(k+l) log(k+l)+1
+           ⩽                                                              ≪                                         .   
+        sk                  d                                         s′k                     d
+     σk ∈Sk                                           P + (s′k )⩽vk
+
+Lemma 5.2. If ξi = 1 − ωi , ωi = 10(L10 −i)3 for each i ⩽ L − 2, then there is an absolute constant M1 so
+that whenever 1 ⩽ A ⩽ (log y)1/2 , M = [M1 + 2C log A] and L ⩽ L0 (y) − M , we have
+
+(5.8)                                         RL (S ; y) ≫ (log2 y)L TL ,
+
+where S is the subset of SL (ξ) with the additional restrictions
+                                                                                      A
+(5.9)                           xi+1 ⩽ (1 − ωi )xi        (i ⩾ 1),           xL ⩾          .
+                                                                                    log2 y
+
+Proof. By Lemma 3.1, RL (S ; y) ≫ (log2 y)L Vol(S −ε ). For 1 ⩽ i ⩽ L − 1, put
+
+                                6(2 + (L − i) log(L − i))̺L−i
+                        ωi′ =                                 ,                ξi′ = 1 − ωi − ωi′ .
+                                          100 + A
+Let T be the subset of SL (ξ ′ ) with the additional restrictions xi+1 ⩽ ξi′ xi for each i and xL ⩾ (200 +
+A)/ log 2 y. Suppose x ∈ T and |x′i − xi | ⩽ ε for each i. By Lemma 3.8,
+
+                                              xi   ̺L−i      ̺L−i (A + 200)
+                                      x′i ⩾      ⩾      xL ⩾                .
+                                              2     6           6 log2 y
+Thus, for 0 ⩽ i ⩽ L − 1,
+                                                                                      
+                                                                                  2ε
+                         x′i+1 ⩽ xi+1 + ε ⩽ ξi′ (x′i + ε) + ε ⩽              ξi′ + ′       x′i ⩽ ξi x′i
+                                                                                  xi
+and
+
+                 a1 x′i+1 + · · · + aL−i x′L ⩽ ξi′ xi + ε(a1 + · · · aL−i )
+                                               ⩽ ξi′ (x′i + ε) + ε(1 + (L − i) log(L − i)) ⩽ ξi x′i .
+                                                                              ′ )y for 1 ⩽ i ⩽ L. By
+Therefore, x′ ∈ S and hence T ⊆ S −ε . Make the substitution xi = (ξ0′ · · · ξi−1   i
+                  ′
+Lemma 3.2, y ∈ T := SL ∩ {yL ⩾ (A + 200)/ log 2 y}. By Lemma 3.10 (i), if M1 is large enough then
+
+              Vol(S −ε ) ⩾ Vol(T ) ⩾ H(ξ ′ ) Vol(T ′ ) ⩾ H(ξ ′ ) TL − O(A̺M TL ) ≫ TL .            
+                                                                                 
+
+
+   Now we proceed to the lower bound argument for Theorems 1 and 2. Suppose A(d) = κ and φ(di ) =
+d (1 ⩽ i ⩽ κ). Assume throughout that x ⩾ x0 (d). The variable k is reserved as an index for certain
+variables below. Define
+
+(5.10)              M = M2 + [(log d)1/9 ], M2 is a sufficiently large absolute constant
+(5.11)                L = L0 (x) − M,
+                                                      1
+(5.12)               ξi = 1 − ω i ,     ωi =                           (0 ⩽ i ⩽ L − 2).
+                                                10(L0 − i)3
+                                           THE DISTRIBUTION OF TOTIENTS                                             25
+
+Let B denote the set of integers n = p0 p1 · · · pL > x9/10 with each pi prime and
+(5.13)                                        φ(n) ⩽ x/d,
+(5.14)            (x1 (n; x/d), · · · , xL (n; x/d)) ∈ SL (ξ),
+(5.15)                                      log2 pi ⩾ (1 + ωi ) log2 pi+1         (0 ⩽ i ⩽ L − 1),
+(5.16)                                          pL ⩾ max(d + 2, 17).
+By Corollary 3.5 and Lemma 5.2 (with y = x/d, A = log2 max(d + 2, 17)),
+                                  x                           x
+(5.17)                |B| ≫             (log2 (x/d))L TL ≫         (log2 x)L TL .
+                             d log(x/d)                    d log x
+   Consider the equation
+(5.18)                                            dφ(n) = φ(n1 ),
+where n ∈ B. Let q0 ⩾ q1 ⩾ · · · be the prime factors of n1 , and for j ⩾ Ω(n1 ), put qj = 1. If
+n|n1 , then none of the primes qi (0 ⩽ i ⩽ L) occur to a power greater than 1, for otherwise (5.16) gives
+φ(n1 ) ⩾ φ(n)pL > φ(n)d. Also, P + (di ) < pL for all i. Therefore φ(n1 ) = φ(n1 /n)φ(n) = φ(n)d, which
+implies n1 = ndi for some i. These we will call the trivial solutions to (5.18). We then have A(dφ(n)) = κ
+for each n ∈ B for which (5.18) has no non-trivial solutions, i.e. solutions with n ∤ n1 . In particular, for
+such n we have φ(n′ ) 6= φ(n) for n′ 6= n and n′ ∈ B.
+   The numbers n which give rise to non-trivial solutions are grouped as follows. For 0 ⩽ j ⩽ L, let Bj be
+the set of n ∈ B such that (5.18) holds for some n1 with qi = pi (0 ⩽ i ⩽ j − 1) and pj 6= qj , and such that
+(5.18) does not hold for any n1 with n ∤ n1 and qi = pi (0 ⩽ i ⩽ j). We then have
+                                                                 L
+                                                                 X
+(5.19)                                      Vκ (x) ⩾ |B| −             |Bj |.
+                                                                 j=0
+
+  For n ∈ Bj with j ⩾ 1, write n = p0 n2 n3 , where n2 = p1 · · · pj−1 and n3 = pj · · · pL . When
+j = 0, set n3 = n. If qj−1 = qj , then pj−1 |dφ(n3 ), which is impossible. Therefore qj−1 > qj and
+φ(n1 ) = φ(p0 · · · pj−1 )φ(qj · · · ) and
+(5.20)                                           dφ(n3 ) = φ(n4 )
+has a nontrivial solution n4 (that is, with n3 ∤ n4 ). In addition, all such solutions satisfy P + (n4 ) 6= P + (n3 ).
+Fix j and let Aj be the set of such n3 . It will be useful to associate a particular n4 to each n3 ∈ Aj as follows.
+Let v = φ(n3 ) for some n3 ∈ Aj . If there is only one such n3 , then take n4 to be the smallest nontrivial
+solution of (5.20). Otherwise, suppose there are exactly k ⩾ 2 members of Aj , n3,i with φ(n3,i ) = v
+(1 ⩽ i ⩽ k). Take a permutation σ of {1, . . . , k} with no fixed point and associate n4 = d1 n3,σ(i) with n3,i .
+Since i 6= σ(i), n3,i ∤ n4 , so the associated n4 is a nontrivial solution of (5.20). In addition, distinct n3 ∈ Aj
+are associated with distinct n4 .
+   For x large, (5.14) and (5.15) imply p0 > x3/4 . By the prime number theorem, for each fixed n2 n3 , the
+number of choices for p0 is O(x/(dφ(n2 n3 ) log x)). Hence
+                                           x X 1 X 1
+                              |Bj | ≪                                     (1 ⩽ j ⩽ L).
+                                        d log x n φ(n2 ) n φ(n3 )
+                                                 2           3
+
+
+Since n2 ∈ Rj−1 (Sj−1 ; x) when j ⩾ 2, Lemma 5.2 gives
+                           X 1
+                                       ≪ (log2 x)j−1 Tj−1                  (1 ⩽ j ⩽ L).
+                            n
+                               φ(n 2 )
+                                 2
+26                                                     KEVIN FORD
+
+To attack the sum on n3 , let Bj (y) denote the number of possible n3 with φ(n3 ) ⩽ y. In particular,
+|B0 | = B0 (x/d). When j ⩾ 1, by partial summation,
+                                                                                   
+                                 j−1
+                       x(log2 x) Tj−1           X         1          X      Bj (y) 
+(5.21)         |Bj | ≪                                          +                     .
+                             d log x                     φ(n3 )               y2
+                                                 log3 φ(n3 )⩽M/10             log3 y>M/10
+
+     If M2 is large enough, then
+                                                                          !L−j+1
+                           X            1               X            1
+(5.22)                                       ⩽                                     ⩽ e(L−j+1)M/9 .
+                                      φ(n3 )                        p−1
+                   log3 φ(n3 )⩽M/10              log2 p⩽eM/10 +1
+
+We will show below that
+                                             y
+(5.23)                     Bj (y) ≪                        (log3 y ⩾ M/10, 0 ⩽ j ⩽ L).
+                                      log y(log2 y)2
+In particular, |B0 | = B0 (x/d) ≪ x/(d log x). Combining (5.23) with (5.10), (5.21), Corollary 3.5 and
+(5.22), we obtain for j ⩾ 1,
+                        x
+            |Bj | ≪          (log2 x)j−1 Tj−1 exp{(L − j + 1)M/9}
+                     d log x
+                        x
+                  ≪          (log2 x)L TL exp{(L − j + 1)(M/9 − M/2C − (L − j + 1)/4C)}.
+                     d log x
+Summing over j and using Corollary 3.5, (4.1), (5.17) and (5.19) gives
+                                                |B|
+                                          Vκ (x) ⩾   ≫ε d−1−ε V (x).
+                                                 2
+This completes the proof of Theorem 2. The lower bound in Theorem 1 follows by taking d = 1, κ = 2.
+   We now prove (5.23). For j ⩽ L − 2, pj ⩽ y, hence by (5.14),
+                                                    
+                            log2 pj+1        log2 pL
+(5.24)                                ,··· ,           ∈ SL−j ((ξj , . . . , ξL−1 )).
+                              log2 y          log2 y
+Thus, by Lemma 3.8 and (5.16) (and trivially when j ⩾ L − 1),
+                                           1 ⩽ log2 pL ⩽ 3̺L−j log2 y,
+which implies
+(5.25)                             h := ω(n3 ) = L − j + 1 ⩽ 2C log3 y + 3.
+Next define
+(5.26)                                      S = exp exp{(log3 y)10 }.
+  We remove from consideration those n3 satisfying (i) n3 ⩽ y/ log2 y, (ii) p2 |φ(n3 ) for some prime
+p > log2 y, (iii) there is some m|n3 with m > exp((log2 y)2 ) and P + (m) < m1/ log2 y ; (iv) n3 is divisible
+by a prime which is not S-normal. If p2 |φ(n3 ), then either p2 |n3 or n3 is divisible by two primes ≡ 1
+(mod p). Thus, the number of n3 satisfying (ii) is
+                                                   2 
+                   X        y            X         1          X y(log y)2          y(log2 y)2
+                                                                         2
+             ⩽            +y                        ≪                       ≪
+                      2
+                            p2
+                                   q<y,q≡1 (mod p)
+                                                   q             2
+                                                                        p2            log2 y
+                 p>log y                                            p>log y
+
+by the Brun-Titchmarsh inequality and partial summation. By Lemma 2.3, the number of n3 satisfying (iii)
+is O(y/ log2 y). By the Hardy-Ramanujan inequality [21], the number of integers ⩽ t which have h − 1
+                                             THE DISTRIBUTION OF TOTIENTS                                            27
+
+prime factors is O(t(log2 t + O(1))h−2 /((h − 2)! log t)) uniformly for h ⩾ 2. Thus, the number of n3
+satisfying (iv) is
+                                X        y exp(2(log 3 y)2 )          y
+                          ≪                                  ≪
+                                p⩽y
+                                            p log(2y/p)        (log y)(log2 y)2
+                                 p not S−normal
+by Lemma 2.6 and partial summation (if j = L, then h = 1 and we use Lemma 2.6 directly).
+  For the remaining n3 , since log3 y ⩾ M/10, by (5.10) we have
+(5.27)                                            log d ⩽ (10 log 3 y)9 .
+Let n4 be the unique number associated with n3 . As φ(n4 ) ⩽ dy, we have n4 ≪ y(log y)1/3 . Now remove
+from consideration those n3 with (v) p2 |n4 or p2 |φ(n4 ) for some prime p > log2 y. The number of such n3
+is O(y/ log3/2 y). Also remove from consideration those n3 such that (vi) n4 is divisible by a prime which
+is not S-normal. By the way we chose n4 , the only way this is possible is if d1 has a prime factor which is
+not S-normal, or if φ(n3 ) 6= φ(n′3 ) for n′3 ∈ Aj , n′3 6= n3 . The first case is not possible, since by (5.27),
+d1 ≪ d log2 d ≪ log S, hence for p|d1 , Ω(p − 1) ⩽ 2 log p ⩽ 2 log d1 ⩽ log2 S + O(1). For n3 in the latter
+category, the numbers φ(n4 ) are distinct totients. Hence, by Lemma 2.8 and (4.1), the number of such n3 is
+                                    y(log2 y)6 W (y)                      y
+                                ≪                    (log S)−1/6 ≪                .
+                                         log y                     log y(log2 y)2
+Let Bj∗ (y) denote the number of remaining n3 (those not satisfying any of conditions (i)–(vi) above), so that
+                                                     y
+(5.28)                              Bj (y) ≪                  + Bj∗ (y).
+                                              log y(log2 y)2
+If j ⩽ L − 1, then pj+1 · · · pL ⩽ phj+1 , so by (5.10), (5.15), (5.25), and M ⩽ 10 log3 y,
+                                        log2 pj
+             log2 (n3 /pj ) ⩽        1               + log h ⩽ log2 y − 2 log3 y ⩽ log2 y − 10.
+                                1 + 10 (h + M − 1)−3
+In particular, since n3 > y/ log2 y, this shows that
+(5.29)                                 pj > y 9/10 ,      pj+1 < y 1/(100 log2 y) .
+When j = L, the first inequality in (5.29) holds since n3 > y/ log2 y, and the second inequality is vacuous.
+Note that p is S−normal for all p|n3 n4 , and hence by (2.2),
+(5.30)                              P + (p − 1) ⩾ (p − 1)1/Ω(p−1) ⩾ p1/(4 log2 y) .
+   We now group the n3 counted in Bj∗ (y) according to the sizes of P + (pi − 1). Let J be the largest index
+with log2 P + (pJ − 1) > (log2 y)2/3 . By (5.29), J ⩾ j. Set ε = 1/ log2 y. For each n3 , there are numbers
+                                                                            P + (pi −1)
+ζj+1 , . . . , ζJ , each an integral multiple of ε, and with ζi − ε ⩽ log2 log          ⩽ ζi for each i. Also set ζj = 1
+                                                                               2y
+and
+                                                                                          
+                                                  ζJ       log3 y + log 4             −1/3
+(5.31)                          ζJ+1 = min              +                 , (log2 y)         .
+                                               1 + ωJ          log2 y
+By (5.30),
+(5.32)                                 log2 P + (pi − 1) ⩽ ζJ+1             (i > J).
+   By (5.14) and (5.25),
+                                      J−j
+                                      X
+(5.33)                                      ai ζj+i ⩽ 1 − ωj + h2 ε ⩽ 1 − ωj /2.
+                                      i=1
+28                                                   KEVIN FORD
+            p
+     Let δ = log2 S/ log2 y. We claim that
+                  log2 P + (pi − 1) − log2 P + (qi − 1)
+(5.34)                                                  ⩽ (2(i − j) + 1)δ             (j ⩽ i ⩽ J).
+                                  log2 y
+To see this, fix i, let k = i − j and
+                                     log2 P + (pi − 1)              log2 P + (qi − 1)
+                               α=                      ,     β=                       .
+                                          log2 y                         log2 y
+By (2.2), if β > α + (2k + 1)δ, then
+                                           Ω(φ(n3 ), P + (pi − 1), P + (qi − 1)
+                (k + 1)(β − α − δ) ⩽                                            ⩽ k(β − α + δ),
+                                                          log2 y
+a contradiction. Assuming β < α − (2k + 1)δ likewise leads to a contradiction. This establishes (5.34). In
+particular, (5.34) implies that qj+1 , . . . , qJ exist.
+   By (5.15), (5.25), (5.30) and log3 y ⩾ M/10, for j ⩽ i ⩽ J,
+                           log2 pi − log3 y − log 4                         log3 y + log 4
+                    ζi ⩾                            ⩾ (1 + ωi )(ζi+1 − ε) −
+                                    log2 y                                      log2 y
+(5.35)
+                                  (log2 y)−1/3
+                       ⩾ ζi+1 +                − 2ε log3 y ⩾ ζi+1 + (log2 y)−0.35 .
+                                  10(M + h)3
+  We make a further subdivision of the numbers n3 , counting separately those with (pj · · · pJ , qj · · · qJ ) =
+m. Let Bj (ζ; m; y) be the number of n3 counted by Bj∗ (y) satisfying
+                                                   log2 P + (pi − 1)
+                  y 9/10 ⩽ pj ⩽ y,      ζi − ε ⩽                     < ζi       (j + 1 ⩽ i ⩽ J).
+                                                        log2 y
+Fix m, ζ and suppose n3 is counted in Bj (ζ; m; y). Let pj · · · pJ /m = pj0 · · · pjk−1 , where
+                                         j = j0 < j1 < · · · < jk−1 ⩽ J.
+Let ν0 = 1, for 1 ⩽ i ⩽ k − 1 let νi = ζji + (2L + 1)δ, and for 0 ⩽ i ⩽ k − 1 let µi = νi − (4L + 2)δ − ε.
+Also, put νk = ζJ+1 + (2L + 3)δ. For brevity, for 0 ⩽ i ⩽ k − 1 set ui = exp[(log y)µi ] and for 0 ⩽ i ⩽ k
+set vi = exp[(log y)νi ]. By (5.32), P + (pi − 1) ⩽ vk for i > J. We also claim that P + (qi − 1) ⩽ vk for
+i < J. If not, then by the S−normality of the primes pi and qi ,
+(J − j + 2)(νk − ζJ+1 + δ log2 y) ⩽ Ω(φ(n3 ), exp[(log y)ζJ +1 )], vk ) ⩽ (J − j + 1)(νk − ζJ+1 + δ log2 y),
+a contradiction. Hence, Bj (ζ; m; y) is at most the number of solutions of
+(5.36)      (pj0 − 1) · · · (pjk−1 − 1)(pJ+1 − 1) · · · (pL − 1)d = (qj0 − 1) · · · (qjk−1 − 1)e ⩽ y/φ(m),
+where P + ((pJ+1 − 1) · · · (pL − 1)e) ⩽ vk , and pji and qji are S-normal primes satisfying
+(5.37)                     ui ⩽ P + (pji − 1), P + (qji − 1) ⩽ vi        (0 ⩽ i ⩽ k − 1).
+By (5.29), φ(m) ⩽ y 1/10 . Also, pj − 1 cannot be divisible by a factor b > y 1/3 with P + (b) < y 1/9 log2 y .
+Further, (5.35) and the definition of νk imply that νi−1 − νi ⩾ 2δ for 2 ⩽ i ⩽ k. By Lemma 5.1,
+                            y                                                2
+                                                                                        Pk−1
+        Bj (ζ; m; y) ≪           (c4 log2 y)6L+6 (L + 2)Ω(d) (log vk )20(L+1) (log y)−2+ i=1 ai ζji +E ,
+                         dφ(m)
+where E ≪ δL2 log L. By (5.33), the exponent of log y is at most −1 − ωj /2 + E. By (5.27), Ω(d) ≪
+log d ≪ (log3 y)9 , hence
+                                    y
+                   Bj (ζ; m; y) ≪       (log y)−1−ωj /2 exp{O((log2 y)2/3 (log3 y)2 )}.
+                                  dφ(m)
+                                        THE DISTRIBUTION OF TOTIENTS                                         29
+
+Also,
+                         X    1
+                                 ⩽ (log2 y + O(1))L−j ≪ exp{O((log 3 y)2 )}.
+                          m
+                            φ(m)
+The number of possibilities for ζ is at most ε−L ⩽ exp{2(log3 y)2 }. Summing over all possible m and ζ,
+and applying log3 y ⩾ M/10, we have
+                               X                     y                         −1/4
+                     Bj∗ (y) =      Bj (ζ; m; y) ≪       (log y)−ωj /2+(log2 y)
+                                                   log y
+                               ζ,m
+                                                                                      
+                                  y                  − log2 y                      3/4
+                             ≪        exp                              + (log2 y)
+                                log y        20(2C log3 y + M + 3)3
+                                  y
+                             ≪        exp{−(log2 y)9/10 }.
+                                log y
+Combining this with (5.28) completes the proof of (5.23).
+
+
+6 The normal multiplicative structure of totients
+  The proofs of Theorems 1 and 2 suggest that for most totients m ⩽ x, all the pre-images n of m satisfy
+(x1 , x2 , . . . , xL ) ∈ SL (ξ) with L near L0 and ξ defined as in section 4. We prove such a result below in
+Theorem 16, which is an easy consequence of Theorem 1 and the machinery created for its proof. From this,
+we deduce the normal size of the numbers qi (n) and establish Theorems 10 and 11. Using these bounds, we
+deduce the normal order of Ω(m) (Theorem 12 and Corollary 13).
+Theorem 16. Suppose 0 ⩽ Ψ < L0 (x), L = L0 − Ψ and let
+                                           1
+(6.1)                   ξi = ξi (x) = 1 +      e−(L0 −i)/40          (0 ⩽ i ⩽ L − 1).
+                                         10000
+The number of totients m ⩽ x with a pre-image n satisfying
+                                                                                     2
+(6.2)                  (x1 (n; x), . . . , xL (n; x)) 6∈ SL (ξ) or   xL (n; x) ⩽
+                                                                                   log2 x
+is ≪ V (x) exp{−Ψ2 /4}.
+Proof. As in Section 4, define Mj (x) to be the number of totients m ⩽ x with a pre-image satisfying (Ii )
+for i < j, but not satisfying (Ij ), where x = (x1 (n; x), . . . , xL (n; x)). By Theorem 1, Corollary 3.5, and
+(4.8), the number of totients m ⩽ x with a pre-image n satisfying x 6∈ SL (ξ) is at most
+                              X                 x               2                 2
+                                    Mj (x) ≪        Z(x)e−Ψ /4 ≪ V (x)e−Ψ /4 .
+                                              log x
+                            j⩽L−1
+                                                                            2
+Now suppose that x ∈ SL (ξ) and xL ⩽ 2/ log2 x. Then qL (n) ⩽ ee . We can assume that x/ log x ⩽
+n ⩽ 2x log2 x and that n is S-nice, where S = exp{(log 2 x)100 }, the number of exceptions being ≪
+V (x)/ log 2 x. By Lemma 2.2, we can also assume that Ω(n) ⩽ 10 log 2 x. Put pi := qi (n). Lemma 3.8
+gives x3 < 5̺3 < 0.9, and so p2 ⩽ exp((log x)0.9 ). Thus,
+                       n/(p0 p1 p2 ) = p3 p4 · · · ⩽ exp(10(log 2 x)(log x)0.9 ) ≪ x1/100
+and so p0 ⩾ x1/4 for large x. In particular, p20 ∤ n.
+                                                              2
+  Suppose now that n has exactly L0 − k + 1 prime factors > ee , where we fix k > Ψ. Then
+                                      v = (p0 − 1)φ(p1 p2 · · · pL0 −k )w
+30                                                     KEVIN FORD
+
+                                              2
+for some integer w satisfying P + (w) ⩽ ee . Using the prime number theorem to estimate the number of
+choices for p0 given p1 · · · pL0 −k and w, we obtain that the number of v of this form is
+                            x       X               1         X1       x
+                    ≪                                              ≪       RL −k (ξ k ; x),
+                        log x p ,...,p     φ(p1 · · · pL0 −k ) w w   log x 0
+                                1   L0 −k
+
+since p1 · · · pL0 −k ∈ RL0 −k (ξ k ; x), where ξ k := (ξ0 , . . . , ξL0 −k−1 ). By Lemma 3.1, Corollary 3.5, and
+Lemma 3.10 (ii),
+                        RL0 −k (ξ k ; x) ≪ (log2 x)L0 −k TL0 −k ≪ Z(x) exp(−k2 /4C),
+hence the number of totients is
+                                  x
+                            ≪          Z(x) exp(−k2 /4C) ≪ V (x) exp(−k2 /4C).
+                                log x
+Summing over k > Ψ gives the required bound.                                                                   
+   We show below that for most of SL , xj ≈ ̺j (1 − j/L) for 1 ⩽ j ⩽ L. Let TL∗ (R) = Vol (SL∗ : R),
+recall definition (3.3) and Lemma 3.7. Define
+                                                                       1       1
+(6.3)                       λi = ̺i gi (i ⩾ 0),       λ = lim λi =      ′
+                                                                            < .
+                                                          i→∞      ̺F (̺)      3
+By Lemma 3.7 and explicit calculation of gi for small i, we have for large L
+                                                                      ∗
+                                                                  gi gL−i
+                              1        1         gi gL−i    1                1
+(6.4)                           ⩽ λi ⩽ ,       ,         ⩽ ,          ∗    ⩽ .
+                              5        3            gL      3        gL      3
+Lemma 6.1. Suppose i ⩽ L − 2, β > 0, α ⩾ 0 and define θ by
+                                                        ̺i (1 − i/L)
+(6.5)                                         β=                     .
+                                                            1+θ
+If θ > 0, then
+                                                                i (1 + θL/i)i −LαgL
+(6.6)                        TL∗ (xi ⩽ β, xL ⩾ α) ≪ TL                       e      .
+                                                               θL (1 + θ)L
+For −λi ⩽ θ ⩽ 0,
+                                                                                                
+                                         2                            λi
+(6.7)       TL∗ (xi ⩾ β, xL ⩾ α) ≪ TL e− 3 LαgL exp            Ki +        Lθ + L(θ − log(1 + θ)) ,
+                                                                    1 − λi
+               λ
+where K = 1−λ     + log(1 − λ) = 0.0873 . . .. If −iλi /L < θ < 0, then
+                                                                                     
+                         ∗                          − 32 LαgL i           L(L − i) 2
+(6.8)                  TL (xi ⩾ β, xL ⩾ α) ≪ TL e                 exp −            θ .
+                                                             |θ|L             2i
+Proof. For each inequality, we show that the region in question lies inside a simplex for which we may apply
+Lemma 3.6. The volume is then related to TL via Lemma 3.4. By Lemma 3.8, xL ⩽ 1/gL . Hence, we may
+assumer α ⩾ 1/gL , else the volumes are all zero. Also by Lemma 3.8, xi ⩾ αgL−i , so we may assume that
+β > αgL−i in showing (6.6). Also, if β ⩽ αgL−i , then TL∗ (xi ⩾ β, xL ⩾ α) = TL (xL ⩾ α) (i.e., doesn’t
+depend on β), while the right sides of (6.7) and (6.8) are each increasing in θ. Thus, for (6.7) and (6.8), we
+may assume also that β > αgL−i as well.
+    All three inequalities are proved by a common method. Consider x ∈ SL with xL ⩾ α and let yj =
+xj − αgL−j for each j. Then vj · y = vj · x ⩽ 0 (1 ⩽ j ⩽ L) and v0 · y ⩽ 1 − αgL . Let ξ = 1 − αgL and
+β ′ = β − αgL−i . Set zj = yj − β ′ gi−j for j ⩽ i and zj = yj for j > i. By (3.3),
+                                      vj · z ⩽ 0         (1 ⩽ j ⩽ L, j 6= i),
+                                                   ′
+(6.9)                                 vi · z ⩽ β ,
+                                     v0 · z ⩽ ξ − β ′ gi .
+                                            THE DISTRIBUTION OF TOTIENTS                                   31
+
+With these definitions, xi ⋚ β ⇐⇒ zi ⋚ 0. Hence, for any A ⩾ −gi , we have
+                                    v0′ · z ⩽ ξ + Aβ ′ ,    v0′ = (v0 + (gi + A)vi ),
+(6.10)                              vj · z ⩽ 0 (1 ⩽ j ⩽ L, j 6= i),
+                                   ±ei · z ⩽ 0.
+In the last inequality, we take + for (6.7) and (6.8), and − for (6.6). By (3.3), (3.7) and (3.8),
+                          X                      L−1
+                                                 X
+(6.11)            v0′ +          gj vj + Aei +                                    ∗
+                                                       (gj + Agj−i )vj + (gL∗ + AgL−i )vL = 0.
+                           j<i                   j=i+1
+
+To ensure that each vector on the left of (6.10) has a positive coefficient, we assume that A > 0 for proving
+(6.6), and A < 0 otherwise. We may also assume that ξ − β ′ gi > 0, else the volume in question is zero by
+(6.9) (each coordinate of z is non-negative). By Lemma 3.6, together with (3.9), Lemma 3.7 and (6.4),
+                                                             L−1                                 −1
+                                                             Y            gj−i −1           ∗
+                                                                                            gL−i
+                                                                                 
+                                          ∗ gi          ′ L
+              TL (xi ⋚ β, xL ⩾ α) ⩽ TL         (ξ + Aβ )            1+A              1+A ∗
+                                           |A|                               gj              gL
+(6.12)                                                      j=i+1
+
+                                             gi (ξ + Aβ ′ )L
+                                     ≪ TL                      .
+                                            |A| (1 + A̺i )L−i
+Since β ⩽ αgL−i ⩽ gL−i /gL , if A > 0 then
+                                                  
+             ′                       1 + AgL−i /gL
+       ξ + Aβ = (1 + Aβ) 1 − αgL                     ⩽ (1 + Aβ)(1 − αgL ) ⩽ (1 + Aβ)e−αgL .
+                                         1 + Aβ
+           Lθ
+Taking A = i̺i gives (6.6). If −gi ⩽ A < 0, then by (6.4),
+
+                                                                                        2
+                      ξ + Aβ ′ ⩽ (1 + Aβ) (1 − αgL (1 − gi gL−i /gL )) ⩽ (1 + Aβ)e− 3 αgL .
+For (6.7), we take A = −gi , then use
+                                      (1 − λi )i         θ + iλi /L L   (1 − λ)i
+                                                                                             
+                   i−L              L                                                  θL + iλi
+          (1 − λi )      (1 − βgi ) =                 1+              ⩽          exp
+                                      (1 + θ)L             1 − λi       (1 + θ)L        1 − λi
+               iλi      iλ                                                Lθ
+together with 1−λ  i
+                     = 1−λ + O(1) (a corollary of Lemma 3.7). Taking A = i̺ i gives (6.8), since
+                                                                                        
+                         i                              ∞          j     j−1            j
+             (1 + θL/i)           L(L − i) 2  1       X
+                                                                j L + iL     + · · · + i 
+(6.13)                     = exp             θ    −   −   (−θ)
+               (1 + θ)L               i            2                  (j + 2)ij           
+                                                                j=1
+
+and all summands in the sum on j are positive.                                                             
+   We apply Lemma 6.1 to determine the size of qi (n) when n is a pre-image of a “normal” totient. Recall
+that V (x; C ) is the number of totients m ⩽ x with a pre-image n satisfying C . An inequality we will use is
+                                             X 1                 2
+(6.14)                                               ≪ eC(log3 y) ,
+                                                   v
+                                                  v∈V
+                                                P + (v)⩽y
+
+coming from the first part of Lemma 4.3 and Theorem 1.
+Lemma 6.2. Suppose x is large, β > 0, and 1 ⩽ i ⩽ L0 = L0 (x).    Define θ by (1 + θ)β   i
+                                                                                      = ̺ (1 − i/L0 ).
+                                                           i         L0 (L0 − i) 2
+                                       2 qi (n)
+  (a) If 0 < θ ⩽ 3Li 0 , then V x; loglog       ⩽ β ≪ V (x)     exp −             θ .
+                                          2x                θL0             4i
+                                                  
+                                        2 qi (n)
+  (b) If 3Li 0 ⩽ θ ⩽ 18 , then V x; loglog   x ⩽ β ≪ V (x)e
+                                                           −θL0 /13
+                                                                    .
+                                            2
+32                                                             KEVIN FORD
+                                                                 
+                                                  log2 qi (n)
+     (c) If − 31 ⩽ θ < −0.29 Li0 , then V x; log              ⩾ β   ≪ V (x)eθL0 /10 .
+                                                      2x                       n                    o
+                                         log2 qi (n)                                     L0 (L0 −i) 2
+     (d) If − iλ
+               L0
+                 i
+                   ⩽ θ < 0, then V    x;   log x     ⩾    β   ≪ V  (x)    i
+                                                                       |θ|L0 exp   −0.49      i    θ    .
+                                                      2
+
+Proof. Let A be a sufficiently large, absolute constant. We may assume that
+                                                               1/2
+                                                         i
+                     A ⩽ i ⩽ L0 − A, |θ| ⩾ A                              for (a) and (d),
+(6.15)                                             L0 (L0 − i)
+                                                                 A
+                                                           |θ| ⩾          for (b) and (c),
+                                                                 L0
+                                               q                                           lp       m
+for otherwise the claims are trivial. Put Ψ = |θ| 2L0 (Li 0 −i) for (a) and (d), and put Ψ =    2|θ|L0 for
+parts (b) and (c). Let L = L0 − Ψ. By (6.15), for the range of θ given in each part, we have i ⩽ L − 2.
+Define ξi by (6.1). By Theorem 16, the number of totients m ⩽ x with a preimage n satisfying x 6∈ SL (ξ),
+                                           1 2
+xL ⩽ log2 x or m < logx x is O(V (x)e− 4 Ψ ). Let S = SL (ξ) ∩ {xi ⩽ β} for (a) and (b), and S =
+          2
+SL (ξ) ∩ {xi ⩾ β} for (c) and (d). As in the proof of (4.10), for b ⩾ 2 let Nb (x) be the number of totients
+                                                  b+1
+for which n > logx x , x ∈ S , and logb x ⩽ xL < log    . By the argument leading to (4.10) and using (6.14),
+                                       2             2x
+                                                                                                
+                 log2 qi (n)                   2         x X C log2 b                         b
+(6.16) V x;                  ⋚ β ≪ V (x)e−Ψ /4 +                 e      RL S ∩ x L ⩾                ;x .
+                   log2 x                             log x                                 log2 x
+                                                                        b⩾2
+
+By Lemma 3.1,
+                                               
+                                 b                                                                            1
+     RL S ∩ x L ⩾                            ;x       ≪ (log2 x)L Vol [S ∩ {xL ⩾ b/ log2 x}]+ε ,      ε=           .
+                               log2 x                                                                       log2 x
+Let α = logb x . By Lemma 3.9 (α′ , yj and ξj′ defined here), y ∈ SL∗ , yi ⋚ β ′ and yL ⩾ α′ , where
+            2
+
+                                          β                               
+(6.17)                       β′ = ′           ′   = β  1 − O   e−(L0 −i)/40
+                                                                               .
+                                    ξ0 · · · ξi−1
+By Lemma 3.2 and Corollary 3.3,
+                             Vol [S ∩ {xL ⩾ b/ log2 x}]+ε ≪ TL∗ xi ⋚ β ′ , xL ⩾ α′ .
+                                                                                  
+(6.18)
+Define θ ′ by 1 + θ ′ = (1 + θ)ξ0′ · · · ξi−1′ , so that β ′ (1 + θ ′ ) = ̺i (1 − i/L). By (6.17), θ ′ − θ = (1 +
+                            1
+θ)(ξ0′ · · · ξi−1
+              ′   − 1) ≪ e− 40 (L0 −i) . By (6.15), if A is large enough then
+                                                                    |θ|
+                                                                    1
+(6.19)                                       0 < θ ′ − θ ⩽ Ae− 40 (L0 −i) ⩽
+                                                                        .
+                                                                  1000
+We now apply Lemma 6.1 (with β, θ replaced by β ′ , θ ′ ). For parts (a) and (b), (6.19) implies 0 < θ ′ ⩽ 71
+and we may apply (6.6). For (c), (6.19) implies − 18 ⩽ θ ′ ⩽ −0.288 Li0 and we apply (6.7). For (d), (6.19)
+gives − iλ    ′
+        L0 ⩽ θ < 0 and we apply (6.8). Combining these estimates with (6.18), we arrive at
+          i
+
+                                                
+                                             b                                 2 ′
+(6.20)                RL S ∩ x L ⩾                  ; x ≪ (log2 x)L TL Be− 3 α gL ,
+                                          log2 x
+where                       
+                                i (1+θ ′ L/i)i
+                            
+                            
+                             θ ′ L (1+θ ′ )L                                           for (a),(b)
+                                   n                                           o
+                                               λi   ′ L + L(θ ′ − log(1 + θ ′ ))
+                         B = exp Ki + 1−λ         θ                                     for (c)
+                                            n i            o
+                             i exp − L(L−i) (θ ′ )2
+                            
+                            
+                                  (−Lθ ′ )                2i                            for (d).
+                                              THE DISTRIBUTION OF TOTIENTS                                    33
+
+By (1.7) and Lemma 3.7, we have α′ LgL ≫ αL̺−L ≫ ̺−Ψ . Hence, for some absolute constant C1 > 0,
+                                                                             2       
+             X
+                 C log2 b− 23 α′ LgL    −Ψ
+                                           X
+                                              C log2 ((k+1)̺−Ψ )−C1 k        Ψ
+                e                    ≪̺      e                        = exp     + O(Ψ) .
+                                                                             4C
+              b⩾2                                k⩾0
+
+Since Corollary 3.5 implies that (log2 x)L TL ≪ Z(x) exp{−Ψ2 /(4C) + O(Ψ)}, inequalities (6.16) and
+(6.20) now imply                                
+                                 log2 qi (n)                 h 1 2               i
+                          V x;               ⋚ β ≪ V (x) e− 4 Ψ + BeO(Ψ) .
+                                    log2 x
+To complete part (a), observe that the absolute value of the summands in (6.13) (with θ replaced by θ ′ ) are
+decreasing. From the definition of Ψ and (6.19), we obtain O(Ψ) ⩽ L0 (L  0 −i) 2
+                                                                       100i θ + O(1) and
+                                                                           5(θ ′ )2 L(L − i)
+                                                                                        
+                           L(L − i) ′ 2        1 L+i ′
+               B ⩽ exp                (θ ) − +            θ     ⩽ exp −
+                               i               2     3i                            18i
+                                                                             
+                                  L(L − i) 2                    L0 (L0 − i) 2
+                  ⩽ exp −0.27               θ ≪ exp −0.26                   θ .
+                                       i                             i
+this gives part (a) of the lemma. For (b), (6.19) implies θ ′ L/i ⩾ 0.33, so i log(1 + θ ′ L/i) ⩽ 0.08642Lθ ′ .
+                                                                                                     1
+Also, log(1 + θ ′ ) ⩾ 0.9423θ ′ . Therefore, B ⩽ e−0.0781Lθ ≪ e−0.077L0 θ , whence BeO(Ψ) ≪ e− 13 L0 θ . For
+                                                              ′
+
+                                                                        λi       λ1
+(c), we use θ ′ − log(1+ θ ′ ) ⩽ 0.0683θ ′ . If i ⩽ 100, Ki = O(1) and 1−λ i
+                                                                             ⩾ 1−λ  1
+                                                                                      ⩾ 0.265, and for i > 100,
+                                                                                                         1
+                             λi
+                                  ⩾ 0.4781. In either case, B ≪ e0.106Lθ and therefore BeO(Ψ) ≪ e 10 L0 θ by
+                                                                             ′
+Ki ⩽ 0.302(−Lθ ′ ) and 1−λ      i
+(6.19). Finally, part (d) follows from (6.19) by similar calculations to those in part (a).               
+                                  2 qi (n)
+Proof of Theorem 10. Let xi = loglog                                        i                       βi
+                                       x . Consider first the case 0 ⩽ ε ⩽ 3L0 . If xi ⩽ (1−ε)βi ⩽ 1+ε , take
+                                        2
+                                                        ε
+θ = ε in Lemma 6.2 (a). If xi ⩾ (1 + ε)βi , take θ = − 1+ε ∈ [−ε, − 43 ε]. Use Lemma 6.2 (d) if θ ⩾ − iλ   i
+                                                                                                          L0
+and Lemma 6.2 (c) otherwise. This yields the desired bounds, since in the latter case θ ⩾ − 10(L4i0 −i) .
+  Next, assume 3Li 0 ⩽ ε ⩽ 81 . If xi ⩽ (1 − ε)βi , take θ = ε in Lemma 6.2 (b). If xi ⩾ (1 + ε)βi , take
+       ε
+θ = − 1+ε ∈ [−ε, − 98 ε] in Lemma 6.2 (c). We may do so since θ ⩽ −0.29 Li0 .                          
+Proof of Theorem 11. Assume g ⩾ 10 and h ⩾ 10, for otherwise the conclusion is trivial. Let
+                                  s
+                                    i log(L0 − i)
+                           εi = g                     (1 ⩽ i ⩽ L0 − h)
+                                     L0 (L0 − i)
+
+and let Ni be the number of totients ⩽ x with a preimage satisfying | log 2 qi (n)
+                                                                       βi log x − 1| ⩾ εi . First, suppose that
+                                                                                 2
+εi ⩽ 3Li 0 , and let k = L0 − i. We have logk k ⩾ 4g2 , for if not, then k < 4g2 log L0 < 12 L0 and consequently
+      q
+εi > g log     k     2
+             2k > g > 10. By Theorem 10,
+                                2                                       
+                                  g log(L0 − i) 1              i(L0 − i)                       1  1 2
+              Ni ≪ V (x) exp −                    + log            2
+                                                                             ≪ V (x)(L0 − i) 2 − 4 g .
+                                        4            2           g L0
+Summing over i ⩽ L0 − 4g 2 and using g ⩾ 10, we obtain
+                             X                       3 1 2             1 2
+(6.21)                              Ni ≪ V (x)(4g2 ) 2 − 4 g ≪ V (x)g− 2 g .
+                               εi ⩽i/(3L0 )
+
+   Next, suppose that 3Li 0 < εi ⩽ 18 . Since i ⩽ 9g 2 L0 log(L
+                                                           L0 −i
+                                                                0 −i)
+                                                                      ⩽ 18g2 log L0 , Theorem 10 gives
+                        X                                       g √                    g √
+(6.22)                            Ni ≪ V (x)g 2 (log L0 )e− 13 log L0 ≪ V (x)e− 14 log L0 .
+                    i/(3L0 )<εi ⩽1/8
+34                                                     KEVIN FORD
+
+
+   Finally, if εi > max( 3Li 0 , 81 ), then | log 2 qi (n)       ′             i   1
+                                               βi log2 x − 1| ⩾ εi := max( 3L0 , 8 ). By Theorem 10,
+                                                                                      "                     2 # !
+                   X                                         1         X                 L 0 (L 0 − i)    i
+                                  Ni ≪ V (x) L0 e− 104 L0 +                      exp −
+                                                                   3
+                                                                                               4i        3L0
+           εi >max(i/(3L0 )),1/8)                                    L <i⩽L0 −h
+                                                                   8 0
+(6.23)                                                                               
+                                                           1       X       1                         h
+                                       ≪ V (x) e− 105 L0 +             e− 96 (L0 −i)  ≪ V (x)e− 96 .
+                                                               i⩽L0 −h
+
+Together, inequalities (6.21)–(6.23) give Theorem 11.                                                    
+                                     1000
+Proof of Theorem 12. Assume η ⩾ log
+                                                                                                          
+                                                                                                          p
+                                          , for otherwise the theorem is trivial. Let Ψ = Ψ(x) =  η log3 x ,
+                                       3x
+L = L0 (x) − Ψ, define ξi by (6.1) and set S = exp{(log2 x)100 }. Let n be a generic pre-image of a totient
+m ⩽ x, and set qi = qi (n) and xi = xi (n; x) for 0 ⩽ i ⩽ L. Also, define r by m = φ(q0 · · · qL )r. Let
+εi = max(0.82η, 3Li 0 ). Let U be the set of totients m ⩽ x satisfying one of four conditions:
+      (1) (x1 , x2 , . . . , xL ) 6∈ SL (ξ),
+      (2) m is not S-nice,
+      (3) ∃i ⩽ L30 : xβii − 1 ⩾ εi ,
+      (4) Ω(r) ⩾ (log2 x)1/2 .
+                                                                                                                      1
+By Theorem 16 and Lemma 2.8, the number of totients m ⩽ x satisfying (1) or (2) is O(V (x)(log 2 x)− 4 η ).
+Theorem 10 implies that the number of totients satisfying (3) is
+                  "                                        #
+                                             X                         1           V (x)
+          ≪ V (x) (ηL0 )e−0.82ηL0 /13 +              e−i/39 ≪ V (x)e− 16 ηL0 ≪              .
+                                          i⩾2.46ηL
+                                                                               (log2 x)η/10
+                                                          0
+
+
+Consider now totients satisfying (4), but neither (1), (2) nor (3). By (3), q1 · · · qL ⩽ x1/3 . By Lemma 3.8,
+               log2 P + (r) ⩽ xL log2 x ⩽ 10̺L log2 x ⩽ 20̺−Ψ log3 x < exp( log3 x).
+                                                                                       p
+
+                                                                          1
+By Lemma 2.3, the number of totients with r ⩾ R := exp exp( 10                log2 x) is O( logx x ). Now suppose
+                                                                            p
+
+r < R. Given q1 , . . . , qL and r, the number of possibilities for q0 is
+                                                            x
+                                               ≪                      .
+                                                  q1 · · · qL r log x
+Applying Lemma 3.1, followed by Lemmas 3.4 and 3.10, gives
+                     X        1                        1 2                 1
+                                     ⩽ RL (ξ) ≪ Z(x)e− 4 Ψ ≪ Z(x)(log2 x)− 4 η .
+                         q1 · · · qL
+For r ⩽ y ⩽ R, we have Ω(r) ⩾ 10P     log 2 R ⩾ 10 log 2 y. Hence, the number of possible r ⩽ y is
+O(y/ log2 y) by Lemma 2.2. Therefore, r 1/r = O(1) and we conclude that
+                                                                          1
+(6.24)                                         |U | ≪ V (x)(log 2 x)− 10 η .
+     Assume now that a totient m 6∈ U . Since every prime factor of a preimage n is S-normal,
+                                                                          1        3
+                                                                                      
+                     Ω(m) = (1 + x1 + · · · + xL ) log2 x + O (log2 x) 2 (log3 x) 2 .
+
+Since (3) fails, Lemma 3.8 implies
+                   X          X                                 X                        ̺
+                       xi ⩽        ̺i (1 + 0.82η) +                       5̺⌊L0 /3⌋ ⩽       + 0.98η
+                                                                                        1−̺
+                      1⩽i⩽L         i⩽L0 /3                   L0 /3<i⩽L
+                                             THE DISTRIBUTION OF TOTIENTS                                             35
+
+and
+              X              X                          X                           X i̺i            X          i̺i
+                     xi ⩾             βi (1 − εi ) ⩾             ̺i (1 − 0.82η) −              −
+                                                                                          L0                    3L0
+             1⩽i⩽L          i⩽L0 /3                    i⩽L0 /3                      i⩾1            i⩾2.46L0 η
+                             ̺                            5     ̺
+                        ⩾       (1 − 0.82η) − 4̺L0 /3−1 −    ⩾     − 0.98η.
+                            1−̺                           L0   1−̺
+                                       1
+Therefore, if x is large then |Ω(m) − 1−̺ log2 x| ⩽ 0.99η log2 x for m 6∈ U . This proves the first part of
+Theorem 12. The second part follows easily, since a totient m 6∈ U is S-nice and hence
+                                                L
+                                                X
+                        Ω(m) − ω(m) ⩽                  Ω(qi − 1, 1, S) + Ω(r) ≪ (log2 x)1/2 .                         
+                                                i=0
+
+Proof of Corollary 13. It suffices to prove the theorem with g(m) = Ω(m). Divide the totients m ⩽ x
+into three sets, S1 , those with Ω(m) ⩾ 10 log 2 x, S2 , those not in S1 but with |Ω(m) − log2 x/(1 − ̺)| ⩾
+1                                                                                   x
+3 log 2 x, and S3 , those not counted in S1 or S2 . By Lemma 2.2, |S1 | ≪ log2 x and by Theorem 12,
+|S2 | ≪ V (x)(log 2 x)−1/30 . Therefore
+(6.25)                                   |S3 | = V (x)(1 − O((log2 x)−1/30 ))
+and also
+                            X
+(6.26)                             Ω(m) ≪ |S1 | log x + |S2 | log2 x ≪ V (x)(log 2 x)2/3 .
+                        m∈S1 ∪S2
+
+For each m ∈ S3 , let
+                                                 Ω(m)       1
+                                                 εm =   −
+                                                 log2 x 1 − ̺
+and for each integer N ⩾ 0, let S3,N denote the set of m ∈ S3 with N ⩽ |εm | log3 x < N + 1. By Theorem
+12, (6.25) and (6.26),
+                     X                      p                X        X
+                          Ω(m) = O(V (x) log2 x) +                            Ω(m)
+                   m∈V (x)                                           0⩽N ⩽ 21 log3 x m∈S3,N
+                                                                                                         !
+                                         log2 x                log x X
+                                       =        |S3 | + O V (x) 2        (N + 1)e−N/10
+                                         1−̺                   log3 x
+                                                                       N
+                                                                    
+                                         V (x) log2 x            1
+                                       =                 1+O             .                                            
+                                            1−̺                log3 x
+
+7 The distribution of A(m)
+7.1 Large values of A(m)
+Proof of Theorem 3. First we note the trivial bound
+                                                                    x log2 x         log x
+                              |{m ⩽ x : A(m) ⩾ N }| ≪                        ≪ V (x)       ,
+                                                                       N               N
+which implies the theorem when N ⩾ log2 x. Suppose next that N < log2 x. Suppose x is sufficiently large
+and set Ψ = ⌈log log N ⌉ and L = L0 (x) − Ψ. Note that Ψ < 43 L0 (x). Define ξi by (6.1). By Theorem
+                                                                                                     1 2
+16, the number of totients m ⩽ x with a pre-image n satisfying x(n) 6∈ SL (ξ) is O(V (x)e− 4 Ψ ) (here
+x(n) = (x1 (n; x), . . . , xL (n; x))). For other totients m, all preimages n satisfy x(n) ∈ SL (ξ). By Lemma
+36                                                 KEVIN FORD
+
+3.8, xL = xL (n) ⩽ 1/gL . For integer b ∈ {0, 1, . . . , L − 1}, let Nb be the number of these remaining
+totients m ⩽ x with a preimage n satisfying
+                                            b             b+1
+                                              ⩽ xL <           .
+                                          LgL             LgL
+           b+1
+Put Yb = Lg  L
+                log2 x. Write n = q0 · · · qL t, so that log2 P + (t) ⩽ Yb , and let r = φ(t). Also note that
+log2 Yb ≪ b̺M . As in the proof of (4.10), using Lemmas 3.1 and 3.10, together with (6.14) and Corollary
+3.5, gives
+                        x                                       X1
+           Nb (x) ≪         RL (SL (ξ) ∩ {xL ⩾ b/(LgL )}; x)
+                      log x                                       r
+                                                                     r
+                        x −C0 b                2
+                                 TL eC(log Yb ) ≪ V (x) exp −C0 b + Ψ log b + O(Ψ + log2 b) .
+                                                              
+                  ≪         e
+                      log x
+                                                                                                 2
+Put b0 = ⌈Ψ2 /C0 ⌉. The number of totients with xL ⩾ b0 /(LgL ) is therefore ≪ V (x)e−Ψ +O(Ψ log Ψ) ≪
+         1 2
+V (x)e− 2 Ψ . The remaining totients have all of their preimages of the form n = q0 · · · qL t with log2 P + (t) ⩽
+Yb0 . The number of such preimages is
+                        x                         X         1                    1   2
+                   ≪        RL (SL (ξ); x)                      ≪ V (x)e−C0 b− 4C Ψ +Zb0 .
+                      log x                       +
+                                                           φ(t)
+                                             log2 P (t)⩽Yb0
+
+Hence, the number of totients m having at least N such preimages is
+                                         V (x) −C0 b− 1 Ψ2 +Zb    V (x)
+                                     ≪        e      4C       0 ≪       .                                      
+                                          N                       N 1/2
+7.2 Sierpiński’s Conjecture
+   Schinzel’s argument for deducing Sierpiński’s Conjecture for a given k from Hypothesis H requires the
+simultaneous primality of ≫ k polynomials of degrees up to k. Here we preset a different approach, which
+is considerably simpler and requires only the simultaneous primality of three linear polynomials. We take
+a number m with A(m) = k and construct an l with A(lm) = k + 2. Our method is motivated by the
+technique used in Section 5 where many numbers with multiplicity κ are constructed from a single example.
+Lemma 7.1. Suppose A(m) = k and p is a prime satisfying
+    (i) p > 2m + 1,
+   (ii) 2p + 1 and 2mp + 1 are prime,
+  (iii) dp + 1 is composite for all d|2m except d = 2 and d = 2m.
+Then A(2mp) = k + 2.
+Proof. Suppose φ−1 (m) = {x1 , . . . , xk } and φ(x) = 2mp. Condition (i) implies p ∤ x, hence p|(q − 1)
+for some prime q dividing x. Since (q − 1)|2mp, we have q = dp + 1 for some divisor d of 2m. We have
+q > 2p, so q 2 ∤ x and φ(x) = (q − 1)φ(x/q). By conditions (ii) and (iii), either q = 2p + 1 or q = 2mp + 1.
+In the former case, φ(x/q) = m, which has solutions x = (2p + 1)xi (1 ⩽ i ⩽ k). In the latter case,
+φ(x/q) = 1, which has solutions x = q and x = 2q.                                                         
+   Suppose A(m) = k, m ≡ 1 (mod 3), and let d1 , . . . , dj be the divisors of 2m with 3 ⩽ di < 2m.
+Let p1 , . . . , pj be distinct primes satisfying pi > di for each i. Using the Chinese Remainder Theorem,
+let a mod b denote the intersection of the residue classes −d−1    i   mod pi (1 ⩽ i ⩽ j). For every h and
+i, (a + bh)di + 1 is divisible by pi , hence composite for large enough h. The Prime k-tuples Conjecture
+implies that there are infinitely many numbers h so that p = a + hb, 2p + 1 and 2mp + 1 are simultaneously
+prime. By Lemma 7.1, A(2mp) = k + 2. As p ≡ 2 (mod 3), 2mp ≡ 1 (mod 3). Starting with A(1) = 2,
+A(2) = 3, and A(220) = 5, Sierpiński’s Conjecture follows by induction on k.
+                                           THE DISTRIBUTION OF TOTIENTS                                                    37
+
+k      mk    k        mk    k        mk     k        mk    k         mk    k         mk    k         mk    k         mk
+2        1   77      9072   152    10080    227    26880   302    218880   377    165888   452    990720   527   2677248
+3        2   78     38640   153    13824    228   323136   303    509184   378    436800   453    237600   528   5634720
+4        4   79      9360   154    23760    229    56160   304    860544   379    982080   454     69120   529    411840
+5        8   80     81216   155    13440    230   137088   305     46080   380    324000   455    384000   530   2948400
+6       12   81      4032   156    54720    231    73920   306     67200   381    307200   456    338688   531    972000
+7       32   82      5280   157    47040    232   165600   307    133056   382    496800   457    741888   532   2813184
+8       36   83      4800   158    16128    233   184800   308     82944   383    528768   458     86400   533   3975552
+9       40   84      4608   159    48960    234   267840   309    114048   384   1114560   459   1575936   534    368640
+10      24   85     16896   160   139392    235    99840   310     48384   385   1609920   460    248832   535    529920
+11      48   86      3456   161    44352    236   174240   311     43200   386    485760   461    151200   536   2036736
+12     160   87      3840   162    25344    237   104832   312   1111968   387   1420800   462   1176000   537    751680
+13     396   88     10800   163    68544    238    23040   313   1282176   388    864864   463    100800   538    233280
+14    2268   89      9504   164    55440    239   292320   314    239616   389    959616   464    601344   539    463680
+15     704   90     18000   165    21120    240    93600   315   1135680   390   1085760   465    216000   540   2042880
+16     312   91     23520   166    46656    241    93312   316    274560   391    264960   466    331776   541   3018240
+17      72   92     39936   167    15840    242   900000   317    417600   392    470016   467    337920   542   2311680
+18     336   93      5040   168   266400    243    31680   318    441600   393    400896   468     95040   543   1368000
+19     216   94     26208   169    92736    244    20160   319    131040   394    211200   469    373248   544   3120768
+20     936   95     27360   170   130560    245    62208   320    168480   395    404352   470    559872   545   1723680
+21     144   96      6480   171    88128    246    37440   321    153600   396     77760   471    228096   546   1624320
+22     624   97      9216   172   123552    247    17280   322    168000   397    112320   472    419328   547    262080
+23    1056   98      2880   173    20736    248   119808   323    574080   398   1148160   473    762048   548    696960
+24    1760   99     26496   174    14400    249   364800   324    430560   399     51840   474    342720   549   1889280
+25     360   100    34272   175    12960    250    79200   325    202752   400    152064   475    918720   550    734400
+26    2560   101    23328   176     8640    251   676800   326    707616   401    538560   476    917280   551    842400
+27     384   102    28080   177   270336    252   378000   327    611520   402    252000   477    336000   552    874368
+28     288   103     7680   178    11520    253   898128   328    317952   403    269568   478    547200   553    971520
+29    1320   104    29568   179    61440    254   105600   329    624960   404    763776   479    548352   554    675840
+30    3696   105    91872   180    83520    255   257040   330    116640   405    405504   480    129600   555   4306176
+31     240   106    59040   181   114240    256    97920   331     34560   406     96768   481    701568   556   1203840
+32     768   107    53280   182    54432    257   176256   332    912000   407   1504800   482    115200   557    668160
+33    9000   108    82560   183    85536    258   264384   333     72576   408    476928   483   1980000   558    103680
+34     432   109    12480   184   172224    259   244800   334    480000   409    944640   484   1291680   559   2611200
+35    7128   110    26400   185   136800    260   235872   335    110880   410    743040   485   1199520   560    820800
+36    4200   111    83160   186    44928    261   577920   336   1259712   411    144000   486    556416   561    663552
+37     480   112    10560   187    27648    262    99360   337   1350720   412    528000   487    359424   562    282240
+38     576   113    29376   188   182400    263    64800   338    250560   413   1155840   488   1378080   563   3538944
+39    1296   114     6720   189   139104    264   136080   339    124416   414   4093440   489   2088000   564    861120
+40    1200   115    31200   190    48000    265   213120   340    828000   415    134400   490    399168   565    221760
+41   15936   116     7200   191   102816    266   459360   341    408240   416    258048   491    145152   566    768000
+42    3312   117     8064   192    33600    267   381024   342     74880   417    925344   492   2841600   567   2790720
+43    3072   118    54000   193   288288    268    89856   343   1205280   418    211680   493   1622880   568    953856
+44    3240   119     6912   194   286848    269   101376   344    192000   419    489600   494   1249920   569   7138368
+45     864   120    43680   195    59904    270   347760   345    370944   420   1879200   495   2152800   570    655200
+46    3120   121    32400   196   118800    271   124800   346     57600   421   1756800   496   2455488   571   3395520
+47    7344   122   153120   197   100224    272   110592   347   1181952   422     90720   497    499200   572   3215520
+48    3888   123   225280   198   176400    273   171360   348   1932000   423    376320   498    834624   573   2605824
+49     720   124     9600   199    73440    274   510720   349   1782000   424   1461600   499   1254528   574   1057536
+50    1680   125    15552   200   174960    275   235200   350    734976   425    349920   500   2363904   575   1884960
+51    4992   126     4320   201   494592    276    25920   351    473088   426    158400   501    583200   576   3210240
+52   17640   127    91200   202    38400    277    96000   352    467712   427    513216   502   1029600   577   1159200
+53    2016   128    68640   203   133632    278   464640   353    556800   428    715392   503   2519424   578   4449600
+54    1152   129     5760   204    38016    279   200448   354   2153088   429    876960   504    852480   579    272160
+55    6000   130    49680   205    50688    280    50400   355    195840   430    618240   505   1071360   580    913920
+56   12288   131   159744   206    71280    281    30240   356    249600   431    772800   506   3961440   581    393120
+57    4752   132    16800   207    36288    282   157248   357    274176   432    198720   507    293760   582    698880
+58    2688   133    19008   208   540672    283   277200   358    767232   433    369600   508   1065600   583   2442240
+59    3024   134    24000   209   112896    284   228480   359     40320   434    584640   509    516096   584   6914880
+60   13680   135    24960   210   261120    285   357696   360    733824   435    708480   510    616896   585    695520
+61    9984   136   122400   211    24192    286   199584   361    576576   436    522720   511    639360   586    497664
+62    1728   137    22464   212    57024    287   350784   362    280800   437    884736   512   4014720   587    808704
+63    1920   138    87120   213    32256    288   134784   363     63360   438   1421280   513    266112   588   2146176
+64    2400   139   228960   214    75600    289    47520   364   1351296   439    505440   514   2386944   589   2634240
+65    7560   140    78336   215    42240    290   238464   365    141120   440    836352   515    126720   590   4250400
+66    2304   141    25200   216   619920    291   375840   366    399360   441     60480   516   2469600   591   2336256
+67   22848   142    84240   217   236160    292   236544   367    168960   442   1836000   517   2819520   592   1516320
+68    8400   143   120000   218    70560    293   317520   368    194400   443    866880   518    354816   593    268800
+69   29160   144   183456   219   291600    294   166320   369   1067040   444   1537920   519   1599360   594    656640
+70    5376   145   410112   220   278400    295   312000   370    348480   445   1219680   520    295680   595   1032192
+71    3360   146    88320   221   261360    296   108864   371    147840   446    349440   521   1271808   596   4743360
+72    1440   147    12096   222   164736    297   511488   372    641520   447    184320   522    304128   597   4101120
+73   13248   148    18720   223    66240    298   132480   373    929280   448    492480   523   3941280   598   2410560
+74   11040   149    29952   224   447120    299   354240   374   1632000   449    954720   524    422400   599   9922560
+75   27720   150    15120   225    55296    300    84480   375    107520   450   1435200   525     80640   600    427680
+76   21840   151   179200   226   420000    301   532800   376    352512   451    215040   526    508032
+                                  TABLE 2. Smallest solution to A(m) = k
+38                                              KEVIN FORD
+
+  Table 2 of [34] lists the smallest m, denoted mk , for which A(m) = k for 2 ⩽ k ⩽ 100. We extend the
+computation to k ⩽ 600, listing mk for k ⩽ 600 in Table 2.
+
+7.3 Carmichael’s Conjecture
+
+                                                                                   Conjecture is the
+   The basis for computations of lower bounds for a counterexample to Carmichael’s Q
+following Lemma of Carmichael [5], as refined by Klee [23]. For short, let s(n) = p|n p denote the
+square-free kernel of n.
+                                                                               x/d
+Lemma 7.2. Suppose φ(x) = m and A(m) = 1. If d|x, (d, x/d) = 1, s(φ(d))|x, e| s(x/d) and P =
+                          2
+1 + eφ(d) is prime, then P |x.
+   From Lemma 7.2 it is easy to deduce 22 32 72 432 |x. Here, following Carmichael, we break into two cases:
+(I) 32 k x and (II) 33 |x. In case (I) it is easy to show that 132 |x. From this point onward Lemma 7.2 is
+used to generate a virtually unlimited set of primes P for which P 2 |x. In case (I) we search for P using
+d = 1, e = 6k or d = 9, e = 2k, where k is a product of distinct primes (other than 2 or 3) whose squares
+we already know divide x. That is, if 6k + 1 or 12k + 1 is prime, its square divides x. In case (II) we try
+d = 1, e = 6k and d = 1, e = 18k, i.e. we test whether or not 6k + 1 and 18k + 1 are prime.
+   As in [34], certifying that a number P is prime is accomplished with the following lemma of Lucas,
+Lehmer, Brillhart and Selfridge.
+Lemma 7.3. Suppose, for each prime q dividing n − 1, there is a number aq satisfying aqn−1 ≡ 1 and
+ (n−1)/q
+aq         6≡ 1 (mod n). Then n is prime.
+    The advantage of using Lemma 7.3 in our situation is that for a given P we are testing, we already know
+the prime factors of P − 1 (i.e. 2,3 and the prime factors of k).
+    Our overall search strategy differs from [34]. In each case, we first find a set of 32 “small” primes P
+(from here on, P will represent a prime generated from Lemma 7.2 for which P 2 |x, other than 2 or 3).
+Applying Lemma 7.2, taking k to be all possible products of 1,2,3 or 4 of these 32 primes yields a set S
+of 1000 primes P , which we order p1 < · · · < p1000 . This set will be our base set. In particular, p1000 =
+796486033533776413 in case (I) and p1000 = 78399428950769743507519 in case (II). The calculations are
+then divided into “runs”. For run #0, we take for k all possible combinations of 1,2 or 3 of the primes in S.
+For j ⩾ 1, run #j tests every k which is the product of pj and three larger primes in S. Each candidate P is
+first tested for divisibility by small primes and must pass the strong pseudoprime test with bases 2,3,5,7,11
+and 13 before attempting to certify that it is prime. There are two advantages to this approach. First, the
+candidates P are relatively small (the numbers tested in case (I) had an average of 40 digits and the numbers
+tested in case (II) had an average of 52 digits). Second, P − 1 has at most 6 prime factors, simplifying
+                                                      10
+the certification process. To achieve P 2 > 1010 , 13 runs were required in case (I) and 14 runs were
+                                         Q
+required in case (II). Together these runs give Theorem 6. A total of 126,520,174 primes were found in case
+(I), and 104,942,148 primes were found in case (II). The computer program was written in GNU C, utilizing
+Arjen Lenstra’s Large Integer Package, and run on a network of 200MHz Pentium PCs running LINUX O/S
+in December 1996 (4,765 CPU hours total).
+    In 1991, Pomerance (see [30] and [25]) showed that
+                                                 V1 (x)  1
+(7.1)                                       lim inf     ⩽ .
+                                             x→∞ V (x)   2
+A modification of his argument, combined with the above computations, yields the much stronger bound in
+Theorem 7. Recall that V (x; k) counts the totients ⩽ x, all of whose preimages are divisible by k.
+Lemma 7.4. We have V (x; a2 ) ⩽ V (x/a).
+                                        THE DISTRIBUTION OF TOTIENTS                                          39
+
+Proof. The lemma is trivial when a = 1 so assume a ⩾ 2. Let n be a totient with x/a < n ⩽ x. First
+we show that for some integer s ⩾ 0, a−s n is a totient with an pre-image not divisible by a2 . Suppose
+φ(m) = n. If a2 ∤ m, take s = 0. Otherwise we can write m = at r, where t ⩾ 2 and a ∤ r. Clearly
+φ(ar) = a1−t n, so we take s = t − 1. Next, if n1 and n2 are two distinct totients in (x/a, x], then
+a−s1 n1 6= a−s2 n2 (since n1 /n2 cannot be a power of a), so the mapping from totients in (x/a, x] to totients
+⩽ x with a pre-image not divisible by a2 is one-to-one. Thus V (x) − V (x; a2 ) ⩾ V (x) − V (x/a).          
+
+  The above computations show that if φ(x) = n and A(n) = 1, then x is divisible by either a2 or b2 ,
+where a and b are numbers greater than 105,001,850,000 . Suppose a ⩽ b. By Lemma 7.4, we have
+
+(7.2)                             V1 (x) ⩽ V (x/a) + V (x/b) ⩽ 2V (x/a).
+
+Lemma 7.5. Suppose a > 1, b > 0 and V1 (x) ⩽ bV (x/a) for all x. Then
+
+                                                       V1 (x)  b
+                                             lim inf          ⩽ .
+                                              x→∞      V (x)   a
+                                    (x)
+Proof. Suppose c = lim inf x→∞ VV1(x)   > 0. For every ε > 0 there is a number x0 such that x ⩾ x0 implies
+V1 (x)/V (x) ⩾ c − ε. For large x, set n = [log(x/x0 )/ log a]. Then
+
+                                     V (x) V (x/a)           V (x/an−1 )
+                           V (x) =                     · · ·             V (x/an )
+                                    V (x/a) V (x/a2 )         V (x/an )
+                                       V (x) V (x/a)         V (x/an−1 )
+                                  ⩽ bn                 ···                V (ax0 )
+                                       V1 (x) V1 (x/a)       V1 (x/an−1 )
+                                  ⩽ bn (c − ε)−n (ax0 ) = O(x− log((c−ε)/b)/ log a ).
+
+This contradicts the trivial bound V (x) ≫ x/ log x if c > ab +ε. Since ε is arbitrary, the lemma follows.   
+
+   Theorem 7 follows immediately. Further improvements in the lower bound for a counterexample to
+Carmichael’s Conjecture will produce corresponding upper bounds on lim inf x→∞ V1 (x)/V (x). Explicit
+bounds for the O(1) term appearing in Theorem 1 (which would involve considerable work to obtain)
+combined with (7.2) should give a strong upper bound for lim supx→∞ V1 (x)/V (x).
+   Next, suppose d is a totient, all of whose pre-images mi are divisible by k. The lower bound argument
+given in Section 5 shows that for at least half of the numbers b ∈ B, the totient φ(b)d has only the pre-images
+bmi . In particular, all of the pre-images of such totients are divisible by k and Theorem 8 follows.
+   It is natural to ask for which k do there exist totients, all of whose pre-images are divisible by k. A short
+search reveals examples for each k ⩽ 11 except k = 6 and k = 10. For k ∈ {2, 4, 8}, take d = 218 · 257, for
+k ∈ {3, 9}, take d = 54 = 2 · 33 , for k = 5 take d = 12500 = 4 · 55 , for k = 7, take d = 294 = 6 · 72 and for
+k = 11, take d = 110. It appears that there might not be any totient, all of whose pre-images are divisible
+by 6, but I cannot prove this. Any totient with a unique pre-image must have that pre-image divisible by 6,
+so the non-existence of such numbers implies Carmichael’s Conjecture.
+   I believe that obtaining the asymptotic formula for V (x) will require simultaneously determining the
+asymptotics of Vk (x)/V (x) (more will be said in section 8) and V (x; k)/V (x) for each k. It may even be
+necessary to classify totients more finely. For instance, taking d = 4, k = 4 in the proof of Theorem 2
+(section 5), the totients m constructed have φ−1 (m) = {5n, 8n, 10n, 12n} for some n. On the other hand,
+taking d = 6, k = 4 produces a different set of totients m, namely those with φ−1 (m) = {7n, 9n, 14n, 18n}
+for some n. Likewise, for any given d with A(d) = k, the construction of totients in Section 5 may miss
+whole classes of totients with multiplicity k. There is much further work to be done in this area.
+40                                                    KEVIN FORD
+
+
+8 Generalization to other multiplicative functions
+   The proofs of our theorems easily generalize to a wide class of multiplicative arithmetic functions with
+similar behavior on primes, such as σ(n), the sum of divisors function. If f : N → N is a multiplicative
+arithmetic function, we analogously define
+                      Vf = {f (n) : n ∈ N},    Vf (x) = |Vf ∩ [1, x]|,
+(8.1)           −1
+            f        (m) = {n : f (n) = m}, Af (m) = |f −1 (m)|, Vf,k (x) = |{m ⩽ x : Af (m) = k}|.
+We now indicate the modifications to the previous argument needed to prove Theorem 14. By itself, condi-
+tion (1.11) is enough to prove the lower bound for Vf (x). Condition (1.12) is used only for the upper bound
+argument and the lower bound for Vf,k (x).
+   The function f (n) = n, which takes all positive integer values, is an example of why zero must be
+excluded from the set in (1.11). Condition (1.12) insures that the values of f (pk ) for k ⩾ 2 are not too small
+too often, and thus have little influence on the size of Vf (x). It essentially forces f (h) to be a bit larger than
+h1/2 on average. It’s probable that (1.12) can be relaxed, but not too much. For example, the multiplicative
+function defined by f (p) = p − 1 for prime p, and f (pk ) = pk−1 for k ⩾ 2 clearly takes all integer values,
+while
+                                            X                1
+                                                                      ≪ 1.
+                                                     f (h)(log2 h)2
+                                        h⩾4, square-full
+Condition (1.12) also insures that A(m) is finite for each f -value m. For example, a function satisfying
+f (pk ) = 1 for infinitely many prime powers pk has the property that A(m) = ∞ for every f -value m.
+    In general, implied constants will depend on the function f (n). One change that must be made throughout
+is to replace every occurrence of “p − 1” (when referring to φ(p)) with “f (p)”, for instance in the definition
+of S-normal primes in Section 2. Since the possible values of f (p) − p is a finite set, Lemma 2.6 follows
+easily with the new definitions. The most substantial change to be made in Section 2, however, is to Lemma
+2.7, since we no longer have the bound n/f (n) ≪ log2 n at our disposal.
+Lemma 2.7∗ . The number of m ∈ Vf (x) for which either d2 |m or d2 |n for some n ∈ f −1 (m) and d > Y
+is O(x(log2 x)K /Y 2δ ), where K = maxp (p − f (p)).
+Proof. The number of m with d2 |m for some d > Y is O(x/Y ). Now suppose d2 |n for some d > Y , and
+let h = h(n) be the square-full part of n (the largest squarefull divisor of n). In particular, h(n) > Y 2 .
+From the fact that f (p) ⩾ p − K for all primes p, we have
+                                                           f (h)n
+                                 f (n) = f (h)f (n/h) ≫           (log2 (n/h))−K .
+                                                              h
+Thus, if f (n) ⩽ x, then
+                                         n      n       x
+                                            log2     ≪        .
+                                         h       h      f (h)
+Therefore, the number of possible n with a given h is crudely ≪ x(log2 x)K /f (h). By (1.12), the total
+number of n is at most
+                                 X 1           x(log2 x)K X hδ          x(log2 x)K
+                   ≪ x(log2 x)K             ≪                         ≪            .                 
+                                      f (h)        Y 2δ         f (h)       Y 2δ
+                                    2 h⩾Y                           h
+
+   Applying Lemma 2.7∗ in the proof of Lemma 2.8 with Y = S 1/2 yields the same bound as claimed, since
+S > exp{(log2 x)36 }.
+   In Section 3, the only potential issue is with Lemma 3.1, but the analog of tm is ≪ exp{−δem−1 }.
+   The only modification needed in Section 4 comes from the use of φ(ab) ⩾ φ(a)φ(b) in the argument
+leading to (4.10). If qL ∤ w, the existing argument is fine. If qL |w, let j = max{i ⩽ L : qi < qi−1 }.
+                                          THE DISTRIBUTION OF TOTIENTS                                            41
+
+Since qL−2 > qL , j ∈ {L − 1, L}. Write f (q1 · · · qL w) = f (q1 · · · qj−1 )f (w′ ), where w′ =Pqj · · · qL w
+and (x1 , . . . , xj ) ∈ Rj (Sj ((ξ1 , . . . , ξj−1 )). Put v = f (w′ ), use the analog of (4.6) to bound 1/v, and
+otherwise follow the argument leading to (4.10).
+   In Section 5, there are several changes. For Lemma 5.1, the equation (5.1) may have trivial solutions
+coming from pairs p, p′ with f (p) = f (p′ ). We say a prime p is “bad” if f (p) = f (p′ ) for some prime
+p′ 6= p and say P      p is “good” otherwise. By (1.11) and Lemma 2.5, the number of bad primes ⩽ y is
+O(y/ log2 y), so p bad 1/p converges. In Lemma 5.1, add the hypothesis that the pi and qi are all “good”.
+Possible small values of f (pk ) for some pk with k ⩾ 2 are another complication. For each prime p, define
+
+                                                             f (pk )
+(8.2)                                         Q(p) := min            .
+                                                         k⩾2 f (p)
+
+Introduce another parameter d (which will be the same d as in Theorem 2) and suppose L ⩽ L0 − M where
+M is a sufficiently large constant depending on P0 and d. If follows from (1.12) and (8.2) that
+                                              X 1
+                                                      = O(d).
+                                                    p
+                                                Q(p)⩽d
+
+In the definition of B, add the hypothesis that all primes pi are “good” and replace (5.16) by Q(pi ) ⩾
+max(d + K + 1, 17) for every i. Of course, (5.13) is changed to f (n) ⩽ x/d. Fortunately, the numbers in
+B are square-free by definition. Consider the analog of (5.18). Since Q(pi ) > d + K for each pi , if n|n1
+and one of the primes qi (0 ⩽ i ⩽ L) occurs to a power greater than 1, then φ(n1 ) > dφ(n). Therefore, the
+L + 1 largest prime factors of n1 occur to the first power only, which forces n1 = nmi for some i (the trivial
+solutions). For nontrivial solutions, we have at least one index i for which pi 6= qi , and hence f (pi ) 6= f (qi )
+(since each pi is “good”). Other changes are more obvious.: In (5.5), the phrase “rt + 1 and st + 1 are
+unequal primes” is replace by “rt + a and st + a′ are unequal primes for some pair of numbers (a, a′ ) with
+a, a′ ∈ P.” Here P denotes the set of possible values of f (p) − p. As P is finite, this poses no problem
+in the argument. Similar changes are made in several places in the argument leading to (5.7).
+   Only small, obvious changes are needed for Theorem 16. The rest of Section 6 needs very little attention,
+as the bounds ultimately rely on Lemma 3.1 and the volume computations (which are independent of f ).
+   It is not possible to prove analogs of Theorems 5–9 for general f satisfying the hypotheses of Theorem
+14. One reason is that there might not be any “Carmichael Conjecture” for f , e.g. Aσ (3) = 1, where σ is
+the sum of divisors function. Furthermore, the proof of Theorem 9 depends on the identity φ(p2 ) = pφ(p)
+for primes p. If, for some a 6= 0, f (p) = p + a for all primes p, then the argument of [15] shows that if
+the multiplicity k is possible and r is a positive integer, then the multiplicity rk is possible. For functions
+such as σ(n), for which the multiplicity 1 is possible, this completely solves the problem of the possible
+multiplicities. For other functions, it shows at least that a positive proportion of multiplicities are possible. If
+multiplicity 1 is not possible, and f (p2 ) = pf (p), the argument in [16] shows that all multiplicities beyond
+some point are possible.
+   We can, however, obtain information about the possible multiplicities for more general f by an induction
+argument utilizing the next lemma. Denote by a1 , . . . , aK the possible values of f (p) − p for prime p.
+Lemma 7.1∗ . Suppose Af (m) = k. Let p, q, s be primes and r ⩾ 2 an integer so that
+    (1) (i) s and q are “good” primes,
+    (2) (ii) mf (s) = f (q),
+    (3) (iii) f (s) = rp,
+    (4) (iv) p ∤ f (π b ) for every prime π, integer b ⩾ 2 with f (π b ) ⩽ mf (s),
+    (5) (v) dp − ai is composite for 1 ⩽ i ⩽ K and d|rm except d = r and d = rm.
+Then Af (mrp) = k + Af (1).
+42                                                         KEVIN FORD
+
+Proof. Let f −1 (m) = {x1 , . . . , xk } and suppose f (x) = mrp. By condition (iv), p|f (π) for some prime π
+which divides x to the first power. Therefore, f (π) = dp for some divisor d of mr. Condition (v) implies
+that the only possibilities for d are d = r or d = rm. If d = r, then f (π) = rp = f (p) which forces
+π = s by condition (i). By conditions (ii) and (iii), we have f (x/s) = m, which gives solutions x = sxi
+(1 ⩽ i ⩽ k). Similarly, if d = rm, then π = q and f (x/q) = 1, which has Af (1) solutions.                 
+   By the Chinese Remainder Theorem, there is an arithmetic progression A so that condition (v) is satisfied
+for each number p ∈ A , while still allowing each rp + ai and rmp + ai to be prime. To eliminate primes
+failing condition (iv), we need the asymptotic form of the Prime k-tuples Conjecture due to Hardy and
+Littlewood [20] (actually only the case where ai = 1 for each i is considered in [20]; the conjectured
+asymptotic for k arbitrary polynomials can be found in [3]).
+Conjecture 2 (Prime k-tuples Conjecture (asymptotic version). Suppose a1 , . . . , ak are positive integers
+and b1 , . . . , bk are integers so that no prime divides (a1 n + b1 ) · · · (ak n + bk ) for every integer n. Then for
+some constant C(a, b), the number of n ⩽ x for which a1 n + b1 , . . . , ak n + bk are simultaneously prime is
+                                                      x
+                                         ∼ C(a, b) k           (x ⩾ x0 (a, b)).
+                                                   log x
+   Using (1.12), we readily obtain |{π b : f (π b ) ⩽ y, b ⩾ 2}| ≪ y 1−δ . If s is taken large enough, the
+number of possible p ⩽ x satisfying condition (iv) (assuming r and m are fixed and noting condition (iii)) is
+o(x/ log3 x). The procedure for determining the set of possible multiplicities with this lemma will depend
+on the behavior of the particular function. Complications can arise, for instance, if m is even and all of the
+ai are even (which makes condition (ii) impossible) or if the number of “bad” primes is ≫ x/ log3 x.
+
+
+
+References
+      [1] R. C. Baker and G. Harman, Shifted primes without large prime factors, Acta Arith. 83 (1998), 331–361.
+      [2] R. C. Baker, G. Harman and J. Pintz, The difference between consecutive primes. II., Proc. London Math. Soc. (3) 83
+          (2001), no. 3, 532–562.
+      [3] P. T. Bateman and R. A. Horn , A heuristic asymptotic formula concerning the distribution of prime numbers , Math. Comp.
+          16 (1962), 363–367.
+      [4] R. D. Carmichael , On Euler’s φ-function , Bull. Amer. Math. Soc. 13 (1907) , 241–243.
+      [5]          , Note on Euler’s φ-function , Bull. Amer. Math. Soc. 28 (1922) , 109–110.
+      [6] E. Cohen , Arithmetical functions associated with the unitary divisors of an integer , Math. Z. 74 (1960) , 66–80.
+      [7] L. E. Dickson , A new extension of Dirichlet’s theorem on prime numbers , Messenger of Math. 33 (1904) , 155–161.
+      [8] P. Erdős , On the normal number of prime factors of p − 1 and some related problems concerning Euler’s φ-function ,
+          Quart. J. Math. Oxford 6 (1935), 205-213.
+      [9]          , Some remarks on Euler’s φ-function and some related problems , Bull. Amer. Math. Soc. 51 (1945), 540–544.
+     [10]          , Some remarks on Euler’s φ-function , Acta Arith. 4 (1958), 10–19.
+     [11] P. Erdős and R.R.Hall , On the values of Euler’s φ-function , Acta Arith. 22 (1973), 201-206.
+     [12]          , Distinct values of Euler’s φ-function , Mathematika 23 (1976), 1–3.
+     [13] P. Erdős and C. Pomerance, On the normal number of prime factors of φ(n) , Rocky Mountain J. of Math. 15 (1985),
+          343–352.
+     [14] K. Ford, The distribution of totients, Ramanujan J. (Paul Erdős memorial issue) 2 (1998), 67–151.
+     [15] K. Ford and S. Konyagin, On two conjectures of Sierpiński concerning the arithmetic functions σ and φ, Number Theory
+          in Progress (Zakopane, Poland, 1997), vol. II, de Gruyter (1999), 795-803.
+     [16] K. Ford , The number of solutions of φ(x) = m , Annals of Math. 150 (1999), 283–311.
+     [17] J. Friedlander, Shifted primes without large prime factors, in Number theory and applications (Banff, AB, 1988) , Kluwer
+          Acad. Publ., Dorbrecht (1989), 393–401.
+     [18] H. Halberstam and H.-E. Richert, Sieve Methods, Academic Press, London , 1974.
+     [19] R. R. Hall and G. Tenenbaum, Divisors, Cambridge University Press, 1988.
+     [20] G. H. Hardy and J. E. Littlewood, Some problems of ‘Partitio Numerorum’: III. On the representation of a number as a
+          sum of primes, Acta Math. 44 (1923), 1–70.
+                                            THE DISTRIBUTION OF TOTIENTS                                                     43
+
+[21] G. H. Hardy and S. Ramanujan , The normal number of prime factors of a number n , Quart. J. Math. 48 (1917), 76–92.
+[22] A. Hildebrand and G. Tenenbaum , Integers without large prime factors , J. Théor. Nombres Bordeaux 5 (1993), 411–484.
+[23] V. Klee , On a conjecture of Carmichael , Bull. Amer. Math. Soc. 53 (1947), 1183–1186.
+[24] K.-W. Lau, Asymptotics of a recurrence sequence: Solution of Problem 10682, Amer. Math. Monthly 107 (2009), 374–375.
+[25] Mattics, L. E. , A half step towards Carmichael’s Conjecture, Solution to Problem 6671 , Amer. Math. Monthly 100 (1993),
+     694–695.
+[26] H. Maier and C. Pomerance , On the number of distinct values of Euler’s φ-function , Acta Arith. 49 (1988), 263–275.
+[27] P. Masai and A. Valette , A lower bound for a counterexample to Carmichael’s Conjecture, Bollettino U.M.I. (6) 1 (1982),
+     313–316.
+[28] S. Pillai , On some functions connected with φ(n) , Bull. Amer. Math. Soc. 35 (1929), 832–836.
+[29] C. Pomerance , On the distribution of the values of Euler’s function , Acta Arith. 47 (1986), 63–70.
+[30]          , Problem 6671, Amer. Math. Monthly 98 (1991), 862.
+[31] A. Schinzel , Sur l’equation φ(x) = m , Elem. Math. 11 1956, 75–78.
+[32]          , Remarks of the paper “Sur certaines hypothèses concernant les nombres premiers” , Acta Arith. 7 (1961/62),
+     1–8.
+[33] A. Schinzel and W. Sierpiński , Sur certaines hypothèses concernant les nombres premiers , Acta Arith. 4 (1958), 185–208.
+[34] A. Schlafly and S. Wagon , Carmichael’s conjecture on the Euler function is valid below 1010,000,000 , Math. Comp. 63
+     (1994), 415–419.
+

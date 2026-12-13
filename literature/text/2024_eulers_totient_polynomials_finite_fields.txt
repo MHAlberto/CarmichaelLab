@@ -1,0 +1,1017 @@
+                                                     ON EULER’S TOTIENT FUNCTION OF
+                                                     POLYNOMIALS OVER FINITE FIELDS
+arXiv:2401.17727v2 [math.NT] 21 May 2025
+
+
+
+
+                                                                     XIUMEI LI AND MIN SHA
+
+                                                  Abstract. In this paper, we study some typical arithmetic prop-
+                                                  erties of Euler’s totient function of polynomials over finite fields.
+                                                  Especially, we study polynomial analogues of some classical con-
+                                                  jectures about Euler’s totient function, such as Carmichael’s con-
+                                                  jecture, Sierpiński’s conjecture, and Erdös’ conjecture.
+
+
+
+                                                                        1. Introduction
+                                              Let Fq be the finite field of q elements, where q is a power of a prime
+                                           p. Denote by A = Fq [x] the ring of polynomials in one variable x over
+                                           Fq and M the set of all monic polynomials in A.
+                                              In number theory, the analogy between the rational integers Z and A
+                                           yields many ideas and problems for research. In this paper, we want to
+                                           study the polynomial analogue of the classical Euler totient function.
+                                              In the integer case, we recall that for any positive integer n, Euler’s
+                                           totient function ϕ(n) is defined to be the number of positive integers k
+                                           not greater than n and relatively prime to n.
+                                              For any non-constant polynomial f ∈ A, set |f | = q deg f and denote
+                                           by A/f A the residue class ring of A modulo f and by (A/f A)∗ its unit
+                                           group. Let Φ(f ) be the number of elements in the group (A/f A)∗ , that
+                                           is, Φ(f ) = |(A/f A)∗|, which is the so-called Euler totient function of
+                                           A. It is well-known that (see, for instance, [12, Proposition 1.7])
+                                                                                Y            
+                                           (1.1)                   Φ(f ) = |f |    1 − 1/|P | ,
+                                                                                 P |f
+
+                                           where P runs through all monic irreducible divisors of f in A.
+                                             Studying polynomial analogues of some classical conjectures about
+                                           Euler’s totient function has attracted attention recently. Here we take
+                                           Lehmer’s totient problem for an example. In the integer case, Lehmer’s
+                                           totient problem asks whether there is any composite number n such
+                                           that Euler’s totient function ϕ(n) divides n − 1. This is still an open
+                                              2020 Mathematics Subject Classification. 11T06, 11T55.
+                                              Key words and phrases. Polynomial, finite field, Carmichael’s conjecture,
+                                           Sierpiński’s conjecture, and Erdös’ conjecture.
+                                                                                   1
+2                         XIUMEI LI AND MIN SHA
+
+problem. Recently, Ji and Qin [10] completely solved Lehmer’s totient
+problem over A.
+  In this paper, we want to study some typical arithmetic properties of
+the functions Φ(f ). Especially, we want to study polynomial analogues
+of some classical conjectures about Euler’s totient function, such as
+Carmichael’s conjecture, Sierpiński’s conjecture, and Erdös’ conjecture.
+We will describe these conjectures and state our main results in relevant
+sections. In addition, we also show that the natural density of the
+values of the function Φ is zero.
+
+                            2. Preliminaries
+  In this section, we collect some results which are used later on.
+  For our purpose, we need to use Zsigmondy’s theorem, which was
+discovered by Zsigmondy [15] in 1892 and independently rediscovered
+by Birkhoff and Vandier [2] in 1904. The special case where b = 1 was
+discovered earlier by Bang [1] in 1886.
+Lemma 2.1 (Zsigmondy’s theorem). Let a, b ∈ N such that gcd(a, b) =
+1 and n ∈ N, n > 1. Then, there exists a prime divisor of an − bn that
+does not divide ak −bk for all k ∈ {1, 2, · · · , n−1} (we call it a primitive
+prime divisor), except exactly in the following cases:
+   (1) 26 − 1,
+   (2) n = 2 and a + b is a power of 2.
+   The following well-known version of Stirling’s formula for factorials
+is due to Robbins [11].
+Lemma 2.2 (Stirling’s formula). For any positive integer n, we have
+            √      n n 1/(12n+1)         √   n n 1/(12n)
+              2πn       e         < n! < 2πn      e        ,
+                    e                         e
+where e is the base of the natural logarithm.
+  We also need some estimates about the number of non-negative in-
+teger solutions to certain Diophantine inequality.
+Lemma 2.3 ([3]). Let N be the number of non-negative integer solu-
+tions to the Diophantine inequality a1 x1 + a2 x2 + . . . + ak xk ≤ n, where
+all of ai are positive integers. Then
+                                                            k
+                  nk               n + a1 + a2 + · · · + ak
+                          ≤N ≤                                 .
+               k! ki=1 ai                 k! ki=1 ai
+                 Q                          Q
+
+   Moreover, using Lemmas 2.2 and 2.3 we obtain a simple upper bound
+for a special case.
+                        EULER’S TOTIENT FUNCTION                                 3
+
+Lemma 2.4. For any integer n ≥ 1, let N(n) be the number of non-
+negative integer solutions to the Diophantine inequality x1 + 2x2 + · · · +
+nxn ≤ n. Then, we have
+                                   e2  n2
+                                N(n) < 2   .
+                                   2
+Proof. By Lemmas 2.2 and 2.3, we obtain
+
+                             n2 +3n n
+                                   
+                                2        1         3 n e2 n
+                 N(n) ≤                 <    1+               .
+                           n!n!        2πn         n    2
+   Recalling the well-known inequality (1 + 1/x)x < e for any x > 0,
+we have
+                   1       3 n       e3
+                       1+        <        < 1, for n ≥ 4.
+                  2πn      n        2πn
+                                    2 n
+Hence, if n ≥ 4, then N(n) < e2 . If n = 1, 2, 3, it’s easy to check
+that
+                            n2 +3n n
+                                   
+                               2           e2 n
+                                       <         ,
+                             n!n!          2
+                               2 n
+which implies that N(n) < e2 . Thus, we obtain a primary estimate
+of N(n), that is, for any positive integer n,
+                                                e2 n
+(2.1)                            N(n) <               .
+                                                 2
+   Next, in order to achieve our desired estimate of N(n), we need to
+classify the non-negative integer solutions of the Diophantine inequality
+in the lemma.
+   For simplicity, we denote k = ⌊ n2 ⌋. Note that for any non-negative
+integer solution (x1 , x2 , . . . , xn ) of the inequality x1 +2x2 +. . .+nxn ≤ n,
+there is at most one j with k + 1 ≤ j ≤ n such that xj = 1. So, we can
+classify them by whether there exists some k + 1 ≤ j ≤ n such that
+xj = 1.
+   If xn = 1, we must have (x1 , x2 , . . . , xn−1 ) = (0, 0, . . . , 0). If xj = 1
+with k+1 ≤ j < n, then (x1 , x2 , . . . , xn−j ) is a solution of the inequality
+x1 + 2x2 + · · · + (n − j)xn−j ≤ n − j. If xj = 0 for any k + 1 ≤ j < n,
+then (x1 , x2 , . . . , xk ) satisfies the inequality x1 + 2x2 + · · · + kxk ≤ n.
+Denote by T (k) the number of solutions of x1 + 2x2 + · · · + kxk ≤ n,
+and put N(0) = 1. So, we have
+                         n−1                          n−(k+1)
+                         X                              X
+(2.2)     N(n) = 1 +            N(n − j) + T (k) =              N(i) + T (k).
+                        j=k+1                            i=0
+4                              XIUMEI LI AND MIN SHA
+          Pn−(k+1)
+    For     i=0         N(i), by (2.1), we have
+              n−(k+1)             n−(k+1)             e2 n−k
+                                                        
+                  X                X        e2 i     2
+                                                             −1      e2 n/2
+(2.3)                    N(i) <                   =     e2
+                                                                <            .
+                  i=0               i=0
+                                            2           2
+                                                           − 1       2
+
+  For T (k), by Lemmas 2.3 and 2.2 again, we obtain
+                              k
+                   n + k(k+1)
+                          2         1      1 2n k e2 k
+(2.4)     T (k) ≤                <     1+ + 2             .
+                      k!k!         2πk     k   k      2
+  Now we discuss case by case according to the parity of n.
+  When n is even and k = n/2, we have
+       1        1 2n k       1       5 k      e5
+          1+ + 2 =                1+       <         < 1, for k > 23.
+      2πk       k   k       2πk       k        2πk
+                                                 2 n/2
+So, if k > 23, by (2.4), we have T (k) < e2             . If k ≤ 23, using
+PARI/GP, we can check that
+                                   k
+                        n + k(k+1)
+                                2          e2 n/2
+                                      <            ,
+                            k!k!           2
+                                  2 n/2
+which also follows that T (k) < e2       .
+  When n is odd and k = (n − 1)/2, we have
+        1       1 2n k       1       6 k      e6
+           1+ + 2 <               1+       <         < 1, for k > 64.
+      2πk       k   k       2πk       k        2πk
+                                               2 k      2 n/2
+So, if k > 64, by (2.4), we have T (k) < e2          < e2       . If k ≤ 64,
+using PARI/GP, we can check that
+                                   k
+                        n + k(k+1)
+                                2          e2 n/2
+                                      <            ,
+                            k!k!           2
+                                  2 n/2
+which also follows that T (k) < e2       .
+  For the above discussion, we obtain that for any positive integer n,
+the inequality
+                                               e2 n/2
+(2.5)                               T (k) <
+                                               2
+always holds.
+  Finally, by (2.2) and (2.3) and (2.5), we have
+                                    e2  n2   e2  n2    e2  n2
+                         N(n) <             +         =2         .
+                                    2         2          2
+This completes the proof.                                                        
+                            EULER’S TOTIENT FUNCTION                                      5
+
+  For any integer d ≥ 1, let πq (d) be the number of monic irreducible
+polynomials of degree d in A. It is well-known that (see, for example,
+[12, Corollary of Proposition 2.1])
+                                  1X          d
+(2.6)                    πq (d) =       µ(j)q j ,
+                                  d
+                                                 j|d
+
+where j runs over all the positive divisors of d, and µ(j) is the Möbius
+function.
+  Recall that q is a power of a prime p, say q = ps , s ≥ 1.
+Lemma 2.5. Assume that q 6= 2. Then, for any integer d ≥ 1, either
+p | πq (d), or 4 | πq (d).
+Proof. It’s easy to check that p | πq (d) when d is not square-free or
+p ∤ d or s > 1. So, we need only consider the case: d is square-free and
+p | d and q = p is odd prime.
+   When 2 ∤ d, write d = pp1 . . . pk , where p, p1 , . . . , pk are distinct odd
+prime. By (2.6), we have
+                                   1      X         d
+                     πp (d) =                µ(j)p j −1 .
+                              p1 . . . pk
+                                                       j|d
+
+Note that
+             X          d         X
+                   µ(j)p j −1 ≡          µ(j) (mod 8) ≡ 0 (mod 8),
+             j|d                   j|d
+
+where we use the fact that p2 ≡ 1 (mod 8) and j|d µ(j) = 0 when
+                                                          P
+
+d > 1. Thus, we have πp (d) ≡ 0 (mod 8).
+  When 2 | d, write d = 2pp1 . . . pk , where p, p1 , . . . , pk are distinct odd
+prime. Hence, we have
+                      1        X          d
+         πp (d) =                   µ(j)p j −1
+                  2p1 . . . pk
+                                j|d
+                      1         X          d     X              d
+                                                                    
+                =                    µ(j)p j −1 +       µ(j)p j −1 .
+                  2p1 . . . pk
+                                         2|j|d                 2∤j|d
+
+Note that
+    X         d              X                   d             X
+        µ(j)p j −1 =                   µ(2j)p 2j −1 ≡ −                    µ(j) (mod 8)
+     2|j|d               j|pp1 ...pk                         j|pp1 ...pk
+
+                       ≡ 0 (mod 8)
+6                                 XIUMEI LI AND MIN SHA
+
+and
+        X             d          X                 d                X
+                µ(j)p j −1 =                µ(j)p j −1 ≡ p                     µ(j) (mod 8)
+        2∤j|d                  j|pp1...pk                         j|pp1...pk
+
+                            ≡0      (mod 8),
+
+which implies that πp (d) ≡ 0 (mod 4).
+  For the above discussion, we have proved that πp (d) ≡ 0 (mod 4)
+when d is square-free and p | d and q = p is odd prime.         
+
+
+                          3. Collision of totient values
+   In this section, we want to determine under which condition two
+polynomials have the same value of Euler’s totient function.
+   We first introduce some notations. For any non-constant polynomial
+f ∈ A and any positive integer d, let md (f ) be the number of monic
+irreducible polynomials in A of degree d and dividing f . Clearly, we
+have 0 ≤ md (f ) ≤ πq (d), and moreover md (f ) = 0 if d is greater than
+the maximal degree of irreducible divisors of f .
+   We associate the following set to f :
+                          S(f ) = {(d, md (f )) : d = 1, 2, 3, . . .}.
+Note that there are at most finitely many positive integers d with
+md (f ) > 0.
+  By definition and using (1.1), we have
+                                            P∞              ∞
+                                                            Y                  md (f )
+(3.1)               Φ(f ) = q deg f −        d=1 dmd (f )          qd − 1                 .
+                                                            d=1
+
+Then, it is easy to see that for any non-constant polynomials f, g ∈ M,
+if deg f = deg g and S(f ) = S(g), then Φ(f ) = Φ(g). In the sequel, we
+want to determine a necessary and sufficient condition when Φ(f ) =
+Φ(g).
+   Now we present and prove the main result of this section.
+Theorem 3.1. For any non-constant polynomials f, g ∈ M, Φ(f ) =
+Φ(g) if and only if one of the following conditions holds:
+    (1) when q 6= 2, 3, deg f = deg g and S(f ) = S(g).
+    (2) when q = 3, md (f ) = md (g) for any d ≥ 3, m1 (f ) + 3m2 (f ) =
+        m1 (g) + 3m2 (g), and deg f + m2 (f ) = deg g + m2 (g).
+    (3) when q = 2, md (f ) = md (g) for any d ≥ 2, and deg f −m1 (f ) =
+        deg g − m1 (g).
+                                     EULER’S TOTIENT FUNCTION                                 7
+
+Proof. By (3.1), we know that Φ(f ) = Φ(g) if and only if
+               P∞              ∞
+                               Y                          P             ∞
+                                                                        Y
+     deg f −    d=1 dmd (f )       d     md (f )    deg g− ∞    dmd (g)
+ q                               (q − 1)         =q         d=1           (q d − 1)md (g) ,
+                               d=1                                         d=1
+
+that is, if and only if
+                                      ∞
+                                      X                          ∞
+                                                                 X
+(3.2)                  deg f −              dmd (f ) = deg g −         dmd (g)
+                                      d=1                        d=1
+
+and
+                               ∞
+                               Y                   ∞
+                                                   Y
+                                   d     md (f )
+(3.3)                            (q − 1)         =   (q d − 1)md (g) .
+                               d=1                    d=1
+
+   For sufficiency, it is easy to see that if one of the conditions (1), (2)
+and (3) holds, then (3.2) and (3.3) both hold, and so Φ(f ) = Φ(g).
+   So, it remains to prove the necessity. Assume that Φ(f ) = Φ(g).
+Then, both (3.2) and (3.3) hold. We now complete the proof case by
+case.
+   (1) In this case, q 6= 2, 3. Note that there are only finitely many pos-
+itive integers d with md (f ) > 0. Then, considering the primitive prime
+divisors in the sequence (q n − 1)n≥1 and using Zsigmondy’s theorem,
+from (3.3) we deduce that md (f ) = md (g) for any d ≥ 3, and so (3.3)
+becomes
+                   m1 (f ) 2     m2 (f )       m1 (g) 2     m2 (g)
+(3.4)         q−1           q −1           = q−1         q −1          .
+  When q + 1 is not a power of 2, by Zsigmondy’s theorem we know
+that q 2 − 1 has a prime divisor not dividing q − 1, and thus we must
+have m2 (f ) = m2 (g), and then m1 (f ) = m1 (g). Hence, we have S(f ) =
+S(g).
+  When q + 1 is a power of 2, write q + 1 = 2s . Note that s ≥ 3,
+because q 6= 3. The equation (3.4) becomes
+ q − 1 m1 (f )+m2 (f ) m1 (f )+(s+1)m2 (f )   q − 1 m1 (g)+m2 (g) m1 (g)+(s+1)m2 (g)
+                       2                     =                     2                   .
+   2                                             2
+Since 2 and q−1
+             2
+                are coprime integers and q−1
+                                          2
+                                             ≥ 3, we have that m1 (f )+
+m2 (f ) = m1 (g) + m2 (g) and m1 (f ) + (s + 1)m2 (f ) = m1 (g) + (s +
+1)m2 (g), which gives m1 (f ) = m1 (g) and m2 (f ) = m2 (g). Hence, we
+obtain S(f ) = S(g).
+  Therefore, in this case we always have S(f ) = S(g). Then, in view
+of (3.2) we have deg f = deg g. This completes the proof of the case
+(1).
+8                             XIUMEI LI AND MIN SHA
+
+ (2) In this case, q = 3. As in the proof of (1), we deduce that
+md (f ) = md (g) for any d ≥ 3 and (3.4) holds. Since q = 3, (3.4) gives
+                   m1 (f ) + 3m2 (f ) = m1 (g) + 3m2 (g).
+By (3.2), we obtain deg f − m1 (f ) − 2m2 (f ) = deg g − m1 (g) − 2m2(g),
+and so
+                   deg f + m2 (f ) = deg g + m2 (g).
+This completes the proof of the case (2).
+   (3) In this case, q = 2. As before, considering the primitive prime
+divisors in the sequence (2n − 1)n≥1 and using Zsigmondy’s theorem,
+from (3.3) we obtain md (f ) = md (g) for any d ≥ 7, and so (3.3)
+becomes
+                  6                             6
+                  Y
+                          d
+                                 md (f )       Y              md (g)
+(3.5)                   2 −1                =         2d − 1             ,
+                  d=1                           d=1
+
+which further becomes
+            3m2 (f )+m4 (f )+2m6 (f ) · 5m4 (f ) · 7m3 (f )+m6 (f ) · 31m5 (f )
+          = 3m2 (g)+m4 (g)+2m6 (g) · 5m4 (g) · 7m3 (g)+m6 (g) · 31m5 (g) .
+Hence, we obtain that m4 (f ) = m4 (g), m5 (f ) = m5 (g), m2 (f ) +
+2m6 (f ) = m2 (g) + 2m6 (g), and m3 (f ) + m6 (f ) = m3 (g) + m6 (g).
+  Recalling πq (d) in (2.6), since 0 ≤ m2 (f ) ≤ π2 (2) = 1, we have
+−1 ≤ m2 (f ) − m2 (g) ≤ 1. Note that we have shown m2 (f ) − m2 (g) =
+2(m6 (f )−m6 (g)). So, we must have m2 (f ) = m2 (g), and then m6 (f ) =
+m6 (g), and also m3 (f ) = m3 (g).
+  Finally, combining (3.2) with the above discussion, we obtain
+                     deg f − m1 (f ) = deg g − m1 (g).
+This completes the proof.                                                         
+
+                    4. Carmichael’s conjecture
+  In the integer case, Carmichael’s conjecture [4, 5] asserts that for
+any positive number n, either |φ−1 (n)| = 0 or |φ−1(n)| ≥ 2, where φ is
+the classical Euler totient function and φ−1 (n) is the inverse image of
+n. This conjecture is still an open problem, and the current best result
+by Ford [7, Theorem 6] asserts that a counterexample to Carmichael’s
+                              10
+conjecture must exceed 1010 .
+  In this section, we want to study the polynomial analogue of Carmichael’s
+conjecture.
+                        EULER’S TOTIENT FUNCTION                                   9
+
+  For any non-empty subset B of non-zero polynomials in A, define
+Φ(B) to be the set of values Φ(f ), f ∈ B. By (3.1), it is easy to
+determine the set Φ(A).
+Proposition 4.1.
+       n Y  k
+          j
+                     m
+ Φ(A) = q     q d − 1 d : j = j1 + . . . + kjk for some k ≥ 1 and
+             d=1
+         non-negative integers j1 , ..., jk , m1 , . . . , mk satisfying mk ≥ 1,
+                                                                         o
+         md ≤ πq (d), and jd = 0 if md = 0, for each 1 ≤ d ≤ k .
+
+  For any positive integer n ∈ Φ(A), denote by Φ−1 (n) the inverse
+image of n. We now want to compute the cardinality of the intersection
+Φ−1 (n) ∩ M for each n ∈ Φ(A).
+  Recall that M is the set of monic polynomials in A. Clearly, Φ(A) =
+Φ(M). Informally, monic polynomials are analogues of positive inte-
+gers.
+Theorem 4.2. Assume that q 6= 2, 3. Then, for any n = q j kd=1 q d −
+                                                           Q
+ m
+1 d ∈ Φ(A) as in Proposition 4.1, we have
+                                          k            
+                −1
+                                  X      Y       πq (d)
+              Φ (n) ∩ M =                   Cd           ,
+                                                  md
+                                     j1 +...+kjk =j d=1
+
+where (j1 , . . . , jk ) runs over all of non-negative integer solutions of the
+equation j1 + . . . + kjk = j and
+                                
+                                 0 if md = 0, jd > 0,
+                          Cd =     1 if md = 0, jd = 0,
+                                 jd +md −1 if m > 0.
+                                      md −1        d
+
+Proof. Note that for any md ≥ 1 and jd ≥ 0, the Diophantine equation
+x1 + x2 + . . . + xmd = jd has jdm+md −1
+                                   d −1
+                                         non-negative integer solutions.
+Hence, using Theorem 3.1 (1), we first fix md monic irreducible factors
+of degree d for each 1 ≤ d ≤ k, and then we have
+                        k                      k 
+                                                       jd + md − 1
+                                                                   
+      −1
+                      Y    πq (d)      X      Y
+    Φ (n) ∩ M =                       ·
+                             md                           md − 1
+                         d=1                     j1 +...+kjk =j d=1
+                                                               md ≥1
+                                    k                      
+                           X        Y                πq (d)
+                   =                        Cd               ,
+                       j1 +...+kjk =j d=1
+                                                      md
+
+where j1 , . . . , jk are as described in the theorem.                        
+10                                   XIUMEI LI AND MIN SHA
+                                             Qk                    md
+   When q = 3, for any n = 3j                   d=1       3d − 1          ∈ Φ(A) with mk ≥ 1 as
+in Proposition 4.1, we have
+                               k                                  k
+                           j
+                               Y
+                                       d
+                                               md          i j
+                                                                  Y                 md
+(4.1)              n=3                3 −1            =23                 3d − 1
+                               d=1                                d=3
+                                Qk                 md
+(when k < 3, the part d=3 3d −1     equals to 1), where i = m1 +3m2 .
+Moreover, since m1 ≤ π3 (1) = 3 and m2 ≤ π3 (2) = 3, we have i ≤ 12.
+
+Theorem 4.3. Assume that q = 3. Then, for any n = 2i 3j kd=3 3d −
+                                                           Q
+ m
+1 d ∈ Φ(A) as in (4.1), we have
+                                                                        k                   
+                  −1
+                                           X               X            Y              π3 (d)
+               Φ (n) ∩ M =                                                  Cd                ,
+                                       m1 +3m2 =i j1 +...+kjk =j d=1
+                                                                                        md
+
+where Cd has been defined in Theorem 4.2.
+Proof. As in the proof of Theorem 4.2, using Theorem 3.1 (2) we obtain
+                                             k
+        −1                      −1     i j
+                                             Y               md
+     Φ (n) ∩ M = Φ (2 3                            3d − 1             )∩M
+                                             d=3
+                      k                          k 
+                                                       jd + md − 1 
+                                                                  
+                  X Y    π3 (d)        X        Y
+        =                          ·
+          m +3m =i   d=1
+                           m  d
+                                     j +...+kj =j d=1
+                                                          md − 1
+              1        2                              1           k
+                                                                        md ≥1
+                                           k          
+                  X            X           Y     π3 (d)
+        =                                    Cd          .
+             m1 +3m2 =i j1 +...+kjk =j d=1
+                                                  md
+
+This completes the proof.                                                                         
+  When q = 2, we have (2 − 1)m1 = 1 for any m1 ≥ 0. Similar as the
+above, applying Theorem 3.1 (3) we directly obtain:
+
+Theorem 4.4. Assume that q = 2. Then, for any n = 2j kd=1 2d −
+                                                      Q
+ m
+1 d ∈ Φ(A) as in Proposition 4.1, we have
+                                           2                          k                 
+                    −1
+                                           X          X               Y            π2 (d)
+                  Φ (n) ∩ M =                                             Cd              ,
+                                           m1 =0 j1 +...+kjk =j d=1
+                                                                                    md
+
+where Cd has been defined in Theorem 4.2.
+  Now we are ready to present and prove the main results of this
+section.
+                     EULER’S TOTIENT FUNCTION                              11
+
+   By Theorem 4.2 and Theorem 4.3, we can obtain the following The-
+orem 4.5 directly, which asserts that: when q 6= 2, for any positive
+integer n, either Φ−1 (n) ∩ M = 0 or Φ−1 (n) ∩ M ≥ 1.
+                                Qk                md
+Theorem 4.5. For any n = q j       d=1   qd − 1         ∈ Φ(A) as in Proposi-
+tion 4.1, Φ−1 (n)∩M = 1 if and only if one of the following conditions
+holds:
+                                           m
+    (1) when q 6= 2, 3, n = kd=1 q d − 1 d , where md = 0 or πq (d), d =
+                                 Q
+        1, 2, . . . , k, k ∈ Z≥1 .        m
+    (2) when q = 3, n = kd=1 q d − 1 d , where md = 0 or πq (d), d =
+                               Q
+        1, 2, . . . , k, k ∈ Z≥2 and m1 = m2 .
+  When q = 2, similar as the above, applying Theorem 3.1 (3) and
+Theorem 4.4 we obtain:
+Theorem 4.6. Assume that q = 2. Then, for any n = 2j kd=1 2d −
+                                                     Q
+ m
+1 d ∈ Φ(A) as in Proposition 4.1, we have
+
+                           Φ−1 (n) ∩ M ≥ 3,
+
+where the equality holds only when n = 1.
+Proof. By Proposition 4.1 and Theorem 4.4, we consider the following
+cases by n. If n = 1, then Φ−1 (n) ∩ M = 2m1 =1 πm  2 (1)
+                                          P               
+                                                       1
+                                                            = 2 + 1 = 3.
+  If n > 1 is odd, then j = 0 and md ≥ 1 for some d ≥ 2. So, we have
+                  2 2 2 Y       k                  k       
+   −1                                       π2 (d)          Y   πq (d)
+  Φ (n) ∩ M =            +     +                    =4                  .
+                     0      1      2   d=2
+                                              m d
+                                                            d=2
+                                                                 m  d
+
+  If n is even, then j ≥ 1. So, we have
+                       2            k           k         
+       −1
+                      X       π2 (1) Y π2 (d)      Y    πq (d)
+     Φ (n) ∩ M ≥          C1                    ≥4              ,
+                     m =1
+                                m 1
+                                     d=2
+                                          md
+                                                   d=2
+                                                         m  d
+                      1
+
+
+where we use the fact that j1 = j, j2 = j3 = · · · = jk = 0 is one of
+solutions of the equation j1 + 2j2 + · · · + kjk = j.
+  Thus, in any case, we always have Φ−1 (n) ∩M ≥ 3 and the equality
+holds only when n = 1.                                             
+
+   Theorem 4.6 asserts that: when q = 2, for any positive integer n,
+either Φ−1 (n) ∩ M = 0 or Φ−1 (n) ∩ M ≥ 3.
+12                           XIUMEI LI AND MIN SHA
+
+                     5. Sierpiński’s conjecture
+   In the integer case, Sierpiński’s conjecture [13] states that for every
+integer l ≥ 2, there exists an integer n such that the equation φ(t) = n
+has exactly l solutions. This conjecture was proved by Ford [8].
+   In this section, we want to study the polynomial analogue of Sierpiński’s
+conjecture.
+Theorem 5.1. Assume that q = 2. Then, for every integer l ≥ 3,
+there exists an integer n such that Φ−1 (n) ∩ M = l.
+
+Proof. Since Φ−1 (1) ∩ M = 3, we only consider the case l > 3. Define
+n = 2l−3 , so, by Theorem 4.4, we have
+                        2                  
+                                              l−3+2−1
+                                                      
+       −1
+                       X        π2 (1)
+     Φ (n) ∩ M =           C1            =2+            = l.
+                      m =1
+                                 m1             2−1
+                         1
+
+                                                                             
+Theorem 5.2. Assume that q 6= 2. Then, for any integer l ≥ 1, there
+exists an integer n such that Φ−1 (n) ∩ M = q l .
+                        Ql
+Proof. Define n = q l    d=1     q d − 1)πq (d) . So, by Theorem 4.2 and The-
+orem 4.3, we have
+                                            l 
+                                                jd + πq (d) − 1
+                                 X        Y                   
+            −1
+          Φ  n ∩M =                                                 = ql ,
+                               j1 +...+ljl =l d=1
+                                                    πq (d) − 1
+
+where we use the fact that j1 +...+ljl =l ld=1 jdπ+π  q (d)−1
+                           P             Q                    
+                                                   q (d)−1
+                                                                is the number
+of all monic polynomials of degree l in A.                                 
+Theorem 5.3. Assume that q 6= 2. Then, for any integer l ≥ 0, there
+exists an integer n such that Φ−1 (n) ∩ M = 2q (l + 1).
+                                              
+
+
+Proof. Define n = q l (q − 1)2 . So, by Theorem 4.2 and Theorem 4.3, we
+have                        
+                              l + 2 − 1 πq (1)
+                                               
+           −1                                        q
+         Φ (n) ∩ M =                             =      (l + 1),
+                                 2−1        2        2
+where we use the fact that πq (1) = q.                                
+  The
+     following theorem tells us that: when q 6= 2, 3, for any integer
+                q(q−1)
+l ∈ (1, q) ∪ (q, 2 ) ∩ Z, the equation Φ−1 (n) ∩ M| = l has no
+solution.
+                       EULER’S TOTIENT FUNCTION                             13
+                                                                 Qk
+Theorem
+  md      5.4. Assume that q 6= 2, 3. Then, for any n = q j        d=1   qd −
+1     ∈ Φ(A) as in Proposition 4.1, we have
+                                                                   
+    −1                       −1                         −1         q
+  Φ (n) ∩ M| = 1 or |Φ (n) ∩ M = q or                 Φ (n) ∩ M ≥     .
+                                                                   2
+Proof. By Theorem 4.2, we have
+                    k                               k 
+                                                          jd + md − 1
+                                                                      
+     −1
+                 Y     πq (d)             X         Y
+   Φ (n) ∩ M =                   ·                                     .
+                         md                                  md − 1
+                       d=1              j1 +...+kjk =j d=1
+                                                      md ≥1
+
+   If 1 ≤ md < πq (d) for some 2 ≤ d ≤ k or 2 ≤ m1 < πq (1) − 1, then
+                                                           
+                 −1                  πq (d)                   q
+               Φ (n) ∩ M ≥                      ≥ πq (2) =       .
+                                       md                     2
+where we use the fact that πm  q (1)       πq (1)
+                                                 
+                                  1
+                                       ≥      2
+                                                    = πq (2).
+   If j > 0 and the equation has a solution (j1 , . . . , jk ) as Proposi-
+tion 4.1, which satisfies jd > 0 for some 2 ≤ d ≤ k, then, we have
+                        
+                          jd + md − 1
+                                                                   
+         −1                                     πq (d)                q
+        Φ (n) ∩ M ≥                         ·             ≥ πq (d) ≥     .
+                             md − 1               md                  2
+   If j > 0 and the equation has a solution (j1 , . . . , jk ) as Proposi-
+tion 4.1, which satisfies j1 > 0 and m1 = πq (1) − 1, then
+                      
+                        j1 + m1 − 1
+                                                               
+        −1                              πq (1)                    q
+      Φ (n) ∩ M ≥                     ·          ≥ q(q − 1) >        .
+                           m1 − 1        m1                       2
+   If j ≥ 0 and the equation has only one solution (j, 0, . . . , 0) as Propo-
+sition 4.1 and md = 0 or πq (d) for any 2 ≤ d ≤ k and m1 = 1, then
+                              
+                               j + m1 − 1
+                                                     
+                −1                              πq (1)
+              Φ (n) ∩ M =                    ·            = q.
+                                  m1 − 1         m1
+  If j = 0 and md = 0 or πq (d) for any 2 ≤ d ≤ k and m1 = πq (1) − 1,
+we have                                      
+                     −1                πq (1)
+                    Φ (n) ∩ M =                 = q.
+                                        m1
+  If j = 0 and md = 0 or πq (d) for any 1 ≤ d ≤ k, we have
+                              Φ−1 (n) ∩ M = 1
+  Therefore, in any case, we always have
+                                                 
+    −1                       −1                  q      −1
+  Φ (n) ∩ M = 1 or Φ (n) ∩ M = q or Φ (n) ∩ M ≥     .
+                                                 2
+                                                     
+14                          XIUMEI LI AND MIN SHA
+
+                          6. Erdös’ conjecture
+   In the integer case P. Erdös [6, 14] conjectured that Euler’s totient
+function and the sum-of-divisors function have infinitely many com-
+mon values. This conjecture was proved by K. Ford, F. Luca and C.
+Pomerance [9].
+   In this section, we study the polynomial analogue of Erdös’ conjec-
+ture.
+   For any non-constant polynomial
+                             P         f ∈ A, the sum-of-divisors function
+of f is defined by σ(f ) =      g|f |g|, where the sum is over all monic
+divisors of f . For any integer e ≥ 1 and any irreducible polynomial P
+in A, P e kf means that P e | f but P e+1 ∤ f . It is well-known that (see,
+for instance, [12, Proposition 2.4])
+                                  Y |P |e+1 − 1
+(6.1)                    σ(f ) =                  ,
+                                   e
+                                         |P | − 1
+                                     P kf
+
+where P runs through all monic irreducible divisors of f .
+  By (6.1), we can rewrite σ(f ) as
+                                   ∞
+                                   Y
+(6.2)                      σ(f ) =   (q d − 1)kd (f ) ,
+                                     d=1
+        P∞
+where d=1 kd (f ) = 0. Note that there are only finitely many positive
+integers d with kd (g) 6= 0. Moreover, for any d ≥ 1, if kd (f ) < 0, then
+0 < −kd (f ) ≤ πq (d). In addition, if kd (f ) < 0, there exists some j such
+that d|j and kj (f ) > 0.
+Theorem 6.1. Assume that q 6= 2, 3. Then, we have Φ(A) ∩ σ(A) = ∅.
+Proof. By contradiction, we assume that there exists f, g ∈ A such that
+Φ(f ) = σ(g), then by (3.1) and (6.2), we have
+
+                   ∞
+                   Y                          ∞
+                                              Y
+(6.3)                    (q d − 1)md (f ) =     (q d − 1)kd (g) .
+                   d=1                        d=1
+
+  As in the proof of Theorem 3.1 (1), considering the primitive prime
+divisors in the sequence (q n −1)n≥1 and using Zsigmondy’s
+                                                       P theorem, we
+have kd (g) = md (f ) forPany d ≥ 1, which implies that ∞d=1 kd (g) > 0.
+                           ∞
+This contradicts with d=1 kd (g) = 0. So we complete the proof.
+                                                                      
+Theorem 6.2. Assume that q = 3. Then, we have
+             Φ(A) ∩ σ(A) = {(3d1 − 1)(3d2 − 1)|d1, d2 ≥ 1}.
+                       EULER’S TOTIENT FUNCTION                             15
+
+Proof. For any f, g ∈ A, we have Φ(f ) = σ(g) if and only if (6.3)
+holds. As in the proof of Theorem 3.1 (2), this is equivalent to that
+kd (g) = md (f ) for any d ≥ 3 and
+(6.4)               m1 (f ) + 3m2 (f ) = k1 (g) + 3k2 (g).
+
+PCombining
+   ∞
+               (6.4) with the definition of kd (g) and their relationship
+   d=1 kd (g) = 0, we have k2 (g) > 0, k1 (g) < 0 and moreover 1 ≤
+k2 (g) ≤ −k1 (g) ≤ πq (1) = 3.
+   Therefore, Φ(f ) = σ(g) if and only if
+                 
+                    k (g) = md (f ), for any d ≥ 3,
+                  d
+                 
+                 
+                    m1 (f ) + 3m2 (f ) = k1 (g) + 3k2 (g),
+(6.5)
+                   1 ≤ k2 (g) ≤ −k1 (g) ≤ πq (1) = 3,
+                  P∞ k (g) = 0.
+                 
+                        d=1   d
+
+    By (6.5), we can discuss case by case on the value of k1 (g).
+                                                                      2 −1
+    If k1 (g) = −1, we have k2 (g) = 1, which gives Φ(f ) = σ(g) = 33−1     =
+(3 − 1)(3 − 1).
+    If k1 (g) = −2, we have 1 ≤ k2 (g) ≤ 2, then there exists d ≥ 2 such
+                                               2 −1 3d −1
+that kd (g) = 1, which gives Φ(f ) = σ(g) = 33−1   · 3−1 = (3 − 1)(3d − 1).
+    If k1 (g) = −3, we have 1 ≤ k2 (g) ≤ 3, then there exists d1 , d2 ≥ 2
+                                                               2 −1    d1 −1
+such that kd1 (g) = kd2 (g) = 1, which gives Φ(f ) = σ(g) = 33−1    · 33−1   ·
+ d
+3 −1
+   2
+ 3−1
+        = (3d1 − 1)(3d2 − 1).
+    Thus, we obtain Φ(A) ∩ σ(A) = {(3d1 − 1)(3d2 − 1)|d1 , d2 ≥ 1}. 
+Theorem 6.3. Assume that q = 2. Then, we have
+ Φ(A) ∩ σ(A) ={2d − 1|d ≥ 2} ∪ {(22 − 1)(2d − 1)|d ≥ 3, 2|d or 3|d}
+                  ∪ {(22 − 1)(23 − 1)(2d − 1)|d ≥ 3}
+                  ∪ {(2d1 − 1)(2d2 − 1)|d1 ≥ 2, d2 ≥ 3}
+                  ∪ {(22 − 1)(23 − 1)(2d1 − 1)(2d2 − 1)|d1 ≥ 3, d2 ≥ 4}
+                  ∪ {(22 − 1)(2d1 − 1)(2d2 − 1)|d1, d2 ≥ 4, 2|d1 or 3|d1 }
+                  ∪ {(22 − 1)(2d1 − 1)(2d2 − 1)(2d3 − 1)|d1, d2 , d3 ≥ 4,
+                    2|d1 or 3|d1 }.
+Proof. For any f, g ∈ A, we know that Φ(f ) = σ(g) if and only if (6.3)
+holds. As in the proof of Theorem 3.1 (3), this is equivalent to that
+kd (g) = md (f ) for any d ≥ 7, k4 (g) = m4 (f ), k5(g) = m5 (f ) and
+                    m2 (f ) + 2m6 (f ) = k2 (g) + 2k6 (g),
+                    m3 (f ) + m6 (f ) = k3 (g) + k6 (g).
+16                             XIUMEI LI AND MIN SHA
+
+   Considering the definition of kd (g), md (f ) and ∞
+                                                     P
+                                                        d=1 kd (g) = 0, we
+have 0 ≤ m2 (f ) ≤ π2 (2) = 1, 0 ≤ m3 (f ) ≤ π2 (3) = 2, −2 ≤ k1 (g) ≤
+0, −1 ≤ k2 (g) ≤ 2, −2 ≤ k3 (g) ≤ 2, k2(g) + k3 (g) ≤ π2 (1) = 2 and
+moreover k6 (g) ≥ 0, −5 ≤ k1 (g) + k2 (g) + k3 (g) ≤ −1. Note that
+26 − 1 = (22 − 1)2 (23 − 1), then k2 (g) = k3 (g) = −1 or −1 ≤ k2 (g) ≤
+1, 0 ≤ k3 (g) ≤ 2. Hence, −4 ≤ k1 (g) + k2 (g) + k3 (g) ≤ −1.
+   Therefore, Φ(f ) = σ(g) if and only if
+             kd (g) = md (f ), for any d ≥ 7,,
+         
+         
+             k 4 (g) = m4 (f ), k5 (g) = m5 (f ),
+         
+         
+         
+         
+          m2 (f ) + 2m6 (f ) = k2 (g) + 2k6 (g),
+         
+         
+         
+          m3 (f ) + m6 (f ) = k3 (g) + k6 (g),
+         
+         
+(6.6)        0 ≤ m2 (f ) ≤ 1, 0 ≤ m3 (f ) ≤ 2,
+             −2 ≤ k1 (g) ≤ 0, k6 (g) ≥ 0,
+         
+         
+         
+         
+         
+         
+         
+            k2 (g) = k3 (g) = −1 or − 1 ≤ k2 (g) ≤ 1, 0 ≤ k3 (g) ≤ 2
+          −4P∞≤ k1 (g) + k2 (g) + k3 (g) ≤ −1,
+         
+         
+                 d=1 kd (g) = 0.
+         
+
+   By (6.6), we discuss case by case on the value of k1 (g)+k2 (g)+k3 (g).
+   If k1 (g) = −2, k2 (g) = −1, k3 (g) = −1, then k6 (g) ≥ 1 and there
+exists d1 , d2 , d3 ≥ 4 such that kd1 (g) = kd2 (g) = kd3 (g) = 1, which gives
+                       d1 −1      d2 −1     6 −1    d −1
+Φ(f ) = σ(g) = 22−1           · 22−1    · 222 −1 · 2232−1   = 3(2d1 − 1)(2d2 − 1)(2d3 − 1).
+   If k1 (g) = −2, k2 (g) = −1, k3 (g) ≥ 0, then k6 (g) ≥ 1 and there
+exists d1 ≥ 3, d2 ≥ 4 such that kd1 (g) = kd2 (g) = 1, which gives
+                       d1 −1      d2 −1     6 −1
+Φ(f ) = σ(g) = 22−1           · 22−1    · 222 −1  = 3(23 − 1)(2d1 − 1)(2d2 − 1).
+   If k1 (g) = −1, k2 (g) = −1, k3 (g) = −1, then k6 (g) ≥ 1 and there
+exists d1 , d2 ≥ 4 such that kd1 (g) = kd2 (g) = 1, which gives Φ(f ) =
+           d1 −1    d −1        6
+σ(g) = 22−1      · 2222−1   · 223 −1
+                                  −1
+                                      = 3(2d1 − 1)(2d2 − 1).
+   If k1 (g) = −2, k2 (g) ≥ 0, k3 (g) ≥ 0, then there exists d1 ≥ 2, d2 ≥ 3
+                                                                              d1 −1 2d2 −1
+such that kd1 (g) = kd2 (g) = 1, which gives Φ(f ) = σ(g) = 22−1                   · 2−1 =
+  d1          d2
+(2 − 1)(2 − 1).
+   If k1 (g) = −1, k2 (g) = −1, k3 (g) ≥ 0, then k6 (g) ≥ 1 and there exists
+                                                                              d −1     6
+d ≥ 3 such that kd (g) = 1, which gives Φ(f ) = σ(g) = 22−1                        · 222 −1
+                                                                                         −1
+                                                                                            =
+    3          d
+3(2 − 1)(2 − 1).
+   If k1 (g) = 0, k2(g) = −1, k3 (g) = −1, then k6 (g) ≥ 1 and there exists
+                                                                              d −1     6 −1
+d ≥ 4 such that kd (g) = 1, which gives Φ(f ) = σ(g) = 222 −1                      · 223 −1 =
+    d
+3(2 − 1).
+   If k1 (g) = −1, k2 (g) ≥ 0, k3 (g) ≥ 0, then there exists d ≥ 2 such that
+                                                          d −1
+kd (g) = 1, which gives Φ(f ) = σ(g) = 22−1                    = 2d − 1.
+   If k1 (g) = 0, k2 (g) = −1, k3 (g) ≥ 0, then k6 (g) = 1, which gives
+                       6 −1
+Φ(f ) = σ(g) = 222 −1        = (22 − 1)(23 − 1).
+                       EULER’S TOTIENT FUNCTION                             17
+
+  Thus, combining the above discussions with (6.2), we obtain
+ Φ(A) ∩ σ(A) ={2d − 1|d ≥ 2} ∪ {(22 − 1)(2d − 1)|d ≥ 3, 2|d or 3|d}
+                  ∪ {(22 − 1)(23 − 1)(2d − 1)|d ≥ 3}
+                  ∪ {(2d1 − 1)(2d2 − 1)|d1 ≥ 2, d2 ≥ 3}
+                  ∪ {(22 − 1)(23 − 1)(2d1 − 1)(2d2 − 1)|d1 ≥ 3, d2 ≥ 4}
+                  ∪ {(22 − 1)(2d1 − 1)(2d2 − 1)|d1, d2 ≥ 4, 2|d1 or 3|d1 }
+                  ∪ {(22 − 1)(2d1 − 1)(2d2 − 1)(2d3 − 1)|d1, d2 , d3 ≥ 4,
+                    2|d1 or 3|d1 }.
+                                                                            
+
+                7. Distribution of the values of Φ
+  In this section, as an analogue of the integer case [7], we want to
+study the distribution of Φ(A), that is, study the function V (y), the
+number of the values in Φ(A) and not greater than y.
+  Define V (y) = Φ(A) ∩ [1, y], then V (y) = |V (y)|. Now we estimate
+the value of V (y).
+                             2 k
+Theorem 7.1. V (y) ≤ 2qk e2 2 , where k = ⌊logq y⌋.
+Proof. For any n ∈ V (y), there exists j, i and m1 , m2 , . . . , mi such that
+                                    i
+                                j
+                                    Y              md
+                          n=q             qd − 1         ≤ y.
+                                    d=1
+          j
+  Since q ≤ y, we have j ≤ k. So,                most k choices of j. Now
+                                 Qithere dare atm
+we consider the remainder part d=1 q − 1 d . Since q d−1 ≤ q d − 1,
+we have
+                   i              i
+                  Y
+                       (d−1)md
+                                 Y           m
+                     q         ≤      q d − 1 d ≤ y,
+                    d=1                   d=1
+                 Pk+1
+so, i ≤ k+1 and d=1 (d−1)md ≤ k, which means (m2 , m3 , . . . , mk+1 ) is
+a non-negative integer solution of the inequality x1 +2x2 +. . .+kxk ≤ k.
+                                       2 k
+By Lemma 2.4, there are at most 2 e2 2 choices of (m2 , m3 , . . . , mk+1)
+such that nd=1 q (d−1)md ≤ y.
+          Q
+  Finally, combining m1 ≤ πq (1) = q with the above discussion, we
+obtain
+                                          e2  k2
+                           V (y) ≤ 2qk            .
+                                          2
+                                                                        
+18                            XIUMEI LI AND MIN SHA
+
+   The following result suggests that almost all positive integers are not
+in Φ(A).
+Corollary 7.2. The natural density of Φ(A) is zero, that is, limy→∞ V y(y) =
+0.
+Proof. By Theorem 7.1, we have V (y) ≤ 2q(logq y)( √e2 )logq y . Note that
+                   2q(logq y)( √e2 )logq y           2q(logq y)( √e2 )logq y
+             lim                             = lim
+            y→∞              y                 y→∞          q logq y
+                                                    2q logq y
+                                             = lim √              = 0,
+                                               y→∞
+                                                   ( e2q )logq y
+                                    √
+where we use the fact that ( e2q )logq y > 1 for any q ≥ 2. So, we obtain
+limy→∞ V y(y) = 0.                                                     
+
+                              Acknowledgement
+  For the research, Xiumei Li was supported by the National Sci-
+ence Foundation of China Grant No.12001312; and Min Sha was sup-
+ported was supported by Key Laboratory of Applied Mathematics of
+Fujian Province University (Putian University) (NO. SX202201) and
+by the Guangdong Basic and Applied Basic Research Foundation (No.
+2025A1515010635).
+
+                                   References
+ [1] A.S. Bang, Taltheoretiske undersølgelser, Tidskrifft Math., 5 (1886), 70–80,
+     130–137.
+ [2] G.D. Birkhoff and H.S. Vandiver, On the integral divisors of an − bn , Ann.
+     Math., 5 (1904), 173–180.
+ [3] A. G. Beged-Dov, Lower and upper bounds for the number of lattice points in
+     a simplex, SIAM J. Appl. Math., 22(1972), 106–108.
+ [4] R.D. Carmichael, On Euler’s φ-function, Bull. Amer. Math. Soc., 13(1907),
+     241–243.
+ [5] R.D. Carmichael, Note on Euler’s ϕ-function, Bull. Amer. Math. Soc.,
+     28(1922), 109–110.
+ [6] P. Erdös, Remarks on number theory, II. Some problems on the function, Acta
+     Arith., 5 (1959), 171–177.
+ [7] K. Ford, The distribution of totients, Ramanujan J., 2 (1998), 67–151.
+ [8] K. Ford, The number of solutions of φ(x) = m, Ann. Math., 150(1999), 283–
+     312.
+ [9] K. Ford, F. Luca and C. Pomerance, Common values of the arithmetic func-
+     tions φ and σ, Bull. London Math. Soc., 42 (2010), 478–488.
+[10] Q. Ji and H. Qin, Lehmer’s totient problem over Fq [x], C. R. Acad. Sci. Paris,
+     Ser. I, 355 (2017), 370–377.
+                        EULER’S TOTIENT FUNCTION                              19
+
+[11] H. Robbins, A remark on Stirling’s formula, Amer. Math. Monthly, 62 (1955),
+     26–29.
+[12] M. Rosen, Number theory in function fields, Springer-Verlag, New York, 2002.
+[13] A. Schinzel, Sur l’equation φ(x) = m, Elem. Math., 11(1956), 75–78.
+[14] A. Schinzel and W. Sierpinski, Sur certaines hypoth‘eses concernant les nom-
+     bres premiers, Acta Arith., 4 (1958) 185–208.
+[15] K. Zsigmondy, Zur Theorie der Potenzreste, Monatsh. Math., 3 (1892), 265–
+     284.
+
+  School of Mathematical Sciences, Qufu Normal University, Qufu
+Shandong, 273165, China
+  Email address: lxiumei2013@qfnu.edu.cn
+  School of Mathematical Sciences, South China Normal University,
+  Guangzhou, 510631, China
+  Key Laboratory of Applied Mathematics (Putian University), Fujian
+  Province University, Fujian Putian, 351100, China
+  Email address: min.sha@m.scnu.edu.cn
+

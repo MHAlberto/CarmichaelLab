@@ -1,0 +1,642 @@
+                                                The Family Xqps for Distinct Primes q, p in Connection with
+                                                            Carmichael’s Totient Conjecture
+                                                                                        Tian-Xiao He
+                                                                                  Department of Mathematics
+                                                                                  Illinois Wesleyan University
+arXiv:2610.34808v1 [math.NT] 26 Oct 2026
+
+
+
+
+                                                                               Bloomington, IL 61702-2900, USA
+
+
+
+
+                                                                                           Abstract
+                                                Shannon, Shiue, Saito and the author [10] studied the sets Xk = {n ∈ N : φ(n) = k} in
+                                                connection with Carmichael’s totient conjecture, and proved that for an odd prime p ̸= 3 and
+                                                s ∈ {1, 2, 3, 4}, X2ps is empty whenever 2ps + 1 is not prime (with s = 1 fully characterized in
+                                                both directions), conjecturing that this persists for every s ≥ 1. We resolve that conjecture in
+                                                full, obtaining a complete characterization of X2ps for every s ≥ 1 and every odd prime p ̸= 3,
+                                                together with a parity dichotomy: X2ps = ∅ unconditionally whenever s is even, while for odd
+                                                s both outcomes genuinely occur, determined exactly by the primality of 2ps + 1. We then
+                                                close the one remaining gap at p = 3, where the proof technique degenerates, with a separate,
+                                                unconditional characterization of X2·3s .
+                                                    Building on these results, we consider the natural generalization Xqps , where q ̸= p are
+                                                distinct primes and s ≥ 1. We show that this generalization splits into three cases of very
+                                                different character. If q and p are both odd, the problem is trivial: qps is odd, so Xqps = ∅
+                                                by elementary parity, with no case-analysis needed. If q = 2, the problem is exactly the family
+                                                X2ps resolved above. If p = 2, giving the “mirror” family X2s q for an odd prime q, the problem
+                                                is genuinely different. Beyond s = 1, we give a complete resolution for s = 2, recovering, with an
+                                                explicit proof and solution sets, the qualitative dichotomy of [10, Thm. 2.3.1], but the problem
+                                                remains open for s ≥ 3. We explain precisely why the proof technique that resolves X2ps does
+                                                not transfer, and we report computational evidence showing that |X2s q | does not obey the clean
+                                                “0 or 2” dichotomy of the other two cases once s ≥ 3, even under the congruence condition that
+                                                regularizes s = 2.
+
+                                                AMS Subject Classification: 11A07, 11Y11.
+
+                                                Key Words and Phrases: Carmichael Conjecture, Euler totient function, totient value.
+
+
+                                           1    Introduction
+                                           Let φ denote Euler’s totient function, and for a positive integer k write
+
+                                                                                  Xk = { n ∈ N : φ(n) = k }.
+
+                                           In 1907, Carmichael claimed to have proved that |Xk | ̸= 1 for every k in the image of φ — that
+                                           is, that no value of φ is ever attained by a unique n [1]. He tabulated solutions of φ(m) = k
+                                           for k ≤ 1000 the following year [2], and the statement appears again, as an exercise, in his 1914
+                                           textbook [3, Ch. 2, Ex. 8]. The original 1907 argument, however, was flawed; Carmichael himself
+
+                                                                                                1
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                         2
+
+
+retracted the claim in 1922, restating it as a conjecture and showing that any counterexample must
+exceed 1037 [4]. It has remained open ever since, and is now universally known as Carmichael’s
+(totient) conjecture; it appears as Problem B39 in Guy’s Unsolved Problems in Number Theory,
+alongside the closely related Problem B36 [7, B36, B39].
+    The distribution of |Xk | as k ranges over totient values was studied in depth by Ford, who
+determined the typical and extremal order of the number of solutions of φ(n) = m [5, 6]; this body
+of work underlies the modern analytic approach to Carmichael’s conjecture and to the two closely
+related questions below.
+    Erdös sharpened the uniqueness question in a different direction, asking (Problem #51 of the
+Erdös Problems database [8]) whether there exists an infinite set A ⊂ N of totient values such that,
+writing na for the smallest n with φ(n) = a, one has na /a → ∞ as a → ∞ through A; the same
+page records that Erdös proved that if some t has |Xt | = 1, then in fact infinitely many t do, tracing
+the question directly back to Carmichael’s original uniqueness claim. A closely related extremal
+question, Problem #694 [9], asks for maxn≤x fmax (n)/fmin (n), where fmax (n) and fmin (n) denote
+the largest and smallest preimages of a totient value n. As this note was being prepared, that page
+was updated to record a proof that
+
+                                       fmax (n)
+                                 max            = (eγ + o(1)) log log x,
+                                 n≤x   fmin (n)
+
+attributed on the site to the AI system GPT-5.5 Pro (prompted by L. Price) [9]. We note explicitly,
+since the question is adjacent to ours, that this is at present a crowd-maintained website claim rather
+than a peer-reviewed publication; and — more importantly for the present note — that its proof is
+of a fundamentally different, asymptotic and analytic, character from the elementary case analysis
+carried out below. That result concerns the typical and extremal behavior of preimage sizes as n
+ranges over all totient values up to x, built on Ford’s distributional machinery [5, 6], whereas the
+results of this note are exact, unconditional characterizations of Xk for specific infinite families of
+structured k (such as k = 2ps or k = 2s q), obtained by elementary divisibility arguments with no
+appeal to density or asymptotics. Beyond the shared ancestry in Carmichael’s and Erdös’s original
+multiplicity questions, we see no direct technical overlap between the two approaches; we record
+the connection here so that the reader is aware we have considered it.
+    Our own starting point is [10], where it is shown that for an odd prime p ̸= 3 and s ∈ {1, 2, 3, 4},
+X2ps = ∅ whenever 2ps + 1 is not prime (with s = 1 fully characterized in both directions), and it is
+conjectured that this persists for every s ≥ 1. In §3 below we resolve that conjecture in full, giving
+a complete characterization of X2ps for every s ≥ 1 and every odd prime p ̸= 3, together with the
+accompanying parity dichotomy. We then contribute two further pieces of this picture: we close
+the gap left open by the standing hypothesis p ̸= 3 (§4), and we investigate the natural companion
+family obtained by exchanging the roles of the two primes, X2s q with q an odd prime, which we
+resolve completely for s ≤ 2 and show — with supporting computation — to require genuinely new
+ideas for s ≥ 3 (§5).
+    We record three basic facts about φ, used throughout, all due to [10]:
+
+(P1) ([10, Prop. 1.1.1]) If q is prime and a ≥ 1 is an integer, then φ(q a ) = q a−1 (q − 1). Separately,
+     by direct verification, φ(q 0 ) = φ(1) = 1 (the only positive integer ≤ 1 coprime to 1 is 1 itself).
+
+(P2) ([10, Prop. 1.1.6]) If m | n then φ(m) | φ(n).
+
+(P3) ([10, Prop. 1.1.8]) For every positive integer n, φ(n) is either 1 or even.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                                3
+
+
+    Throughout this paper, we fix distinct primes q ̸= p and an integer s ≥ 1, set k = qps , and
+discuss the construction of Xk . The remainder of this note is organized as follows. §2 disposes
+of the trivial case where q and p are both odd primes, via (P3). §3 gives the complete resolution
+of the case q = 2: the master formula for X2ps (Proposition 5), valid for every odd prime p ̸= 3
+and every s ≥ 1, together with its even/odd parity dichotomy (Theorems 7, 8). §4 closes the one
+remaining gap in that family, p = 3, with a complete and unconditional characterization of X2·3s
+(Proposition 11). §5 turns to the mirror family X2s q obtained by exchanging the roles of q and
+p: we resolve it completely for s ≤ 2 (Proposition 15), document computationally how the clean
+dichotomy breaks down for s ≥ 3, and record the resulting open problem, closing with a remark on
+the shared boundary q = p = 2 where the resolved and mirror families coincide.
+
+
+2    The trivial case of Xq·ps with q and p both odd
+Proposition 1. If q and p are distinct odd primes and s ≥ 1, then Xqps = ∅.
+Proof. Since q and p are odd, qps is a product of odd numbers, hence odd. Also qps ≥ 3·5 = 15 > 1.
+By (P3), φ(n) is never an odd number greater than 1, so no n satisfies φ(n) = qps . Hence
+Xqps = ∅.
+
+Remark. This case requires none of the machinery below: it is a one-line parity obstruction, not
+a consequence of the finer structure of Xk .
+
+
+3    The case of X2ps for q = 2
+This section solves X2ps for every odd prime p ̸= 3 and every s ≥ 1 (extending Theorems 2.2.1–2.2.4
+of [10], which had treated only s ≤ 4).
+    We give some standing hypotheses for this section. p is an odd prime with p ̸= 3 (i.e. p ≥ 5),
+s ≥ 1, and qj := 2pj + 1 for j = 1, . . . , s.
+Lemma 2. No element of X2ps is divisible by p.
+Proof. Suppose n ∈ X2ps and p | n. By (P2) applied to m = p, φ(p) = p − 1 divides φ(n) = 2ps .
+Since p and p − 1 are consecutive integers, gcd(p − 1, p) = 1, and hence gcd(p − 1, ps ) = 1. Because
+(p − 1) | 2ps and gcd(p − 1, ps ) = 1, it follows that (p − 1) | 2. Thus p − 1 ∈ {1, 2}, i.e. p ∈ {2, 3}.
+This contradicts p ≥ 5. Hence p ∤ n.
+
+Lemma 3. If n ∈ X2ps and ℓ is a prime factor of n, then ℓ ∈ {2, 3, q1 , . . . , qs }.
+Proof. By (P2) with m = ℓ, (ℓ − 1) | φ(n) = 2ps . Every positive divisor of 2ps has the form 2a pb
+with a ∈ {0, 1} and 0 ≤ b ≤ s (using that p is an odd prime distinct from 2), so ℓ ∈ {2a pb + 1 : a ∈
+{0, 1}, 0 ≤ b ≤ s}.
+    If a = 0 and b ≥ 1: in this branch ℓ = pb + 1. Recall ℓ is prime by hypothesis. Since p is odd,
+pb is odd, so ℓ = pb + 1 is even. But ℓ is prime and even, and the only even prime is 2; hence
+ℓ = pb + 1 = 2, forcing pb = 1, i.e. b = 0 — contradicting b ≥ 1. So no prime factor ℓ of n can arise
+from this branch; it is vacuous.
+    If a = 0, b = 0: ℓ = 2. If a = 1, b = 0: ℓ = 3. If a = 1, b ≥ 1: ℓ = 2pb + 1 = qb .
+    Also, by Lemma 2, ℓ ̸= p, which is automatic here since p ∈    / {2, 3, q1 , . . . , qs } (indeed, for every
+         j                    j
+j ≥ 1, p ≥ p, so qj = 2p + 1 ≥ 2p + 1 > p — this inequality holds for any p ≥ 1 and uses only
+j ≥ 1, not the specific bound p ≥ 5 — and qj ̸= p follows immediately). Combining the above,
+ℓ ∈ {2, 3, q1 , . . . , qs }.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                           4
+
+
+Lemma 4. If n ∈ X2ps , then
+                                      Y
+                     n = 2u · 3ϵ3 ·         qj ,        u ≥ 0, ϵ3 ∈ {0, 1}, T ⊆ {1, . . . , s},
+                                      j∈T
+
+where T = {j : qj | n}.
+
+Proof. By Lemma 3, every prime factor of n lies in {2, 3, q1 , . . . , qs }; these s+2 numbers are pairwise
+distinct (each qj > p ≥ 5 > 3 > 2, and qi = qj ⇐⇒ pi = pj ⇐⇒ i = j, by the argument of
+                                            δ
+Lemma 3). Hence n factors as 2u 3e3 j∈T qj j for some exponents u, e3 , δj ≥ 0 and T = {j : qj | n};
+                                     Q
+it remains to show e3 ≤ 1 and δj = 1 for every j ∈ T .
+    e3 ≤ 1: Suppose 9 | n. By (P2) with m = 9, φ(9) = 6 divides φ(n) = 2ps , so 3 | ps , forcing
+p = 3 — contradicting p ̸= 3. Hence 9 ∤ n, i.e. e3 ∈ {0, 1}; write ϵ3 := e3 .
+    δj = 1 for j ∈ T : Suppose for contradiction that qj2 | n for some j. By (P2) with m = qj2 ,
+φ(qj2 ) = qj (qj − 1) = qj · 2pj divides φ(n) = 2ps (using (P1)). Since j ≤ s, cancelling the
+common factor 2pj gives qj | p s−j . But qj is prime and qj ̸= p (since j ≥ 1 gives pj ≥ p, so
+qj = 2pj + 1 ≥ 2p + 1 > p), so gcd(qj , p) = 1 and hence gcd(qj , ps−j ) = 1; a prime coprime to
+ps−j cannot divide it unless it equals 1, which is absurd since qj ≥ 11. This contradiction shows
+δj = 1.
+
+   Now we give the general theorem for X2ps with p ≥ 5.
+
+Proposition 5 (Master formula). For every odd prime p ̸= 3 and every integer s ≥ 1,
+                         (
+                          { 2ps + 1, 2(2ps + 1) } if 2ps + 1 is prime,
+                 X2ps =
+                          ∅                       if 2ps + 1 is not prime.
+
+Proof. First, we give the existence. Suppose qs = 2ps + 1 is prime. Then φ(qs ) = qs − 1 = 2ps = k,
+so qs ∈ Xk . Since qs is odd, gcd(2, qs ) = 1, so by multiplicativity
+
+                                      φ(2qs ) = φ(2)φ(qs ) = 1 · 2ps = k,
+so 2qs ∈ Xk as well. Thus {qs , 2qs } ⊆ Xk whenever qs is prime.
+    Secondly, we present the exclusion. Namely, we will show conversely that no other n can lie in
+Xk , and that if qs is not prime then Xk = ∅. Q
+    Let n ∈ X2ps . By Lemma 4, n = 2u · 3ϵ3 · Pj∈T qj for some u ≥ 0, ϵ3 ∈ {0, 1}, T ⊆ {1, . . . , s},
+where T = {j : qj | n}. Write t = |T | and m = j∈T j.
+    By Lemma 2, p ∤ n. On the other hand, using φ(qj ) = qj − 1 = 2pj and multiplicativity,
+                                                     Y
+                       k = φ(n) = φ(2u ) · φ(3ϵ3 ) ·   φ(qj ) = φ(2u ) · 2ϵ3 · 2t pm .
+                                                             j∈T
+
+Since k = 2ps , this forces pm | 2ps · (a power of 2)−1 ; more directly, comparing the exact power of
+p on both sides of
+
+                                                   φ(2u )2ϵ3 +t pm = 2ps ,
+where φ(2u )2ϵ3 +t is a power of 2 that is coprime to p. Therefore, the left side of the last equation
+is a power of 2 times pm , which gives m = s exactly.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                         5
+
+
+   With m = s fixed, the equation reduces to
+
+                                           φ(2u ) · 2 ϵ3 +t = 2.                                     (1)
+                                                                   P
+We solve (1) over u ≥ 0, ϵ3 ∈ {0, 1}, t = |T | ≥ 0 subject to      j∈T j = s (which in particular forces
+t ≥ 1, since s ≥ 1 and T = ∅ would give m = 0 ̸= s).
+
+   • If u = 0: φ(1) = 1, so (1) becomes 2ϵ3 +t = 2, i.e. ϵ3 + t = 1. Since t ≥ 1, this forces
+     t = 1, ϵ3 = 0.
+
+   • If u = 1: φ(2) = 1, so again 2ϵ3 +t = 2, giving t = 1, ϵ3 = 0 as above.
+
+   • If u ≥ 2: φ(2u ) = 2u−1 ≥ 2, so (1) requires 2u−1+ϵ3 +t = 2, i.e. u + ϵ3 + t = 2. Since u ≥ 2 and
+     ϵ3 , t ≥ 0, this forces ϵ3 = t = 0 and u = 2; but t = 0 contradicts t ≥ 1. So no solution here.
+                                                                                     P
+   Hence in every case t = 1 and ϵ3 = 0, i.e. T = {j0 } is a single index. Since j∈T j = m = s,
+we get j0 = s, i.e. T = {s}, and u ∈ {0, 1}. Substituting back,
+
+                                      n = 2u · qs ,     u ∈ {0, 1},
+
+i.e. n = qs or n = 2qs . In particular this requires qs = 2ps + 1 itself to be prime (as T = {s} requires
+qs to be a genuine prime factor of n). If qs is not prime, no such T is available, no case above can
+be realized, and hence X2ps = ∅.
+     Combining the existence and exclusion directions completes the proof.
+
+Remark. The step m = s above admits an alternative gloss in terms of Lemma 2. The formula
+φ(n) = φ(2u )2ϵ3 +t pm shows that every factor of p in φ(n) is already accounted for by the terms
+φ(qj ) = 2pj , j ∈ T ; there is no other source of p in this expression. Thus any shortfall of p-
+powers (i.e. m < s) could only be made up if n itself carried an extra factor of p — but this is
+precisely what Lemma 2 forbids. In this sense the identity m = s is consistent with, and may be
+viewed as reconfirming, Lemma 2. This observation plays no role in the proof itself, since m = s
+already follows directly from comparing the exact power of p on both sides of φ(2u )2ϵ3 +t pm = 2ps ,
+independently of Lemma 2.
+Remark. For s = 1, 2, 3, 4, Proposition 5 recovers and completes Theorems 2.2.1–2.2.4 of [10]:
+those theorems prove the “exclusion” half (that X2ps = ∅ when 2ps + 1 is not prime) for s ≤ 4;
+Proposition 5 proves both halves, for every s ≥ 1, resolving the conjecture stated at the end of [10,
+§2.2].
+   To give the parity dichotomy, we need the following lemma.
+Lemma 6. If p is a prime with p ̸= 3, then p2 ≡ 1 (mod 3). Consequently, for every even integer
+s ≥ 2,
+                                    2ps + 1 ≡ 0 (mod 3).
+Proof. Since p ̸= 3 is prime, 3 ∤ p, so p ≡ 1 or p ≡ 2 (mod 3). If p ≡ 1, then p2 ≡ 1 (mod 3). If
+p ≡ 2 ≡ −1 (mod 3), then p2 ≡ (−1)2 = 1 (mod 3). In either case p2 ≡ 1 (mod 3). (Equivalently,
+this is Fermat’s little theorem applied with modulus 3.)
+    Now let s = 2r be even. Then ps = (p2 )r ≡ 1r = 1 (mod 3), so 2ps + 1 ≡ 2 · 1 + 1 = 3 ≡ 0
+(mod 3).
+
+Theorem 7. Let p be a prime with 3 ∤ p (equivalently p ̸= 3; together with p odd, i.e. p ≥ 5), and
+let s be an even positive integer. Then X2ps = ∅.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                          6
+
+
+Proof. Since p ≥ 5 and s ≥ 2 is even, Lemma 6 gives 3 | (2ps + 1). Moreover 2ps + 1 ≥ 2 · 52 + 1 =
+51 > 3, so 2ps + 1 is a proper multiple of 3 and hence is not prime. By Proposition 5 (exclusion
+direction, applied with 2ps + 1 composite), X2ps = ∅.
+
+Remark. Theorem 7 is unconditional: unlike the odd case below, no primality hypothesis on p-
+dependent auxiliary quantities is needed, because Lemma 6 guarantees 2ps + 1 is always composite
+when s is even. This sharpens the picture for s = 2, 4 found in [10, Thms. 2.2.2, 2.2.4]: the
+hypothesis “2ps + 1 is not prime” in those theorems is in fact automatically satisfied for every
+p ̸= 3, and now we know the same holds for every even s, not just s = 2, 4.
+
+Theorem 8. Let p be an odd prime with p ̸= 3, and let s be an odd positive integer. If 2ps + 1 is
+prime, then
+                              X2ps = { 2ps + 1, 2(2ps + 1) };
+otherwise, X2ps = ∅.
+
+Proof. This is precisely the statement of Proposition 5, specialized to odd s (the proof of Propo-
+sition 5 places no parity restriction on s, so it applies verbatim). Unlike the even case, Lemma 6
+does not force 2ps + 1 to be composite when s is odd: indeed, for s = 1, p ≡ 2 (mod 3) makes
+2p + 1 ≡ 0 (mod 3) only when p ≡ 1 (mod 3), and 2p + 1 may be prime when p ≡ 2 (mod 3)
+(e.g. p = 5 gives 2p + 1 = 11, prime). Both alternatives in the statement genuinely occur; see the
+examples below.
+
+Remark. Both branches of Theorem 8 are realized. For s = 1: p = 5 gives 2p + 1 = 11 prime, so
+X10 = {11, 22}; p = 7 gives 2p + 1 = 15 = 3 · 5 composite, so X14 = ∅. For s = 3: p = 5 gives
+2p3 + 1 = 251, prime, so X250 = {251, 502}; p = 7 gives 2p3 + 1 = 687 = 3 · 229, composite, so
+X686 = ∅.
+
+Example 9. Propositions and theorems above were checked exhaustively (not merely by sampling)
+for all (p, s) with p prime, 5 ≤ p ≤ 79, p ̸= 3, and 1 ≤ s ≤ 15 (300 pairs in total): for each pair,
+every nonempty subset of the true candidate set {2, 3} ∪ {qj : qj prime, 1 ≤ j ≤ s} was substituted
+into the formula of Corollary 1.1.4 of [10], and the resulting integer (when it was an integer) was
+tested for φ(n) = 2ps by direct factorization, independent of the algebraic argument above. In every
+one of the 300 cases, the full solution set found this way agreed exactly with Proposition 5, including
+several “rich” instances (e.g. p = 29, s = 7) in which four or more of q1 , . . . , qs were simultaneously
+prime, giving over a hundred candidate subsets to rule out.
+
+
+4    The boundary case X2·3s
+The resolved case q = 2 (the previous section) carried the standing hypothesis p ̸= 3, because
+the two tools driving that proof both degenerate exactly at p = 3: the lemma “p ∤ n” relied on
+(p − 1) | 2ps together with gcd(p − 1, p) = 1 forcing p − 1 ∈ {1, 2} — a genuine contradiction only
+because p ≥ 5; at p = 3, p − 1 = 2 divides 2ps automatically, with no contradiction. Likewise the
+bound ϵ3 ≤ 1 relied on 9 | n ⇒ 3 | ps ⇒ p = 3 being absurd — but at p = 3 this is simply true,
+not absurd. So p = 3 needs its own argument, and the auxiliary prime “3” that always sits in the
+candidate set now coincides with the base prime p itself. We settle this remaining case directly,
+and find that the answer is qualitatively different from every case p ≥ 5: X2·3s is never empty.
+    Throughout this section fix an integer s ≥ 1 and set
+
+                                   rj := 2 · 3j + 1    (j = 1, . . . , s).
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                         7
+
+
+Lemma 10. If n ∈ X2·3s , then
+                                         Y
+                         n = 2u · 3v ·         rj ,   u ≥ 0, v ≥ 0, T ⊆ {1, . . . , s},
+                                         j∈T
+
+where T := { j ∈ {1, . . . , s} : rj is prime and rj | n }.
+
+Proof. If ℓ is a prime factor of n, then by (P2), (ℓ − 1) | φ(n) = 2 · 3s , so ℓ − 1 = 2a 3b for some
+a ∈ {0, 1}, 0 ≤ b ≤ s. If a = 0, b ≥ 1: ℓ = 3b + 1 is even (as 3b is odd) and ≥ 4, hence not prime
+— this branch is vacuous. The remaining branches give ℓ = 2 (a = 0, b = 0), ℓ = 3 (a = 1, b = 0),
+or ℓ = rb (a = 1, b ≥ 1). Thus every prime factor ℓ of n equals one of the s + 2 specific numbers
+2, 3, r1 , . . . , rs .
+    This membership statement already determines, by itself, which of these numbers can actually
+occur: since ℓ is prime, if ℓ = rj for some j then rj (being equal to ℓ) is prime; and conversely, if
+some rj is not prime, it can never equal a prime factor of n (a composite number is never equal
+to a prime), so no prime factor of n ”sits at position j” — regardless of whether rj might happen
+to divide n numerically through some unrelated combination of other primes. In other words, the
+primality condition in the definition of T is not an extra hypothesis being smuggled in: it is forced
+by the fact that ℓ ranges only over actual primes. Consequently, 2, 3, and {rj : j ∈ T } are exactly
+the primes dividing n, and they are pairwise distinct (each rj ≥ 7 > 3 > 2 when prime, and
+                                                 δ
+ri = rj ⇐⇒ i = j). Hence n = 2u 3v j∈T rj j for some exponents u, v, δj ≥ 0; it remains to show
+                                          Q
+δj = 1 for every j ∈ T .
+    Suppose for contradiction that rj2 | n for some j ∈ T (so rj is prime, by definition of T ). By
+(P2) with m = rj2 , φ(rj2 ) = rj (rj − 1) = rj · 2 · 3j divides φ(n) = 2 · 3s (using (P1)). Since j ≤ s,
+cancelling the common factor 2 · 3j gives rj | 3 s−j . But rj = 2 · 3j + 1 ≡ 1 (mod 3) (as j ≥ 1), so
+gcd(rj , 3) = 1, hence gcd(rj , 3s−j ) = 1; a prime coprime to 3s−j cannot divide it unless it equals 1,
+which is absurd since rj ≥ 7. This contradiction shows δj = 1.
+
+Remark. Unlike the analogous lemma in the q = 2 resolution, there is no bound here forcing v ≤ 1:
+indeed 9 | n no longer leads to a contradiction, since φ(9) = 6 divides 2 · 3s for every s ≥ 1 (this is
+exactly the degeneracy described above). The exponent v of 3 in n is genuinely unrestricted by this
+lemma alone; it is pinned down case-by-case in the proof below.
+
+Proposition 11 (Master formula at p = 3). For every integer s ≥ 1,
+                                          (
+                                           { rs , 2rs } if rs = 2 · 3s + 1 is prime,
+            X2·3s = { 3s+1 , 2 · 3s+1 } ∪
+                                           ∅            if rs is not prime.
+
+Proof. (a) The unconditional pair. By (P1), φ(3s+1 ) = 3s · 2 = 2 · 3s , and since gcd(2, 3) = 1,
+φ(2 · 3s+1 ) = φ(2)φ(3s+1 ) = 2 · 3s . Hence
+
+                             { 3s+1 , 2 · 3s+1 } ⊆ X2·3s ,       for every s ≥ 1,
+
+with no primality condition required.
+     (b) The conditional pair. If rs is prime, then φ(rs ) = rs − 1 = 2 · 3s , and φ(2rs ) = φ(2)φ(rs ) =
+2 · 3s , so {rs , 2rs } ⊆ X2·3s as well.
+     We show conversely that no other n can lie in Xk , and that if rs is not prime then Xk =
+{ 3s+1 , 2 · 3s+1 }.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                              8
+
+                                            u v
+                                                Q
+   Let
+     P  n ∈ X 2·3s . By Lemma 10, n = 2 3
+                                                   j∈T rj where T = {j : rj prime, rj | n}; write t = |T |,
+m = j∈T j. Since every j ∈ T has rj prime by definition of T , (P1) applies to each such rj , and
+multiplicativity gives
+                                                      Y
+                    2 · 3s = φ(n) = φ(2u ) · φ(3v ) ·    φ(rj ) = φ(2u ) · φ(3v ) · 2t · 3m ,
+                                                     j∈T
+
+using φ(rj ) = rj − 1 = 2 · 3j for j ∈ T (valid precisely because, by definition, rj is prime for every
+such j — this is no longer an unexamined assumption, but a direct consequence of how T was
+defined in Lemma 10). Write φ(2u ) = 2α , where α = 0 if u ∈ {0, 1} and α = u − 1 if u ≥ 2.
+    Case v = 0: Then φ(30 ) = 1, so 2α+t 3m = 2 · 3s . Comparing exact powers of 3 (the prefactor
+2α+t  being coprime to 3) gives m = s; since s ≥ 1, this forces T ̸= ∅, i.e. t ≥ 1. Comparing
+exact powers of 2 gives α + t = 1; since t ≥ 1, this forces t = 1, α = 0 (so u ∈ {0, 1}). So T is a
+one-element subset of {1, . . . , s} whose single element sums to m = s; the only one-element subset
+of {1, . . . , s} summing to s is {s} itself, so necessarily T = {s}. By the definition of T (Lemma 10),
+T = {s} means precisely that rs is prime and rs | n; conversely, if rs is not prime, then the index s
+can never belong to T at all (no other index is available, since a one-element subset summing to s
+has no choice but to be {s}), so no valid T exists in this case and it contributes no solutions. Thus
+Case v = 0 yields n = rs or n = 2rs exactly when rs = 2 · 3s + 1 is prime, and nothing otherwise.
+    Case v ≥ 1: Then φ(3v ) = 2 · 3v−1 , so 2α · 2 · 3v−1 · 2t · 3m = 2 · 3s , i.e. 2α+t+1 3(v−1)+m = 2 · 3s .
+Comparing exact powers of 2 gives α + t + 1 = 1, forcing α = t = 0 (so u ∈ {0, 1} and T = ∅,
+hence m = 0). Comparing exact powers of 3 then gives (v − 1) + 0 = s, i.e. v = s + 1. This yields
+n = 3s+1 or n = 2 · 3s+1 , unconditionally, with no primality requirement.
+    These are the only two cases (v = 0 or v ≥ 1), so combining the existence and exclusion
+directions completes the proof.
+
+Remark. Proposition 11 shows that X2·3s behaves qualitatively differently from X2ps for p ≥ 5: it
+is never empty, always containing at least the pair {3s+1 , 2 · 3s+1 }, with
+                                         (
+                                           4 if 2 · 3s + 1 is prime,
+                              |X2·3s | =
+                                           2 otherwise.
+
+Together with the resolution of the preceding section (which covers every prime p ≥ 5), this completes
+the characterization of X2ps over every odd prime p: emptiness is possible only when p ≥ 5, and
+never occurs at p = 3.
+
+Example 12. The formula was checked by exhaustive search for 1 ≤ s ≤ 6 (searching all n up to
+20 · (2 · 3s )), with full agreement in every case:
+
+                         s   rs = 2 · 3 s + 1   prime?     X2·3s
+                         1         7              yes      {7, 9, 14, 18}
+                         2         19             yes      {19, 27, 38, 54}
+                         3         55             no       {81, 162}
+                         4        163             yes      {163, 243, 326, 486}
+                         5        487             yes      {487, 729, 974, 1458}
+                         6       1459             yes      {1459, 2187, 2918, 4374}
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                          9
+
+
+5     The open case p = 2: the mirror family X2s q
+For a prime factor ℓ of n ∈ X2s q (fixing p = 2, q an odd prime, s ≥ 1), (ℓ−1) | 2s q forces ℓ = 2a q b +1
+with 0 ≤ a ≤ s, b ∈ {0, 1}; as in §4, the branch b = 1, a = 0 (giving ℓ = q + 1) is always vacuous,
+since q + 1 is even and > 2. Two features make a single formula valid for every s genuinely harder
+to obtain here than in the resolved family of §3:
+
+    (i) Unlike the resolved case, q need not be excluded from dividing n: by (P2), q | n ⇒ (q − 1) |
+        2s q ⇒ (q − 1) | 2s (as gcd(q − 1, q) = 1), so q ∤ n fails exactly when q = 2c + 1 for some
+        c ≤ s — i.e. precisely when q coincides with one of the “pure” candidates below. (This is
+        why q = 3, 5 require separate treatment already at s = 2: 3 = 21 + 1, 5 = 22 + 1.)
+
+ (ii) The “pure” candidates 2a +1 (a ≤ s) are prime only when a is itself a power of 2 — i.e. Fermat
+      primes — while the “mixed” candidates 2a q + 1 (1 ≤ a ≤ s) depend on q with no comparably
+      clean primality criterion. A single formula valid for every s would have to say, in particular,
+      exactly which Fermat numbers are prime, a question unresolved beyond F4 = 65537.
+
+    The smallest case where the mirror family first differs from the resolved family, s = 2, involves
+only the Fermat primes F0 = 3 and F1 = 5, both unconditionally known, and is completely
+tractable; we resolve it in full below.
+
+5.1     The sub-case s = 1
+At s = 1, X21 q = X2q = X2ps p=q, s=1 : the mirror family coincides exactly with the resolved family
+at the (odd) exponent s = 1. Hence X2q is already fully described by Theorem 8 (restated in §3)
+with p relabelled q; no new argument is needed.
+
+5.2     The sub-case s = 2
+Fix a prime q ≥ 7 (the primes q ∈ {3, 5}, flagged by (i) above, are treated by direct computation
+in §5.3 below) and set m1 := 2q + 1, m2 := 4q + 1.
+
+Lemma 13. If n ∈ X4q , then
+
+                    n = 2u · 3e3 · 5e5 · m1e1 · m2e2 ,   u ≥ 0, e3 , e5 , e1 , e2 ∈ {0, 1},
+
+where e3 = 1 iff 3 | n, e5 = 1 iff 5 | n, and for i = 1, 2, ei = 1 iff mi is prime and mi | n.
+
+Proof. If ℓ is a prime factor of n, then (ℓ − 1) | φ(n) = 4q = 22 q, so ℓ − 1 = 2a q b for some
+a ∈ {0, 1, 2}, b ∈ {0, 1}, i.e. ℓ ∈ {2, 3, 5, q + 1, m1 , m2 }. As noted above, ℓ = q + 1 is even (as q
+is odd) and ≥ 8 for q ≥ 7, hence composite; this branch is vacuous. Since ℓ is prime, if ℓ = mi
+then mi is prime (being equal to a prime), and if mi is not prime it simply never equals any actual
+prime factor of n — exactly the reasoning used (and made explicit) in Lemma 10. The five numbers
+2, 3, 5, m1 , m2 are pairwise distinct for q ≥ 7 (m1 ≥ 15, m2 ≥ 29, both > 5, and m1 ̸= m2 ). Hence
+n = 2u 3e3 5e5 mδ11 mδ22 for some exponents u, e3 , e5 , δ1 , δ2 ≥ 0, with δi > 0 only if mi is prime.
+    It remains to bound each exponent by 1. If 9 | n: φ(9) = 6 | φ(n) = 4q forces 3 | 2q, i.e. q = 3,
+excluded. If 25 | n: φ(25) = 20 | 4q forces 5 | q, i.e. q = 5, excluded. If m21 | n: φ(m21 ) = m1 · 2q
+must divide 4q, forcing m1 | 2, absurd since m1 ≥ 15. If m22 | n: φ(m22 ) = m2 · 4q must divide 4q,
+forcing m2 | 1, absurd. So all four exponents are at most 1.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                      10
+
+
+Lemma 14 (Mod-3 dichotomy). If q ̸= 3 is prime, exactly one of m1 = 2q + 1, m2 = 4q + 1 is
+divisible by 3 — and hence, for q ≥ 7, exactly one of m1 , m2 can possibly be prime. Specifically,
+
+                3 | m1 ⇐⇒ q ≡ 1 (mod 3),                3 | m2 ⇐⇒ q ≡ 2 (mod 3).
+
+Proof. Modulo 3: m1 ≡ 2q + 1, so m1 ≡ 0 ⇐⇒ 2q ≡ −1 ≡ 2 ⇐⇒ q ≡ 1 (multiplying by 2−1 ≡ 2
+(mod 3)). And m2 = 4q + 1 ≡ q + 1 (mod 3) (as 4 ≡ 1), so m2 ≡ 0 ⇐⇒ q ≡ −1 ≡ 2. Since q ̸= 3
+is prime, q ≡ 1 or 2 (mod 3), exactly one of which holds. For q ≥ 7, m1 ≥ 15 > 3 and m2 ≥ 29 > 3,
+so divisibility by 3 forces compositeness.
+
+Proposition 15 (Master formula for X4q , q ≥ 7). For every prime q ≥ 7:
+
+   • If q ≡ 1 (mod 3) (equivalently q ≡ 1 (mod 6), as q is odd): m1 = 2q + 1 is composite
+     (Lemma 14), and            (
+                                  { m2 , 2m2 } if m2 = 4q + 1 is prime,
+                         X4q =
+                                  ∅            otherwise.
+
+   • If q ≡ 2 (mod 3) (equivalently q ≡ 5 (mod 6)): m2 = 4q + 1 is composite, and
+                              (
+                                { 3m1 , 4m1 , 6m1 } if m1 = 2q + 1 is prime,
+                       X4q =
+                                ∅                    otherwise.
+
+Proof. First, we discuss the existence. If m2 is prime: φ(m2 ) = 4q, and φ(2m2 ) = φ(2)φ(m2 ) = 4q,
+so {m2 , 2m2 } ⊆ X4q . If m1 is prime: φ(3m1 ) = 2 · 2q = 4q, φ(4m1 ) = 2 · 2q = 4q, φ(6m1 ) =
+1 · 2 · 2q = 4q, so {3m1 , 4m1 , 6m1 } ⊆ X4q .
+     Secondly, we discuss the exclusion. Let n ∈ X4q ; by Lemma 13, n = 2u 3e3 5e5 me11 me22 . By
+multiplicativity,
+                              4q = φ(n) = φ(2u ) · 2 e3 +2e5 +e1 +2e2 · q e1 +e2 .
+Comparing exact powers of q forces e1 + e2 = 1: exactly one of m1 , m2 is used. Write φ(2u ) = 2α
+(α = 0 for u ∈ {0, 1}, α = u − 1 for u ≥ 2).
+   If q ≡ 1 (mod 3): m1 is composite, so e1 = 0, e2 = 1. The power-of-2 equation becomes
+α + e3 + 2e5 + 2 = 2, forcing α = e3 = e5 = 0, so u ∈ {0, 1} and n = 2u m2 ∈ {m2 , 2m2 }, realizable
+exactly when m2 is prime.
+   If q ≡ 2 (mod 3): symmetrically m2 is composite, e2 = 0, e1 = 1. The equation becomes
+α + e3 + 2e5 + 1 = 2, forcing e5 = 0 and (α, e3 ) ∈ {(0, 1), (1, 0)}: the first gives u ∈ {0, 1},
+n ∈ {3m1 , 6m1 }; the second gives u = 2, n = 4m1 . Together, n ∈ {3m1 , 4m1 , 6m1 }, realizable
+exactly when m1 is prime.
+   Combining both directions and both congruence classes completes the proof.
+
+   This recovers, with an explicit proof and explicit solution sets, the dichotomy of [10, Thm. 2.3.1],
+which established |X4q | ∈ {0, 2} precisely when q ≡ 1 (mod 6); Proposition 15 additionally pins
+down the alternative case (q ≡ 5 (mod 6)) as a precise dichotomy |X4q | ∈ {0, 3}, not merely “|X4q |
+can exceed 2.”
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                       11
+
+
+5.3   Computational evidence
+Table 1 lists X22 q for the first several odd primes q, computed exhaustively (consistent with the
+explicit candidate set of Lemma 13, and with the general bound of [10, Prop. 2.0.1]). The two
+sporadic rows q = 3, 5 fall under case (i) above: there, q itself may divide n (since 3 = 21 + 1 and
+5 = 22 + 1 are themselves among the pure candidates), and Lemma 13 as stated does not apply; we
+do not pursue a separate structural proof for these two values here, as they contribute only finite
+exceptional data rather than an infinite family.
+
+                              q   q mod 6    |X4q |   X4q
+                             3           3       6    {13, 21, 26, 28, 36, 42}
+                             5           5       5    {25, 33, 44, 50, 66}
+                             7           1       2    {29, 58}
+                            11           5       3    {69, 92, 138}
+                            13           1       2    {53, 106}
+                            17           5       0    ∅
+                            19           1       0    ∅
+                            23           5       3    {141, 188, 282}
+
+Table 1: X22 q : for q ≥ 7, |X4q | ∈ {0, 2} when q ≡ 1 (mod 6) and |X4q | ∈ {0, 3} when q ≡ 5
+(mod 6) (Proposition 15); q = 3, 5 are sporadic exceptions.
+
+   Table 2 shows that even restricting to q ≡ 1 (mod 6) — the congruence class that regularizes
+s = 2 by Proposition 15 — the clean dichotomy breaks down for s ≥ 3.
+
+                                   q (≡ 1 mod 6)      |X23 q |   |X24 q |
+                                                7           3          6
+                                               13           3          4
+                                               19           0          0
+                                               31           0          0
+                                               37           3          6
+                                               43           3          4
+
+Table 2: For s = 3, 4, even among q ≡ 1 (mod 6), |X2s q | is no longer confined to {0, 2}: sizes 3, 4, 6
+all occur.
+
+
+5.4   The open problem
+Open Problem 16. For an odd prime q and s ≥ 3, give a complete characterization of X2s q ,
+analogous to Proposition 5. In particular:
+ (a) Is there a congruence condition on q (generalizing q ≡ 1 (mod 6) at s = 2) under which
+     |X2s q | ∈ {0, 2} for all s? Table 2 shows q ≡ 1 (mod 6) alone does not suffice once s ≥ 3.
+
+ (b) Failing a clean dichotomy, is |X2s q | ̸= 1 for every q, s — i.e. does Carmichael’s conjecture
+     hold on this family, even without a full description of X2s q ?
+Remark. Part (b) is the weaker, and more tractable, question: it does not require solving Open
+Problem 16 in full, only ruling out singletons. Since (i) above shows q itself may freely divide n, and
+Family Xqps in Connection with Carmichael’s Totient Conjecture                                      12
+
+
+the Fermat-type candidates 2a + 1 (a ≤ s) interact multiplicatively with q in ways not controlled
+by a single linear equation as in Section 3, we do not currently see how to adapt the method of
+Proposition 5 even to this weaker question.
+
+
+6      Summary
+
+Case                           Status                                       Reference
+q, p both odd                  Trivial (parity)                             Proposition 1
+q = 2 (family X2ps )           Fully solved, all s ≥ 1                      §3 above
+p = 2 (family X2s q ), s = 1   solved (coincides with q = 2, s = 1)         Theorem 8
+p = 2 (family X2s q ), s = 2   solved (explicit, both congruence classes)   Proposition 15; cf. [10, Thm. 2.3.1]
+p = 2 (family X2s q ), s ≥ 3   Open                                         Open Problem 16
+
+                  Table 3: Status of Xqps across all cases of distinct primes q ̸= p.
+
+    The two single-prime families treated in these notes — the resolved case X2ps (fixing q = 2, with
+p an odd prime) and the mirror family X2s q (fixing p = 2, with q an odd prime) — are genuinely
+different objects in general, since the exponent s sits on a different one of the two primes in each
+family. They share exactly one point of coincidence: setting p = 2 in the first family, or equivalently
+q = 2 in the second, collapses both expressions to the same integer,
+
+                           2ps p=2 = 2 · 2s = 2s+1 = 2s · 2 = 2s q q=2 ,
+
+so both families, if extended to this single boundary value, would describe the very same set X2s+1
+— the classical “pure power of 2” case governed by Fermat primes ([10, §2.1]).
+    This is precisely why each family’s standing hypothesis excludes this value from its own free
+parameter (“p odd” in the resolved case, “q odd” in the mirror case): the exclusion is not an
+arbitrary technical convenience imposed independently in each case, but the same single degenerate
+point, viewed from two directions, and it lies outside both families’ characteristic structure (the
+linearly-indexed candidates q1 , . . . , qs driving the resolved case; the Fermat-indexed candidates
+driving the mirror case) in exactly the same way. Together with Section 4 above (which closes the
+analogous gap at the other excluded odd value, p = 3, in the resolved case), this confirms that the
+taxonomy of Xqps for primes q ̸= p developed in these notes — trivial case, resolved case, mirror case
+— leaves no further unaccounted-for boundary: every pair of distinct primes (q, p) falls into exactly
+one of the three cases, and the one remaining configuration, q = p = 2, sits consistently outside the
+scope of “two distinct primes” altogether, reducing instead to the single, already-classical problem
+of φ−1 (2s+1 ) — not a fourth case requiring its own resolution, but the common degenerate edge of
+the two single-prime families examined above.
+
+
+References
+ [1] R. D. Carmichael, On Euler’s φ-function, Bulletin of the American Mathematical Society
+     13(5) (1907), 241–243.
+
+ [2] R. D. Carmichael, A table of the values of m corresponding to given values of φ(m), American
+     Journal of Mathematics 30(4) (1908), 394–400.
+Family Xqps in Connection with Carmichael’s Totient Conjecture                               13
+
+
+ [3] R. D. Carmichael, The Theory of Numbers, John Wiley & Sons, New York, 1914. (See Chapter
+     2, Exercise 8.)
+
+ [4] R. D. Carmichael, Note on Euler’s φ-function, Bulletin of the American Mathematical Society
+     28(3) (1922), 109–110.
+
+ [5] K. Ford, The distribution of totients, The Ramanujan Journal 2 (1998), 67–151.
+
+ [6] K. Ford, The number of solutions of φ(x) = m, Annals of Mathematics 150(1) (1999), 283–311.
+
+ [7] R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer-Verlag, New York, 2004.
+     (Section B, Problems B36 and B39.)
+
+ [8] T. Bloom (ed.), Erdös Problem #51, erdosproblems.com, https://www.erdosproblems.com/
+     51. Accessed October 2026.
+
+ [9] T. Bloom (ed.), Erdös Problem #694, erdosproblems.com, https://www.erdosproblems.
+     com/694. Solution attributed to GPT-5.5 Pro (prompted by L. Price), last edited 2 May
+     2026; a crowd-maintained record rather than a peer-reviewed publication. Accessed October
+     2026.
+
+[10] A. G. Shannon, P. J.-S. Shiue, T.-X. He, and C. Saito, On the special cases of Carmichael’s
+     totient conjecture, Notes on Number Theory and Discrete Mathematics 31(3) (2025), 504–534.
+
