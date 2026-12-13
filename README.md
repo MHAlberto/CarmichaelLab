@@ -19,7 +19,7 @@
 
 <p>
   <strong>Estado de la conjetura:</strong> Abierta &nbsp;|&nbsp;
-  <strong>Verificación formal:</strong> 46 teoremas auditados en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
+  <strong>Verificación formal:</strong> 64 teoremas auditados en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
 </p>
 
 </div>
@@ -121,10 +121,12 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
       <td>
         Suficiencia y reducción a $a^2$ (<code>LEM-007</code>, <code>LEM-008</code>); primer primo ausente (<code>LEM-010</code>);
         menor no-divisor $Q = q^a$ con $q$ primo impar y $a \ge 2$ (<code>LEM-012</code>, <code>LEM-013</code>);
-        cotas ponderadas en $\mathcal{C}_Q$ (<code>LEM-014</code>, <code>LEM-016</code>).
+        cotas ponderadas en $\mathcal{C}_Q$ (<code>LEM-014</code>, <code>LEM-016</code>) y cota finita por cadenas de primos
+        (<code>LEM-017</code>&ndash;<code>LEM-020</code>).
       </td>
       <td>
-        Demostrar <code>HYP-003</code> (o una condición suficiente equivalente) para excluir todo entero de Pomerance.
+        Eliminar el posible módulo excepcional de Siegel en <code>STR-005</code> / <code>HYP-004</code>, cubrir escalas pequeñas
+        y formalizar la parte analítica (actualmente en prosa).
       </td>
     </tr>
     <tr>

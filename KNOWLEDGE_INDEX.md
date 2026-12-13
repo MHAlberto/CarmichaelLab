@@ -23,6 +23,8 @@ Use this index to locate exact definitions, theorems, equivalences, techniques, 
 - [LEM-011–014](research/lemmas/LEM-011-014.md) — Quadratic case, first nondivisor, dyadic exclusion, progression count (Lean).
 - [LEM-015](research/failed_attempts/FAIL-005-006.md) — Obstruction to fixed finite multipliers (Lean).
 - [LEM-016](research/lemmas/LEM-016.md) — Weighted progression criterion with bounded prime powers (Lean). HYP-002 and HYP-003 are unproved.
+- [LEM-017–019](research/lemmas/LEM-017-019.md) — Recursive obstruction, cofactor exceptions and a finite bound for primes in a progression (Lean). HYP-004 is unproved.
+- [LEM-020](research/lemmas/LEM-020.md) — Finite prime-chain majorant (Lean). [STR-005](research/strategies/STR-005.md) applies external analytic results in prose.
 - `THM-001`: Carmichael's elementary forced divisors ($4, 9, 49, 43^2 \mid n$, $n > 10^{37}$)
 - `THM-002`: Klee's general forced-divisor theorem ($n > 10^{400}$)
 - `THM-003`: **Pomerance's sufficient condition** (1974) — critical proof barrier

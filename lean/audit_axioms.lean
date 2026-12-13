@@ -4,6 +4,7 @@ import CarmichaelLab.FirstGap
 import CarmichaelLab.Weighted
 import CarmichaelLab.Multipliers
 import CarmichaelLab.ClosureExample
+import CarmichaelLab.ChainApplications
 import CarmichaelLab.Conjecture
 
 #check CarmichaelConjecture
@@ -53,3 +54,21 @@ import CarmichaelLab.Conjecture
 #print axioms CarmichaelLab.weighted_of_progression_supply
 #print axioms CarmichaelLab.no_pom_of_weighted_supply
 #print axioms CarmichaelLab.no_bounded_multipliers
+#print axioms CarmichaelLab.predClosed_of_pom
+#print axioms CarmichaelLab.predClosed_of_unique
+#print axioms CarmichaelLab.obstruction_of_not_dvd
+#print axioms CarmichaelLab.ChainObstruction.le
+#print axioms CarmichaelLab.SmallPrimePowers.no_obstruction
+#print axioms CarmichaelLab.two_factor_no_obstruction
+#print axioms CarmichaelLab.progression_obstruction
+#print axioms CarmichaelLab.pom_admissible_card
+#print axioms CarmichaelLab.pom_progression_count
+#print axioms CarmichaelLab.no_pom_of_chain_supply
+#print axioms CarmichaelLab.PrimePath.bounds
+#print axioms CarmichaelLab.ChainObstruction.witness
+#print axioms CarmichaelLab.obstruction_in_cover
+#print axioms CarmichaelLab.obstruction_count_le
+#print axioms CarmichaelLab.pom_chain_majorant
+#print axioms CarmichaelLab.missing_count_le
+#print axioms CarmichaelLab.unique_tail_missing_count
+#print axioms CarmichaelLab.obstruction_not_converse

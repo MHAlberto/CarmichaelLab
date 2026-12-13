@@ -3,7 +3,7 @@
 Registro cronológico de la construcción del laboratorio y de cada sesión de investigación matemática de **Astra** sobre la **conjetura de Carmichael** ($\forall n > 0,\ \exists m \neq n,\ \varphi(m) = \varphi(n)$).
 
 > **Estado actual de la conjetura:** **ABIERTA**  
-> **Teoremas verificados en Lean 4:** 46 (0 `sorry`, 0 `admit`, 0 axiomas propios)  
+> **Teoremas verificados en Lean 4:** 64 (0 `sorry`, 0 `admit`, 0 axiomas propios)  
 > **Última actualización:** 13 de diciembre de 2026
 
 ---
@@ -15,6 +15,7 @@ Registro cronológico de la construcción del laboratorio y de cada sesión de i
 - [Hito 2 — Sesión 1 de Astra: Soportes, Pomerance y `HYP-001`](#hito-2--sesión-1-de-astra-soportes-pomerance-y-hyp-001)
 - [Hito 3 — Sesión 2 de Astra: Menor no-divisor $Q = q^a$, `HYP-002` y `HYP-003`](#hito-3--sesión-2-de-astra-menor-no-divisor-q--qa-hyp-002-y-hyp-003)
 - [Hito 4 — Experimento numérico `EXP-001`: Exploración de `HYP-001`, `HYP-002` y `HYP-003`](#hito-4--experimento-numérico-exp-001-exploración-de-hyp-001-hyp-002-y-hyp-003)
+- [Hito 5 — Sesión 3 de Astra: Cadenas de primos (`STR-005`), `HYP-004` y módulo excepcional de Siegel](#hito-5--sesión-3-de-astra-cadenas-de-primos-str-005-hyp-004-y-módulo-excepcional-de-siegel)
 
 ---
 
@@ -90,8 +91,26 @@ Se escribió y ejecutó [python/experiments/exp001_hyp003_explorer.py](python/ex
 
 ---
 
+## Hito 5 — Sesión 3 de Astra: Cadenas de primos (`STR-005`), `HYP-004` y módulo excepcional de Siegel
+**Fecha:** 13 de diciembre de 2026
+
+Astra desarrolló una quinta estrategia ([STR-005.md](research/strategies/STR-005.md)) conectando el conteo de cofactores con **cadenas de primos** y la distribución de primos en progresiones aritméticas, añadiendo **18 teoremas nuevos en Lean 4** (**64 auditados acumulados**, 0 `sorry`, 0 axiomas propios):
+
+- **Obstrucciones por cadenas de primos (`LEM-017` a `LEM-020`):** [LEM-017-019.md](research/lemmas/LEM-017-019.md) · [LEM-020.md](research/lemmas/LEM-020.md) · [ChainObstruction.lean](lean/CarmichaelLab/ChainObstruction.lean) · [ChainCount.lean](lean/CarmichaelLab/ChainCount.lean) · [ChainCover.lean](lean/CarmichaelLab/ChainCover.lean)
+  - Desigualdad necesaria formalizada en Lean 4 bajo Pomerance ($Q = q^a$ primer no-divisor de $\varphi(n)$):
+    $$N_q(X) \le B_Q(X) + \left\lfloor\frac{X}{q^{a-1}}\right\rfloor + a - 2.$$
+  - Formulación de **`HYP-004`** (inversión estricta de esa desigualdad para algún $X$ en cada par $(q, a)$).
+- **Reducción analítica en prosa (pendiente de formalización y revisión independiente):** [STR-005.md](research/strategies/STR-005.md)
+  - Usando los lemas 3.1 (cadenas de primos) y 2.4 (primos en progresiones aritméticas) de Ford–Luca–Pomerance (2010), consultados localmente con `clab-search`, se deduce $B_Q(X) \ll_{B,\epsilon} X Q^{-1/2+\epsilon}$ y se reducen las posibles excepciones a **a lo sumo una sola base prima** en cada intervalo suficientemente grande $Y \le q^a \le Y^C$, asociada a un posible cero excepcional de Siegel.
+- **Poda adversarial (`FAIL-007` y `FAIL-008`):** [FAIL-007-008.md](research/failed_attempts/FAIL-007-008.md)
+  - Refutación con $q = 3, k = 140$ ($p = 421$) de que los productos $uv$ ($u,v < q^2$) cubran todos los testigos de `HYP-003`.
+  - Refutación con $b = 1806 \cdot 97$ de la igualdad recíproca en el conteo de obstrucciones por cadenas.
+- **Auditoría formal:** [auditoria-sesion-3.md](research/proofs/auditoria-sesion-3.md).
+
+---
+
 ## Próximos pasos previstos
 
-1. **Rama 1 (Pomerance / `HYP-003`):** Investigar familias de divisores $d \mid \operatorname{mcm}(1, \dots, q^a - 1)$ dependientes de $q$ (empezando por $d = uv$ con $u, v < q^2$ para $a = 2$) y su relación con resultados conocidos de criba y progresiones aritméticas.
-2. **Rama 2 (Fuera de Pomerance / `LEM-009`):** Caracterizar las obstrucciones a intercambios de soportes con una o más altas para cubrir los posibles contraejemplos que no satisfagan la condición de Pomerance.
+1. **Rama 1 (Pomerance / `STR-005`):** Investigar cómo eliminar el posible módulo excepcional de Siegel (buscando una cota inferior de $N_q(Q^B)$ del orden de $Q^{B-1/3}$ sin asumir inexistencia de ceros de Siegel) y acotar las escalas pequeñas.
+2. **Rama 2 (Fuera de Pomerance / `LEM-009`):** Construir una transformación general que preserve el totiente o caracterizar las obstrucciones a intercambios de soportes para los posibles contraejemplos fuera de Pomerance.
 3. **Manuscrito final:** Cuando existan teoremas originales definitivos y verificados, consolidarlos en [paper/main.tex](paper/main.tex).

@@ -22,3 +22,7 @@ Record every refuted proof strategy (`FAIL-xxx`) here with a 2-line summary and 
   El argumento de LEM-014 necesita $q\nmid k$ o un control separado de la valuación.
 - [FAIL-006](research/failed_attempts/FAIL-005-006.md). Ninguna lista fija de multiplicadores cubre las bases primas de HYP-002.
   LEM-015 descarta incluso el uso simultáneo de todos los exponentes positivos.
+- [FAIL-007](research/failed_attempts/FAIL-007-008.md). Dos factores menores que $Q$ no agotan los cofactores de HYP-003.
+  Para $Q=9$, $d=140$ da el primo 421. La existencia de algún testigo de dos factores sigue abierta.
+- [FAIL-008](research/failed_attempts/FAIL-007-008.md). La obstrucción recursiva no implica que el entero no divida a $b$.
+  Lean certifica el contraejemplo $b=1806\cdot97$, $Q=4$, $k=97$ bajo el cierre básico.
