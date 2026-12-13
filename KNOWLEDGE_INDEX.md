@@ -25,6 +25,10 @@ Use this index to locate exact definitions, theorems, equivalences, techniques, 
 - [LEM-016](research/lemmas/LEM-016.md) — Weighted progression criterion with bounded prime powers (Lean). HYP-002 and HYP-003 are unproved.
 - [LEM-017–019](research/lemmas/LEM-017-019.md) — Recursive obstruction, cofactor exceptions and a finite bound for primes in a progression (Lean). HYP-004 is unproved.
 - [LEM-020](research/lemmas/LEM-020.md) — Finite prime-chain majorant (Lean). [STR-005](research/strategies/STR-005.md) applies external analytic results in prose.
+- [LEM-021–022](research/lemmas/LEM-021-022.md) — Harmonic mass at a real zero (analytic draft, finite packing verified in Lean).
+- [LEM-023–024](research/lemmas/LEM-023-024.md) — Weighted sieve and exceptional progression (analytic draft, finite inequalities verified in Lean).
+- [LEM-025–026 / STR-006](research/strategies/STR-006.md) — Finite mass criterion (Lean) and two-scale asymptotic argument (prose, pending independent review).
+- [LEM-027](research/lemmas/LEM-027.md) — Short certificate for a remaining pair (Lean). The cutoff is unknown.
 - `THM-001`: Carmichael's elementary forced divisors ($4, 9, 49, 43^2 \mid n$, $n > 10^{37}$)
 - `THM-002`: Klee's general forced-divisor theorem ($n > 10^{400}$)
 - `THM-003`: **Pomerance's sufficient condition** (1974) — critical proof barrier

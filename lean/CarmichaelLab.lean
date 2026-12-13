@@ -10,4 +10,5 @@ import CarmichaelLab.Weighted
 import CarmichaelLab.Multipliers
 import CarmichaelLab.ClosureExample
 import CarmichaelLab.ChainApplications
+import CarmichaelLab.ShortScale
 import CarmichaelLab.Conjecture

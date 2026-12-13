@@ -5,6 +5,7 @@ import CarmichaelLab.Weighted
 import CarmichaelLab.Multipliers
 import CarmichaelLab.ClosureExample
 import CarmichaelLab.ChainApplications
+import CarmichaelLab.ShortScale
 import CarmichaelLab.Conjecture
 
 #check CarmichaelConjecture
@@ -72,3 +73,19 @@ import CarmichaelLab.Conjecture
 #print axioms CarmichaelLab.missing_count_le
 #print axioms CarmichaelLab.unique_tail_missing_count
 #print axioms CarmichaelLab.obstruction_not_converse
+#print axioms CarmichaelLab.large_prime_mul_inj
+#print axioms CarmichaelLab.large_prime_mass
+#print axioms CarmichaelLab.sieve_blocks
+#print axioms CarmichaelLab.SiftedClass.composite_divisor
+#print axioms CarmichaelLab.SiftedClass.prime_card
+#print axioms CarmichaelLab.SiftedClass.mass_cover
+#print axioms CarmichaelLab.prime_lower_of_sifted_mass
+#print axioms CarmichaelLab.chain_test_of_sifted_mass
+#print axioms CarmichaelLab.small_prime_weight_of_tail
+#print axioms CarmichaelLab.divisor_mass_bound
+#print axioms CarmichaelLab.exceptional_chain_test
+#print axioms CarmichaelLab.no_pom_of_two_scales_and_small_cases
+#print axioms CarmichaelLab.obstruction_count_zero
+#print axioms CarmichaelLab.short_scale_iff
+#print axioms CarmichaelLab.short_scale_of_witnesses
+#print axioms CarmichaelLab.remaining_pair_bounds

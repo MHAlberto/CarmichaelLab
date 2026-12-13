@@ -26,3 +26,9 @@ Record every refuted proof strategy (`FAIL-xxx`) here with a 2-line summary and 
   Para $Q=9$, $d=140$ da el primo 421. La existencia de algún testigo de dos factores sigue abierta.
 - [FAIL-008](research/failed_attempts/FAIL-007-008.md). La obstrucción recursiva no implica que el entero no divida a $b$.
   Lean certifica el contraejemplo $b=1806\cdot97$, $Q=4$, $k=97$ bajo el cierre básico.
+- [FAIL-009](research/failed_attempts/FAIL-009-011.md). Tomar $\lambda$ pequeño no controla $\lambda/\alpha(\lambda)$.
+  STR-006 fija la escala de criba antes de elegir la de detección.
+- [FAIL-010](research/failed_attempts/FAIL-009-011.md). El producto de cotas inferiores de criba con signo puede fallar.
+  Dos términos negativos dan una falsa cota positiva. LEM-023 usa correcciones por bloque.
+- [FAIL-011](research/failed_attempts/FAIL-009-011.md). Un primo inerte de peso cero puede tener cuadrado de peso positivo.
+  LEM-024 conserva el coste de sus múltiplos al cuadrado.

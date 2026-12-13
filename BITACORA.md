@@ -3,7 +3,7 @@
 Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo se construyó el laboratorio, cómo colaboran el investigador humano y dos sistemas de IA con roles separados, cuánto tiempo de cómputo/razonamiento ha tomado cada sesión y qué resultados formales (Lean 4) y experimentales se han verificado sobre la **conjetura de Carmichael**.
 
 > **Estado actual de la conjetura:** **ABIERTA**  
-> **Última actualización:** 13 de diciembre de 2026 (15:05 CST)
+> **Última actualización:** 13 de diciembre de 2026 (15:12 CST)
 
 ---
 
@@ -15,10 +15,11 @@ Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo 
 | [Hito 1](#hito-1--protocolo-de-investigación-y-diseño-del-prompt-para-astra) | 14:03 – 14:06 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | Protocolo de rigor epistémico (`AGENTS.md`) y prompt maestro de arranque para Astra | `f1025ab` |
 | [Hito 2](#hito-2--sesión-1-de-astra-soportes-barrera-de-pomerance-y-hyp-001) | ~14:08 – 14:24 | Astra 6.3 High | **15 min 13 s** | `STR-001..003`, `LEM-005..010`, `FAIL-001..004`, `HYP-001`, +29 teoremas Lean 4 | `b78990e` |
 | [Hito 3](#hito-3--sesión-2-de-astra-menor-no-divisor-q--qa-hyp-002-y-hyp-003) | ~14:25 – 14:39 | Astra 6.3 High | **13 min 21 s** | `STR-004`, `LEM-011..016`, `FAIL-005..006`, `HYP-002`, `HYP-003`, +16 teoremas Lean 4 | `b78990e` |
-| [Hito 4](#hito-4--experimento-numérico-exp-001-exploración-de-hyp-001-hyp-002-y-hyp-003) | 14:46 – 14:49 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | `EXP-001`: verificación numérica exacta de `HYP-001`, `HYP-002`, `HYP-003` + creación de `BITACORA.md` y rediseño de `README.md` | `28e852e` · `c1fab89` |
+| [Hito 4](#hito-4--experimento-numérico-exp-001-exploración-de-hyp-001-hyp-002-y-hyp-003) | 14:46 – 14:52 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | `EXP-001`: verificación numérica exacta de `HYP-001`, `HYP-002`, `HYP-003` + creación de `BITACORA.md` y rediseño de `README.md` | `28e852e` · `c1fab89` |
 | [Hito 5](#hito-5--sesión-3-de-astra-cadenas-de-primos-str-005-hyp-004-y-módulo-excepcional-de-siegel) | ~14:40 – 14:53 | Astra 6.3 High | **13 min 18 s** | `STR-005`, `LEM-017..020`, `FAIL-007..008`, `HYP-004`, +18 teoremas Lean 4 y reducción analítica con Ford–Luca–Pomerance | `1f11ac7` |
 | [Hito 6](#hito-6--experimento-numérico-exp-002-verificación-computacional-del-hito-5-str-005--lem-020--hyp-004) | 14:59 – 15:01 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-002`: cálculo exacto de $E_Q(k)$, $B_Q(X)$ y margen de `HYP-004` hasta $X = 20\,000$ | `3fe091f` |
-| Sesión 4 *(en curso)* | 15:00 – actual | Astra 6.3 High | *En curso* | `LEM-021..022` en desarrollo (aún sin cerrar ni subir a GitHub) | *Pendiente* |
+| [Hito 7](#hito-7--sesión-4-de-astra-eliminación-asintótica-del-conductor-excepcional-de-siegel-str-006) | ~14:58 – 15:09 | Astra 6.3 High | **10 min 59 s** | `STR-006`, `LEM-021..027`, `FAIL-009..011`, +16 teoremas Lean 4 (80 acumulados), criba ponderada $\rho = 1*\chi$ y certificado corto `LEM-027` | *Este commit* |
+| [Hito 8](#hito-8--experimento-numérico-exp-003-verificación-de-la-sesión-4-lem-027-lem-023-y-lem-025) | 15:10 – 15:12 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-003`: 70/70 pares $Q \le 50\,000$ certificados por `LEM-027`, 6,552 identidades de `LEM-023` y concentración de masa en $q = 163$ | *Este commit* |
 
 ---
 
@@ -28,17 +29,17 @@ Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo 
 
 | Indicador | Valor actual | Notas |
 |---|---:|---|
-| Teoremas públicos auditados en Lean 4 | **64** | 1 base (`four_dvd_of_counterexample`) + 29 (S1) + 16 (S2) + 18 (S3) |
+| Teoremas públicos auditados en Lean 4 | **80** | 1 base + 29 (S1) + 16 (S2) + 18 (S3) + 16 (S4) |
 | Pruebas incompletas (`sorry` / `admit`) | **0** | Verificado con `lake build` y `audit_axioms.lean` |
 | Axiomas propios introducidos | **0** | Solo axiomas estándar: `propext`, `Classical.choice`, `Quot.sound` |
-| Módulos Lean 4 en `lean/CarmichaelLab/` | **17** | Compilados sobre Lean `4.36.0` y Mathlib `v4.36.0` |
-| Lemas estructurales documentados | **20** | `LEM-001` a `LEM-020` |
-| Estrategias matemáticas diseñadas | **5** | `STR-001` a `STR-005` |
+| Módulos Lean 4 en `lean/CarmichaelLab/` | **21** | Compilados sobre Lean `4.36.0` y Mathlib `v4.36.0` |
+| Lemas estructurales documentados | **27** | `LEM-001` a `LEM-027` |
+| Estrategias matemáticas diseñadas | **6** | `STR-001` a `STR-006` |
 | Hipótesis abiertas formuladas | **4** | `HYP-001` a `HYP-004` |
-| Refutaciones adversariales registradas | **8** | `FAIL-001` a `FAIL-008` |
-| Experimentos computacionales exactos | **2** | `EXP-001` y `EXP-002` (Python + SymPy + GMP) |
+| Refutaciones adversariales registradas | **11** | `FAIL-001` a `FAIL-011` |
+| Experimentos computacionales exactos | **3** | `EXP-001`, `EXP-002` y `EXP-003` (Python + SymPy + GMP) |
 | Artículos científicos indexados | **18** | 11 PDFs de acceso abierto descargados y verificados con SHA-256 |
-| Tiempo acumulado de pensamiento de Astra (S1–S3) | **41 min 52 s** | 15m 13s (S1) + 13m 21s (S2) + 13m 18s (S3) |
+| Tiempo acumulado de pensamiento de Astra (S1–S4) | **52 min 51 s** | 15m 13s (S1) + 13m 21s (S2) + 13m 18s (S3) + 10m 59s (S4) |
 
 ### 2. Arquitectura humana + IA, herramientas y presupuesto real
 
@@ -221,6 +222,68 @@ La densidad real de obstrucciones $B_Q(X)/X$ cae mucho más rápido que $Q^{-1/2
 
 ---
 
+## Hito 7 — Sesión 4 de Astra: Eliminación asintótica del conductor excepcional de Siegel (`STR-006`)
+- **Fecha y hora:** 13 de diciembre de 2026, ~14:58 – 15:09 CST
+- **Responsable:** Astra 6.3 High · **Tiempo de razonamiento:** **10 min 59 s**
+- **Estadísticas del hito:** +1 estrategia (`STR-006`) · +7 lemas (`LEM-021..027`) · +16 teoremas Lean 4 (**80 acumulados**) · +3 refutaciones (`FAIL-009..011`) · 4 módulos Lean nuevos (`SieveBlocks`, `SiftedMass`, `ExceptionalTransfer`, `ShortScale`).
+
+Astra desarrolló una estrategia de **dos escalas y criba ponderada** ([STR-006.md](research/strategies/STR-006.md)) inspirada en el mecanismo de ceros de Siegel (tipo Friedlander–Iwaniec) para eliminar el posible conductor excepcional de la Sesión 3 **sin asumir la inexistencia de ceros de Siegel**:
+
+1. **Criba ponderada con $\rho = 1 * \chi$ (`LEM-021` a `LEM-024`):** [LEM-021-022.md](research/lemmas/LEM-021-022.md) · [LEM-023-024.md](research/lemmas/LEM-023-024.md)
+   - Cuando existe un cero excepcional $\beta$ muy cercano a $1$ para un carácter real primitivo $\chi \pmod q$, casi todos los primos en una amplia región intermedia son inertes ($\chi(p) = -1$, donde $\rho(p) = 0$).
+   - Por tanto, los números compuestos apenas aportan masa $\rho(n)$, lo que fuerza que al menos una cuarta parte de la masa cribada en $X_1 = Q^{30\,000}$ provenga de primos $p \equiv 1 \pmod q$, dando (en prosa):
+     $$N_q(Q^{30\,000}) \gg \frac{Q^{30\,000}}{Q^{1/4}(\log Q)^{47}} \gg Q^{30\,000 - 1/3}.$$
+2. **Argumento de dos escalas (`LEM-025`, `LEM-026`):**
+   - Si $q$ **no** es excepcional, muere en la escala $X_0 = Q^{B_0}$ por `STR-005`.
+   - Si $q$ **sí** es excepcional, muere en la escala $X_1 = Q^{30\,000}$ por `LEM-024`.
+   - Bajo revisión independiente de los pasos analíticos en prosa, esto reduce toda la Rama 1 (Pomerance) a un **conjunto finito** de pares $(q, a)$ con $q^a < Q_0$ (umbral $Q_0$ aún no efectivo).
+3. **Certificado corto para los casos restantes (`LEM-027`):** [LEM-027.md](research/lemmas/LEM-027.md) · [ShortScale.lean](lean/CarmichaelLab/ShortScale.lean)
+   - Formalizado en Lean 4: en $X_* = q^{a-1} - 1$, el criterio de `HYP-004` se simplifica exactamente a $\#\{1 \le k < q^{a-1} : 1 + qk \text{ primo}\} \ge a - 1$.
+- **Auditoría formal:** [auditoria-sesion-4.md](research/proofs/auditoria-sesion-4.md) (80 teoremas auditados; la parte combinatoria y las implicaciones condicionales están en Lean 4, y las estimaciones analíticas permanecen explícitas en prosa pendientes de revisión independiente).
+
+---
+
+## Hito 8 — Experimento numérico `EXP-003`: Verificación de la Sesión 4 (`LEM-027`, `LEM-023` y `LEM-025`)
+- **Fecha y hora:** 13 de diciembre de 2026, 15:10 – 15:12 CST
+- **Responsable:** Antigravity · Gemini 4 Neon (Medium)
+- **Estadísticas del hito:** **70/70** pares $(q, a)$ con $Q = q^a \le 50\,000$ certificados por `LEM-027` (0 fallos) · **6,552/6,552** ternas verificadas para la identidad multiplicativa de `LEM-023` (0 discrepancias) · 6/6 casos validados para la desigualdad de masa `LEM-025`.
+
+Script reproducible: [python/experiments/exp003_str006_short_cert_and_rho.py](python/experiments/exp003_str006_short_cert_and_rho.py).
+
+### 1. Certificado corto `LEM-027`: todos los 70 pares con $Q = q^a \le 50\,000$ descartados
+
+| $q$ | $a$ | $Q = q^a$ | $X_* = q^{a-1} - 1$ | Necesarios ($a - 1$) | $N_q(X_*)$ | Margen | Primeros primos testigos |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 3 | 2 | 9 | 2 | 1 | 1 | 0 | 7 |
+| 5 | 2 | 25 | 4 | 1 | 1 | 0 | 11 |
+| 3 | 3 | 27 | 8 | 2 | 3 | +1 | 7, 13, 19 |
+| 7 | 2 | 49 | 6 | 1 | 2 | +1 | 29, 43 |
+| 3 | 4 | 81 | 26 | 3 | 10 | +7 | 7, 13, 19 |
+| 11 | 2 | 121 | 10 | 1 | 3 | +2 | 23, 67, 89 |
+| 17 | 2 | 289 | 16 | 1 | 3 | +2 | 103, 137, 239 |
+| 101 | 2 | 10,201 | 100 | 1 | 14 | +13 | 607, 809, 1213 |
+| 5 | 6 | 15,625 | 3,124 | 5 | 450 | +445 | 11, 31, 41 |
+| 7 | 5 | 16,807 | 2,400 | 4 | 320 | +316 | 29, 43, 71 |
+| 3 | 9 | 19,683 | 6,560 | 8 | 1,108 | +1,100 | 7, 13, 19 |
+| 223 | 2 | 49,729 | 222 | 1 | 21 | +20 | 2677, 6691, 7583 |
+
+### 2. Identidad de `LEM-023` y concentración de masa prima de `LEM-025`
+- **Identidad multiplicativa de `LEM-023`** ($\rho(dm) = \sum_{h\mid(d,m)} \mu(h)\chi(h)\rho(d/h)\rho(m/h)$): **6,552 ternas comprobadas, 0 errores**.
+- **Desigualdad de masa `LEM-025` y efecto de primos inertes** (destacando el primo de Heegner $q = 163$, donde todos los primos $p < 41$ son inertes $\chi(p) = -1$):
+
+| $q$ | $z$ | $X$ | $\sum_{n \in S} \rho(n)$ | $2 N_q(X)$ | Suma doble compuestos | RHS (`LEM-025`) | Masa en primos | Válida |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 7 | 5 | 2,000 | 1,007 | 546 | 628 | 1,175 | 54.2% | Sí |
+| 11 | 5 | 2,000 | 808 | 488 | 394 | 883 | 60.4% | Sí |
+| 23 | 7 | 2,000 | 828 | 408 | 529 | 938 | 49.3% | Sí |
+| 43 | 11 | 2,000 | 991 | 414 | 868 | 1,283 | 41.8% | Sí |
+| 67 | 13 | 2,000 | 946 | 384 | 783 | 1,168 | 40.6% | Sí |
+| **163** | 23 | 2,000 | **585** | **348** | **276** | 625 | **59.5%** | Sí |
+
+En $q = 163$, la abundancia de primos inertes desploma la masa de compuestos (276 frente a 868 en $q = 43$) y concentra casi el **60%** de la masa total $\rho(S)$ en los primos $p \equiv 1 \pmod q$, ilustrando numéricamente el mecanismo exacto de `STR-006`.
+
+---
+
 ## Evolución de las hipótesis (`HYP-001` → `HYP-004`)
 
 | Hipótesis | Sesión | Qué exige (para descartar la Rama 1 — Pomerance) | Estado actual |
@@ -228,12 +291,12 @@ La densidad real de obstrucciones $B_Q(X)/X$ cae mucho más rápido que $Q^{-1/2
 | **`HYP-001`** | Sesión 1 | $\forall r$ primo, $r - 1 \mid \varphi(P_{<r}^2)$ | Abierta; 0 fallos en 5,133 primos $\le 50\,000$ (`EXP-001`). Choca con Linnik $L \le 2$. |
 | **`HYP-002`** | Sesión 2 | $\forall q$ impar, $a \ge 2$: al menos $a - 1$ primos $1 + qk$ con $k < q^a$, $q \nmid k$ | Abierta; 0 fallos en $q \le 1000$ (`EXP-001`), sobran testigos exponencialmente. |
 | **`HYP-003`** | Sesión 2 | Suma de pesos $\sum j_p \ge a - 1$ con $p = 1 + q^{j_p} k_p$ y $k_p \mid \operatorname{mcm}(1,\dots,q^a-1)$ | Abierta; implicada por `HYP-002` (formalizado en Lean 4). |
-| **`HYP-004`** | Sesión 3 | $\forall q$ impar, $a \ge 2$, $\exists X$ con $N_q(X) > B_Q(X) + \lfloor X/q^{a-1}\rfloor + a - 2$ | Abierta; verificada en todos los pares probados (`EXP-002`) y demostrada en prosa para casi todo $q$ grande salvo a lo sumo un posible módulo excepcional de Siegel (`STR-005`). |
+| **`HYP-004`** | Sesiones 3–4 | $\forall q$ impar, $a \ge 2$, $\exists X$ con $N_q(X) > B_Q(X) + \lfloor X/q^{a-1}\rfloor + a - 2$ | Abierta globalmente; **70/70 pares con $Q \le 50\,000$ certificados (`EXP-003`)** y prueba candidata en prosa para $Q \ge Q_0$ suficientemente grande incluyendo el conductor excepcional (`STR-006`, pendiente de revisión independiente y umbral $Q_0$ efectivo). |
 
 ---
 
 ## Próximos pasos previstos
 
-1. **Rama 1 (Pomerance / `STR-005`):** Investigar cómo eliminar el posible módulo excepcional de Siegel sin asumir la inexistencia de ceros de Siegel (basta $N_q(Q^B) \gg Q^{B-1/3}$ con $B \ge 1$ fijo), acotar de forma efectiva las escalas pequeñas y someter la parte analítica a revisión independiente.
+1. **Rama 1 (Pomerance / `STR-006`):** Someter los pasos analíticos en prosa (`LEM-021`–`024`, `LEM-026`) a revisión independiente, estudiar cómo hacer efectivo el umbral $Q_0$ y cubrir el conjunto finito restante $q^a < Q_0$.
 2. **Rama 2 (Fuera de Pomerance / `LEM-009`):** Construir una transformación general que preserve el totiente o caracterizar las obstrucciones a intercambios de soportes para los posibles contraejemplos fuera de la condición de Pomerance.
 3. **Manuscrito final:** Consolidar en [paper/main.tex](paper/main.tex) únicamente teoremas originales completamente demostrados y verificados.
