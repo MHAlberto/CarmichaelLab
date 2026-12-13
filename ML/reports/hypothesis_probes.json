@@ -1,0 +1,952 @@
+{
+  "small_F_dataset_A": {
+    "counts_F_0_to_7": {
+      "0": 0,
+      "1": 3,
+      "2": 63,
+      "3": 17598,
+      "4": 37447,
+      "5": 40026,
+      "6": 41724,
+      "7": 39327
+    },
+    "examples_F_eq_1": [
+      {
+        "n": "1",
+        "a": "",
+        "family": "consecutive",
+        "omega": 0,
+        "phi_tau": 1,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "2",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 1,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "4",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 2,
+        "first_failure_prime": 3
+      }
+    ],
+    "examples_F_eq_2": [
+      {
+        "n": "3",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "6",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "8",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 3,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "9",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 4,
+        "first_failure_prime": 2,
+        "last_failure_prime": 7
+      },
+      {
+        "n": "12",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 3,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "16",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 4,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "18",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 4,
+        "first_failure_prime": 2,
+        "last_failure_prime": 7
+      },
+      {
+        "n": "20",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 4,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "24",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 4,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "2209",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "3481",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "4418",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "6962",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "8836",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 12,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "11449",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      }
+    ]
+  },
+  "small_F_dataset_B": {
+    "counts_F_0_to_7": {
+      "0": 0,
+      "1": 2,
+      "2": 9786,
+      "3": 15086,
+      "4": 14551,
+      "5": 14344,
+      "6": 13425,
+      "7": 12223
+    },
+    "examples_F_eq_1": [
+      {
+        "n": "1",
+        "a": "1",
+        "family": "squarefree_sq",
+        "omega": 0,
+        "phi_tau": 1,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "4",
+        "a": "2",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 2,
+        "first_failure_prime": 3
+      }
+    ],
+    "examples_F_eq_2": [
+      {
+        "n": "9",
+        "a": "3",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 4,
+        "first_failure_prime": 2,
+        "last_failure_prime": 7
+      },
+      {
+        "n": "2209",
+        "a": "47",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "3481",
+        "a": "59",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "8836",
+        "a": "94",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "11449",
+        "a": "107",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "13924",
+        "a": "118",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "27889",
+        "a": "167",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "45796",
+        "a": "214",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "51529",
+        "a": "227",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "69169",
+        "a": "263",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "111556",
+        "a": "334",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "120409",
+        "a": "347",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "146689",
+        "a": "383",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "n": "206116",
+        "a": "454",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "n": "218089",
+        "a": "467",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      }
+    ]
+  },
+  "small_F_dataset_C": {
+    "counts_F_0_to_7": {
+      "0": 0,
+      "1": 1,
+      "2": 1,
+      "3": 5,
+      "4": 1,
+      "5": 8,
+      "6": 10,
+      "7": 13
+    },
+    "examples_F_eq_1": [
+      {
+        "n": "4",
+        "a": "2",
+        "family": "prefix",
+        "omega": 1,
+        "phi_tau": 2,
+        "first_failure_prime": 3
+      }
+    ],
+    "examples_F_eq_2": [
+      {
+        "n": "9",
+        "a": "3",
+        "family": "prefix_gap2",
+        "omega": 1,
+        "phi_tau": 4,
+        "first_failure_prime": 2,
+        "last_failure_prime": 7
+      }
+    ]
+  },
+  "dataset_B_minimal_F": {
+    "max_a_with_F_eq_1": 2,
+    "count_F_le_2": 9788,
+    "all_F_le_2": [
+      {
+        "a": "1",
+        "n": "1",
+        "omega": 0,
+        "phi_tau": 1,
+        "failure_count": 1,
+        "first_failure_prime": 2,
+        "last_failure_prime": 2
+      },
+      {
+        "a": "2",
+        "n": "4",
+        "omega": 1,
+        "phi_tau": 2,
+        "failure_count": 1,
+        "first_failure_prime": 3,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "3",
+        "n": "9",
+        "omega": 1,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 7
+      },
+      {
+        "a": "47",
+        "n": "2209",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "59",
+        "n": "3481",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "94",
+        "n": "8836",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "107",
+        "n": "11449",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "118",
+        "n": "13924",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "167",
+        "n": "27889",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "214",
+        "n": "45796",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "227",
+        "n": "51529",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "263",
+        "n": "69169",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "334",
+        "n": "111556",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "347",
+        "n": "120409",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "383",
+        "n": "146689",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "454",
+        "n": "206116",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "467",
+        "n": "218089",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "479",
+        "n": "229441",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "503",
+        "n": "253009",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "526",
+        "n": "276676",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "563",
+        "n": "316969",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "587",
+        "n": "344569",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "647",
+        "n": "418609",
+        "omega": 1,
+        "phi_tau": 16,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "694",
+        "n": "481636",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "766",
+        "n": "586756",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "778",
+        "n": "605284",
+        "omega": 2,
+        "phi_tau": 16,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "839",
+        "n": "703921",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "863",
+        "n": "744769",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "887",
+        "n": "786769",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "934",
+        "n": "872356",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "958",
+        "n": "917764",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "983",
+        "n": "966289",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "1006",
+        "n": "1012036",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "1174",
+        "n": "1378276",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "last_failure_prime": 5
+      },
+      {
+        "a": "1187",
+        "n": "1408969",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "1259",
+        "n": "1585081",
+        "omega": 1,
+        "phi_tau": 16,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "1283",
+        "n": "1646089",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "1307",
+        "n": "1708249",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "1319",
+        "n": "1739761",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      },
+      {
+        "a": "1367",
+        "n": "1868689",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "last_failure_prime": 3
+      }
+    ],
+    "count_F_eq_3": 15086,
+    "max_a_with_F_le_3": 999983,
+    "min_F_for_a_ge_100": 2,
+    "min_F_for_a_ge_10000": 2,
+    "min_F_for_a_ge_100000": 2
+  },
+  "test_F_ge_omega_in_B": {
+    "violations_count": 10,
+    "examples": [
+      {
+        "a": "442082",
+        "n": "195436494724",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "449642",
+        "n": "202177928164",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "506378",
+        "n": "256418678884",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "715058",
+        "n": "511307943364",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "755666",
+        "n": "571031103556",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "783626",
+        "n": "614069707876",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "803042",
+        "n": "644876453764",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "865778",
+        "n": "749571545284",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "940658",
+        "n": "884837472964",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      },
+      {
+        "a": "961586",
+        "n": "924647635396",
+        "omega": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3
+      }
+    ]
+  },
+  "dataset_A_zero_external": {
+    "count": 5,
+    "all_or_first_20": [
+      {
+        "n": "2",
+        "omega": 1,
+        "failure_count": 1,
+        "internal_failure_count": 1,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "6",
+        "omega": 2,
+        "failure_count": 2,
+        "internal_failure_count": 2,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "30",
+        "omega": 3,
+        "failure_count": 3,
+        "internal_failure_count": 3,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "510",
+        "omega": 4,
+        "failure_count": 4,
+        "internal_failure_count": 4,
+        "first_failure_prime": 2
+      },
+      {
+        "n": "131070",
+        "omega": 5,
+        "failure_count": 5,
+        "internal_failure_count": 5,
+        "first_failure_prime": 2
+      }
+    ]
+  },
+  "prime_addition_sensitivity_B": {
+    "2": {
+      "pairs_checked": 20267,
+      "min_diff": -1,
+      "median_diff": 5.0,
+      "mean_diff": 6.709,
+      "decrease_count": 754,
+      "decrease_examples": [
+        {
+          "a": 17,
+          "p": 2,
+          "F_a2": 4,
+          "F_ap2": 3,
+          "diff": -1
+        },
+        {
+          "a": 53,
+          "p": 2,
+          "F_a2": 4,
+          "F_ap2": 3,
+          "diff": -1
+        },
+        {
+          "a": 193,
+          "p": 2,
+          "F_a2": 10,
+          "F_ap2": 9,
+          "diff": -1
+        },
+        {
+          "a": 197,
+          "p": 2,
+          "F_a2": 4,
+          "F_ap2": 3,
+          "diff": -1
+        },
+        {
+          "a": 257,
+          "p": 2,
+          "F_a2": 4,
+          "F_ap2": 3,
+          "diff": -1
+        }
+      ]
+    },
+    "3": {
+      "pairs_checked": 22799,
+      "min_diff": 1,
+      "median_diff": 21.0,
+      "mean_diff": 27.186,
+      "decrease_count": 0,
+      "decrease_examples": []
+    },
+    "5": {
+      "pairs_checked": 25332,
+      "min_diff": 1,
+      "median_diff": 35.0,
+      "mean_diff": 46.806,
+      "decrease_count": 0,
+      "decrease_examples": []
+    },
+    "7": {
+      "pairs_checked": 26602,
+      "min_diff": 2,
+      "median_diff": 57.0,
+      "mean_diff": 72.216,
+      "decrease_count": 0,
+      "decrease_examples": []
+    },
+    "11": {
+      "pairs_checked": 27867,
+      "min_diff": 2,
+      "median_diff": 64.0,
+      "mean_diff": 87.858,
+      "decrease_count": 0,
+      "decrease_examples": []
+    }
+  },
+  "G_vs_first_missing_prime_B": {
+    "G_eq_fmp_count": 607926,
+    "G_eq_fmp_pct": 100.0,
+    "G_gt_fmp_count": 0,
+    "G_lt_fmp_count": 0,
+    "G_gt_fmp_examples": []
+  },
+  "powerful_exponent_monotonicity_A": {
+    "checked": 1268,
+    "violations": 0
+  }
+}

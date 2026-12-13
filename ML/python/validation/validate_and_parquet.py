@@ -1,0 +1,119 @@
+"""Independent SymPy validation + CSV -> Apache Parquet conversion + samples & metadata."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+import sympy
+
+
+ML_ROOT = Path(r"c:\Users\Mario\Desktop\Proyectos\Conjetura\CarmichaelLab\ML")
+
+
+def sympy_pomerance_exact(n: int) -> dict:
+    """Independent reference implementation using SymPy."""
+    fac = sympy.factorint(n) if n > 1 else {}
+    phi = int(sympy.totient(n))
+    divs = sympy.divisors(phi)
+    cands = [d + 1 for d in divs if sympy.isprime(d + 1)]
+    w_ext = [p for p in cands if fac.get(p, 0) == 0]
+    w_int = [p for p in cands if fac.get(p, 0) == 1]
+    w = sorted(w_ext + w_int)
+    return {
+        "phi": str(phi),
+        "candidate_prime_count": len(cands),
+        "failure_count": len(w),
+        "external_failure_count": len(w_ext),
+        "internal_failure_count": len(w_int),
+        "first_failure_prime": w[0] if w else 0,
+        "last_failure_prime": w[-1] if w else 0,
+        "satisfies_pomerance": int(len(w) == 0),
+    }
+
+
+def validate_csv_against_sympy(csv_path: Path, sample_size: int = 120) -> dict:
+    df = pd.read_csv(csv_path, dtype={"n": str, "a": str, "phi": str, "radical": str, "tail_factor": str, "sigma": str, "support": str, "witnesses": str}, keep_default_na=False)
+    comp = df[df["computation_complete"] == 1]
+    # Pick first 30 rows + deterministic sample of rows where n <= 10^10 (fast for SymPy)
+    small_mask = comp["n"].str.len() <= 10
+    sub = comp[small_mask]
+    head_idx = list(sub.index[:30])
+    extra = sub.iloc[30:].sample(n=min(sample_size - len(head_idx), max(0, len(sub) - 30)), random_state=42) if len(sub) > 30 else sub.iloc[0:0]
+    check_df = pd.concat([sub.loc[head_idx], extra])
+
+    mismatches = 0
+    for _, row in check_df.iterrows():
+        n = int(row["n"])
+        ref = sympy_pomerance_exact(n)
+        for k, v in ref.items():
+            got = str(row[k]) if isinstance(v, str) else int(row[k])
+            if got != v:
+                mismatches += 1
+                print(f"MISMATCH n={n} col={k}: rust={got} vs sympy={v}")
+                break
+    return {
+        "file": csv_path.name,
+        "rows_total": int(len(df)),
+        "rows_complete": int(len(comp)),
+        "rows_incomplete": int(len(df) - len(comp)),
+        "validated_vs_sympy": int(len(check_df)),
+        "mismatches": mismatches,
+        "min_failure_count": int(comp["failure_count"].min()) if len(comp) else None,
+        "max_failure_count": int(comp["failure_count"].max()) if len(comp) else None,
+        "pomerance_hits": int(comp["satisfies_pomerance"].sum()) if len(comp) else 0,
+    }
+
+
+def csv_to_parquet_and_sample(tag: str, raw_csv: Path) -> dict:
+    out_parquet = ML_ROOT / "data" / "processed" / f"dataset_{tag.lower()}.parquet"
+    sample_csv = ML_ROOT / "data" / "samples" / f"dataset_{tag.lower()}_sample.csv"
+    out_parquet.parent.mkdir(parents=True, exist_ok=True)
+    sample_csv.parent.mkdir(parents=True, exist_ok=True)
+
+    str_cols = {
+        "dataset": str,
+        "family": str,
+        "n": str,
+        "a": str,
+        "phi": str,
+        "radical": str,
+        "tail_factor": str,
+        "sigma": str,
+        "support": str,
+        "witnesses": str,
+    }
+    df = pd.read_csv(raw_csv, dtype=str_cols, keep_default_na=False)
+    table = pa.Table.from_pandas(df, preserve_index=False)
+    pq.write_table(table, out_parquet, compression="snappy")
+
+    # Save 500-row reproducible sample (first 100 + 400 sampled)
+    if len(df) <= 500:
+        sample_df = df
+    else:
+        sample_df = pd.concat([df.iloc[:100], df.iloc[100:].sample(n=400, random_state=42)])
+    sample_df.to_csv(sample_csv, index=False)
+
+    stats = validate_csv_against_sympy(raw_csv)
+    stats["parquet_bytes"] = out_parquet.stat().st_size
+    stats["sample_rows"] = len(sample_df)
+    return stats
+
+
+def main() -> None:
+    summary = {}
+    for tag in ("a", "b", "c"):
+        raw = ML_ROOT / "data" / "raw" / f"dataset_{tag}.csv"
+        if raw.exists():
+            print(f"Validating & converting Dataset {tag.upper()} ({raw.name})...")
+            summary[tag.upper()] = csv_to_parquet_and_sample(tag, raw)
+            print(json.dumps(summary[tag.upper()], indent=2))
+    meta_out = ML_ROOT / "data" / "metadata" / "datasets_summary.json"
+    meta_out.parent.mkdir(parents=True, exist_ok=True)
+    meta_out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"Saved metadata to {meta_out}")
+
+
+if __name__ == "__main__":
+    main()

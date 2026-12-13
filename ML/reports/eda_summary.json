@@ -1,0 +1,1388 @@
+{
+  "A": {
+    "label": "Dataset A (1 <= n <= 10^6)",
+    "total_rows": 1000000,
+    "complete_rows": 1000000,
+    "incomplete_rows": 0,
+    "pomerance_satisfies_count": 0,
+    "F_stats": {
+      "min": 1,
+      "p05": 4.0,
+      "p25": 9.0,
+      "median": 17.0,
+      "mean": 20.732227,
+      "p95": 49.0,
+      "max": 86
+    },
+    "G_stats": {
+      "min": 2,
+      "median": 2.0,
+      "p95": 3.0,
+      "max": 11,
+      "top_values": {
+        "2": 750000,
+        "3": 222223,
+        "5": 26666,
+        "7": 1089,
+        "11": 22
+      }
+    },
+    "E_stats": {
+      "min": 0,
+      "median": 15.0,
+      "mean": 18.330567,
+      "max": 85,
+      "zero_external_count": 5,
+      "zero_external_examples": [
+        {
+          "n": "2",
+          "a": "",
+          "failure_count": 1,
+          "internal_failure_count": 1,
+          "first_failure_prime": 2
+        },
+        {
+          "n": "6",
+          "a": "",
+          "failure_count": 2,
+          "internal_failure_count": 2,
+          "first_failure_prime": 2
+        },
+        {
+          "n": "30",
+          "a": "",
+          "failure_count": 3,
+          "internal_failure_count": 3,
+          "first_failure_prime": 2
+        },
+        {
+          "n": "510",
+          "a": "",
+          "failure_count": 4,
+          "internal_failure_count": 4,
+          "first_failure_prime": 2
+        },
+        {
+          "n": "131070",
+          "a": "",
+          "failure_count": 5,
+          "internal_failure_count": 5,
+          "first_failure_prime": 2
+        }
+      ]
+    },
+    "pearson_with_F": {
+      "log_n": 0.1804,
+      "omega": 0.4288,
+      "big_omega": 0.2956,
+      "tau": 0.2881,
+      "phi_tau": 0.9782,
+      "log_phi_tau": 0.881,
+      "phi_omega": 0.4923,
+      "smallest_prime": -0.2135,
+      "largest_prime": -0.3136,
+      "v2": -0.0268,
+      "v3": 0.1109,
+      "v5": 0.0956,
+      "v7": 0.1804,
+      "totient_ratio": -0.0668,
+      "is_squarefree": -0.1062,
+      "is_powerful": -0.0095,
+      "prime_prefix_length": 0.0056,
+      "first_missing_prime": -0.0007
+    },
+    "spearman_with_F": {
+      "log_n": 0.1323,
+      "omega": 0.4835,
+      "big_omega": 0.3905,
+      "tau": 0.4396,
+      "phi_tau": 0.9761,
+      "log_phi_tau": 0.9761,
+      "phi_omega": 0.5238,
+      "smallest_prime": -0.0456,
+      "largest_prime": -0.5539,
+      "v2": -0.016,
+      "v3": 0.1168,
+      "v5": 0.0975,
+      "v7": 0.2023,
+      "totient_ratio": -0.1444,
+      "is_squarefree": -0.1356,
+      "is_powerful": -0.0075,
+      "prime_prefix_length": 0.0116,
+      "first_missing_prime": -0.0076
+    },
+    "by_omega": [
+      {
+        "omega": 0,
+        "count": 1,
+        "min": 1,
+        "median": 1.0,
+        "mean": 1.0,
+        "max": 1
+      },
+      {
+        "omega": 1,
+        "count": 78734,
+        "min": 1,
+        "median": 6.0,
+        "mean": 8.351195163461783,
+        "max": 86
+      },
+      {
+        "omega": 2,
+        "count": 288726,
+        "min": 2,
+        "median": 12.0,
+        "mean": 15.366478945436157,
+        "max": 86
+      },
+      {
+        "omega": 3,
+        "count": 379720,
+        "min": 2,
+        "median": 19.0,
+        "mean": 22.206918255556726,
+        "max": 85
+      },
+      {
+        "omega": 4,
+        "count": 208034,
+        "min": 3,
+        "median": 26.0,
+        "mean": 27.81087706817155,
+        "max": 85
+      },
+      {
+        "omega": 5,
+        "count": 42492,
+        "min": 5,
+        "median": 31.0,
+        "mean": 31.590040478207662,
+        "max": 82
+      },
+      {
+        "omega": 6,
+        "count": 2285,
+        "min": 10,
+        "median": 34.0,
+        "mean": 33.861706783369804,
+        "max": 63
+      },
+      {
+        "omega": 7,
+        "count": 8,
+        "min": 23,
+        "median": 35.0,
+        "mean": 35.5,
+        "max": 49
+      }
+    ],
+    "by_log10_magnitude": [
+      {
+        "log10_bin": 0,
+        "count": 10,
+        "min": 1,
+        "median": 2.0,
+        "mean": 2.0,
+        "max": 3
+      },
+      {
+        "log10_bin": 1,
+        "count": 89,
+        "min": 2,
+        "median": 4.0,
+        "mean": 4.224719101123595,
+        "max": 8
+      },
+      {
+        "log10_bin": 2,
+        "count": 900,
+        "min": 3,
+        "median": 7.0,
+        "mean": 7.073333333333333,
+        "max": 15
+      },
+      {
+        "log10_bin": 3,
+        "count": 9001,
+        "min": 2,
+        "median": 10.0,
+        "mean": 10.777913565159427,
+        "max": 28
+      },
+      {
+        "log10_bin": 4,
+        "count": 90000,
+        "min": 2,
+        "median": 14.0,
+        "mean": 15.480066666666668,
+        "max": 50
+      },
+      {
+        "log10_bin": 5,
+        "count": 899999,
+        "min": 2,
+        "median": 18.0,
+        "mean": 21.37250819167577,
+        "max": 86
+      },
+      {
+        "log10_bin": 6,
+        "count": 1,
+        "min": 11,
+        "median": 11.0,
+        "mean": 11.0,
+        "max": 11
+      }
+    ],
+    "lowest_F_examples": [
+      {
+        "n": "1",
+        "a": "",
+        "family": "consecutive",
+        "omega": 0,
+        "phi_tau": 1,
+        "failure_count": 1,
+        "first_failure_prime": 2,
+        "external_failure_count": 1,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "2",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 1,
+        "failure_count": 1,
+        "first_failure_prime": 2,
+        "external_failure_count": 0,
+        "internal_failure_count": 1
+      },
+      {
+        "n": "4",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 2,
+        "failure_count": 1,
+        "first_failure_prime": 3,
+        "external_failure_count": 1,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "3",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 2,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 1,
+        "internal_failure_count": 1
+      },
+      {
+        "n": "6",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 2,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 0,
+        "internal_failure_count": 2
+      },
+      {
+        "n": "8",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "9",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "12",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 3,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 1,
+        "internal_failure_count": 1
+      },
+      {
+        "n": "16",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "18",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 1,
+        "internal_failure_count": 1
+      },
+      {
+        "n": "20",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 1,
+        "internal_failure_count": 1
+      },
+      {
+        "n": "24",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 1,
+        "internal_failure_count": 1
+      },
+      {
+        "n": "2209",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "3481",
+        "a": "",
+        "family": "consecutive",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "4418",
+        "a": "",
+        "family": "consecutive",
+        "omega": 2,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 1,
+        "internal_failure_count": 1
+      }
+    ]
+  },
+  "B": {
+    "label": "Dataset B (n = a^2, squarefree a <= 10^6)",
+    "total_rows": 607926,
+    "complete_rows": 607926,
+    "incomplete_rows": 0,
+    "pomerance_satisfies_count": 0,
+    "F_stats": {
+      "min": 1,
+      "p05": 4.0,
+      "p25": 15.0,
+      "median": 40.0,
+      "mean": 70.25163917976859,
+      "p95": 242.0,
+      "max": 1095
+    },
+    "G_stats": {
+      "min": 2,
+      "median": 2.0,
+      "p95": 5.0,
+      "max": 19,
+      "top_values": {
+        "2": 405286,
+        "3": 151983,
+        "5": 42216,
+        "7": 7385,
+        "11": 970,
+        "13": 80,
+        "17": 5,
+        "19": 1
+      }
+    },
+    "E_stats": {
+      "min": 1,
+      "median": 40.0,
+      "mean": 70.25163917976859,
+      "max": 1095,
+      "zero_external_count": 0,
+      "zero_external_examples": []
+    },
+    "pearson_with_F": {
+      "log_n": 0.1379,
+      "omega": 0.6527,
+      "big_omega": 0.6527,
+      "tau": 0.6157,
+      "phi_tau": 0.9882,
+      "log_phi_tau": 0.7868,
+      "phi_omega": 0.6279,
+      "smallest_prime": -0.2321,
+      "largest_prime": -0.329,
+      "v2": 0.008,
+      "v3": 0.1285,
+      "v5": 0.1893,
+      "v7": 0.2642,
+      "totient_ratio": -0.2073,
+      "is_squarefree": -0.001,
+      "is_powerful": 0.001,
+      "prime_prefix_length": 0.0531,
+      "first_missing_prime": 0.0748
+    },
+    "spearman_with_F": {
+      "log_n": 0.0983,
+      "omega": 0.7323,
+      "big_omega": 0.7323,
+      "tau": 0.7323,
+      "phi_tau": 0.9865,
+      "log_phi_tau": 0.9865,
+      "phi_omega": 0.7911,
+      "smallest_prime": -0.2348,
+      "largest_prime": -0.7379,
+      "v2": 0.028,
+      "v3": 0.1838,
+      "v5": 0.2082,
+      "v7": 0.2619,
+      "totient_ratio": -0.3276,
+      "is_squarefree": -0.0022,
+      "is_powerful": 0.0022,
+      "prime_prefix_length": 0.0468,
+      "first_missing_prime": 0.0468
+    },
+    "by_omega": [
+      {
+        "omega": 0,
+        "count": 1,
+        "min": 1,
+        "median": 1.0,
+        "mean": 1.0,
+        "max": 1
+      },
+      {
+        "omega": 1,
+        "count": 78498,
+        "min": 1,
+        "median": 6.0,
+        "mean": 9.109060103442125,
+        "max": 119
+      },
+      {
+        "omega": 2,
+        "count": 209867,
+        "min": 2,
+        "median": 23.0,
+        "mean": 31.573058174939366,
+        "max": 225
+      },
+      {
+        "omega": 3,
+        "count": 206964,
+        "min": 2,
+        "median": 60.0,
+        "mean": 76.86116426045109,
+        "max": 431
+      },
+      {
+        "omega": 4,
+        "count": 92966,
+        "min": 11,
+        "median": 127.0,
+        "mean": 151.72228556676635,
+        "max": 793
+      },
+      {
+        "omega": 5,
+        "count": 18387,
+        "min": 48,
+        "median": 236.0,
+        "mean": 262.3907108283026,
+        "max": 1095
+      },
+      {
+        "omega": 6,
+        "count": 1235,
+        "min": 159,
+        "median": 389.0,
+        "mean": 424.08744939271253,
+        "max": 1056
+      },
+      {
+        "omega": 7,
+        "count": 8,
+        "min": 608,
+        "median": 744.0,
+        "mean": 722.125,
+        "max": 816
+      }
+    ],
+    "by_log10_magnitude": [
+      {
+        "log10_bin": 0,
+        "count": 3,
+        "min": 1,
+        "median": 1.0,
+        "mean": 1.3333333333333333,
+        "max": 2
+      },
+      {
+        "log10_bin": 1,
+        "count": 3,
+        "min": 3,
+        "median": 3.0,
+        "mean": 3.0,
+        "max": 3
+      },
+      {
+        "log10_bin": 2,
+        "count": 14,
+        "min": 3,
+        "median": 4.5,
+        "mean": 5.0,
+        "max": 8
+      },
+      {
+        "log10_bin": 3,
+        "count": 41,
+        "min": 2,
+        "median": 8.0,
+        "mean": 8.268292682926829,
+        "max": 18
+      },
+      {
+        "log10_bin": 4,
+        "count": 132,
+        "min": 2,
+        "median": 9.5,
+        "mean": 11.386363636363637,
+        "max": 33
+      },
+      {
+        "log10_bin": 5,
+        "count": 415,
+        "min": 2,
+        "median": 14.0,
+        "mean": 16.180722891566266,
+        "max": 59
+      },
+      {
+        "log10_bin": 6,
+        "count": 1318,
+        "min": 2,
+        "median": 18.0,
+        "mean": 22.323975720789075,
+        "max": 130
+      },
+      {
+        "log10_bin": 7,
+        "count": 4157,
+        "min": 2,
+        "median": 21.0,
+        "mean": 29.294683666105364,
+        "max": 175
+      },
+      {
+        "log10_bin": 8,
+        "count": 13141,
+        "min": 2,
+        "median": 26.0,
+        "mean": 38.002511224412146,
+        "max": 320
+      },
+      {
+        "log10_bin": 9,
+        "count": 41570,
+        "min": 2,
+        "median": 31.0,
+        "mean": 48.714698099591054,
+        "max": 536
+      },
+      {
+        "log10_bin": 10,
+        "count": 131462,
+        "min": 2,
+        "median": 37.0,
+        "mean": 61.5330133422586,
+        "max": 699
+      },
+      {
+        "log10_bin": 11,
+        "count": 415670,
+        "min": 2,
+        "median": 43.0,
+        "mean": 76.82595087449178,
+        "max": 1095
+      }
+    ],
+    "lowest_F_examples": [
+      {
+        "n": "1",
+        "a": "1",
+        "family": "squarefree_sq",
+        "omega": 0,
+        "phi_tau": 1,
+        "failure_count": 1,
+        "first_failure_prime": 2,
+        "external_failure_count": 1,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "4",
+        "a": "2",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 2,
+        "failure_count": 1,
+        "first_failure_prime": 3,
+        "external_failure_count": 1,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "9",
+        "a": "3",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "2209",
+        "a": "47",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "3481",
+        "a": "59",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "8836",
+        "a": "94",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "11449",
+        "a": "107",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "13924",
+        "a": "118",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "27889",
+        "a": "167",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "45796",
+        "a": "214",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "51529",
+        "a": "227",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "69169",
+        "a": "263",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "111556",
+        "a": "334",
+        "family": "squarefree_sq",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 2,
+        "first_failure_prime": 3,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "120409",
+        "a": "347",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "146689",
+        "a": "383",
+        "family": "squarefree_sq",
+        "omega": 1,
+        "phi_tau": 8,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      }
+    ]
+  },
+  "C": {
+    "label": "Dataset C (Specialized prime supports)",
+    "total_rows": 10000,
+    "complete_rows": 3507,
+    "incomplete_rows": 6493,
+    "pomerance_satisfies_count": 0,
+    "F_stats": {
+      "min": 1,
+      "p05": 15.0,
+      "p25": 57.0,
+      "median": 181.0,
+      "mean": 830.3267750213859,
+      "p95": 3987.3999999999887,
+      "max": 20159
+    },
+    "G_stats": {
+      "min": 2,
+      "median": 5.0,
+      "p95": 17.0,
+      "max": 31,
+      "top_values": {
+        "2": 1252,
+        "5": 636,
+        "7": 429,
+        "11": 425,
+        "13": 328,
+        "17": 255,
+        "19": 102,
+        "3": 43,
+        "23": 31,
+        "29": 5
+      }
+    },
+    "E_stats": {
+      "min": 1,
+      "median": 181.0,
+      "mean": 830.3267750213859,
+      "max": 20159,
+      "zero_external_count": 0,
+      "zero_external_examples": []
+    },
+    "pearson_with_F": {
+      "log_n": 0.4105,
+      "omega": 0.6386,
+      "big_omega": 0.6386,
+      "tau": 0.902,
+      "phi_tau": 0.9971,
+      "log_phi_tau": 0.6632,
+      "phi_omega": 0.5091,
+      "smallest_prime": -0.1306,
+      "largest_prime": -0.0701,
+      "v2": 0.2017,
+      "v3": 0.198,
+      "v5": 0.3132,
+      "v7": 0.4059,
+      "totient_ratio": -0.2918,
+      "prime_prefix_length": 0.4068,
+      "first_missing_prime": 0.4468
+    },
+    "spearman_with_F": {
+      "log_n": 0.6559,
+      "omega": 0.8024,
+      "big_omega": 0.8024,
+      "tau": 0.8024,
+      "phi_tau": 0.982,
+      "log_phi_tau": 0.982,
+      "phi_omega": 0.7673,
+      "smallest_prime": -0.399,
+      "largest_prime": -0.2188,
+      "v2": 0.368,
+      "v3": 0.3681,
+      "v5": 0.5445,
+      "v7": 0.6432,
+      "totient_ratio": -0.6622,
+      "prime_prefix_length": 0.5899,
+      "first_missing_prime": 0.5899
+    },
+    "by_omega": [
+      {
+        "omega": 1,
+        "count": 4,
+        "min": 1,
+        "median": 2.5,
+        "mean": 2.5,
+        "max": 4
+      },
+      {
+        "omega": 2,
+        "count": 777,
+        "min": 3,
+        "median": 43.0,
+        "mean": 57.4929214929215,
+        "max": 410
+      },
+      {
+        "omega": 3,
+        "count": 557,
+        "min": 5,
+        "median": 191.0,
+        "mean": 254.25493716337522,
+        "max": 1417
+      },
+      {
+        "omega": 4,
+        "count": 532,
+        "min": 15,
+        "median": 64.0,
+        "mean": 110.95112781954887,
+        "max": 2144
+      },
+      {
+        "omega": 5,
+        "count": 519,
+        "min": 49,
+        "median": 182.0,
+        "mean": 274.0134874759152,
+        "max": 2108
+      },
+      {
+        "omega": 6,
+        "count": 434,
+        "min": 224,
+        "median": 463.0,
+        "mean": 556.1497695852535,
+        "max": 3381
+      },
+      {
+        "omega": 7,
+        "count": 371,
+        "min": 608,
+        "median": 1217.0,
+        "mean": 1349.8140161725066,
+        "max": 4918
+      },
+      {
+        "omega": 8,
+        "count": 163,
+        "min": 1801,
+        "median": 2852.0,
+        "mean": 3206.9325153374234,
+        "max": 12403
+      },
+      {
+        "omega": 9,
+        "count": 142,
+        "min": 4920,
+        "median": 6816.5,
+        "mean": 7981.93661971831,
+        "max": 20159
+      },
+      {
+        "omega": 10,
+        "count": 8,
+        "min": 14284,
+        "median": 15578.0,
+        "mean": 15762.5,
+        "max": 17517
+      }
+    ],
+    "by_log10_magnitude": [
+      {
+        "log10_bin": 0,
+        "count": 2,
+        "min": 1,
+        "median": 1.5,
+        "mean": 1.5,
+        "max": 2
+      },
+      {
+        "log10_bin": 1,
+        "count": 2,
+        "min": 3,
+        "median": 3.0,
+        "mean": 3.0,
+        "max": 3
+      },
+      {
+        "log10_bin": 2,
+        "count": 5,
+        "min": 3,
+        "median": 7.0,
+        "mean": 6.2,
+        "max": 8
+      },
+      {
+        "log10_bin": 3,
+        "count": 5,
+        "min": 8,
+        "median": 12.0,
+        "mean": 12.2,
+        "max": 16
+      },
+      {
+        "log10_bin": 4,
+        "count": 16,
+        "min": 4,
+        "median": 13.5,
+        "mean": 15.375,
+        "max": 33
+      },
+      {
+        "log10_bin": 5,
+        "count": 38,
+        "min": 6,
+        "median": 18.0,
+        "mean": 22.92105263157895,
+        "max": 59
+      },
+      {
+        "log10_bin": 6,
+        "count": 46,
+        "min": 9,
+        "median": 35.0,
+        "mean": 40.93478260869565,
+        "max": 130
+      },
+      {
+        "log10_bin": 7,
+        "count": 107,
+        "min": 7,
+        "median": 36.0,
+        "mean": 42.495327102803735,
+        "max": 162
+      },
+      {
+        "log10_bin": 8,
+        "count": 191,
+        "min": 5,
+        "median": 49.0,
+        "mean": 61.52879581151832,
+        "max": 271
+      },
+      {
+        "log10_bin": 9,
+        "count": 220,
+        "min": 3,
+        "median": 65.0,
+        "mean": 85.73636363636363,
+        "max": 444
+      },
+      {
+        "log10_bin": 10,
+        "count": 203,
+        "min": 9,
+        "median": 121.0,
+        "mean": 151.67980295566502,
+        "max": 699
+      },
+      {
+        "log10_bin": 11,
+        "count": 268,
+        "min": 5,
+        "median": 106.0,
+        "mean": 163.2910447761194,
+        "max": 1047
+      },
+      {
+        "log10_bin": 12,
+        "count": 336,
+        "min": 5,
+        "median": 83.0,
+        "mean": 227.6875,
+        "max": 1435
+      },
+      {
+        "log10_bin": 13,
+        "count": 321,
+        "min": 3,
+        "median": 169.0,
+        "mean": 354.1588785046729,
+        "max": 1993
+      },
+      {
+        "log10_bin": 14,
+        "count": 329,
+        "min": 6,
+        "median": 167.0,
+        "mean": 519.4103343465046,
+        "max": 2980
+      },
+      {
+        "log10_bin": 15,
+        "count": 377,
+        "min": 5,
+        "median": 297.0,
+        "mean": 788.7771883289124,
+        "max": 4614
+      },
+      {
+        "log10_bin": 16,
+        "count": 254,
+        "min": 6,
+        "median": 473.0,
+        "mean": 1157.2992125984251,
+        "max": 6918
+      },
+      {
+        "log10_bin": 17,
+        "count": 269,
+        "min": 36,
+        "median": 547.0,
+        "mean": 1581.4684014869888,
+        "max": 9326
+      },
+      {
+        "log10_bin": 18,
+        "count": 305,
+        "min": 17,
+        "median": 734.0,
+        "mean": 2157.3245901639343,
+        "max": 14050
+      },
+      {
+        "log10_bin": 19,
+        "count": 210,
+        "min": 65,
+        "median": 1506.0,
+        "mean": 3409.9714285714285,
+        "max": 20159
+      },
+      {
+        "log10_bin": 20,
+        "count": 3,
+        "min": 14662,
+        "median": 15072.0,
+        "mean": 15750.333333333334,
+        "max": 17517
+      }
+    ],
+    "lowest_F_examples": [
+      {
+        "n": "4",
+        "a": "2",
+        "family": "prefix",
+        "omega": 1,
+        "phi_tau": 2,
+        "failure_count": 1,
+        "first_failure_prime": 3,
+        "external_failure_count": 1,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "9",
+        "a": "3",
+        "family": "prefix_gap2",
+        "omega": 1,
+        "phi_tau": 4,
+        "failure_count": 2,
+        "first_failure_prime": 2,
+        "external_failure_count": 2,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "25",
+        "a": "5",
+        "family": "prefix_gap2",
+        "omega": 1,
+        "phi_tau": 6,
+        "failure_count": 3,
+        "first_failure_prime": 2,
+        "external_failure_count": 3,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "36",
+        "a": "6",
+        "family": "prefix",
+        "omega": 2,
+        "phi_tau": 6,
+        "failure_count": 3,
+        "first_failure_prime": 5,
+        "external_failure_count": 3,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "100",
+        "a": "10",
+        "family": "prefix_gap1",
+        "omega": 2,
+        "phi_tau": 8,
+        "failure_count": 3,
+        "first_failure_prime": 3,
+        "external_failure_count": 3,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "5946414769",
+        "a": "77113",
+        "family": "missing_small",
+        "omega": 2,
+        "phi_tau": 48,
+        "failure_count": 3,
+        "first_failure_prime": 2,
+        "external_failure_count": 3,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "14827744163761",
+        "a": "3850681",
+        "family": "random_support",
+        "omega": 2,
+        "phi_tau": 48,
+        "failure_count": 3,
+        "first_failure_prime": 2,
+        "external_failure_count": 3,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "10609",
+        "a": "103",
+        "family": "missing_small",
+        "omega": 1,
+        "phi_tau": 16,
+        "failure_count": 4,
+        "first_failure_prime": 2,
+        "external_failure_count": 4,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "196",
+        "a": "14",
+        "family": "prefix_gap2",
+        "omega": 2,
+        "phi_tau": 12,
+        "failure_count": 5,
+        "first_failure_prime": 3,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "298391076",
+        "a": "17274",
+        "family": "prefix_plus_rand",
+        "omega": 3,
+        "phi_tau": 32,
+        "failure_count": 5,
+        "first_failure_prime": 5,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "364957349689",
+        "a": "604117",
+        "family": "missing_small",
+        "omega": 2,
+        "phi_tau": 84,
+        "failure_count": 5,
+        "first_failure_prime": 2,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "553823221249",
+        "a": "744193",
+        "family": "missing_small",
+        "omega": 2,
+        "phi_tau": 48,
+        "failure_count": 5,
+        "first_failure_prime": 2,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "646282542889",
+        "a": "803917",
+        "family": "missing_small",
+        "omega": 2,
+        "phi_tau": 48,
+        "failure_count": 5,
+        "first_failure_prime": 2,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "2543064900601",
+        "a": "1594699",
+        "family": "missing_small",
+        "omega": 2,
+        "phi_tau": 64,
+        "failure_count": 5,
+        "first_failure_prime": 2,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      },
+      {
+        "n": "38665227750769",
+        "a": "6218137",
+        "family": "missing_small",
+        "omega": 2,
+        "phi_tau": 80,
+        "failure_count": 5,
+        "first_failure_prime": 2,
+        "external_failure_count": 5,
+        "internal_failure_count": 0
+      }
+    ],
+    "by_family": [
+      {
+        "family": "closure_sylvester",
+        "count": 2,
+        "min": 35,
+        "median": 168.0,
+        "mean": 168.0,
+        "max": 301
+      },
+      {
+        "family": "greedy_closure",
+        "count": 843,
+        "min": 6,
+        "median": 350.0,
+        "mean": 1364.2787663107947,
+        "max": 15169
+      },
+      {
+        "family": "many_primes",
+        "count": 2,
+        "min": 2108,
+        "median": 2744.5,
+        "mean": 2744.5,
+        "max": 3381
+      },
+      {
+        "family": "missing_small",
+        "count": 826,
+        "min": 3,
+        "median": 86.0,
+        "mean": 202.44430992736076,
+        "max": 2144
+      },
+      {
+        "family": "prefix",
+        "count": 10,
+        "min": 1,
+        "median": 177.0,
+        "mean": 2478.9,
+        "max": 16420
+      },
+      {
+        "family": "prefix_gap1",
+        "count": 47,
+        "min": 3,
+        "median": 770.0,
+        "mean": 3475.553191489362,
+        "max": 17517
+      },
+      {
+        "family": "prefix_gap2",
+        "count": 161,
+        "min": 2,
+        "median": 1930.0,
+        "mean": 4167.267080745341,
+        "max": 20159
+      },
+      {
+        "family": "prefix_plus_rand",
+        "count": 1241,
+        "min": 5,
+        "median": 273.0,
+        "mean": 559.7832393231265,
+        "max": 4918
+      },
+      {
+        "family": "random_support",
+        "count": 375,
+        "min": 3,
+        "median": 54.0,
+        "mean": 93.504,
+        "max": 1911
+      }
+    ]
+  }
+}

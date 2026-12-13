@@ -9,9 +9,9 @@
 
 <p>
   <a href="BITACORA.md">Bitácora</a> &middot;
-  <a href="divulgador/monografia_carmichael.pdf">Monografía de estudio (PDF)</a> &middot;
+  <a href="ML/README.md">PomeranceML</a> &middot;
+  <a href="divulgador/monografia_carmichael.pdf">Monografía (PDF)</a> &middot;
   <a href="paper/main.tex">Manuscrito (LaTeX)</a> &middot;
-  <a href="paper/main.pdf">PDF</a> &middot;
   <a href="STATE.md">Estado vivo</a> &middot;
   <a href="lean/README.md">Lean 4</a> &middot;
   <a href="LITERATURE_INDEX.md">Literatura</a> &middot;
@@ -56,6 +56,11 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
       <td><strong>Bitácora y estadísticas</strong></td>
       <td><a href="BITACORA.md">BITACORA.md</a></td>
       <td>Registro cronológico de hitos, tiempos de razonamiento, modelos/suscripciones, estadísticas de teoremas, hipótesis y experimentos.</td>
+    </tr>
+    <tr>
+      <td><strong>PomeranceML (Machine Learning)</strong></td>
+      <td><a href="ML/README.md">ML/README.md</a> &middot; <a href="ML/paper/main.pdf">Paper ML (PDF)</a></td>
+      <td>Módulo experimental en Rust + Python (1.61M evaluaciones exactas, 7 modelos ML, 12 notebooks ejecutados y descubrimientos sobre $W(n)$).</td>
     </tr>
     <tr>
       <td><strong>Monografía de estudio y divulgación</strong></td>

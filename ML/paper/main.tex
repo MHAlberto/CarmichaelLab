@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title[ML Approach to Pomerance's Condition]{An Experimental and Machine Learning Approach to Pomerance's Condition in Carmichael's Totient Conjecture}
+\author{CarmichaelLab --- PomeranceML Initiative}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present an exact computational and machine learning study of the obstruction set $W(n) = \{p \in \mathbb{P} : (p - 1) \mid \varphi(n),\ p^2 \nmid n\}$ associated with Pomerance's sufficient condition (1974) for counterexamples to Carmichael's totient function conjecture. Using a parallel exact arithmetic engine in Rust cross-validated against SymPy (360/360 exact matches), we evaluate $W(n)$ completely across $1{,}611{,}433$ integers spanning consecutive integers $1 \le n \le 10^6$ (Dataset~A), squares $n = a^2$ of all squarefree integers $1 \le a \le 10^6$ (Dataset~B, motivated by the formal reduction \texttt{LEM-008}), and specialized prime-support families (Dataset~C). No Pomerance integer is observed ($F(n) = |W(n)| \ge 1$ everywhere). Under strict anti-leakage controls and magnitude-interval train/test splits, seven predictive and discovery models---including CatBoost with TreeSHAP, quantile regression, Isolation Forest, and symbolic regression---converge on $\tau(\varphi(n))$ as the dominant structural driver of $F(n)$ ($98.56\%$ Random Forest importance; $1.106$ mean $|\text{SHAP}|$). A compact four-parameter symbolic scaling law extrapolates out-of-distribution to unseen prime-support families (Dataset~C, up to $F(n) = 20{,}159$) with $R^2 = 0.9945$ ($R^2_{\log} = 0.9898$). Beyond predictive modeling, directed probes yield two elementary proven monotonicity lemmas, an exact empirical coincidence $G(a^2) = \text{first\_missing\_prime}(a)$ across all $607{,}926$ squarefree integers $a \le 10^6$, a Fermat-prime characterization of zero-external-witness integers in $[1, 10^6]$, an explicit refutation of $F(a^2) \ge \omega(a)$ (smallest counterexample $a = 442{,}082$), and concrete candidate conjectures for formal investigation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Carmichael's totient function conjecture~\cite{carmichael1907,carmichael1922} asserts that for every positive integer $n$ there exists $m \neq n$ with $\varphi(m) = \varphi(n)$. In 1974, Pomerance~\cite{pomerance1974} proved that if an integer $n > 0$ satisfies
+\begin{equation}
+\label{eq:pomerance}
+  \mathcal{P}(n): \quad \forall p \in \mathbb{P}, \quad (p - 1) \mid \varphi(n) \implies p^2 \mid n,
+\end{equation}
+then $\varphi(m) = \varphi(n)$ has the unique solution $m = n$. Consequently, any proof of Carmichael's conjecture must in particular establish that no integer satisfies $\mathcal{P}(n)$.
+
+This work introduces \textsc{PomeranceML}, a computational and machine learning pipeline designed not merely to predict arithmetic counts, but to act as an experimental instrument for discovering candidate mathematical lemmas, scaling laws, anomalies, and refutations related to the obstruction set $W(n)$.
+
+\section{Mathematical Preliminaries}
+Let $\varphi(n) = \prod_{p^e \parallel n} p^{e-1}(p-1)$ denote Euler's totient function, $\omega(n)$ the number of distinct prime factors of $n$, $\tau(n)$ the divisor-counting function, and $\rad(n) = \prod_{p \mid n} p$ the radical of $n$. By the reduction \texttt{LEM-008} (formally verified in Lean~4 within \textsc{CarmichaelLab}), there exists an integer satisfying $\mathcal{P}(n)$ if and only if there exists a squarefree integer $a > 0$ such that $n = a^2$ satisfies $\mathcal{P}(a^2)$, where $\varphi(a^2) = \prod_{p \mid a} p(p-1)$.
+
+\section{Pomerance Obstruction Functions}
+\begin{definition}
+For each $n \in \Z_{>0}$, define the \emph{Pomerance obstruction set}
+\[
+  W(n) = \{p \in \mathbb{P} : (p - 1) \mid \varphi(n),\ p^2 \nmid n\},
+\]
+and the associated arithmetic functions: $F(n) = |W(n)|$, $G(n) = \min W(n)$, $H(n) = \max W(n)$ (when $W(n) \neq \varnothing$), $E(n) = |\{p \in W(n) : p \nmid n\}|$ (external witnesses), and $I(n) = |\{p \in W(n) : p \parallel n\}|$ (internal witnesses).
+\end{definition}
+Note that $\mathcal{P}(n)$ fails if and only if $F(n) \ge 1$. Moreover, for any powerful integer $n$ (in particular $n = a^2$), $I(n) = 0$ identically and $E(n) = F(n)$.
+
+\section{Computational Methodology}
+We implemented a parallel Rust engine (\texttt{ML/rust/pomeranceml-gen}) reusing exact deterministic Miller--Rabin primality ($n < 2^{64}$) from \texttt{carmichaellab-rs}, paired with a smallest-prime-factor (SPF) sieve and chunked JSON checkpointing. For $n = a^2$, $\varphi(a^2)$ is factored directly via $\prod_{p \mid a} p(p-1)$ without re-factoring $a^2$. Exact arbitrary-precision integers (\texttt{BigUint}) are serialized as lossless decimal strings in Apache Parquet. Rows whose $\tau(\varphi(n))$ exceeds the configured divisor cap or whose divisors exceed $2^{64}-1$ are explicitly flagged \texttt{computation\_complete = 0}. Independent cross-validation against SymPy over $360$ rows ($120$ per dataset) yielded $0$ mismatches.
+
+\section{Dataset Construction}
+Three complementary datasets were generated in $40.9$ seconds total on a 6-core Intel i5-9400 host (Table~\ref{tab:datasets}):
+\begin{itemize}
+  \item \textbf{Dataset~A:} all consecutive integers $1 \le n \le 10^6$ ($1{,}000{,}000$ complete rows, $2.83$\,s).
+  \item \textbf{Dataset~B:} $n = a^2$ for all squarefree $1 \le a \le 10^6$ ($607{,}926$ complete rows, $12.76$\,s).
+  \item \textbf{Dataset~C:} $10{,}000$ specialized squarefree supports $n = (\prod_{p \in S} p)^2$ covering prime prefixes, gapped prefixes, Sylvester closures (including $1806^2$), greedy closure trajectories, and high-$\omega$ random supports ($3{,}507$ complete rows; $6{,}493$ flagged incomplete due to $\tau(\varphi(n)) > 500{,}000$ or $64$-bit divisor overflow, $25.28$\,s).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact datasets generated by \texttt{pomeranceml-gen}.}
+\label{tab:datasets}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Dataset & Total & Complete & SymPy Check & $\min F$ & Med $F$ & $\max F$ & $\mathcal{P}(n)$ Hits \\
+\midrule
+A ($1 \le n \le 10^6$) & 1\,000\,000 & 1\,000\,000 & 120/120 & 1 & 17.0 & 86 & 0 \\
+B ($a^2$, sqfree $a \le 10^6$) & 607\,926 & 607\,926 & 120/120 & 1 & 40.0 & 1\,095 & 0 \\
+C (Specialized supports) & 10\,000 & 3\,507 & 120/120 & 1 & 181.0 & 20\,159 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exploratory Data Analysis}
+Exploratory analysis across all $1{,}611{,}433$ complete evaluations reveals strong structural regularity:
+\begin{enumerate}
+  \item In Dataset~A, only three integers attain $F(n) = 1$: $n \in \{1, 2, 4\}$. In Dataset~B, only $a \in \{1, 2\}$ ($n \in \{1, 4\}$) attain $F(a^2) = 1$.
+  \item In Dataset~B, $F(a^2) = 2$ persists even for $a > 10^5$ (e.g., squares of safe primes $a = p$ where $p - 1 = 2q$ gives $W(p^2) = \{2, 3\}$).
+  \item Spearman correlation between $\log(1 + \tau(\varphi(n)))$ and $\log(1 + F(n))$ dominates all other non-leaking arithmetic features.
+\end{enumerate}
+
+\section{Machine Learning Methodology}
+We enforce strict anti-leakage hygiene: target-derived quantities (\texttt{candidate\_prime\_count}, \texttt{failure\_density}, \texttt{external\_failure\_count}, \texttt{internal\_failure\_count}, \texttt{first/last\_failure\_prime}) are excluded from the $19$ input features. Rather than random splits, we evaluate on increasing magnitude intervals of Dataset~B: training on $a \le 500{,}000$ ($120{,}000$ sampled rows), validation on $500{,}000 < a \le 750{,}000$ ($151{,}984$ rows), large-magnitude test on $750{,}000 < a \le 10^6$ ($151{,}984$ rows), and out-of-distribution (OOD) generalization on Dataset~C ($3{,}507$ complete rows). All regression models predict $\log(1 + F(n))$ and are evaluated in both raw and log space (Table~\ref{tab:models}).
+
+\begin{table}[ht]
+\centering
+\caption{Model performance on large-magnitude Dataset~B ($750\text{k} < a \le 10^6$) and OOD Dataset~C.}
+\label{tab:models}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & B Test $R^2_{\log}$ & B Test MAE & B Low-Tail MAE & OOD(C) $R^2_{\log}$ & OOD(C) $R^2$ \\
+\midrule
+01 Log-Linear Regression & 0.9761 & 8.15 & 2.05 & 0.9927 & 0.9901 \\
+02 Polynomial (deg 2, Ridge) & 0.9827 & 6.20 & 1.67 & 0.9939 & 0.8969 \\
+03 Decision Tree (depth 4) & 0.9648 & 14.67 & 2.19 & 0.6396 & $-0.0531$ \\
+04 Random Forest & 0.9812 & 7.65 & 1.74 & 0.8185 & 0.0504 \\
+05 CatBoost + SHAP & 0.9829 & 7.16 & 1.66 & 0.8137 & 0.0462 \\
+07 Symbolic (3-term PNT law) & 0.9734 & 8.99 & 2.14 & 0.9856 & 0.9834 \\
+07 Symbolic (4-term w/ $\omega(\varphi)$) & 0.9754 & 8.34 & 2.08 & 0.9898 & 0.9945 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Findings}
+\begin{enumerate}
+  \item \textbf{Global power-law scaling vs.\ tree saturation:} While CatBoost achieves the highest in-distribution accuracy ($R^2_{\log} = 0.9829$), tree ensembles fail to extrapolate to Dataset~C ($R^2_{\log} = 0.8137$). In contrast, our 4-term symbolic law
+  \[
+    \log F(n) \approx 0.4737 + 1.1237\,\log\tau(\varphi(n)) - 0.7046\,\log(\log n + 1) - 0.0913\,\omega(\varphi(n))
+  \]
+  extrapolates $20\times$ beyond training maxima to Dataset~C with $R^2 = 0.9945$ ($R^2_{\log} = 0.9898$). The negative sign on $\omega(\varphi(n))$ reflects parity: for fixed $\tau(\varphi(n))$, additional odd prime factors reduce the fraction of even divisors $d$ able to yield odd primes $d + 1$.
+  \item \textbf{SHAP and Tree Rules:} Random Forest assigns $98.56\%$ importance to $\log\tau(\varphi(n))$; CatBoost TreeSHAP yields mean $|\text{SHAP}| = 1.1062$ for $\log\tau(\varphi(n))$, $14\times$ larger than $\log n$ ($0.0777$), followed by $v_3$ ($0.0356$).
+  \item \textbf{Exact empirical coincidence of $G(a^2)$ (\texttt{ML-RES-001}):} Across all $607{,}926$ rows of Dataset~B, $G(a^2) = \text{first\_missing\_prime}(a)$ holds in \textbf{100.00\%} of cases ($0$ exceptions), matching the empirical footprint of \texttt{LEM-010}/\texttt{HYP-001}.
+  \item \textbf{Fermat-prime characterization of $E(n) = 0$ (\texttt{ML-RES-002}):} In Dataset~A ($1 \le n \le 10^6$), exactly five integers have zero external witnesses: $2, 6, 30, 510, 131{,}070$---precisely the products $2 \prod_{i=0}^k F_i$ of consecutive Fermat primes ($3, 5, 17, 257$).
+  \item \textbf{Refutation of $F(a^2) \ge \omega(a)$ (\texttt{ML-FAIL-001}):} Ten counterexamples exist in Dataset~B, the smallest being $a = 442{,}082$ ($\omega(a) = 3$, $F(a^2) = 2$).
+  \item \textbf{Low-tail anomalies:} Isolation Forest flags $a = 834{,}402$ ($\tau(\varphi) = 64$, $F = 4$ vs.\ predicted $10.46$) and a family $a \in \{758{,}154, 764{,}922, \dots\}$ with $6 \mid a$, $\omega = 3$, $\tau(\varphi) = 32$, $F = 3$.
+\end{enumerate}
+
+\section{Proven Elementary Lemmas and Candidate Conjectures}
+Two elementary monotonicity properties emerged directly from our probes and admit immediate rigorous proofs:
+
+\begin{lemma}[\texttt{ML-LEM-001}: Prime-addition lower bound]
+For any squarefree $a \ge 1$ and prime $p \nmid a$, $W(a^2) \setminus \{p\} \subseteq W((ap)^2)$, and hence $F((ap)^2) \ge F(a^2) - \mathbf{1}_{p \in W(a^2)}$.
+\end{lemma}
+\begin{proof}
+Since $\varphi(a^2) \mid \varphi((ap)^2)$, every $q \in W(a^2)$ satisfies $(q - 1) \mid \varphi((ap)^2)$. If $q \neq p$, then $q \nmid ap$, so $q \in W((ap)^2)$.
+\end{proof}
+
+\begin{lemma}[\texttt{ML-LEM-002}: Powerful exponent monotonicity]
+If $n$ is powerful ($p^2 \mid n$ for all $p \mid n$) and $p \mid n$, then $W(n) \subseteq W(pn)$ and $F(pn) \ge F(n)$.
+\end{lemma}
+\begin{proof}
+Because $p \mid n$, $\varphi(pn) = p\varphi(n)$, so $\varphi(n) \mid \varphi(pn)$. Moreover, $\{q \in \mathbb{P} : q^2 \mid pn\} = \{q \in \mathbb{P} : q^2 \mid n\}$ since $n$ is already powerful.
+\end{proof}
+
+Our experiments further motivate three open candidate conjectures (strictly classified as unproved hypotheses):
+\begin{conjecture}[\texttt{ML-HYP-001}]
+$F(n) = 1$ if and only if $n \in \{1, 2, 4\}$.
+\end{conjecture}
+\begin{conjecture}[\texttt{ML-HYP-002}]
+For every squarefree $a \ge 1$ and every odd prime $p \nmid a$, $F((ap)^2) \ge F(a^2) + 1$ (verified with $0$ violations across $102{,}600$ pairs for $p \in \{3, 5, 7, 11\}$; note that for $p = 2$, $754$ decreases of $-1$ occur, starting at $a = 17$).
+\end{conjecture}
+\begin{conjecture}[\texttt{ML-HYP-003}]
+For all squarefree $a \ge 2$, $F(a^2) \ge c\,\tau(\varphi(a^2)) / (\log(a^2) + 2)$ for an absolute constant $c > 0$ (empirical minimum ratio $0.9085$ across $611{,}433$ rows, achieved at $a = 755{,}666$).
+\end{conjecture}
+
+\section{Limitations}
+Statistical generalization and finite verification up to $10^6$ do not constitute mathematical proofs. Moreover, $6{,}493$ high-$\omega$ rows of Dataset~C exceeded our $500{,}000$-divisor or $64$-bit divisor threshold and were excluded from training rather than approximated. Finally, even a complete proof of $F(n) \ge 1$ resolves only Pomerance's branch of Carmichael's conjecture, leaving non-Pomerance fibers open.
+
+\section{Future Research}
+Immediate next steps include scaling Datasets~A and~B to $10^7$--$10^8$ via the existing Rust checkpoint engine, implementing arbitrary-precision divisor sampling for extreme Dataset~C supports, and handing \texttt{ML-LEM-001}, \texttt{ML-LEM-002}, \texttt{ML-HYP-001}, and \texttt{ML-HYP-002} to Astra for formalization and proof attempts in Lean~4.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -16,7 +16,29 @@ python/build/
 
 # Rust
 rust/target/
+ML/rust/target/
 **/*.rs.bk
+
+# ML heavy data, models, venv, and LaTeX aux
+ML/.venv/
+ML/data/raw/*.parquet
+ML/data/raw/*.jsonl
+ML/data/raw/*.csv
+ML/data/processed/*.parquet
+ML/data/witnesses/*.parquet
+ML/models/*.cbm
+ML/models/*.joblib
+ML/models/*.pkl
+ML/paper/*.aux
+ML/paper/*.bbl
+ML/paper/*.blg
+ML/paper/*.fdb_latexmk
+ML/paper/*.fls
+ML/paper/*.log
+ML/paper/*.out
+ML/paper/*.synctex.gz
+ML/paper/*.toc
+ML/paper/sections/*.aux
 
 # Lean 4 / Lake
 lean/.lake/
