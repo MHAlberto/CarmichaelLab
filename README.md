@@ -52,9 +52,9 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
   </thead>
   <tbody>
     <tr>
-      <td><strong>Bitácora de investigación</strong></td>
+      <td><strong>Bitácora y estadísticas</strong></td>
       <td><a href="BITACORA.md">BITACORA.md</a></td>
-      <td>Registro cronológico de hitos, sesiones de Astra, hipótesis formuladas y experimentos.</td>
+      <td>Registro cronológico de hitos, tiempos de razonamiento, modelos/suscripciones, estadísticas de teoremas, hipótesis y experimentos.</td>
     </tr>
     <tr>
       <td><strong>Artículo científico (Paper)</strong></td>

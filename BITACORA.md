@@ -1,11 +1,63 @@
 # Bitácora de Investigación — CarmichaelLab
 
-Registro cronológico y explicativo de la construcción del entorno científico **CarmichaelLab**, las sesiones de investigación matemática de **Astra**, las formalizaciones en **Lean 4** y los experimentos computacionales realizados sobre la **conjetura de Carmichael para la función totiente de Euler**.
+Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo se construyó el laboratorio, cómo colaboran el investigador humano y dos sistemas de IA con roles separados, cuánto tiempo de cómputo/razonamiento ha tomado cada sesión y qué resultados formales (Lean 4) y experimentales se han verificado sobre la **conjetura de Carmichael**.
 
 > **Estado actual de la conjetura:** **ABIERTA**  
-> **Teoremas auditados en Lean 4:** 64 (0 `sorry`, 0 `admit`, 0 axiomas propios)  
-> **Experimentos reproducibles registrados:** 2 (`EXP-001`, `EXP-002`)  
-> **Última actualización:** 13 de diciembre de 2026
+> **Última actualización:** 13 de diciembre de 2026 (15:05 CST)
+
+---
+
+## Tabla de índice de hitos
+
+| Hito | Hora (CST, 13 dic 2026) | Modelo / Rol | Duración | Entregable principal | Commit |
+|---|---|---|---|---|---|
+| [Hito 0](#hito-0--infraestructura-científica-y-publicación-inicial) | 13:11 – 13:59 | Antigravity · Gemini 4 Neon (Medium) | ~48 min | Infraestructura completa (Python, Rust, PARI/GP, Lean 4 + Mathlib, 18 artículos, LaTeX) y publicación en GitHub | `f1025ab` |
+| [Hito 1](#hito-1--protocolo-de-investigación-y-diseño-del-prompt-para-astra) | 14:03 – 14:06 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | Protocolo de rigor epistémico (`AGENTS.md`) y prompt maestro de arranque para Astra | `f1025ab` |
+| [Hito 2](#hito-2--sesión-1-de-astra-soportes-barrera-de-pomerance-y-hyp-001) | ~14:08 – 14:24 | Astra 6.3 High | **15 min 13 s** | `STR-001..003`, `LEM-005..010`, `FAIL-001..004`, `HYP-001`, +29 teoremas Lean 4 | `b78990e` |
+| [Hito 3](#hito-3--sesión-2-de-astra-menor-no-divisor-q--qa-hyp-002-y-hyp-003) | ~14:25 – 14:39 | Astra 6.3 High | **13 min 21 s** | `STR-004`, `LEM-011..016`, `FAIL-005..006`, `HYP-002`, `HYP-003`, +16 teoremas Lean 4 | `b78990e` |
+| [Hito 4](#hito-4--experimento-numérico-exp-001-exploración-de-hyp-001-hyp-002-y-hyp-003) | 14:46 – 14:49 | Antigravity · Gemini 4 Neon (Medium) | ~3 min | `EXP-001`: verificación numérica exacta de `HYP-001`, `HYP-002`, `HYP-003` + creación de `BITACORA.md` y rediseño de `README.md` | `28e852e` · `c1fab89` |
+| [Hito 5](#hito-5--sesión-3-de-astra-cadenas-de-primos-str-005-hyp-004-y-módulo-excepcional-de-siegel) | ~14:40 – 14:53 | Astra 6.3 High | **13 min 18 s** | `STR-005`, `LEM-017..020`, `FAIL-007..008`, `HYP-004`, +18 teoremas Lean 4 y reducción analítica con Ford–Luca–Pomerance | `1f11ac7` |
+| [Hito 6](#hito-6--experimento-numérico-exp-002-verificación-computacional-del-hito-5-str-005--lem-020--hyp-004) | 14:59 – 15:01 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-002`: cálculo exacto de $E_Q(k)$, $B_Q(X)$ y margen de `HYP-004` hasta $X = 20\,000$ | `3fe091f` |
+| Sesión 4 *(en curso)* | 15:00 – actual | Astra 6.3 High | *En curso* | `LEM-021..022` en desarrollo (aún sin cerrar ni subir a GitHub) | *Pendiente* |
+
+---
+
+## Estadísticas generales del proyecto
+
+### 1. Métricas matemáticas y formales acumuladas
+
+| Indicador | Valor actual | Notas |
+|---|---:|---|
+| Teoremas públicos auditados en Lean 4 | **64** | 1 base (`four_dvd_of_counterexample`) + 29 (S1) + 16 (S2) + 18 (S3) |
+| Pruebas incompletas (`sorry` / `admit`) | **0** | Verificado con `lake build` y `audit_axioms.lean` |
+| Axiomas propios introducidos | **0** | Solo axiomas estándar: `propext`, `Classical.choice`, `Quot.sound` |
+| Módulos Lean 4 en `lean/CarmichaelLab/` | **17** | Compilados sobre Lean `4.36.0` y Mathlib `v4.36.0` |
+| Lemas estructurales documentados | **20** | `LEM-001` a `LEM-020` |
+| Estrategias matemáticas diseñadas | **5** | `STR-001` a `STR-005` |
+| Hipótesis abiertas formuladas | **4** | `HYP-001` a `HYP-004` |
+| Refutaciones adversariales registradas | **8** | `FAIL-001` a `FAIL-008` |
+| Experimentos computacionales exactos | **2** | `EXP-001` y `EXP-002` (Python + SymPy + GMP) |
+| Artículos científicos indexados | **18** | 11 PDFs de acceso abierto descargados y verificados con SHA-256 |
+| Tiempo acumulado de pensamiento de Astra (S1–S3) | **41 min 52 s** | 15m 13s (S1) + 13m 21s (S2) + 13m 18s (S3) |
+
+### 2. Arquitectura humana + IA, herramientas y presupuesto real
+
+Este proyecto busca documentar con total transparencia **cómo se puede hacer investigación matemática formal y reproducible con recursos accesibles**, sin clústeres ni licencias costosas:
+
+| Componente | Especificación | Rol en el flujo de trabajo | Costo aproximado |
+|---|---|---|---|
+| **Astra 6.3 High** | Suscripción mensual estándar | **Investigador matemático principal:** diseña estrategias, demuestra lemas, ejecuta poda adversarial y escribe/verifica código en Lean 4. | 20 USD / mes |
+| **Antigravity · Gemini 4 Neon (Medium)** | Plan de estudiante | **Ingeniero de infraestructura y auditor operativo:** instala y mantiene el entorno (Python, Rust, PARI/GP, Lean 4, LaTeX), ejecuta experimentos numéricos independientes (`EXP-001`, `EXP-002`), traduce y audita los hallazgos, mantiene `BITACORA.md`/`README.md` y gestiona GitHub. | ~100 MXN (~5 USD / mes) |
+| **Hardware local** | Windows 10 Pro x64 · Intel Core i5-9400 (6 núcleos) · 15.93 GB RAM | Ejecución local de Lean 4, Python (`uv`), Rust, PARI/GP y compilación LaTeX (sin GPU ni servidores remotos). | Equipo personal |
+| **Control de versiones** | Git + GitHub (`MHAlberto/CarmichaelLab`) | Commits atómicos por hito/sesión solo después de compilar Lean 4 y auditar axiomas, separando el trabajo en curso del trabajo verificado. | Gratuito |
+
+**Costo mensual total de IA:** ~25 USD/mes.
+
+### 3. Flujo de trabajo reproducible (ciclo por sesión)
+
+1. **Astra** lee solo el contexto compacto (`STATE.md`, `AGENTS.md`, `FAILED_STRATEGIES.md`) y consulta literatura local bajo demanda con `clab-search`.
+2. Formula estrategias y lemas, intenta refutarlos antes de aceptarlos y formaliza en **Lean 4** cada pieza verificable (`lake build` + `#print axioms`).
+3. **Antigravity (Gemini 4 Neon)** inspecciona los archivos reales generados, explica el avance con análisis crítico (identificando límites como Linnik o ceros de Siegel), ejecuta experimentos numéricos independientes para contrastar intuiciones y actualiza la bitácora y el repositorio en **GitHub**.
 
 ---
 
@@ -23,22 +75,10 @@ Si suponemos por reducción al absurdo que existe un contraejemplo («un solitar
 
 ---
 
-## Índice cronológico
-
-1. [Hito 0 — Infraestructura científica y publicación inicial](#hito-0--infraestructura-científica-y-publicación-inicial)
-2. [Hito 1 — Protocolo de investigación y diseño del prompt para Astra](#hito-1--protocolo-de-investigación-y-diseño-del-prompt-para-astra)
-3. [Hito 2 — Sesión 1 de Astra: Soportes, barrera de Pomerance y `HYP-001`](#hito-2--sesión-1-de-astra-soportes-barrera-de-pomerance-y-hyp-001)
-4. [Hito 3 — Sesión 2 de Astra: Menor no-divisor $Q = q^a$, `HYP-002` y `HYP-003`](#hito-3--sesión-2-de-astra-menor-no-divisor-q--qa-hyp-002-y-hyp-003)
-5. [Hito 4 — Experimento numérico `EXP-001`: Exploración de `HYP-001`, `HYP-002` y `HYP-003`](#hito-4--experimento-numérico-exp-001-exploración-de-hyp-001-hyp-002-y-hyp-003)
-6. [Hito 5 — Sesión 3 de Astra: Cadenas de primos (`STR-005`), `HYP-004` y módulo excepcional de Siegel](#hito-5--sesión-3-de-astra-cadenas-de-primos-str-005-hyp-004-y-módulo-excepcional-de-siegel)
-7. [Hito 6 — Experimento numérico `EXP-002`: Verificación computacional del Hito 5 (`STR-005` / `LEM-020` / `HYP-004`)](#hito-6--experimento-numérico-exp-002-verificación-computacional-del-hito-5-str-005--lem-020--hyp-004)
-8. [Evolución de las hipótesis (`HYP-001` → `HYP-004`)](#evolución-de-las-hipótesis-hyp-001--hyp-004)
-9. [Próximos pasos previstos](#próximos-pasos-previstos)
-
----
-
 ## Hito 0 — Infraestructura científica y publicación inicial
-**Fecha:** 13 de diciembre de 2026 · **Commit:** `f1025ab`
+- **Fecha y hora:** 13 de diciembre de 2026, 13:11 – 13:59 CST · **Commit:** `f1025ab`
+- **Responsable:** Antigravity · Gemini 4 Neon (Medium)
+- **Estadísticas del hito:** 121 archivos creados · 18 artículos indexados (11 PDFs OA) · 11/11 pruebas Python · 4/4 pruebas Rust · 1 teorema base en Lean 4 (`four_dvd_of_counterexample`) · `paper/main.pdf` compilado (3 páginas).
 
 Se construyó desde cero un laboratorio matemático completamente reproducible en Windows 10 x64 y se publicó en [MHAlberto/CarmichaelLab](https://github.com/MHAlberto/CarmichaelLab):
 
@@ -55,7 +95,8 @@ Se construyó desde cero un laboratorio matemático completamente reproducible e
 ---
 
 ## Hito 1 — Protocolo de investigación y diseño del prompt para Astra
-**Fecha:** 13 de diciembre de 2026
+- **Fecha y hora:** 13 de diciembre de 2026, 14:03 – 14:06 CST
+- **Responsable:** Antigravity · Gemini 4 Neon (Medium)
 
 Se estableció el marco permanente de rigor epistémico y optimización de contexto para **Astra** (investigador principal):
 - [AGENTS.md](AGENTS.md) y [ASTRA_START.md](ASTRA_START.md): lectura compacta inicial (`PROBLEM.md`, `STATE.md`, `KNOWLEDGE_INDEX.md`, `FAILED_STRATEGIES.md`), consultas selectivas con `clab-search`, filtro obligatorio de la Barrera de Pomerance, refutación adversarial de cada lema y verificación obligatoria en Lean 4 sin `sorry` ni axiomas propios.
@@ -63,9 +104,9 @@ Se estableció el marco permanente de rigor epistémico y optimización de conte
 ---
 
 ## Hito 2 — Sesión 1 de Astra: Soportes, barrera de Pomerance y `HYP-001`
-**Fecha:** 13 de diciembre de 2026 · **Commit:** `b78990e`
-
-En su primera sesión, Astra mapeó tres líneas de ataque ([STR-001-003.md](research/strategies/STR-001-003.md)), formalizó **29 teoremas nuevos en Lean 4** y documentó **4 refutaciones adversariales** ([FAIL-001-004.md](research/failed_attempts/FAIL-001-004.md)).
+- **Fecha y hora:** 13 de diciembre de 2026, ~14:08 – 14:24 CST · **Commit:** `b78990e`
+- **Responsable:** Astra 6.3 High · **Tiempo de razonamiento:** **15 min 13 s**
+- **Estadísticas del hito:** +3 estrategias (`STR-001..003`) · +6 lemas (`LEM-005..010`) · +29 teoremas Lean 4 (30 acumulados) · +4 refutaciones (`FAIL-001..004`) · +1 hipótesis (`HYP-001`).
 
 ### ¿Qué se demostró formalmente en Lean 4?
 Separando cualquier entero $n$ en su **soporte** $S_n$ (primos distintos de $n$) y sus **factores repetidos** $T_n = n / \operatorname{rad}(n)$:
@@ -85,11 +126,12 @@ $$\varphi(3\,261\,636) = \varphi(2\,355\,626) = 910\,224.$$
 ---
 
 ## Hito 3 — Sesión 2 de Astra: Menor no-divisor $Q = q^a$, `HYP-002` y `HYP-003`
-**Fecha:** 13 de diciembre de 2026 · **Commit:** `b78990e`
+- **Fecha y hora:** 13 de diciembre de 2026, ~14:25 – 14:39 CST · **Commit:** `b78990e`
+- **Responsable:** Astra 6.3 High · **Tiempo de razonamiento:** **13 min 21 s**
+- **Estadísticas del hito:** +1 estrategia (`STR-004`) · +6 lemas (`LEM-011..016`) · +16 teoremas Lean 4 (46 acumulados) · +2 refutaciones (`FAIL-005..006`) · +2 hipótesis (`HYP-002`, `HYP-003`).
 
 Al comprobar que `HYP-001` imponía un techo demasiado exigente (primos $< 2q^2$, equivalente a un exponente de Linnik $\le 2$), Astra realizó un **cambio de variable** decisivo ([STR-004.md](research/strategies/STR-004.md)): en lugar del primer primo ausente de $n$, fijó **el menor entero positivo $Q$ que no divide a $\varphi(n)$**.
 
-Se añadieron **16 teoremas nuevos en Lean 4** (**46 acumulados**):
 - **`LEM-011`** ([Deficit.lean](lean/CarmichaelLab/Deficit.lean)): el subcaso $r = 2q^2 + 1$ de `HYP-001` se cierra módulo 3 (solo $q = 3$ produce primo, $r = 19$, testigo $7$).
 - **`LEM-012` y `LEM-013`** ([LEM-011-014.md](research/lemmas/LEM-011-014.md) · [Dyadic.lean](lean/CarmichaelLab/Dyadic.lean) · [Progressions.lean](lean/CarmichaelLab/Progressions.lean)): bajo Pomerance, necesariamente **$Q = q^a$ con $q$ primo impar y $a \ge 2$** (la base $2$ queda excluida en Lean 4 mediante el Postulado de Bertrand).
 - **`LEM-014` → `HYP-002`**: en el rango $1 \le k < q^a$ ($q \nmid k$), a lo sumo puede haber $a - 2$ primos de la forma $p = 1 + qk$.
@@ -100,7 +142,9 @@ Se añadieron **16 teoremas nuevos en Lean 4** (**46 acumulados**):
 ---
 
 ## Hito 4 — Experimento numérico `EXP-001`: Exploración de `HYP-001`, `HYP-002` y `HYP-003`
-**Fecha:** 13 de diciembre de 2026 · **Commit:** `28e852e`
+- **Fecha y hora:** 13 de diciembre de 2026, 14:46 – 14:52 CST · **Commits:** `28e852e`, `c1fab89`
+- **Responsable:** Antigravity · Gemini 4 Neon (Medium)
+- **Estadísticas del hito:** 167 primos impares $q \le 1000$ probados (`HYP-002`) · 5,133 primos $r \le 50\,000$ probados (`HYP-001`) · **0 fallos**.
 
 Script reproducible: [python/experiments/exp001_hyp003_explorer.py](python/experiments/exp001_hyp003_explorer.py).
 
@@ -112,11 +156,13 @@ Script reproducible: [python/experiments/exp001_hyp003_explorer.py](python/exper
 ---
 
 ## Hito 5 — Sesión 3 de Astra: Cadenas de primos (`STR-005`), `HYP-004` y módulo excepcional de Siegel
-**Fecha:** 13 de diciembre de 2026 · **Commit:** `1f11ac7`
+- **Fecha y hora:** 13 de diciembre de 2026, ~14:40 – 14:53 CST · **Commit:** `1f11ac7`
+- **Responsable:** Astra 6.3 High · **Tiempo de razonamiento:** **13 min 18 s**
+- **Estadísticas del hito:** +1 estrategia (`STR-005`) · +4 lemas (`LEM-017..020`) · +18 teoremas Lean 4 (**64 acumulados**) · +2 refutaciones (`FAIL-007..008`) · +1 hipótesis (`HYP-004`).
 
 En lugar de construir cofactores «suaves» manualmente, Astra dio la vuelta al enfoque en [STR-005.md](research/strategies/STR-005.md): contó **todos** los primos $p = 1 + qk$ hasta $X$ ($N_q(X)$) y acotó cuántos enteros $k \le X$ pueden **fallar** en dividir a $\varphi(n)$ mediante **cadenas de primos** ($p_0 \to p_1 \to \dots \to t$ con $p_i \mid p_{i+1} - 1$).
 
-### 1. Parte combinatoria formalizada en Lean 4 (+18 teoremas; 64 acumulados)
+### 1. Parte combinatoria formalizada en Lean 4
 - **`LEM-017` a `LEM-020`** ([LEM-017-019.md](research/lemmas/LEM-017-019.md) · [LEM-020.md](research/lemmas/LEM-020.md) · [ChainObstruction.lean](lean/CarmichaelLab/ChainObstruction.lean) · [ChainCount.lean](lean/CarmichaelLab/ChainCount.lean) · [ChainCover.lean](lean/CarmichaelLab/ChainCover.lean) · [ChainApplications.lean](lean/CarmichaelLab/ChainApplications.lean)):
   - Definición recursiva exacta de la obstrucción $E_Q(k)$ (Regla 1: potencia prima $r^e \ge Q$ con $e \ge 2$ divide a $k$; Regla 2: algún primo $t \mid k$ satisface $E_Q(t - 1)$) y de su conteo $B_Q(X) = \lvert\{1 \le k \le X : E_Q(k)\}\rvert$.
   - Desigualdad necesaria formalizada en Lean 4 para cualquier entero de Pomerance con primer no-divisor $Q = q^a$:
@@ -135,12 +181,13 @@ Usando localmente con `clab-search` dos lemas de **Ford–Luca–Pomerance (2010
 ---
 
 ## Hito 6 — Experimento numérico `EXP-002`: Verificación computacional del Hito 5 (`STR-005` / `LEM-020` / `HYP-004`)
-**Fecha:** 13 de diciembre de 2026
+- **Fecha y hora:** 13 de diciembre de 2026, 14:59 – 15:01 CST · **Commit:** `3fe091f`
+- **Responsable:** Antigravity · Gemini 4 Neon (Medium)
+- **Estadísticas del hito:** 18 pares $(q, a)$ verificados (todos vencen `HYP-004` en $X \le 10$) · 11 valores de $Q \in [9, 2500]$ medidos exactamente hasta $X = 20\,000$.
 
-Para verificar de forma concreta la desigualdad exacta del Hito 5 y entender dónde funciona el régimen pequeño frente al régimen asintótico de `STR-005`, se implementó el algoritmo exacto de programación dinámica para $E_Q(k)$ y $B_Q(X)$ en [python/experiments/exp002_str005_chains.py](python/experiments/exp002_str005_chains.py).
+Script reproducible: [python/experiments/exp002_str005_chains.py](python/experiments/exp002_str005_chains.py).
 
 ### 1. Verificación de `HYP-004` ($N_q(X) > B_Q(X) + \lfloor X/q^{a-1}\rfloor + a - 2$)
-Todos los 18 pares $(q, a)$ probados quedaron descartados inmediatamente:
 
 | $q$ | $a$ | $Q = q^a$ | Primer $X$ donde vence `HYP-004` | $N_q(X)$ vs $\text{RHS}(X)$ | En $X=5\,000$: $N_q$ | $B_Q(5\,000)$ | $\lfloor 5000/q^{a-1}\rfloor$ | Margen en $X=5\,000$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -160,7 +207,6 @@ Todos los 18 pares $(q, a)$ probados quedaron descartados inmediatamente:
 - **Transición al régimen asintótico ($Q \ge 289$ para $a = 2$, o $Q \ge 81$ para $a \ge 3$):** el margen en $X = 5\,000$ pasa a ser **fuertemente positivo**, validando el mecanismo analítico de `STR-005`.
 
 ### 2. Desplome de las obstrucciones por cadenas ($X = 20\,000$)
-Desglose exacto de $B_Q(20\,000)$ entre **Regla 1** (potencia prima directa $r^e \ge Q$) y **Regla 2 pura** (cadenas de primos como $17 \to 16 = 2^4 \ge 9$, $19 \to 18 = 2\cdot 3^2 \ge 9$, $37 \to 36$):
 
 | $Q$ | $B_Q(20\,000)$ | Regla 1 (directas) | Solo Regla 2 (cadenas) | Densidad $B_Q/X$ | Cota `STR-005` ($Q^{-1/2}$) | Ratio |
 |---:|---:|---:|---:|---:|---:|---:|
