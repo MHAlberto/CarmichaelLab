@@ -146,12 +146,28 @@ Our experiments further motivate three open candidate conjectures (strictly clas
 \begin{conjecture}[\texttt{ML-HYP-001}]
 $F(n) = 1$ if and only if $n \in \{1, 2, 4\}$.
 \end{conjecture}
-\begin{conjecture}[\texttt{ML-HYP-002}]
-For every squarefree $a \ge 1$ and every odd prime $p \nmid a$, $F((ap)^2) \ge F(a^2) + 1$ (verified with $0$ violations across $102{,}600$ pairs for $p \in \{3, 5, 7, 11\}$; note that for $p = 2$, $754$ decreases of $-1$ occur, starting at $a = 17$).
+\begin{conjecture}[\texttt{ML-HYP-002b} (refined in Iteration~002)]
+For every squarefree $a \ge 1$ and every odd prime $p \nmid a$, $F((ap)^2) \ge F(a^2)$ (non-decreasing; $0$ decreases across $2{,}530{,}000+$ pairs, vs.\ $25{,}495$ decreases of $-1$ for $p = 2$). Moreover, for $p = 3$ and $3 \nmid a$, $F((3a)^2) \ge F(a^2) + 1$ ($0$ exceptions across $759{,}910$ pairs). The unrestricted strict-increase version (\texttt{ML-HYP-002}) was refuted in Iteration~002 (\texttt{ML-FAIL-003}) by $\Delta = 0$ stagnations at $p = 5$ ($a = 642{,}001 = 401\cdot 1601$, $F = 27$) and $p = 4703$ ($a = 94 = 2\cdot 47$, $F = 2$).
 \end{conjecture}
 \begin{conjecture}[\texttt{ML-HYP-003}]
-For all squarefree $a \ge 2$, $F(a^2) \ge c\,\tau(\varphi(a^2)) / (\log(a^2) + 2)$ for an absolute constant $c > 0$ (empirical minimum ratio $0.9085$ across $611{,}433$ rows, achieved at $a = 755{,}666$).
+For all squarefree $a \ge 2$, $F(a^2)$ satisfies a power-law lower envelope in $\tau_{\mathrm{even}}(\varphi(a^2))$ and $\log(a^2) + 1$.
 \end{conjecture}
+
+\section{Iteration~002 Expansion (\texttt{ML-EXP-002}): $8.04\text{M}$ Evaluations, 12 Models, and Lower-Envelope Optimization}
+In a second iteration (\texttt{ML-EXP-002}), we resumed our Rust checkpoint engine to $5\times$ scale: $1 \le n \le 5\times 10^6$ (Dataset~A, $5{,}000{,}000$ complete rows), all squarefree $1 \le a \le 5\times 10^6$ (Dataset~B, $3{,}039{,}633$ complete rows, $n = a^2 \le 2.5\times 10^{13}$), and $25{,}000$ Dataset~C supports ($7{,}271$ complete rows) augmented with adversarial safe-prime ($p = 2q+1$) and $p \equiv 11 \pmod{12}$ families, totaling $8{,}046{,}904$ complete exact evaluations with $600/600$ exact SymPy matches and $0$ Pomerance integers.
+
+Key findings from the 12-model suite and 12-property battery include:
+\begin{enumerate}
+  \item \textbf{Persistence at $3\text{M}+$ scale:} $G(a^2) = \text{first\_missing\_prime}(a)$ holds across all $3{,}046{,}904$ squarefree squares in Datasets~B and~C ($0$ exceptions), and $F(n) = 1 \iff n \in \{1, 2, 4\}$ persists across all $8{,}046{,}904$ evaluations.
+  \item \textbf{Two additional proven lemmas (\texttt{ML-LEM-003}, \texttt{ML-LEM-004}):} Direct verification confirms $(r - 1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ (implying any Pomerance integer exceeds $10^{86{,}585}$). Furthermore, for the five Fermat primes $F_i = 2^{2^i}+1$ ($i=0,\dots,4$), setting $n_k = 2\prod_{i=0}^k F_i$ yields $\varphi(n_k) = 2^{2^{k+1}-1}$, whose divisors $2^m$ produce only $2$ and $F_j$ ($j \le k$), proving rigorously that $E(n_k) = 0$ for all $k \le 4$ (including $n_4 = 8{,}589{,}934{,}590$).
+  \item \textbf{Parity mechanism confirmed via $\tau_{\mathrm{even}}(\varphi(n))$:} Replacing $\log\tau(\varphi)$ by $\log\tau_{\mathrm{even}}(\varphi) = \log\!\left(\frac{v_2(\varphi)}{v_2(\varphi)+1}\tau(\varphi)\right)$ drives the $\omega(\varphi)$ regression coefficient from $-0.0989$ to $+0.0064 \approx 0$.
+  \item \textbf{MLP predictive ceiling vs.\ OOD extrapolation:} A neural MLP achieves $R^2_{\log} = 0.9852$ in-distribution (within $+0.0096$ of the 4-term symbolic law's $0.9756$) but collapses OOD ($R^2_{\log} = 0.2259$), whereas the 4-term symbolic law achieves OOD $R^2 = 0.9884$.
+  \item \textbf{Exact LP lower envelope (\texttt{M12}):} Linear programming over the lower hull of Dataset~B yields
+  \[
+    F(n) \;\ge\; 6.2886 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))^{1.3924}}{(\log n + 1)^{2.1141}},
+  \]
+  which exhibits \textbf{$0$ violations across all $3{,}039{,}633$ rows of Dataset~B} and \textbf{$0$ violations across all $7{,}271$ OOD and adversarial rows of Dataset~C} (median tightness $F/\text{bound} = 4.75$).
+\end{enumerate}
 
 \section{Limitations}
 Statistical generalization and finite verification up to $10^6$ do not constitute mathematical proofs. Moreover, $6{,}493$ high-$\omega$ rows of Dataset~C exceeded our $500{,}000$-divisor or $64$-bit divisor threshold and were excluded from training rather than approximated. Finally, even a complete proof of $F(n) \ge 1$ resolves only Pomerance's branch of Carmichael's conjecture, leaving non-Pomerance fibers open.

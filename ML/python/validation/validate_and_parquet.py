@@ -33,11 +33,10 @@ def sympy_pomerance_exact(n: int) -> dict:
     }
 
 
-def validate_csv_against_sympy(csv_path: Path, sample_size: int = 120) -> dict:
-    df = pd.read_csv(csv_path, dtype={"n": str, "a": str, "phi": str, "radical": str, "tail_factor": str, "sigma": str, "support": str, "witnesses": str}, keep_default_na=False)
+def validate_df_against_sympy(df: pd.DataFrame, file_name: str, sample_size: int = 200) -> dict:
     comp = df[df["computation_complete"] == 1]
-    # Pick first 30 rows + deterministic sample of rows where n <= 10^10 (fast for SymPy)
-    small_mask = comp["n"].str.len() <= 10
+    # Pick first 30 rows + deterministic sample of rows where n <= 10^12 (fast for SymPy)
+    small_mask = comp["n"].str.len() <= 12
     sub = comp[small_mask]
     head_idx = list(sub.index[:30])
     extra = sub.iloc[30:].sample(n=min(sample_size - len(head_idx), max(0, len(sub) - 30)), random_state=42) if len(sub) > 30 else sub.iloc[0:0]
@@ -54,7 +53,7 @@ def validate_csv_against_sympy(csv_path: Path, sample_size: int = 120) -> dict:
                 print(f"MISMATCH n={n} col={k}: rust={got} vs sympy={v}")
                 break
     return {
-        "file": csv_path.name,
+        "file": file_name,
         "rows_total": int(len(df)),
         "rows_complete": int(len(comp)),
         "rows_incomplete": int(len(df) - len(comp)),
@@ -95,7 +94,7 @@ def csv_to_parquet_and_sample(tag: str, raw_csv: Path) -> dict:
         sample_df = pd.concat([df.iloc[:100], df.iloc[100:].sample(n=400, random_state=42)])
     sample_df.to_csv(sample_csv, index=False)
 
-    stats = validate_csv_against_sympy(raw_csv)
+    stats = validate_df_against_sympy(df, raw_csv.name, sample_size=200)
     stats["parquet_bytes"] = out_parquet.stat().st_size
     stats["sample_rows"] = len(sample_df)
     return stats

@@ -248,6 +248,54 @@ pub fn generate_dataset_c(
         }
     }
 
+    // 4b. Adversarial safe-prime supports (p = 2q+1 with q prime => minimal tau(p-1)=4)
+    let safe_primes: Vec<u64> = sieve
+        .primes
+        .iter()
+        .copied()
+        .filter(|&p| p >= 5 && sieve.is_prime_fast(((p - 1) / 2) as u64))
+        .map(|p| p as u64)
+        .collect();
+    if safe_primes.len() >= 50 {
+        for _ in 0..3500 {
+            let sz = 2 + rng.gen_range(4); // 2..=5 safe primes
+            let mut sup = Vec::with_capacity(sz + 2);
+            let prefix_mode = rng.gen_range(3);
+            if prefix_mode == 1 {
+                sup.push(2);
+            } else if prefix_mode == 2 {
+                sup.push(2);
+                sup.push(3);
+            }
+            for _ in 0..sz {
+                sup.push(safe_primes[rng.gen_range(safe_primes.len().min(600))]);
+            }
+            push_cfg(&mut seen, &mut configs, "safe_prime_adv", sup);
+        }
+    }
+
+    // 4c. Low-v2/v3 adversarial supports (p = 11 mod 12 => 4 nmid p-1 and 3 nmid p-1)
+    let low_mod12_primes: Vec<u64> = sieve
+        .primes
+        .iter()
+        .copied()
+        .filter(|&p| p >= 11 && p % 12 == 11)
+        .map(|p| p as u64)
+        .collect();
+    if low_mod12_primes.len() >= 50 {
+        for _ in 0..3500 {
+            let sz = 2 + rng.gen_range(4);
+            let mut sup = Vec::with_capacity(sz + 1);
+            if rng.gen_range(2) == 0 {
+                sup.push(2);
+            }
+            for _ in 0..sz {
+                sup.push(low_mod12_primes[rng.gen_range(low_mod12_primes.len().min(1000))]);
+            }
+            push_cfg(&mut seen, &mut configs, "low_mod12_adv", sup);
+        }
+    }
+
     // 5. Prefix + extra random primes (many-prime and mixed supports)
     while configs.len() < target_count {
         let mode = rng.gen_range(4);

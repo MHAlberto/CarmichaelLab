@@ -1,7 +1,7 @@
 {
   "dataset": "A",
-  "last_completed_end": 1000000,
-  "total_rows": 1000000,
+  "last_completed_end": 5000000,
+  "total_rows": 5000000,
   "incomplete_rows": 0,
-  "elapsed_seconds": 2.830106
+  "elapsed_seconds": 13.0814749
 }

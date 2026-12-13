@@ -27,6 +27,7 @@ ML/data/raw/*.csv
 ML/data/processed/*.parquet
 ML/data/witnesses/*.parquet
 ML/models/*.cbm
+ML/catboost_info/
 ML/models/*.joblib
 ML/models/*.pkl
 ML/paper/*.aux
