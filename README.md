@@ -1,84 +1,212 @@
-# CarmichaelLab
+<div align="center">
 
-**CarmichaelLab** es un entorno científico reproducible, computacional y de demostración formal en **Lean 4** dedicado a investigar la **conjetura de Carmichael sobre la función totiente de Euler** (1907 / 1922):
+<h1>CarmichaelLab</h1>
 
-> Para todo entero positivo $n$, existe un entero positivo $m \neq n$ tal que $\varphi(m) = \varphi(n)$.  
-> Equivalentemente, $A(k) = \#\varphi^{-1}(k) \neq 1$ para todo $k \in \mathbb{Z}_{>0}$.
+<p>
+  <strong>Entorno científico reproducible, computacional y de demostración formal en Lean 4</strong><br />
+  Investigación matemática sobre la conjetura de Carmichael para la función totiente de Euler (1907 / 1922)
+</p>
 
-**Estado actual:** **CONJETURA ABIERTA** · **46 teoremas verificados en Lean 4** (0 `sorry`, 0 `admit`, 0 axiomas propios).
+<p>
+  <a href="BITACORA.md">Bitácora</a> &middot;
+  <a href="paper/main.tex">Manuscrito (LaTeX)</a> &middot;
+  <a href="paper/main.pdf">PDF</a> &middot;
+  <a href="STATE.md">Estado vivo</a> &middot;
+  <a href="lean/README.md">Lean 4</a> &middot;
+  <a href="LITERATURE_INDEX.md">Literatura</a> &middot;
+  <a href="TOOLS.md">Herramientas</a>
+</p>
 
----
+<p>
+  <strong>Estado de la conjetura:</strong> Abierta &nbsp;|&nbsp;
+  <strong>Verificación formal:</strong> 46 teoremas auditados en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
+</p>
 
-## Accesos directos principales
+</div>
 
-| Sección | Archivo / Ruta | Descripción |
-|---|---|---|
-| 📖 **Bitácora del proyecto** | [BITACORA.md](BITACORA.md) | Registro cronológico completo de hitos, sesiones de Astra, hipótesis y experimentos |
-| 📄 **Artículo científico (Paper)** | [paper/main.tex](paper/main.tex) · [paper/main.pdf](paper/main.pdf) | Plantilla `amsart` en inglés (aquí se consolidará el paper final cuando existan resultados definitivos) |
-| 🧠 **Estado vivo** | [STATE.md](STATE.md) | Resumen compacto del estado actual y próximo objetivo matemático |
-| 🎯 **Problema y notación** | [PROBLEM.md](PROBLEM.md) · [NOTATION.md](NOTATION.md) | Enunciado exacto, desambiguaciones e identificadores persistentes (`DEF`, `THM`, `LEM`, `HYP`, `FAIL`) |
-| 🤖 **Protocolo de Astra** | [AGENTS.md](AGENTS.md) · [ASTRA_START.md](ASTRA_START.md) | Reglas de investigación, poda adversarial y auditoría formal |
-| ✅ **Formalización en Lean 4** | [lean/README.md](lean/README.md) · [lean/CarmichaelLab/](lean/CarmichaelLab/) | Lean `4.36.0` + Mathlib `v4.36.0`, 46 teoremas auditados con `#print axioms` |
-| 🔬 **Investigación activa** | [research/strategies/](research/strategies/) · [research/lemmas/](research/lemmas/) · [research/failed_attempts/](research/failed_attempts/) | Estrategias (`STR`), lemas (`LEM`), refutaciones (`FAIL`) y auditorías (`research/proofs/`) |
-| 📊 **Experimentos** | [python/experiments/](python/experiments/) | Scripts exactos y reproducibles (e.g., [exp001_hyp003_explorer.py](python/experiments/exp001_hyp003_explorer.py)) |
-| 📚 **Literatura y conocimiento** | [LITERATURE_INDEX.md](LITERATURE_INDEX.md) · [KNOWLEDGE_INDEX.md](KNOWLEDGE_INDEX.md) | 18 artículos indexados (11 PDFs OA descargados), BibTeX y base de conocimiento |
-| 🛠️ **Entorno y herramientas** | [TOOLS.md](TOOLS.md) · [ENVIRONMENT_REPORT.md](ENVIRONMENT_REPORT.md) | Python (`uv`), Rust, PARI/GP 2.19.1, Lean 4 y puentes CLI/JSON |
+<h2>Enunciado del problema</h2>
 
----
+<p>
+  Sea $\varphi : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ la función totiente de Euler y defínase la multiplicidad de preimagen
+  $A(k) = \lvert\varphi^{-1}(k)\rvert$. La <strong>conjetura de Carmichael</strong> afirma que para todo entero positivo $n$
+  existe un entero positivo $m \neq n$ tal que $\varphi(m) = \varphi(n)$; de forma equivalente:
+</p>
 
-## Mapa lógico actual de la investigación
+$$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
 
-```text
-                Conjetura de Carmichael
-            (No existe ningún solitario n)
-                          │
-        ┌─────────────────┴─────────────────┐
-        ▼                                   ▼
-   RAMA 1: Pomerance                RAMA 2: Fuera de Pomerance
-   (Ningún primo exterior           (Sí hay primos exteriores
-    con p-1 | φ(n))                  p ∤ n con p-1 | φ(n))
-        │                                   │
-   [LEM-007, LEM-008] ✅              [LEM-005, LEM-006] ✅
-   Reducido a cuadrados a²            (Quitar / añadir 1 primo)
-        │                                   │
-   [LEM-010, LEM-012, LEM-013] ✅     [LEM-009] ✅
-   Primer no-divisor Q = q^a          (Intercambio mixto de
-   con q primo impar, a ≥ 2            varios primos a la vez)
-        │                                   │
-   [LEM-014, LEM-016] ✅              [PENDIENTE] ❓
-   HYP-002 ⇒ HYP-003 ⇒ ¬∃P(n)         Construcción / obstrucción
-   (Abiertas; probadas en EXP-001)    de soportes fuera de P(n)
-```
+<p>
+  Este repositorio separa explícitamente el problema de los números de Carmichael, la función $\lambda(n)$ y la conjetura de Sierpiński
+  (resuelta para todo $k \ge 2$ por Ford, 1999). Todos los detalles formales y convenciones se recogen en
+  <a href="PROBLEM.md">PROBLEM.md</a> y <a href="NOTATION.md">NOTATION.md</a>.
+</p>
 
----
+<h2>Navegación principal</h2>
 
-## Arquitectura del repositorio
+<table>
+  <thead>
+    <tr>
+      <th align="left">Sección</th>
+      <th align="left">Ubicación</th>
+      <th align="left">Propósito</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Bitácora de investigación</strong></td>
+      <td><a href="BITACORA.md">BITACORA.md</a></td>
+      <td>Registro cronológico de hitos, sesiones de Astra, hipótesis formuladas y experimentos.</td>
+    </tr>
+    <tr>
+      <td><strong>Artículo científico (Paper)</strong></td>
+      <td><a href="paper/main.tex">paper/main.tex</a> &middot; <a href="paper/main.pdf">paper/main.pdf</a></td>
+      <td>Manuscrito <code>amsart</code> en inglés; albergará el artículo definitivo al consolidarse resultados rigurosos.</td>
+    </tr>
+    <tr>
+      <td><strong>Estado vivo</strong></td>
+      <td><a href="STATE.md">STATE.md</a></td>
+      <td>Resumen compacto del estado actual, dependencias abiertas y siguiente objetivo matemático.</td>
+    </tr>
+    <tr>
+      <td><strong>Protocolo de investigación</strong></td>
+      <td><a href="AGENTS.md">AGENTS.md</a> &middot; <a href="ASTRA_START.md">ASTRA_START.md</a></td>
+      <td>Directrices de rigor epistémico, filtro de Pomerance, poda adversarial y auditoría en Lean 4.</td>
+    </tr>
+    <tr>
+      <td><strong>Formalización en Lean 4</strong></td>
+      <td><a href="lean/README.md">lean/README.md</a> &middot; <a href="lean/CarmichaelLab/">lean/CarmichaelLab/</a></td>
+      <td>Módulos compilados sobre Lean <code>4.36.0</code> y Mathlib <code>v4.36.0</code> con auditoría de axiomas.</td>
+    </tr>
+    <tr>
+      <td><strong>Resultados y estrategias</strong></td>
+      <td><a href="research/strategies/">strategies/</a> &middot; <a href="research/lemmas/">lemmas/</a> &middot; <a href="research/failed_attempts/">failed_attempts/</a></td>
+      <td>Líneas de ataque (<code>STR</code>), lemas (<code>LEM</code>), refutaciones (<code>FAIL</code>) y auditorías (<a href="research/proofs/">proofs/</a>).</td>
+    </tr>
+    <tr>
+      <td><strong>Experimentos computacionales</strong></td>
+      <td><a href="python/experiments/">python/experiments/</a></td>
+      <td>Scripts exactos y reproducibles (p. ej., <a href="python/experiments/exp001_hyp003_explorer.py">exp001_hyp003_explorer.py</a>).</td>
+    </tr>
+    <tr>
+      <td><strong>Biblioteca y conocimiento</strong></td>
+      <td><a href="LITERATURE_INDEX.md">LITERATURE_INDEX.md</a> &middot; <a href="KNOWLEDGE_INDEX.md">KNOWLEDGE_INDEX.md</a></td>
+      <td>18 trabajos indexados (11 PDFs de acceso abierto descargados), BibTeX y base de conocimiento.</td>
+    </tr>
+    <tr>
+      <td><strong>Infraestructura y entorno</strong></td>
+      <td><a href="ENVIRONMENT_REPORT.md">ENVIRONMENT_REPORT.md</a> &middot; <a href="TOOLS.md">TOOLS.md</a></td>
+      <td>Auditoría del sistema, versiones exactas y puentes CLI/JSON entre Python, Rust, PARI/GP y Lean 4.</td>
+    </tr>
+  </tbody>
+</table>
 
-- `environment/` — Auditoría del sistema ([SYSTEM.md](environment/SYSTEM.md)), versiones exactas ([VERSIONS.md](environment/VERSIONS.md)), `setup.sh` y `doctor.sh`.
-- `literature/` — PDFs de acceso abierto, textos extraídos, 18 fichas en `notes/`, `references.bib`, `index.json` y `SEARCH_LOG.md`.
-- `knowledge/` — Definiciones, teoremas conocidos, equivalencias, técnicas y problemas abiertos.
-- `python/` — Entorno aislado `uv` (Python 3.12), biblioteca `carmichaellab`, buscador `clab-search`, experimentos y pruebas (`pytest` + `hypothesis`).
-- `rust/` — Crate `carmichaellab-rs` y CLI JSON `carmichaellab-cli` para aritmética exacta de alto rendimiento y certificados de primalidad.
-- `lean/` — Proyecto Lean 4 + Mathlib (`CarmichaelLab`) con todos los teoremas formalizados y `audit_axioms.lean`.
-- `pari/` y `sage/` — Ejemplos ejecutables de PARI/GP 2.19.1 y documentación de SageMath.
-- `research/` — Estrategias, hipótesis, lemas, auditorías de pruebas, intentos refutados y descubrimientos.
-- `paper/` — Manuscrito LaTeX (`amsart`) listo para compilar con `pdflatex` + `bibtex` donde se integrará el artículo final.
-- `scripts/` — Automatización ([lab.ps1](scripts/lab.ps1)), descarga e indexación bibliográfica.
+<h2>Estructura lógica de la investigación</h2>
 
----
+<p>
+  La demostración de la conjetura exige descartar simultáneamente dos clases excluyentes de posibles contraejemplos:
+</p>
 
-## Verificación rápida del laboratorio
+<table>
+  <thead>
+    <tr>
+      <th align="left">Frente</th>
+      <th align="left">Caracterización</th>
+      <th align="left">Verificado en Lean 4</th>
+      <th align="left">Obligación abierta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Rama 1: Barrera de Pomerance</strong></td>
+      <td>Enteros $n$ tales que $(p - 1) \mid \varphi(n) \implies p^2 \mid n$ para todo primo $p$.</td>
+      <td>
+        Suficiencia y reducción a $a^2$ (<code>LEM-007</code>, <code>LEM-008</code>); primer primo ausente (<code>LEM-010</code>);
+        menor no-divisor $Q = q^a$ con $q$ primo impar y $a \ge 2$ (<code>LEM-012</code>, <code>LEM-013</code>);
+        cotas ponderadas en $\mathcal{C}_Q$ (<code>LEM-014</code>, <code>LEM-016</code>).
+      </td>
+      <td>
+        Demostrar <code>HYP-003</code> (o una condición suficiente equivalente) para excluir todo entero de Pomerance.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Rama 2: Fuera de Pomerance</strong></td>
+      <td>Enteros con al menos un primo exterior $p \nmid n$ tal que $(p - 1) \mid \varphi(n)$ o un primo simple $p \parallel n$.</td>
+      <td>
+        Criterios exactos de eliminación e inserción individual (<code>LEM-005</code>, <code>LEM-006</code>) e
+        intercambio simultáneo de soportes (<code>LEM-009</code>), ilustrado en $1806^2$.
+      </td>
+      <td>
+        Demostrar la existencia general de un soporte admisible $S \neq S_n$ que satisfaga las condiciones de <code>LEM-009</code>.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-En Windows PowerShell:
+<h2>Arquitectura del repositorio</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Directorio</th>
+      <th align="left">Contenido</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>environment/</code></td>
+      <td>Auditoría de hardware y software (<a href="environment/SYSTEM.md">SYSTEM.md</a>), versiones exactas (<a href="environment/VERSIONS.md">VERSIONS.md</a>) y scripts de diagnóstico.</td>
+    </tr>
+    <tr>
+      <td><code>literature/</code></td>
+      <td>PDFs de acceso abierto verificados con SHA-256, textos extraídos, 18 fichas en <code>notes/</code>, <code>references.bib</code> e índice JSON.</td>
+    </tr>
+    <tr>
+      <td><code>knowledge/</code></td>
+      <td>Definiciones, teoremas conocidos, reformulaciones equivalentes, técnicas y problemas abiertos con identificadores persistentes.</td>
+    </tr>
+    <tr>
+      <td><code>python/</code></td>
+      <td>Entorno aislado <code>uv</code> (CPython 3.12), paquete <code>carmichaellab</code>, buscador local <code>clab-search</code>, experimentos y suite <code>pytest</code>/<code>hypothesis</code>.</td>
+    </tr>
+    <tr>
+      <td><code>rust/</code></td>
+      <td>Crate <code>carmichaellab-rs</code> y CLI JSON <code>carmichaellab-cli</code> para aritmética exacta, factorización simbólica y certificados de Pratt.</td>
+    </tr>
+    <tr>
+      <td><code>lean/</code></td>
+      <td>Proyecto Lean 4 y Mathlib con la declaración exacta <code>CarmichaelConjecture</code>, módulos auxiliares y <code>audit_axioms.lean</code>.</td>
+    </tr>
+    <tr>
+      <td><code>pari/</code> &middot; <code>sage/</code></td>
+      <td>Ejemplos ejecutables de PARI/GP 2.19.1 y documentación de integración con SageMath.</td>
+    </tr>
+    <tr>
+      <td><code>research/</code></td>
+      <td>Estrategias, hipótesis, lemas, auditorías de pruebas formales, intentos refutados y descubrimientos.</td>
+    </tr>
+    <tr>
+      <td><code>paper/</code></td>
+      <td>Plantilla LaTeX (<code>amsart</code>), bibliografía integrada y PDF compilado.</td>
+    </tr>
+    <tr>
+      <td><code>scripts/</code></td>
+      <td>Automatización en PowerShell (<a href="scripts/lab.ps1">lab.ps1</a>), descarga e indexación bibliográfica.</td>
+    </tr>
+  </tbody>
+</table>
+
+<details>
+  <summary><strong>Comandos de verificación rápida</strong></summary>
 
 ```powershell
 .\scripts\lab.ps1 doctor        # Verifica herramientas instaladas
 .\scripts\lab.ps1 test-python   # Pruebas unitarias, Hypothesis y puentes
 .\scripts\lab.ps1 test-rust     # Pruebas y compilación release de Rust
-.\scripts\lab.ps1 build-lean    # Compila Lean 4 y verifica cero sorry/admit
+.\scripts\lab.ps1 build-lean    # Compila Lean 4 y verifica ausencia de sorry/admit
 .\scripts\lab.ps1 test-pari     # Ejecuta ejemplos de PARI/GP
 .\scripts\lab.ps1 build-paper   # Compila paper/main.tex -> paper/main.pdf
 .\scripts\lab.ps1 verify-all    # Verificación completa del laboratorio
 ```
 
-En entornos POSIX / Git Bash también está disponible [Makefile](Makefile) con los mismos objetivos.
+<p>En entornos POSIX / Git Bash está disponible <a href="Makefile">Makefile</a> con los mismos objetivos.</p>
+
+</details>
