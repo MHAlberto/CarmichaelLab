@@ -36,6 +36,16 @@ paper/*.out
 paper/*.synctex.gz
 paper/*.toc
 paper/sections/*.aux
+divulgador/*.aux
+divulgador/*.bbl
+divulgador/*.blg
+divulgador/*.fdb_latexmk
+divulgador/*.fls
+divulgador/*.log
+divulgador/*.out
+divulgador/*.synctex.gz
+divulgador/*.toc
+divulgador/secciones/*.aux
 
 # Large binaries, caches, logs, and temporary data
 logs/*.log

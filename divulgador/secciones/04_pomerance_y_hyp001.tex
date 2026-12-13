@@ -1,0 +1,67 @@
+\section{La Barrera de Pomerance y la Hipótesis~1 (\texttt{LEM-007}, \texttt{008}, \texttt{010}, \texttt{HYP-001})}
+
+\subsection{Reducción a cuadrados libres de cuadrados (\texttt{LEM-007} y \texttt{LEM-008})}
+
+Usando `LEM-005`, la demostración del Teorema de Pomerance (`LEM-007`, \texttt{Closure.lean}) ocupa tres líneas: si $P(n)$ vale y $\varphi(m) = \varphi(n)$, todo primo $p \mid m$ cumple $p - 1 \mid \varphi(n)$, luego $p^2 \mid n$ y $S_m \subseteq S_n$; además ningún primo de $n$ es simple, así que `LEM-005` impide $S_m \subsetneq S_n$ y obliga a $m = n$.
+
+\begin{lemma}[Reducción a cuadrados, \texttt{LEM-008}, verificado en \texttt{Closure.lean}]
+Existe un entero de Pomerance $n > 0$ \textbf{si y solo si} existe un entero $a > 0$ libre de cuadrados tal que
+\[
+  \forall p \text{ primo}, \qquad (p - 1) \mid \varphi(a^2) \implies p \mid a.
+\]
+\end{lemma}
+
+\begin{proof}
+Si $P(n)$ vale, todo primo de $n$ aparece al menos al cuadrado, de modo que $a = R_n$ cumple $a^2 \mid n$, luego $\varphi(a^2) \mid \varphi(n)$ y todo primo con $(p-1)\mid \varphi(a^2)$ divide a $a$. Recíprocamente, si $a$ cumple la condición, $n = a^2$ satisface $P(n)$.
+\end{proof}
+
+\subsection{El primer primo ausente y la Hipótesis~1 (\texttt{LEM-010})}
+
+Supongamos que existe un entero de Pomerance $n$. Como $n$ tiene finitos divisores primos, existe un \emph{menor primo $r$ que no divide a $n$}. Todos los primos $\ell < r$ dividen a $n$ y, por `LEM-008`, sus cuadrados dividen a $n$. Llamando $P_{<r} = \prod_{\ell < r,\ \ell\text{ primo}} \ell$, se tiene $P_{<r}^2 \mid n$ y por tanto $\varphi(P_{<r}^2) \mid \varphi(n)$. Si $(r - 1)$ dividiera a $\varphi(P_{<r}^2)$, dividiría a $\varphi(n)$ y forzaría $r^2 \mid n$, contradicción.
+
+\begin{theorem}[Obstrucción del primer hueco, \texttt{LEM-010}, verificado en \texttt{FirstGap.lean}]
+Si existe un entero de Pomerance $n$ y $r$ es el menor primo con $r \nmid n$, entonces
+\[
+  (r - 1) \nmid \varphi\!\left(P_{<r}^2\right) = P_{<r} \prod_{\ell < r,\ \ell\text{ primo}} (\ell - 1).
+\]
+En particular, $r - 1$ no puede ser libre de cuadrados.
+\end{theorem}
+
+Invirtiendo esta implicación nace la primera hipótesis del laboratorio:
+
+\begin{hypothesis}[\texttt{HYP-001}, abierta]
+Para todo número primo $r$, se cumple $(r - 1) \mid \varphi(P_{<r}^2)$.
+\end{hypothesis}
+
+En \texttt{FirstGap.lean} está probado el teorema \texttt{no\_pom\_of\_primorial\_test}: si `HYP-001` es cierta, no existe ningún entero de Pomerance.
+
+\subsection{Descomposición por valuaciones y ejemplos concretos de \texttt{HYP-001}}
+
+Para cada potencia prima $q^e \parallel (r - 1)$, como $q < r$ aporta exactamente una copia en $P_{<r}$, la divisibilidad $(r - 1) \mid \varphi(P_{<r}^2)$ equivale componente a componente a:
+\[
+  \sum_{\ell < r,\ \ell\text{ primo}} v_q(\ell - 1) \ge e - 1.
+\]
+Si $e = 1$, la condición es $0 \ge 0$ (automática). Si $e = 2$, pide al menos \textbf{un primo $\ell < r$ con $\ell \equiv 1 \pmod q$}. La Tabla~\ref{tab:hyp001} muestra cómo se cumple esto en ejemplos concretos.
+
+\begin{table}[ht]
+\centering
+\caption{Ejemplos detallados de valuaciones disponibles para \texttt{HYP-001} (calculados en Python).}
+\label{tab:hyp001}
+\begin{tabular}{rrll}
+\toprule
+$r$ & $r - 1$ & Factorización & Valuaciones disponibles $1 + \sum_{\ell<r} v_q(\ell - 1)$ \\
+\midrule
+5   & 4   & $2^2$             & $v_2$: disp.\ $2 \ge 2$ (vía $\ell=3$) \\
+19  & 18  & $2 \cdot 3^2$     & $v_3$: disp.\ $3 \ge 2$ (vía $\ell=7, 13$) \\
+37  & 36  & $2^2 \cdot 3^2$   & $v_3$: disp.\ $6 \ge 2$ (vía $\ell=7, 13, 19, \dots$) \\
+73  & 72  & $2^3 \cdot 3^2$   & $v_2$: disp.\ $31 \ge 3$; $v_3$: disp.\ $11 \ge 2$ \\
+101 & 100 & $2^2 \cdot 5^2$   & $v_5$: disp.\ $6 \ge 2$ (vía $\ell=11, 31, 41, 61, 71$) \\
+109 & 108 & $2^2 \cdot 3^3$   & $v_3$: disp.\ $16 \ge 3$ (vía $\ell=7, 13, 19, \dots$) \\
+197 & 196 & $2^2 \cdot 7^2$   & $v_7$: disp.\ $6 \ge 2$ (vía $\ell=29, 43, 71, 113, 127$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Verificación numérica y choque con Linnik]
+En el experimento \texttt{EXP-001} se verificó `HYP-001` para todos los $5\,133$ primos $r \le 50\,000$ con \textbf{0 fallos}. Sin embargo, demostrarla incondicionalmente para todo $r$ es muy difícil: en el caso $r = cq^2 + 1$ ($e = 2$), exige un primo $\ell \equiv 1 \pmod q$ menor que $cq^2$, es decir, un exponente de Linnik $\le 2$ (cuando incondicionalmente solo se conoce exponente $5$, Xylouris 2011). En la Sesión~2, Astra resolvió el subcaso $c = 2$ (\texttt{LEM-011}: si $q \neq 3$, $3 \mid 2q^2+1$, luego solo existe $q=3 \to r=19$) y cambió de variable para superar este cuello de botella.
+\end{remark}

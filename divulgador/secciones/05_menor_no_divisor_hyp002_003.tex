@@ -1,0 +1,63 @@
+\section{El menor no-divisor $Q = q^a$: \texttt{HYP-002} y \texttt{HYP-003} (\texttt{LEM-012}--\texttt{016})}
+
+Para evitar el cuello de botella de `HYP-001`, en la Sesión~2 (\texttt{STR-004}) Astra sustituyó el «primer primo ausente de $n$» por una variable mucho más rica: \textbf{el menor entero positivo $Q$ que no divide a $M = \varphi(n)$}.
+
+\subsection{Estructura de $Q$ y exclusión de la base $2$ (\texttt{LEM-012} y \texttt{LEM-013})}
+
+\begin{theorem}[Potencia prima mínima y exclusión de $q = 2$, \texttt{LEM-012}--\texttt{013}, Lean~4]
+Sea $n$ un entero de Pomerance y sea $Q$ el menor entero positivo tal que $Q \nmid \varphi(n)$. Entonces
+\[
+  Q = q^a, \qquad \text{donde } q \text{ es un primo impar y } a \ge 2.
+\]
+(La misma conclusión $Q = q^a$ con $a \ge 2$ vale también para el menor no-divisor de $T_n = n/\rad(n)$ en cualquier contraejemplo de Carmichael, sin asumir Pomerance, aunque sin excluir todavía la base $q = 2$.)
+\end{theorem}
+
+\begin{proof}[Esquema de demostración]
+Por el criterio de divisibilidad por potencias primas, alguna potencia prima $q^a \mid Q$ no divide a $M = \varphi(n)$; por minimalidad de $Q$, $Q = q^a$. Como $1 \mid M$, $a \ge 1$. Si $a = 1$, entonces $q - 1 < Q$ divide a $M$, lo que bajo Pomerance fuerza $q^2 \mid n$ y por tanto $q \mid M$, absurdo; luego $a \ge 2$ y $v_q(M) = a - 1$.
+
+Para excluir $q = 2$, supongamos $Q = 2^a$ ($a \ge 2$). Por el \emph{Postulado de Bertrand}, para cada $j \in \{1, \dots, a - 1\}$ existe un primo impar $p_j$ en el intervalo $(2^j, 2^{j+1}]$. Estos $a - 1$ primos son disjuntos (por estar en intervalos disjuntos) y cumplen $p_j - 1 < 2^a = Q$, luego $(p_j - 1) \mid M$. Bajo Pomerance, todos dividen a $n$, aportando $2^{a-1}$ a $D(S_n)$. Como $1 \mid M$ ya obliga a $2 \mid T_n$, resulta $2^a \mid 2\,D(S_n) \mid M$, contradicción.
+\end{proof}
+
+\begin{example}[El argumento de Bertrand en acción para $Q = 16$ y $Q = 64$]
+Si $Q = 16 = 2^4$, los intervalos $(2, 4], (4, 8], (8, 16]$ contienen los primos impares $p_1 = 3$, $p_2 = 5$ (o $7$) y $p_3 = 11$ (o $13$). Cada $p_j - 1$ aporta al menos un factor $2$ (de hecho $2 \cdot 4 \cdot 10 = 80$ aporta $2^4$ ya por sí solo); junto con el $2 \mid T_n$ se acumulan $\ge 2^5$, contradiciendo $2^4 \nmid M$. Para $Q = 64 = 2^6$, los intervalos hasta $64$ proveen $3, 5, 11, 17, 37$, garantizando al menos $2^6 \mid M$.
+\end{example}
+
+\subsection{Cotas de testigos en progresiones (\texttt{LEM-014}--\texttt{016}, \texttt{HYP-002} y \texttt{HYP-003})}
+
+Como todo entero $k < Q = q^a$ divide a $M$, todo primo de la forma $p = 1 + qk$ con $1 \le k < Q$ y $q \nmid k$ cumple $(p - 1) = qk \mid M$ (por coprimalidad de $q$ y $k$), aportando un factor $q$ adicional a $M$. Como $v_q(M) = a - 1$ y el propio $q^2 \mid n$ ya aporta una copia de $q$, resulta:
+\begin{itemize}
+  \item \textbf{\texttt{LEM-014} (\texttt{Progressions.lean}):} bajo $P(n)$ existen \emph{a lo sumo $a - 2$ primos} $p = 1 + qk$ con $1 \le k < q^a$ y $q \nmid k$. Su negación universal (que siempre haya al menos $a - 1$ tales primos) es \textbf{\texttt{HYP-002}}.
+  \item \textbf{\texttt{LEM-015} (\texttt{Multipliers.lean}):} ninguna lista finita \emph{fija} de multiplicadores $k$ sirve para todo primo $q$ (por el teorema chino del resto siempre existe un primo $q$ que hace compuestos todos los $1 + qk$ de la lista).
+  \item \textbf{\texttt{LEM-016} (\texttt{Weighted.lean}):} el rango de cofactores se amplía enormemente a
+  \[
+    \mathcal{C}_Q = \{k > 0 : \text{toda potencia prima } r^e \parallel k \text{ cumple } r^e < Q\} = \{k > 0 : k \mid \mcm(1, \dots, Q - 1)\},
+  \]
+  y un primo $p = 1 + q^{j_p} k_p$ ($1 \le j_p < a$, $q \nmid k_p$, $k_p \in \mathcal{C}_Q$) contribuye con peso $j_p$, obligando a $1 + \sum_{p \in S} j_p < a$. Su negación universal es \textbf{\texttt{HYP-003}}. En Lean~4 está formalizada la cadena $\texttt{HYP-002} \implies \texttt{HYP-003} \implies \neg\exists n,\,P(n)$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Evidencia computacional de \texttt{EXP-001}: testigos de \texttt{HYP-002} frente al mínimo requerido $a - 1$.}
+\label{tab:exp001}
+\begin{tabular}{rrrrrl}
+\toprule
+$q$ & $a$ & $Q = q^a$ & Necesarios ($a - 1$) & Testigos reales ($k < Q$) & Primeros testigos $p\,(k)$ \\
+\midrule
+3  & 2 & 9      & 1 & 2     & $7\,(2),\ 13\,(4)$ \\
+3  & 4 & 81     & 3 & 17    & $7\,(2),\ 13\,(4),\ 31\,(10)$ \\
+5  & 2 & 25     & 1 & 5     & $11\,(2),\ 31\,(6),\ 41\,(8)$ \\
+5  & 4 & 625    & 3 & 86    & $11\,(2),\ 31\,(6),\ 41\,(8)$ \\
+7  & 4 & 2\,401 & 3 & 275   & $29\,(4),\ 43\,(6),\ 71\,(10)$ \\
+11 & 4 & 14\,641 & 3 & 1\,345 & $23\,(2),\ 67\,(6),\ 89\,(8)$ \\
+13 & 4 & 28\,561 & 3 & 2\,443 & $53\,(4),\ 79\,(6),\ 131\,(10)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Cofactores grandes en $\mathcal{C}_{q^2}$ y peor caso hasta $q \le 1000$]
+Entre todos los $167$ primos impares $q \le 1000$ con $a = 2$, `HYP-002` tiene \textbf{0 fallos}: el peor caso fue $q = 521$, donde el techo permitido era $k < 521^2 = 271\,441$, pero el primer testigo ya apareció en $k = 32$ ($p = 16\,673$, el $0{,}01\%$ del techo). Además, `HYP-003` incorpora cofactores $k > q^2$ como:
+\begin{itemize}
+  \item $q = 3$ ($Q = 9$): $k = 10 = 2\cdot 5 \implies p = 31$; $k = 14 = 2\cdot 7 \implies p = 43$; $k = 140 = 4\cdot 5\cdot 7 \implies p = 421$.
+  \item $q = 7$ ($Q = 49$): $k = 54 = 2\cdot 3^3 \implies p = 379$; $k = 60 = 2^2\cdot 3\cdot 5 \implies p = 421$.
+\end{itemize}
+\end{example}

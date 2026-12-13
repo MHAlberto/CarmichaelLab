@@ -1,0 +1,101 @@
+\section{Introducción, números nontotientes y el problema inverso}
+
+\subsection{La función totiente de Euler}
+
+Para todo entero positivo $n \in \Z_{>0}$, la \emph{función totiente de Euler} cuenta cuántos enteros entre $1$ y $n$ son coprimos con $n$:
+\[
+  \varphi(n) = \lvert\{a \in \Z : 1 \le a \le n,\ \gcd(a, n) = 1\}\rvert.
+\]
+Si $n = \prod_{i=1}^r p_i^{a_i}$ es la factorización prima canónica de $n$ (con $p_1 < \dots < p_r$ primos y $a_i \ge 1$), dos propiedades fundamentales gobiernan completamente el comportamiento de $\varphi$:
+\begin{enumerate}
+  \item \textbf{Multiplicatividad:} si $\gcd(u, v) = 1$, entonces $\varphi(uv) = \varphi(u)\varphi(v)$.
+  \item \textbf{Fórmula en potencias primas:} $\varphi(p^a) = p^{a-1}(p - 1)$.
+\end{enumerate}
+En consecuencia,
+\[
+  \varphi(n) = \prod_{i=1}^r p_i^{a_i - 1}(p_i - 1) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right).
+\]
+
+\begin{example}[Cálculo directo]
+Para $n = 360 = 2^3 \cdot 3^2 \cdot 5$:
+\[
+  \varphi(360) = (2^2 \cdot 1)(3^1 \cdot 2)(5^0 \cdot 4) = 4 \cdot 6 \cdot 4 = 96.
+\]
+Para un primo $p$, $\varphi(p) = p - 1$; así $\varphi(13) = 12$ y $\varphi(101) = 100$.
+\end{example}
+
+\subsection{El problema inverso y los números nontotientes}
+
+Dado un entero positivo $k$, el \emph{problema inverso del totiente} consiste en describir el conjunto de preimágenes
+\[
+  \varphi^{-1}(k) = \{n \in \Z_{>0} : \varphi(n) = k\}
+\]
+y su cardinalidad (o \emph{multiplicidad}) $A(k) = \lvert\varphi^{-1}(k)\rvert$.
+
+Como $\varphi(n)$ es par para todo $n \ge 3$ (pues si $p$ es un primo impar que divide a $n$, $2 \mid p - 1 \mid \varphi(n)$, y si $n = 2^a$ con $a \ge 2$, entonces $2 \mid 2^{a-1} = \varphi(n)$), ningún número impar $k > 1$ pertenece a la imagen de $\varphi$. Sin embargo, \emph{tampoco todo número par está en la imagen}.
+
+\begin{definition}[Número nontotiente]
+Un entero positivo $k$ se llama \emph{nontotiente} si $A(k) = 0$, es decir, si no existe ningún $n \in \Z_{>0}$ con $\varphi(n) = k$.
+\end{definition}
+
+\begin{example}[¿Por qué $14$ es el menor nontotiente par?]
+Supongamos que $\varphi(n) = 14 = 2 \cdot 7$. Ningún primo $p$ con $p - 1 \mid 14$ puede aportar el factor $7$, pues los únicos divisores de $14$ son $1, 2, 7, 14$, que dan $d + 1 \in \{2, 3, 8, 15\}$: los únicos primos son $2$ y $3$, ninguno de los cuales divide a $7$. Además $7^2 \mid n$ daría $7 \cdot 6 = 42 \mid \varphi(n)$, imposible. Por tanto $A(14) = 0$.
+
+Los trece primeros nontotientes pares ($\le 100$), calculados exactamente con Python, son:
+\[
+  14,\ 26,\ 34,\ 38,\ 50,\ 62,\ 68,\ 74,\ 76,\ 86,\ 90,\ 94,\ 98.
+\]
+\end{example}
+
+La Tabla~\ref{tab:preimagenes} muestra la distribución exacta de preimágenes para valores pequeños de $k$.
+
+\begin{table}[ht]
+\centering
+\caption{Preimágenes $\varphi^{-1}(k)$ y multiplicidad $A(k)$ para valores pequeños de $k$.}
+\label{tab:preimagenes}
+\begin{tabular}{rrl}
+\toprule
+$k$ & $A(k)$ & Preimágenes $\varphi^{-1}(k)$ \\
+\midrule
+1  & 2  & $\{1, 2\}$ \\
+2  & 3  & $\{3, 4, 6\}$ \\
+4  & 4  & $\{5, 8, 10, 12\}$ \\
+6  & 4  & $\{7, 9, 14, 18\}$ \\
+8  & 5  & $\{15, 16, 20, 24, 30\}$ \\
+10 & 2  & $\{11, 22\}$ \\
+12 & 6  & $\{13, 21, 26, 28, 36, 42\}$ \\
+14 & 0  & $\varnothing$ (nontotiente) \\
+16 & 6  & $\{17, 32, 34, 40, 48, 60\}$ \\
+18 & 4  & $\{19, 27, 38, 54\}$ \\
+20 & 5  & $\{25, 33, 44, 50, 66\}$ \\
+22 & 2  & $\{23, 46\}$ \\
+24 & 10 & $\{35, 39, 45, 52, 56, 70, 72, 78, 84, 90\}$ \\
+26 & 0  & $\varnothing$ (nontotiente) \\
+30 & 2  & $\{31, 62\}$ \\
+32 & 7  & $\{51, 64, 68, 80, 96, 102, 120\}$ \\
+34 & 0  & $\varnothing$ (nontotiente) \\
+36 & 8  & $\{37, 57, 63, 74, 76, 108, 114, 126\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Enunciado de la conjetura de Carmichael y desambiguaciones}
+
+Al observar la Tabla~\ref{tab:preimagenes} salta a la vista un fenómeno sorprendente: $A(k)$ toma los valores $0, 2, 3, 4, 5, 6, 7, 8, 10$, pero \textbf{nunca toma el valor $1$}.
+
+\begin{conjecture}[Carmichael, 1907 / 1922~\cite{carmichael1907,carmichael1922}]
+\label{conj:carmichael}
+Para todo entero positivo $n$ existe un entero positivo $m \neq n$ tal que $\varphi(m) = \varphi(n)$. Equivalentemente,
+\[
+  A(k) \neq 1 \qquad \text{para todo } k \in \Z_{>0}.
+\]
+\end{conjecture}
+
+\begin{remark}[Qué \emph{no} es esta conjetura]
+Conviene distinguir explícitamente la Conjetura~\ref{conj:carmichael} de tres objetos afines:
+\begin{enumerate}
+  \item \emph{Números de Carmichael:} compuestos $n$ tales que $a^{n-1} \equiv 1 \pmod n$ para todo $\gcd(a,n)=1$ (el menor es $561$; Alford, Granville y Pomerance demostraron en 1994 que hay infinitos).
+  \item \emph{Función $\lambda(n)$ de Carmichael:} el exponente universal del grupo $(\Z/n\Z)^\times$.
+  \item \emph{Conjetura de Sierpiński (1960):} afirma que todo entero $c \ge 2$ es un valor de $A(k)$ para algún $k$. Fue demostrada incondicionalmente por Kevin Ford en 1999~\cite{ford1999}, dejando a $c = 1$ (la conjetura de Carmichael) como el único caso abierto del espectro de multiplicidades.
+\end{enumerate}
+\end{remark}

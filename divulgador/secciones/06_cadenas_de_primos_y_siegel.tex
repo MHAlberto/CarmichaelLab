@@ -1,0 +1,85 @@
+\section{Cadenas de primos, la desigualdad maestra y ceros de Siegel (\texttt{LEM-017}--\texttt{020}, \texttt{STR-005})}
+
+En la Sesión~3, en lugar de fabricar cofactores «suaves» a mano, Astra invirtió la pregunta: \emph{si contamos \textbf{todos} los primos $p = 1 + qk$ con $1 \le k \le X$, ¿cuántos de esos $k$ pueden fallar en dividir a $\varphi(n)$?}
+
+\subsection{Obstrucciones recursivas y cadenas de primos (\texttt{LEM-017}--\texttt{020})}
+
+Dado $Q = q^a$, definimos recursivamente el predicado de obstrucción $E_Q(k)$ mediante exactamente dos reglas (\texttt{LEM-017}):
+\begin{enumerate}
+  \item \textbf{Regla 1 (directa):} alguna potencia prima $r^e \ge Q$ con $e \ge 2$ divide a $k$.
+  \item \textbf{Regla 2 (por cadena):} algún primo $t \mid k$ satisface $E_Q(t - 1)$.
+\end{enumerate}
+Sea $B_Q(X) = \lvert\{1 \le k \le X : E_Q(k)\}\rvert$ y $N_q(X) = \lvert\{1 \le k \le X : 1 + qk \text{ primo}\}\rvert$.
+
+\begin{example}[Cadenas reales de primos calculadas con Python]
+Una obstrucción de la Regla~2 remonta cualquier factor primo fallido hasta una potencia prima $d = r^e \ge Q$ a través de una \emph{cadena de primos} $p_0 \to p_1 \to p_2 \to \dots$ donde $p_i \mid (p_{i+1} - 1)$:
+\begin{itemize}
+  \item Desde $d = 9 = 3^2$: $9 \to 19 \to 191 \to 383$ (pues $9 \mid 18$, $19 \mid 190$, $191 \mid 382$) y $9 \to 19 \to 229 \to 2\,749$.
+  \item Desde $d = 16 = 2^4$: $16 \to 17 \to 103 \to 619$ y $16 \to 17 \to 137 \to 823$.
+  \item Desde $d = 25 = 5^2$: $25 \to 101 \to 607 \to 3\,643$ y $25 \to 101 \to 809 \to 1\,619$.
+  \item Desde $d = 49 = 7^2$: $49 \to 491 \to 983 \to 13\,763$ y $49 \to 491 \to 3\,929 \to 47\,149$.
+  \item Desde $d = 121 = 11^2$: $121 \to 1\,453 \to 8\,719 \to 34\,877$.
+\end{itemize}
+Así, para $Q = 9$, el número $k = 38 = 2 \cdot 19$ cumple $E_9(38)$ aunque ninguna potencia prima $\ge 9$ divida a $38$, gracias a la cadena $9 \mid 19 - 1$.
+\end{example}
+
+\begin{theorem}[Desigualdad maestra y mayorante por cadenas, \texttt{LEM-019}--\texttt{020}, Lean~4]
+Si $n$ es un entero de Pomerance con primer no-divisor $Q = q^a$ de $\varphi(n)$, entonces para todo $X \ge 0$:
+\[
+  N_q(X) \;\le\; U(q, a, X) \coloneqq B_Q(X) + \left\lfloor \frac{X}{q^{a-1}} \right\rfloor + a - 2.
+\]
+Además, $B_Q(X) \le \sum_{d \in D_Q(X)} \left(\lfloor X/d \rfloor + \sum_{j=1}^{\lfloor X/d \rfloor} \sum_{m=1}^X \lvert T(\lfloor X/m \rfloor, 1 + dj)\rvert\right)$, donde $D_Q(X)$ son las potencias primas $r^e \in [Q, X]$ con $e \ge 2$ y $T(y, p)$ es el conjunto de primos $\le y$ alcanzables por cadenas desde $p$.
+\end{theorem}
+
+La \textbf{Hipótesis~4 (\texttt{HYP-004})} postula que para cada par $(q, a)$ ($q$ primo impar, $a \ge 2$) existe algún $X$ tal que $N_q(X) > U(q, a, X)$.
+
+\subsection{Verificación computacional de \texttt{HYP-004} y desplome de cadenas (\texttt{EXP-002})}
+
+Las Tablas~\ref{tab:exp002-hyp004} y~\ref{tab:exp002-densidad} muestran los valores exactos calculados en \texttt{EXP-002}. Se observan dos hechos notables: (i) \emph{todos} los pares probados quedan descartados ya en escalas pequeñas ($X \le 10$); (ii) a partir de $Q \ge 289$ (para $a = 2$) o $Q \ge 81$ (para $a \ge 3$), el margen en $X = 5\,000$ se vuelve fuertemente positivo porque la densidad de cadenas $B_Q(X)/X$ se desploma mucho más rápido que $Q^{-1/2}$.
+
+\begin{table}[ht]
+\centering
+\caption{Verificación exacta de \texttt{HYP-004} (\texttt{EXP-002}): primer $X$ ganador y transición de fase en $X = 5\,000$.}
+\label{tab:exp002-hyp004}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$q$ & $a$ & $Q$ & Primer $X$ & $N_q(X)>\text{RHS}$ & $N_q(5000)$ & $B_Q(5000)$ & $\lfloor 5000/q^{a-1}\rfloor$ & Margen \\
+\midrule
+3   & 2 & 9      & 2  & $1 > 0$ & 865 & 3\,269 & 1\,666 & $-4\,070$ \\
+3   & 4 & 81     & 6  & $3 > 2$ & 865 & 495    & 185    & $+183$ \\
+5   & 2 & 25     & 2  & $1 > 0$ & 689 & 1\,532 & 1\,000 & $-1\,843$ \\
+5   & 3 & 125    & 6  & $2 > 1$ & 689 & 338    & 200    & $+150$ \\
+13  & 2 & 169    & 4  & $1 > 0$ & 545 & 220    & 384    & $-59$ \\
+17  & 2 & 289    & 6  & $1 > 0$ & 526 & 113    & 294    & $+119$ \\
+23  & 2 & 529    & 2  & $1 > 0$ & 491 & 63     & 217    & $+211$ \\
+53  & 2 & 2\,809 & 2  & $1 > 0$ & 451 & 7      & 94     & $+350$ \\
+101 & 2 & 10\,201 & 6 & $1 > 0$ & 414 & 0      & 49     & $+365$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Desglose exacto de obstrucciones en $X = 20\,000$ (\texttt{EXP-002}): Regla~1 directa frente a cadenas puras.}
+\label{tab:exp002-densidad}
+\begin{tabular}{rrrrrrr}
+\toprule
+$Q$ & $B_Q(20\,000)$ & Regla~1 & Solo Regla~2 (cadenas) & $B_Q/X$ & $Q^{-1/2}$ & Ratio \\
+\midrule
+9      & 14\,406 & 4\,798 & 9\,608 & 0.72030 & 0.33333 & 2.16 \\
+49     & 3\,596  & 1\,667 & 1\,929 & 0.17980 & 0.14286 & 1.26 \\
+169    & 1\,082  & 676    & 406    & 0.05410 & 0.07692 & 0.70 \\
+529    & 341     & 285    & 56     & 0.01705 & 0.04348 & 0.39 \\
+1\,000 & 186     & 162    & 24     & 0.00930 & 0.03162 & 0.29 \\
+2\,500 & 69      & 67     & 2      & 0.00345 & 0.02000 & 0.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reducción analítica y aparición de los ceros de Siegel (\texttt{STR-005})}
+
+Combinando `LEM-020` con dos lemas analíticos de Ford, Luca y Pomerance~\cite{ford_luca_pomerance2010} (Lema~3.1 sobre cadenas de primos y Lema~2.4 sobre primos en progresiones aritméticas), Astra dedujo en prosa (\texttt{STR-005}) que:
+\[
+  U(q, a, X) \ll_{B, \varepsilon} X Q^{-1/2 + \varepsilon} + \log Q \qquad (1 \le X \le Q^B),
+\]
+mientras que, para $Y$ suficientemente grande y $Y \le q^a \le Y^C$, \textbf{todas} las bases primas $q$ satisfacen $N_q(X) \gg X / \log(qX)$ \textbf{excepto a lo sumo una única base prima $q$}, ligada a un hipotético \emph{cero excepcional de Siegel} $\beta$ cercano a $1$ de una función $L(s, \chi)$ real módulo $q$.

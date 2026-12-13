@@ -9,6 +9,7 @@
 
 <p>
   <a href="BITACORA.md">Bitácora</a> &middot;
+  <a href="divulgador/monografia_carmichael.pdf">Monografía de estudio (PDF)</a> &middot;
   <a href="paper/main.tex">Manuscrito (LaTeX)</a> &middot;
   <a href="paper/main.pdf">PDF</a> &middot;
   <a href="STATE.md">Estado vivo</a> &middot;
@@ -55,6 +56,11 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
       <td><strong>Bitácora y estadísticas</strong></td>
       <td><a href="BITACORA.md">BITACORA.md</a></td>
       <td>Registro cronológico de hitos, tiempos de razonamiento, modelos/suscripciones, estadísticas de teoremas, hipótesis y experimentos.</td>
+    </tr>
+    <tr>
+      <td><strong>Monografía de estudio y divulgación</strong></td>
+      <td><a href="divulgador/monografia_carmichael.tex">monografia_carmichael.tex</a> &middot; <a href="divulgador/monografia_carmichael.pdf">PDF (18 págs.)</a></td>
+      <td>Paper formal expositivo en español (<code>amsart</code>) con historia, demostraciones paso a paso, tablas exactas, ejemplos pequeños y de gran escala y catálogo de los 95 teoremas en Lean 4.</td>
     </tr>
     <tr>
       <td><strong>Artículo científico (Paper)</strong></td>

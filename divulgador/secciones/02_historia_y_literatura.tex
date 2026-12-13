@@ -1,0 +1,82 @@
+\section{Historia y panorama de la literatura científica}
+
+\subsection{Carmichael (1907 y 1922): la demostración fallida y el nacimiento de la conjetura}
+
+En 1907, Robert D. Carmichael publicó una nota breve~\cite{carmichael1907} afirmando haber demostrado la Conjetura~\ref{conj:carmichael}. Quince años después, en 1922~\cite{carmichael1922}, reconoció que su argumento contenía una brecha inadvertida al intentar sustituir factores primos cuando $4 \mid n$, se retractó de la demostración y la formuló formalmente como conjetura abierta.
+
+En esa misma nota de 1922 inauguró el \emph{método de divisores forzados}. Veamos sus primeros pasos explícitamente:
+
+\begin{lemma}[Eliminación de impares y de $2 \parallel n$]
+\label{lem:4div}
+Todo contraejemplo $n$ a la Conjetura~\ref{conj:carmichael} (es decir, con $A(\varphi(n)) = 1$) satisface $4 \mid n$.
+\end{lemma}
+
+\begin{proof}
+Si $n$ es impar, entonces $2n \neq n$ y $\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)$, contradicción. Si $2 \parallel n$, entonces $n/2$ es impar, $n/2 \neq n$ y $\varphi(n/2) = \varphi(n)$, contradicción. Luego $4 \mid n$.
+\end{proof}
+
+\begin{example}[Cómo se fuerzan los primeros primos $3^2, 7^2, 43^2$]
+Supongamos $A(\varphi(n)) = 1$. Por el Lema~\ref{lem:4div}, $4 \mid n$, así que $n/2$ es par y $\varphi(n) = 2\,\varphi(n/2)$.
+\begin{itemize}
+  \item \emph{Fuerza $3 \mid n$:} si $3 \nmid n$, entonces $m = 3 \cdot (n/2)$ cumple $\gcd(3, n/2) = 1$, $m \neq n$ y $\varphi(m) = \varphi(3)\varphi(n/2) = 2\varphi(n/2) = \varphi(n)$, contradicción.
+  \item \emph{Fuerza $3^2 \mid n$:} si $3 \parallel n$, entonces $b = n/3$ es par y $\varphi(n) = 2\varphi(b) = \varphi(2b)$ con $2b \neq n$, contradicción. Luego $9 \mid n$.
+  \item \emph{Fuerza $7 \mid n$ y $7^2 \mid n$:} como $2^2 \cdot 3^2 \mid n$, $n/6$ es divisible por $6$ y $\varphi(n) = 6\,\varphi(n/6)$. Si $7 \nmid n$, $m = 7(n/6)$ da $\varphi(m) = \varphi(n)$. Si $7 \parallel n$, $\varphi(n) = 6\varphi(n/7) = \varphi(6 \cdot n/7)$ porque $2, 3 \mid (n/7)$. Luego $7^2 \mid n$.
+  \item \emph{Fuerza $43^2 \mid n$:} como $2^2 \cdot 3^2 \cdot 7^2 \mid n$, el divisor $d = 2 \cdot 3 \cdot 7 = 42$ cumple $42 + 1 = 43$ primo, lo que fuerza por el mismo razonamiento $43^2 \mid n$.
+\end{itemize}
+Iterando este mecanismo, Carmichael demostró en 1922 que cualquier contraejemplo debe cumplir $n > 10^{37}$.
+\end{example}
+
+\subsection{Klee (1947, 1969), Erd\H{o}s (1958) y la escalada de cotas inferiores}
+
+Victor L. Klee Jr.~\cite{klee1947,klee1969} sistematizó las reglas de divisores forzados (en particular, demostró que todo primo de Fermat $p = 2^k + 1$ que divida a un contraejemplo $n$ debe dividirlo al cuadrado $p^2 \mid n$, pues si $p \parallel n$ entonces $m = 2^k (n/p)$ preserva $\varphi$ gracias a que $2 \mid (n/p)$) y elevó la cota a $n > 10^{400}$.
+
+Por otra parte, Paul Erd\H{o}s~\cite{erdos1958} demostró en 1958 un resultado estructural profundo:
+
+\begin{theorem}[Propagación de Erd\H{o}s, 1958~\cite{erdos1958}]
+Si existe al menos un entero $k_0$ con $A(k_0) = c$ (para cualquier $c \ge 1$), entonces existen infinitos $k$ con $A(k) = c$; de hecho, para todo $\varepsilon > 0$ y $x$ suficientemente grande,
+\[
+  V_c(x) = \lvert\{k \le x : A(k) = c\}\rvert > x^{1 - \varepsilon}.
+\]
+En particular, si la conjetura de Carmichael falla una vez, falla infinitas veces.
+\end{theorem}
+
+La técnica de divisores forzados fue ampliada computacionalmente por Masai y Vallette~\cite{masai_vallette1982} ($n > 10^{10\,000}$), Schlafly y Wagon~\cite{schlafly_wagon1994} ($n > 10^{10\,000\,000}$) y finalmente por Kevin Ford~\cite{ford1998} ($n > 10^{10^{10}}$). La Tabla~\ref{tab:hitos-literatura} resume los hitos históricos.
+
+\begin{table}[ht]
+\centering
+\caption{Hitos históricos principales en la literatura sobre la conjetura de Carmichael.}
+\label{tab:hitos-literatura}
+\begin{tabular}{lll}
+\toprule
+Año & Autores & Contribución principal \\
+\midrule
+1907 & Carmichael~\cite{carmichael1907} & Primera afirmación (demostración con brecha) \\
+1922 & Carmichael~\cite{carmichael1922} & Retractación, conjetura formal, $n > 10^{37}$ \\
+1947 & Klee~\cite{klee1947} & Reglas generales de divisores forzados, $n > 10^{400}$ \\
+1958 & Erd\H{o}s~\cite{erdos1958} & Un contraejemplo implica infinitos ($V_1(x) > x^{1-\varepsilon}$) \\
+1974 & Pomerance~\cite{pomerance1974} & Condición suficiente para contraejemplo (Barrera de Pomerance) \\
+1982 & Masai--Vallette~\cite{masai_vallette1982} & Cota inferior $n > 10^{10\,000}$ \\
+1994 & Schlafly--Wagon~\cite{schlafly_wagon1994} & Cota inferior $n > 10^{10\,000\,000}$ \\
+1998 & Ford~\cite{ford1998} & Orden exacto de $V(x)$ y cota $n > 10^{10^{10}}$ \\
+1999 & Ford~\cite{ford1999} & Prueba de Sierpiński: $\forall c \ge 2$, $\exists k$ con $A(k) = c$ \\
+2010 & Ford--Luca--Pomerance~\cite{ford_luca_pomerance2010} & Cadenas de primos y valores comunes de $\varphi$ y $\sigma$ \\
+2011 & Luca--Pollack~\cite{luca_pollack2011} & Función aritmética derivada de la condición de Pomerance \\
+2024--26 & Li--Sha~\cite{li_sha2024}, Shannon--Shiue--He~\cite{shannon_shiue_he2025} & Análogos en $\mathbb{F}_q[x]$ y familias estructuradas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pomerance (1974): la gran barrera estructural}
+
+En 1974, Carl Pomerance~\cite{pomerance1974} publicó un teorema de dos páginas que redefinió cómo entendemos el problema:
+
+\begin{theorem}[Condición suficiente de Pomerance, 1974~\cite{pomerance1974}]
+\label{thm:pomerance}
+Sea $n \in \Z_{>0}$. Si para todo primo $p$ se cumple la implicación
+\[
+  (p - 1) \mid \varphi(n) \implies p^2 \mid n,
+\]
+entonces $A(\varphi(n)) = 1$ (es decir, $n$ es un contraejemplo a la conjetura de Carmichael).
+\end{theorem}
+
+Llamaremos \emph{entero de Pomerance} a todo entero $n > 0$ que satisfaga esta condición (denotada $P(n)$). Su relevancia estratégica es absoluta: \textbf{cualquier demostración de la conjetura de Carmichael tiene que demostrar en particular que no existe ningún entero de Pomerance}, y además debe cubrir los posibles contraejemplos que \emph{no} cumplan $P(n)$.

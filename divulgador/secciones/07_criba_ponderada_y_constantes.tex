@@ -1,0 +1,101 @@
+\section{Criba ponderada, dos escalas y constantes explícitas (\texttt{LEM-021}--\texttt{029}, \texttt{STR-006}--\texttt{007})}
+
+\subsection{Cómo usar el cero de Siegel en contra del entero de Pomerance (\texttt{STR-006})}
+
+En la Sesión~4, Astra enfrentó el único obstáculo analítico restante de `STR-005` —el posible módulo excepcional de Siegel— mediante una técnica clásica de teoría analítica de números (inspirada en Friedlander--Iwaniec):
+
+\begin{enumerate}
+  \item Si $q$ tiene un carácter real primitivo $\chi \pmod q$ con un cero real $\beta$ muy próximo a $1$, definimos la función aritmética no negativa
+  \[
+    \rho(n) = (1 * \chi)(n) = \sum_{d \mid n} \chi(d).
+  \]
+  En un primo $p$, $\rho(p) = 1 + \chi(p)$ vale $2$ si $\chi(p) = 1$ (primo \emph{descompuesto}) y vale \textbf{$0$ si $\chi(p) = -1$} (primo \emph{inerte}).
+  \item La proximidad de $\beta$ a $1$ obliga a que casi todos los primos en el rango medio $(z, \sqrt{x}]$ sean inertes ($\chi(p) = -1$). Por ello, los enteros compuestos sin factores primos $\le z$ aportan una masa $\rho$ diminuta.
+  \item Mediante una criba por bloques (\texttt{LEM-023}, \texttt{LEM-024}) en la escala $X_1 = Q^{30\,000}$ y la desigualdad finita de masa (\texttt{LEM-025}, formalizada en \texttt{SiftedMass.lean}), se deduce en prosa:
+  \[
+    N_q(Q^{30\,000}) \;\gg\; \frac{Q^{30\,000}}{Q^{1/4}(\log Q)^{47}} \;\gg\; Q^{30\,000 - 1/3},
+  \]
+  que supera a $U(q, a, Q^{30\,000}) = O(Q^{30\,000 - 5/12})$.
+  \item \textbf{Argumento de dos escalas (\texttt{LEM-026}):} si $q$ \emph{no} es excepcional, falla en $X_0 = Q^{B_0}$ por `STR-005`; si $q$ \emph{sí} es excepcional, falla en $X_1 = Q^{30\,000}$ por `LEM-024`. Así, bajo revisión independiente de la prosa analítica, toda la Rama~1 queda reducida asintóticamente a un conjunto finito $q^a < Q_0$.
+\end{enumerate}
+
+\begin{example}[El efecto Heegner/Siegel visto en números reales (\texttt{EXP-003})]
+El primo de Heegner $q = 163$ es el análogo numérico clásico de un carácter casi-Siegel: su símbolo de Legendre $\chi(p) = (\tfrac{p}{163})$ vale $-1$ para \emph{todos} los primos $p < 41$. La Tabla~\ref{tab:exp003-rho} verifica exactamente la desigualdad \texttt{LEM-025} ($\sum_{n \in S} \rho(n) \le 1 + 2N_q(X) + \sum_{p \in P}\sum_{n \in S, p\mid n}\rho(n)$) y muestra cómo en $q = 163$ la masa de compuestos se desploma a $276$ (frente a $868$ en $q = 43$), concentrando el \textbf{59.5\%} de toda la masa cribada en los primos $p \equiv 1 \pmod{163}$. Además, en \texttt{EXP-003} se comprobó la identidad multiplicativa de \texttt{LEM-023} sobre $6\,552$ ternas $(q, d, m)$ con \textbf{0 discrepancias}.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Verificación exacta de \texttt{LEM-025} y concentración de masa prima en $q = 163$ (\texttt{EXP-003}).}
+\label{tab:exp003-rho}
+\begin{tabular}{rrrrrrrrl}
+\toprule
+$q$ & $z$ & $X$ & $\sum_{n \in S}\rho(n)$ & $2N_q(X)$ & Suma compuestos & RHS (\texttt{LEM-025}) & Masa prima & Válida \\
+\midrule
+7   & 5  & 2\,000 & 1\,007 & 546 & 628 & 1\,175 & 54.2\% & Sí \\
+11  & 5  & 2\,000 & 808    & 488 & 394 & 883    & 60.4\% & Sí \\
+23  & 7  & 2\,000 & 828    & 408 & 529 & 938    & 49.3\% & Sí \\
+43  & 11 & 2\,000 & 991    & 414 & 868 & 1\,283 & 41.8\% & Sí \\
+67  & 13 & 2\,000 & 946    & 384 & 783 & 1\,168 & 40.6\% & Sí \\
+163 & 23 & 2\,000 & 585    & 348 & 276 & 625    & 59.5\% & Sí \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Certificado corto (\texttt{LEM-027}) extendido hasta $Q \le 200\,000$}
+
+En \texttt{ShortScale.lean}, Astra formalizó que en la escala corta $X_* = q^{a-1} - 1$ se tiene $B_Q(X_*) = 0$ y $\lfloor X_*/q^{a-1}\rfloor = 0$, por lo que \texttt{HYP-004} se reduce exactamente a
+\[
+  \lvert\{1 \le k < q^{a-1} : 1 + qk \text{ primo}\}\rvert \ge a - 1.
+\]
+En \texttt{EXP-003} y \texttt{generar\_ejemplos.py} verificamos este criterio sobre \textbf{todos los 120 pares $(q, a)$ con $Q = q^a \le 200\,000$}: \textbf{120/120 certificados (0 fallos)}. La Tabla~\ref{tab:lem027-ext} muestra una selección incluyendo los casos grandes.
+
+\begin{table}[ht]
+\centering
+\caption{Certificación computacional de \texttt{LEM-027} hasta $Q = q^a \le 200\,000$ (120/120 pares aprobados).}
+\label{tab:lem027-ext}
+\begin{tabular}{rrrrrrl}
+\toprule
+$q$ & $a$ & $Q = q^a$ & $X_* = q^{a-1}-1$ & Necesarios & Encontrados & Primeros primos \\
+\midrule
+3   & 2  & 9        & 2      & 1  & 1         & $7$ \\
+5   & 2  & 25       & 4      & 1  & 1         & $11$ \\
+101 & 2  & 10\,201  & 100    & 1  & 14        & $607,\ 809,\ 1213$ \\
+5   & 6  & 15\,625  & 3\,124 & 5  & 450       & $11,\ 31,\ 41$ \\
+3   & 9  & 19\,683  & 6\,560 & 8  & 1\,108    & $7,\ 13,\ 19$ \\
+5   & 7  & 78\,125  & 15\,624 & 6 & $\ge 506$ & $11,\ 31,\ 41$ \\
+307 & 2  & 94\,249  & 306    & 1  & 31        & $1229,\ 5527,\ 7369$ \\
+3   & 11 & 177\,147 & 59\,048 & 10 & $\ge 510$ & $7,\ 13,\ 19$ \\
+443 & 2  & 196\,249 & 442    & 1  & 43        & $887,\ 2659,\ 6203$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Eliminación de FLP~3.1 y constantes explícitas (\texttt{LEM-028}--\texttt{029}, \texttt{STR-007})}
+
+En la Sesión~5, Astra eliminó la constante implícita del Lema~3.1 de Ford--Luca--Pomerance demostrando una cota explícita por contracción de columnas módulo $W = \prod_{r \le y} r$ (\texttt{LEM-028}): para $D \ge 1$, $s = 1 + 1/D$, $y = (4D^2)^D$ y $p > y$,
+\[
+  \lvert T(Y, p)\rvert \le 4DW\,(Y/p)^s,
+\]
+de donde obtiene (\texttt{LEM-029}, con $D = 12B$ y $X = Q^B$):
+\[
+  U(q, a, X) \le C(B)\,X\,Q^{-5/12}, \qquad C(B) = 6\bigl(1 + 4D y^y (1 + D)^2\bigr) + 3.
+\]
+Los experimentos \texttt{EXP-004} y \texttt{EXP-005} confirmaron las desigualdades de columnas (para $D=1, W=6$: $0{,}0912 \le 0{,}75$ y $0{,}3654 \le 0{,}75$), $14/14$ cotas de cadenas y $20/20$ telescopados discretos, pero también revelaron la magnitud doblemente exponencial del umbral teórico $R(B)$ (Tabla~\ref{tab:exp005-scale}).
+
+\begin{table}[ht]
+\centering
+\caption{Escala doblemente logarítmica de las constantes explícitas $C(B)$ y $R(B)$ (\texttt{EXP-005}).}
+\label{tab:exp005-scale}
+\begin{tabular}{rrrrr}
+\toprule
+$B$ & $D = 12B$ & $\log_{10}(y)$ & $\log_{10}\log_{10}(C(B))$ & $\log_{10}\log_{10}(R(B))$ \\
+\midrule
+1      & 12      & 33.13       & 34.65       & 35.72 \\
+3      & 36      & 133.73      & 135.85      & 136.93 \\
+10     & 120     & 571.25      & 574.01      & 575.09 \\
+100    & 1\,200  & 8\,112.51   & 8\,116.42   & 8\,117.50 \\
+1\,000 & 12\,000 & 105\,125.07 & 105\,130.09 & 105\,131.17 \\
+30\,000 & 360\,000 & 4\,217\,279.40 & 4\,217\,286.02 & 4\,217\,287.10 \\
+\bottomrule
+\end{tabular}
+\end{table}

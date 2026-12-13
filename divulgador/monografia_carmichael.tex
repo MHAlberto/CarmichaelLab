@@ -1,0 +1,58 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{conjecture}[theorem]{Conjetura}
+\newtheorem{hypothesis}[theorem]{Hipótesis}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{example}[theorem]{Ejemplo}
+\newtheorem{remark}[theorem]{Observación}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\mcm}{\operatorname{mcm}}
+
+\title[Conjetura de Carmichael: Teoría, Ejemplos y Formalización]{La Conjetura de Carmichael sobre la Función Totiente de Euler:\\[4pt]
+Historia, Estructura, Ejemplos Computacionales y Avances Formales en Lean~4}
+
+\author{CarmichaelLab --- Serie de Estudio y Divulgación Matemática}
+\date{13 de diciembre de 2026}
+
+\begin{document}
+
+\begin{abstract}
+Esta monografía expositiva y de estudio presenta de forma rigurosa, autocontenida y profusamente ejemplificada el estado actual del conocimiento sobre la conjetura de Carmichael para la función totiente de Euler (1907/1922), que afirma que ningún valor de $\varphi(n)$ se alcanza una única vez. Se recorre primero la evolución histórica y bibliográfica del problema (Carmichael, Klee, Erd\H{o}s, Pomerance, Masai--Vallette, Schlafly--Wagon, Ford y Luca--Pollack), y a continuación se desarrollan con demostraciones detalladas, tablas exactas y ejemplos numéricos pequeños y de gran escala los resultados obtenidos y verificados formalmente en Lean~4 durante las cinco primeras sesiones de investigación de \textsc{CarmichaelLab} (95 teoremas auditados, 29 lemas estructurales, 7 estrategias, 4 hipótesis abiertas y 13 refutaciones adversariales). No se reclama en este texto una demostración completa de la conjetura, que permanece abierta; el objetivo es ofrecer una guía clara para dominar la teoría, auditar cada paso e identificar las fronteras activas de investigación.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\input{secciones/01_introduccion_y_ejemplos}
+\input{secciones/02_historia_y_literatura}
+\input{secciones/03_soportes_e_intercambios}
+\input{secciones/04_pomerance_y_hyp001}
+\input{secciones/05_menor_no_divisor_hyp002_003}
+\input{secciones/06_cadenas_de_primos_y_siegel}
+\input{secciones/07_criba_ponderada_y_constantes}
+\input{secciones/08_catalogo_lean_refutaciones_y_fronteras}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

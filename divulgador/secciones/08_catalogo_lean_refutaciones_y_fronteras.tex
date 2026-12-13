@@ -1,0 +1,47 @@
+\section{Catálogo formal en Lean~4, refutaciones y fronteras abiertas}
+
+\subsection{Arquitectura de los 95 teoremas auditados en Lean~4}
+
+Toda la verificación formal de \textsc{CarmichaelLab} compila sobre \texttt{Lean 4.36.0} y \texttt{Mathlib v4.36.0} con cero usos de \texttt{sorry}, \texttt{admit}, \texttt{sorryAx}, \texttt{native\_decide} o axiomas propios. Las únicas dependencias axiomáticas reportadas por \texttt{\#print axioms} son los tres axiomas estándar de Lean/Mathlib: \texttt{propext}, \texttt{Classical.choice} y \texttt{Quot.sound}.
+
+\begin{table}[ht]
+\centering
+\caption{Resumen de módulos Lean~4 y progreso acumulado a lo largo de las cinco sesiones de Astra.}
+\label{tab:lean-resumen}
+\begin{tabular}{llrr}
+\toprule
+Sesión & Módulos Lean~4 añadidos & Teoremas nuevos & Acumulados \\
+\midrule
+Base & \texttt{Definitions}, \texttt{Totient}, \texttt{KnownResults}, \texttt{Conjecture}, etc. & 1 & 1 \\
+Sesión 1 (15m 13s) & \texttt{Support}, \texttt{Closure}, \texttt{ClosureExample}, \texttt{Exchange}, \texttt{FirstGap} & 29 & 30 \\
+Sesión 2 (13m 21s) & \texttt{Deficit}, \texttt{Dyadic}, \texttt{Progressions}, \texttt{Multipliers}, \texttt{Weighted} & 16 & 46 \\
+Sesión 3 (13m 18s) & \texttt{ChainObstruction}, \texttt{ChainCount}, \texttt{ChainCover}, \texttt{ChainApplications} & 18 & 64 \\
+Sesión 4 (10m 59s) & \texttt{SieveBlocks}, \texttt{SiftedMass}, \texttt{ExceptionalTransfer}, \texttt{ShortScale} & 16 & 80 \\
+Sesión 5 (12m 49s) & \texttt{ChainWeights}, \texttt{ChainAggregate}, \texttt{ChainPower}, \texttt{ChainComparison} & 15 & 95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Catálogo de las 13 refutaciones adversariales (\texttt{FAIL-001}--\texttt{013})}
+
+Uno de los mayores valores pedagógicos del proyecto es haber registrado explícitamente los atajos que parecían prometedores pero resultaron falsos:
+\begin{itemize}
+  \item \texttt{FAIL-001}: $(p-1)\mid\varphi(n)$ con $p \nmid n$ no garantiza un compañero múltiplo de $p$ ($n=36, p=5$).
+  \item \texttt{FAIL-002}: $p \parallel n$ no implica $p \nmid \varphi(n)$ salvo si $p$ es el primo máximo ($n=6, p=2$; $n=21, p=3$).
+  \item \texttt{FAIL-003}: el cierre libre de cuadrados por $p-1 \mid a$ admite el ejemplo $a = 1806 = 2\cdot 3\cdot 7\cdot 43$.
+  \item \texttt{FAIL-004}: en `LEM-009` la divisibilidad $D(B) \mid T_n D(L)$ sin exigir $S_u \subseteq S$ falla ($n=36, S=\{2,5\}$ da $30$ con $\varphi(30)=8 \neq 12$).
+  \item \texttt{FAIL-005}--\texttt{006}: ninguna lista finita fija de multiplicadores $k$ sirve para todos los primos $q$ (`LEM-015`).
+  \item \texttt{FAIL-007}: los productos $uv$ con $u,v < q^2$ no abarcan todos los testigos de `HYP-003` ($q=3, k=140 \to p=421$).
+  \item \texttt{FAIL-008}: el recíproco de `LEM-017` es falso ($b = 1806 \cdot 97$ tiene $E_4(97)$ pero $97 \mid b$).
+  \item \texttt{FAIL-009}--\texttt{011}: ajustes de cotas y signos detectados durante la derivación de la criba ponderada `STR-006`.
+  \item \texttt{FAIL-012}--\texttt{013}: atajos descartados de paridad y multiplicidad en la contracción de columnas de `LEM-028`.
+\end{itemize}
+
+\subsection{Fronteras abiertas: lo que falta para resolver la conjetura}
+
+Con total rigor científico, resumimos las tres obligaciones que separan el estado actual de una demostración completa de la Conjetura~\ref{conj:carmichael}:
+\begin{enumerate}
+  \item \textbf{Revisión independiente y cierre de la Rama~1 (Pomerance):} auditar línea por línea la prosa analítica de `STR-006` y `STR-007`, eliminar la dependencia restante de $(\alpha, x_*)$ del Lema~2.4 de Ford--Luca--Pomerance mediante una estimación individual por módulo primo, y encontrar una vía estructural (no por fuerza bruta, dada la Tabla~\ref{tab:exp005-scale}) para cubrir el conjunto finito $q^a < R_*$.
+  \item \textbf{Ataque sistemático a la Rama~2 (fuera de Pomerance):} demostrar que todo entero $n$ con $R_n^2 \mid n$ que no cumpla $P(n)$ admite siempre algún soporte $S \neq S_n$ que satisfaga las ecuaciones de intercambio de `LEM-009` (u otra obstrucción incompatible con $A(\varphi(n)) = 1$).
+  \item \textbf{Formalización completa:} trasladar eventualmente a Lean~4 las partes analíticas que sobrevivan a la revisión independiente.
+\end{enumerate}

@@ -1,0 +1,89 @@
+\section{Descomposición en soporte, descenso, inserción e intercambios (\texttt{LEM-005}--\texttt{009})}
+
+En la Sesión~1 de \textsc{CarmichaelLab}, Astra introdujo una notación muy limpia que separa los primos distintos de un número de sus copias sobrantes. Para todo entero positivo $x$:
+\begin{itemize}
+  \item $S_x = \{p \text{ primo} : p \mid x\}$ es el \emph{soporte} de $x$.
+  \item $R_x = \rad(x) = \prod_{p \in S_x} p$ es el \emph{radical} de $x$.
+  \item $T_x = x / R_x$ recoge las \emph{copias repetidas} de los primos de $x$ (de modo que $p \mid T_x \iff p^2 \mid x$).
+  \item $D(S) = \prod_{p \in S} (p - 1)$ para cualquier conjunto finito de primos $S$ (con $D(\varnothing) = 1$).
+\end{itemize}
+Con esta notación, la fórmula de Euler adopta una forma sumamente compacta:
+\[
+  \varphi(x) = T_x\,D(S_x).
+\]
+
+\subsection{Eliminación e inserción individual (\texttt{LEM-005} y \texttt{LEM-006})}
+
+\begin{lemma}[Descenso de soporte, \texttt{LEM-005}, verificado en \texttt{Support.lean}]
+Sean $n, m > 0$ con $S_m \subseteq S_n$ y $\varphi(m) = \varphi(n)$. Entonces
+\[
+  T_m = T_n\,D(S_n \setminus S_m).
+\]
+En particular, si $S_m = S_n$ entonces $m = n$. Además, existe un compañero $m \neq n$ con $S_m \subseteq S_n$ \textbf{si y solo si} existe algún primo $p \parallel n$ tal que $S_{p-1} \subseteq S_n$.
+\end{lemma}
+
+\begin{example}[Descenso exitoso vs. descenso fallido]
+\begin{itemize}
+  \item Para $n = 12 = 2^2 \cdot 3$: $S_{12} = \{2, 3\}$, $R_{12} = 6$, $T_{12} = 2$. El primo $3 \parallel 12$ cumple $S_{3-1} = \{2\} \subseteq S_{12}$. Quitando $3$ obtenemos $b = 12/3 = 4$ y $m = (3-1)b = 8$, con $\varphi(8) = 4 = \varphi(12)$.
+  \item Para $n = 15 = 3 \cdot 5$: $S_{15} = \{3, 5\}$, pero $S_{3-1} = \{2\} \not\subseteq S_{15}$. Aplicar ciegamente $(3-1)(15/3) = 10$ falla: $\varphi(10) = 4 \neq 8 = \varphi(15)$.
+  \item Para $n = 36 = 2^2 \cdot 3^2$: ningún primo es simple ($p \parallel 36$), luego \emph{no existe} ningún compañero con soporte contenido en $\{2, 3\}$. Sus compañeros ($13, 21, 26, 28, 42$) introducen todos un primo nuevo ($13$ o $7$).
+\end{itemize}
+\end{example}
+
+\begin{lemma}[Inserción sin bajas, \texttt{LEM-006}, verificado en \texttt{Support.lean}]
+Existe un compañero $m$ con $S_m = S_n \cup \{p\}$ ($p \nmid n$) y $\varphi(m) = \varphi(n)$ \textbf{si y solo si} $(p - 1) \mid T_n$. En tal caso, $m = p \cdot R_n \cdot (T_n / (p - 1))$.
+\end{lemma}
+
+\begin{example}[Fallo de usar $\varphi(n)$ en lugar de $T_n$, \texttt{FAIL-001}]
+Tomemos $n = 36$, donde $\varphi(36) = 12$ y $T_{36} = 6$. Para el primo $p = 5 \nmid 36$, se cumple $p - 1 = 4 \mid 12 = \varphi(36)$, \emph{pero} $4 \nmid 6 = T_{36}$. En efecto, ningún múltiplo $m$ de $5$ cumple $\varphi(m) = 12$: si $5^2 \mid m$ entonces $20 \mid \varphi(m)$, y si $5 \parallel m$ se exigiría $\varphi(m/5) = 3$, imposible porque $\varphi$ nunca vale $3$.
+\end{example}
+
+\subsection{Intercambio simultáneo de soportes (\texttt{LEM-009}) y ejemplos grandes}
+
+Cuando ni el descenso puro (`LEM-005`) ni la inserción pura (`LEM-006`) funcionan, es indispensable \emph{sacar y meter primos a la vez}.
+
+\begin{lemma}[Criterio exacto de intercambio, \texttt{LEM-009}, verificado en \texttt{Exchange.lean}]
+Sean $n > 0$ y $S$ un conjunto finito de primos. Pongamos $B = S \setminus S_n$ (altas) y $L = S_n \setminus S$ (bajas). Existe $m > 0$ con soporte exactamente $S$ y $\varphi(m) = \varphi(n)$ \textbf{si y solo si} existe un entero positivo $u$ tal que
+\[
+  u\,D(B) = T_n\,D(L) \qquad \text{y} \qquad S_u \subseteq S.
+\]
+En tal caso, $m = u \prod_{p \in S} p$ es único. Además, todo primo repetido eliminado ($q \in L$ con $q^2 \mid n$) debe dividir a $D(B)$.
+\end{lemma}
+
+\begin{example}[El bloqueo de $1806^2$ y su desbloqueo mixto, \texttt{FAIL-003}]
+Consideremos $a = 1806 = 2 \cdot 3 \cdot 7 \cdot 43$. Los 16 divisores $d \mid 1806$ que producen $d + 1$ primo son únicamente $1, 2, 6, 42$, dando $2, 3, 7, 43$, todos ellos ya factores de $1806$. Por ello, para
+\[
+  n = 1806^2 = 2^2 \cdot 3^2 \cdot 7^2 \cdot 43^2 = 3\,261\,636,
+\]
+tenemos $T_n = 1806$, de modo que:
+\begin{itemize}
+  \item No existe descenso puro (`LEM-005`), pues todos los primos están al cuadrado.
+  \item No existe inserción pura (`LEM-006`), pues ningún primo $p \nmid 1806$ cumple $(p - 1) \mid 1806$.
+\end{itemize}
+Sin embargo, probando un intercambio mixto con $B = \{13\}$ y $L = \{3\}$ (observando que el primo repetido eliminado $3$ divide a $D(B) = 13 - 1 = 12$):
+\[
+  u = \frac{T_n\,D(\{3\})}{D(\{13\})} = \frac{1806 \cdot 2}{12} = 301 = 7 \cdot 43.
+\]
+Como $S_u = \{7, 43\} \subseteq S = \{2, 7, 13, 43\}$, la condición de `LEM-009` se cumple exactamente y produce
+\[
+  m = u \cdot 2 \cdot 7 \cdot 13 \cdot 43 = 2 \cdot 7^2 \cdot 13 \cdot 43^2 = 2\,355\,626,
+\]
+con $\varphi(3\,261\,636) = \varphi(2\,355\,626) = 910\,224$. Este ejemplo está certificado formalmente en \texttt{ClosureExample.lean}.
+\end{example}
+
+\begin{example}[Ejemplos de gran escala verificados con Python (\texttt{FactoredInt})]
+El mismo mecanismo de `LEM-009` escala a enteros de tamaño arbitrario:
+\begin{enumerate}
+  \item \textbf{Enteros de 33 dígitos:} tomando $n = 2^{50} \cdot 3^2 \cdot 7^2 \cdot 43^2 \cdot 1\,000\,003^2$ y aplicando $B = \{13\}$, $L = \{3\}$ con ajuste del exponente de $2$, obtenemos:
+  \begin{align*}
+    n &= 918\,074\,425\,560\,402\,645\,293\,407\,030\,738\,944, \\
+    m &= 663\,053\,751\,793\,624\,132\,711\,905\,077\,755\,904, \\
+    \varphi(n) = \varphi(m) &= 256\,206\,560\,229\,413\,386\,019\,943\,600\,881\,664.
+  \end{align*}
+  \item \textbf{Enteros astronómicos de $72\,361$ dígitos (doble alta y doble baja):} sea
+  \[
+    n = 2^{100\,000} \cdot 3^2 \cdot 5^2 \cdot 7^{50\,000}, \qquad m = 2^{100\,000} \cdot 11 \cdot 13 \cdot 7^{50\,000}.
+  \]
+  Aquí $B = \{11, 13\}$, $L = \{3, 5\}$, y como $\varphi(3^2 \cdot 5^2) = 6 \cdot 20 = 120 = 10 \cdot 12 = \varphi(11 \cdot 13)$ con $\gcd(11\cdot 13, 2\cdot 7) = 1$, se verifica simbólicamente (sin expandir) que $\varphi(n) = \varphi(m)$ para enteros con $\log_{10}(n) \approx 72\,360.3$.
+\end{enumerate}
+\end{example}
