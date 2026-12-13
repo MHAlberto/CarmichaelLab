@@ -20,8 +20,8 @@ Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo 
 | [Hito 6](#hito-6--experimento-numérico-exp-002-verificación-computacional-del-hito-5-str-005--lem-020--hyp-004) | 14:59 – 15:01 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-002`: cálculo exacto de $E_Q(k)$, $B_Q(X)$ y margen de `HYP-004` hasta $X = 20\,000$ | `3fe091f` |
 | [Hito 7](#hito-7--sesión-4-de-astra-eliminación-asintótica-del-conductor-excepcional-de-siegel-str-006) | ~14:58 – 15:09 | Astra 6.3 High | **10 min 59 s** | `STR-006`, `LEM-021..027`, `FAIL-009..011`, +16 teoremas Lean 4 (80 acumulados), criba ponderada $\rho = 1*\chi$ y certificado corto `LEM-027` | `874ba15` |
 | [Hito 8](#hito-8--experimento-numérico-exp-003-verificación-de-la-sesión-4-lem-027-lem-023-y-lem-025) | 15:10 – 15:12 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-003`: 70/70 pares $Q \le 50\,000$ certificados por `LEM-027`, 6,552 identidades de `LEM-023` y concentración de masa en $q = 163$ | `874ba15` |
-| [Hito 9](#hito-9--sesión-5-de-astra-constantes-explícitas-para-cadenas-de-primos-str-007) | ~15:22 – 15:35 | Astra 6.3 High | **12 min 49 s** | `STR-007`, `LEM-028..029`, `FAIL-012..013`, +15 teoremas Lean 4 (**95 acumulados**), fórmula explícita para $C(B)$ eliminando FLP 3.1 | *Este commit* |
-| [Hito 10](#hito-10--experimento-numérico-exp-004-verificación-de-lem-028-y-lem-029) | 15:36 – 15:37 | Antigravity · Gemini 4 Neon (Medium) | ~1 min | `EXP-004`: contracción de columnas de `LEM-028`, 14/14 cotas exactas de $\#T(Y,p)$ y 20/20 telescopados discretos de `LEM-029` | *Este commit* |
+| [Hito 9](#hito-9--sesión-5-de-astra-constantes-explícitas-para-cadenas-de-primos-str-007) | ~15:22 – 15:35 | Astra 6.3 High | **12 min 49 s** | `STR-007`, `LEM-028..029`, `FAIL-012..013`, +15 teoremas Lean 4 (**95 acumulados**), fórmula explícita para $C(B)$ eliminando FLP 3.1 | `3f863c8` |
+| [Hito 10](#hito-10--experimentos-numéricos-exp-004-y-exp-005-verificación-de-lem-028-lem-029-y-escala-de-rb) | 15:36 – 15:39 | Antigravity · Gemini 4 Neon (Medium) | ~2 min | `EXP-004` (columnas `LEM-028`, cadenas `#T(Y,p)`, telescopado `LEM-029`) + `EXP-005` (escala doblemente exponencial de $C(B)$ y $R(B)$) | `3f863c8` · *Este commit* |
 
 ---
 
@@ -39,9 +39,10 @@ Registro cronológico, metodológico y estadístico de **CarmichaelLab**: cómo 
 | Estrategias matemáticas diseñadas | **7** | `STR-001` a `STR-007` |
 | Hipótesis abiertas formuladas | **4** | `HYP-001` a `HYP-004` |
 | Refutaciones adversariales registradas | **13** | `FAIL-001` a `FAIL-013` |
-| Experimentos computacionales exactos | **4** | `EXP-001` a `EXP-004` (Python + SymPy + GMP) |
+| Experimentos computacionales exactos | **5** | `EXP-001` a `EXP-005` (Python + SymPy + GMP) |
 | Artículos científicos indexados | **18** | 11 PDFs de acceso abierto descargados y verificados con SHA-256 |
 | Tiempo acumulado de pensamiento de Astra (S1–S5) | **1 h 05 min 40 s** | 15m 13s (S1) + 13m 21s (S2) + 13m 18s (S3) + 10m 59s (S4) + 12m 49s (S5) |
+| Consumo de cuota de Astra (ventana límite de 5 h) | **94%** | Consumido en 5 sesiones (~18.8% promedio por sesión; ~19 teoremas Lean 4 por sesión) |
 
 ### 2. Arquitectura humana + IA, herramientas y presupuesto real
 
@@ -301,12 +302,12 @@ Astra eliminó la dependencia externa de la constante indeterminada del lema de 
 
 ---
 
-## Hito 10 — Experimento numérico `EXP-004`: Verificación de `LEM-028` y `LEM-029`
-- **Fecha y hora:** 13 de diciembre de 2026, 15:36 – 15:37 CST
+## Hito 10 — Experimentos numéricos `EXP-004` y `EXP-005`: Verificación de `LEM-028`, `LEM-029` y escala de $R(B)$
+- **Fecha y hora:** 13 de diciembre de 2026, 15:36 – 15:39 CST
 - **Responsable:** Antigravity · Gemini 4 Neon (Medium)
-- **Estadísticas del hito:** 2/2 columnas verificadas ($D = 1, W = 6$) · 14/14 cotas exactas $\#T(Y, p) \le 4DW(Y/p)^s$ validadas · 20/20 comprobaciones de telescopado discreto (`LEM-029`) pasadas.
+- **Estadísticas del hito:** 2/2 columnas verificadas ($D = 1, W = 6$) · 14/14 cotas exactas $\#T(Y, p) \le 4DW(Y/p)^s$ validadas · 20/20 comprobaciones de telescopado discreto (`LEM-029`) pasadas · cálculo exacto de magnitud de $C(B)$ y $R(B)$ para $B \in [1, 30\,000]$.
 
-Script reproducible: [python/experiments/exp004_str007_chain_weights.py](python/experiments/exp004_str007_chain_weights.py).
+Scripts reproducibles: [exp004_str007_chain_weights.py](python/experiments/exp004_str007_chain_weights.py) y [exp005_str007_threshold_scale.py](python/experiments/exp005_str007_threshold_scale.py).
 
 - **Contracción de columnas de `LEM-028` ($D = 1, W = 6$, cota $\le 0.75$):** clase $b \equiv 1 \pmod 6$ da $0.091219 \le 0.75$; clase $b \equiv 5 \pmod 6$ da $0.365374 \le 0.75$.
 - **Conteo exacto de cadenas vs. cota explícita ($D = 1, 4DW = 24$):**
@@ -320,6 +321,18 @@ Script reproducible: [python/experiments/exp004_str007_chain_weights.py](python/
 | 101 | 5,000 | 8 | 58,817.76 | 0.000136 | Sí |
 
 - **Telescopado discreto de `LEM-029`** ($\sum_{j=1}^Y j^{-1-1/D} + D Y^{-1/D} \le 1 + D$): verificado en los 20 casos ($D \in \{1, 2, 4, 12, 36\}$, $Y \in \{1, 10, 100, 2000\}$) con margen positivo en todos ($\approx 0.35$–$0.42$).
+- **Análisis de escala algorítmica de $C(B)$ y $R(B)$ (`EXP-005`):**
+
+| $B$ | $D = 12B$ | $\log_{10}(y)$ | $\log_{10}\log_{10}(C(B))$ | $\log_{10}\log_{10}(R(B))$ |
+|---:|---:|---:|---:|---:|
+| 1 | 12 | 33.13 | 34.65 | 35.72 |
+| 3 | 36 | 133.73 | 135.85 | 136.93 |
+| 10 | 120 | 571.25 | 574.01 | 575.09 |
+| 100 | 1,200 | 8,112.51 | 8,116.42 | 8,117.50 |
+| 1,000 | 12,000 | 105,125.07 | 105,130.09 | 105,131.17 |
+| 30,000 | 360,000 | 4,217,279.40 | 4,217,286.02 | 4,217,287.10 |
+
+Este cálculo confirma cuantitativamente que, aunque $C(B)$ y $R(B)$ ya son fórmulas cerradas explícitas sin constantes desconocidas, su tamaño es doblemente exponencial ($R(30\,000) \approx 10^{10^{4\,217\,287}}$), por lo que cerrar el intervalo $Q < R_*$ requerirá siempre un argumento estructural y nunca enumeración por fuerza bruta.
 
 ---
 
