@@ -27,3 +27,11 @@
   - `python/analysis/mini_properties_v2.py` (5.47s) → `reports/mini_properties_v2.json` (12 mini-properties `ML-PROP-01`..`12`)
   - `python/training/train_models_v2.py` → `reports/models_v2_summary.json` + `figures/fig06_model_comparison_v2.png` + `figures/fig07_lower_envelope_v2.png`
   - `python/analysis/build_notebook_13.py` → `notebooks/13_iteration_002_expanded.ipynb`
+
+## `ML-EXP-003` — Arithmetic Structures, Constructive Chains, Prachar $\omega^*$, Bernoulli Denominators & Adversarial Refutation
+- **Date:** 2026-12-13
+- **Report:** `EXPERIMENT_003.md`
+- **Engines:**
+  - `ML/rust/src/bin/exp003.rs` (19.85s) → `reports/exp003_abc_rust.json` (`EXP-003-A`, `EXP-003-B`, `EXP-003-C`)
+  - `ML/python/analysis/exp003_def.py` (16.51s) → `reports/exp003_def_python.json` (`EXP-003-D`, `EXP-003-E`, `EXP-003-F`)
+- **Key Outcomes:** Refuted odd-prime non-decreasing monotonicity (`ML-FAIL-004`, 29 exact Cunningham-chain counterexamples, SymPy-verified); proved `ML-LEM-005`..`009`; verified $0$ unitary $F(a^2)=1$ values across `76,245` safe-prime triples up to $n \approx 6\times 10^{18}$; audited `M12` rounding; indexed 7 additional mandatory papers (25 total / 16 OA PDFs).

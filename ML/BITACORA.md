@@ -43,3 +43,19 @@
   con **0 violaciones en los 3,039,633 registros de Dataset B** y **0 violaciones en los 7,271 soportes OOD + adversariales de Dataset C v2**.
 - **Validación del mecanismo de paridad y techo predictivo:** Sustituir $\log\tau(\varphi)$ por $\log\tau_{\text{even}}(\varphi)$ anula el coeficiente de $\omega(\varphi)$ (`-0.0989` $\to$ `+0.0064`). La red neuronal MLP (`M09`) alcanza $R^2_{\log} = 0.9852$ in-distribution (a solo $+0.0096$ de la ley simbólica de 4 términos), pero colapsa en OOD ($0.2259$), mientras la ley simbólica logra OOD $R^2 = 0.9884$.
 - **Supervivencia al 100% de `ML-RES-001` y `ML-HYP-001`:** $G(a^2) = \text{first\_missing\_prime}(a)$ en **3,046,904 / 3,046,904** casos (B + C v2); $F(n) = 1 \iff n \in \{1,2,4\}$ en los 8,046,904 registros.
+
+---
+
+## Sesión ML-03 — Estructuras Aritméticas, Cadenas Constructivas, Prachar, Bernoulli y Refutación por Cadenas de Cunningham (`ML-EXP-003`)
+**Fecha:** 13 de diciembre de 2026 · **Responsable:** Antigravity · Gemini 4 Neon (High)
+
+### 1. Literatura e higiene epistemológica
+- Se descargaron, verificaron por SHA-256 e indexaron **7 nuevos artículos obligatorios** (total del repositorio: **25 artículos indexados / 16 PDFs OA**), incluyendo `prachar1955`, `ford2014`, `pomerance_wagstaff2021`, `barthel_muller2022`, `fan_pomerance2024`, `fan2024` y `fan_pollack2025`.
+- Se clasificaron rigurosamente todos los hallazgos en [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md) y [REDISCOVERIES.md](REDISCOVERIES.md): se acreditó `ML-RES-001` a la conjetura de divisibilidad de Pomerance (1974), la clausura de Pratt a Ford (2014), $\omega^*$ a Prachar (1955) / Fan–Pomerance (2024) y $D_{2k}$ a Pomerance–Wagstaff (2021).
+
+### 2. Nuevos lemas demostrados (`ML-LEM-005`..`009`) y experimentos `EXP-003-A..F`
+- **Motores exactos ejecutados:** `ML/rust/src/bin/exp003.rs` (`19.85 s`) + `ML/python/analysis/exp003_def.py` (`16.51 s`).
+- **Refutación clave (`ML-FAIL-004`):** La búsqueda dirigida de absorciones de testigos impares $p \in W(a^2)$ (`EXP-003-B`, `5,861,630` pares, `3,996,745` completos) **refutó** la monotonía no decreciente general para primos impares con **29 contraejemplos exactos** (verificados en SymPy), revelando el mecanismo de **absorción por cadenas de Cunningham** ($q \mapsto 2q+1$): $a = 2693, p = 5387$ ($F: 4 \to 3$, $\Delta = -1$); $a = 2878, p = 2879$ ($F: 3 \to 2$, $\Delta = -1$). Sin embargo, $p_0 = 3$ mantiene **0 descensos y 0 estancamientos** (`ML-HYP-002c`) y por `ML-LEM-008` **basta por sí solo** para descartar enteros de Pomerance.
+- **Cinco nuevos lemas demostrados en [NEW_LEMMAS.md](NEW_LEMMAS.md):** `ML-LEM-005` (invarianza al orden de $C_k = T(S_0 \cup P_k)\setminus S_0$), `ML-LEM-006` (cota de valuación $2v_q(p-1) \le v_q(\varphi(a_*^2))$ que afila `LEM-016` de Astra sobre $S_*$), `ML-LEM-007` (criterio exacto de cero nacimientos $D_{\mathrm{new}}(a_*/p, p)$), `ML-LEM-008` (suficiencia de un único primo fijo $p_0 \in S_3$) y `ML-LEM-009` (reducción a fibras de denominadores de Bernoulli $a \in \mathcal{D} \land \varphi(a^2) \in S_{\lambda(a)}$).
+- **Cribado estructural ($99.935\%$ de reducción):** Solo `1,981` de los `3,039,633` enteros libres de cuadrados $a \le 5\times 10^6$ satisfacen simultáneamente la clausura de Pratt y `ML-LEM-006(4)` ($\min F = 3$; $\ge 17$ para $\omega \ge 4$).
+- **Auditoría de redondeo de `M12`:** Se detectaron y corrigieron `2` violaciones por redondeo ingenuo a 4 decimales; tanto la versión conservadora (`C = 6.28, b1 = 1.3924, b2 = -2.1142`) como la envolvente racional (`4/3, -2`) registran **0 violaciones** en Dataset B y Dataset C v2 (estrictamente clasificadas como observaciones finitas, no desigualdades demostradas).

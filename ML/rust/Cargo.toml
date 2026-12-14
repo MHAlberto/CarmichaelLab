@@ -12,6 +12,10 @@ path = "src/lib.rs"
 name = "pomeranceml-gen"
 path = "src/main.rs"
 
+[[bin]]
+name = "exp003"
+path = "src/bin/exp003.rs"
+
 [dependencies]
 carmichaellab-rs = { path = "../../rust" }
 num-bigint = "0.4"

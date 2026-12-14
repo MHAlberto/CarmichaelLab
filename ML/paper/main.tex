@@ -146,8 +146,8 @@ Our experiments further motivate three open candidate conjectures (strictly clas
 \begin{conjecture}[\texttt{ML-HYP-001}]
 $F(n) = 1$ if and only if $n \in \{1, 2, 4\}$.
 \end{conjecture}
-\begin{conjecture}[\texttt{ML-HYP-002b} (refined in Iteration~002)]
-For every squarefree $a \ge 1$ and every odd prime $p \nmid a$, $F((ap)^2) \ge F(a^2)$ (non-decreasing; $0$ decreases across $2{,}530{,}000+$ pairs, vs.\ $25{,}495$ decreases of $-1$ for $p = 2$). Moreover, for $p = 3$ and $3 \nmid a$, $F((3a)^2) \ge F(a^2) + 1$ ($0$ exceptions across $759{,}910$ pairs). The unrestricted strict-increase version (\texttt{ML-HYP-002}) was refuted in Iteration~002 (\texttt{ML-FAIL-003}) by $\Delta = 0$ stagnations at $p = 5$ ($a = 642{,}001 = 401\cdot 1601$, $F = 27$) and $p = 4703$ ($a = 94 = 2\cdot 47$, $F = 2$).
+\begin{conjecture}[\texttt{ML-HYP-002c} (refined in Iteration~003 after \texttt{ML-FAIL-004})]
+For $p_0 = 3$ and every squarefree $b$ with $3 \nmid b$, $F((3b)^2) \ge F(b^2) + 1$ (weak form sufficient to rule out Pomerance integers by Lemma~\ref{lem:single-prime}: $W(b^2) = \{3\} \implies B_3(b) \neq \varnothing$; verified with $0$ decreases and $0$ stagnations across $759{,}910$ pairs). General odd-prime non-decreasing monotonicity was refuted in Iteration~003 (\texttt{ML-FAIL-004}) via Cunningham-chain absorption ($29$ exact decreases, smallest $a = 2693$, $p = 5387 = 2\cdot 2693 + 1$, $F: 4 \to 3$).
 \end{conjecture}
 \begin{conjecture}[\texttt{ML-HYP-003}]
 For all squarefree $a \ge 2$, $F(a^2)$ satisfies a power-law lower envelope in $\tau_{\mathrm{even}}(\varphi(a^2))$ and $\log(a^2) + 1$.
@@ -158,16 +158,62 @@ In a second iteration (\texttt{ML-EXP-002}), we resumed our Rust checkpoint engi
 
 Key findings from the 12-model suite and 12-property battery include:
 \begin{enumerate}
-  \item \textbf{Persistence at $3\text{M}+$ scale:} $G(a^2) = \text{first\_missing\_prime}(a)$ holds across all $3{,}046{,}904$ squarefree squares in Datasets~B and~C ($0$ exceptions), and $F(n) = 1 \iff n \in \{1, 2, 4\}$ persists across all $8{,}046{,}904$ evaluations.
-  \item \textbf{Two additional proven lemmas (\texttt{ML-LEM-003}, \texttt{ML-LEM-004}):} Direct verification confirms $(r - 1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ (implying any Pomerance integer exceeds $10^{86{,}585}$). Furthermore, for the five Fermat primes $F_i = 2^{2^i}+1$ ($i=0,\dots,4$), setting $n_k = 2\prod_{i=0}^k F_i$ yields $\varphi(n_k) = 2^{2^{k+1}-1}$, whose divisors $2^m$ produce only $2$ and $F_j$ ($j \le k$), proving rigorously that $E(n_k) = 0$ for all $k \le 4$ (including $n_4 = 8{,}589{,}934{,}590$).
+  \item \textbf{Persistence at $3\text{M}+$ scale:} $G(a^2) = \text{first\_missing\_prime}(a)$ holds across all $3{,}046{,}904$ squarefree squares in Datasets~B and~C ($0$ exceptions; note this universal statement is equivalent to Pomerance's 1974 divisibility conjecture~\cite{pomerance1974}), and $F(n) = 1 \iff n \in \{1, 2, 4\}$ persists across all $8{,}046{,}904$ evaluations.
+  \item \textbf{Two additional proven lemmas (\texttt{ML-LEM-003}, \texttt{ML-LEM-004}):} Direct verification confirms $(r - 1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ (implying any Pomerance integer exceeds $10^{86{,}585}$, paralleling the small-modulus verifications of Barthel and M\"uller~\cite{barthel_muller2022}). Furthermore, for the five Fermat primes $F_i = 2^{2^i}+1$ ($i=0,\dots,4$), setting $n_k = 2\prod_{i=0}^k F_i$ yields $\varphi(n_k) = 2^{2^{k+1}-1}$, whose divisors $2^m$ produce only $2$ and $F_j$ ($j \le k$), proving rigorously that $E(n_k) = 0$ for all $k \le 4$ (including $n_4 = 8{,}589{,}934{,}590$).
   \item \textbf{Parity mechanism confirmed via $\tau_{\mathrm{even}}(\varphi(n))$:} Replacing $\log\tau(\varphi)$ by $\log\tau_{\mathrm{even}}(\varphi) = \log\!\left(\frac{v_2(\varphi)}{v_2(\varphi)+1}\tau(\varphi)\right)$ drives the $\omega(\varphi)$ regression coefficient from $-0.0989$ to $+0.0064 \approx 0$.
   \item \textbf{MLP predictive ceiling vs.\ OOD extrapolation:} A neural MLP achieves $R^2_{\log} = 0.9852$ in-distribution (within $+0.0096$ of the 4-term symbolic law's $0.9756$) but collapses OOD ($R^2_{\log} = 0.2259$), whereas the 4-term symbolic law achieves OOD $R^2 = 0.9884$.
-  \item \textbf{Exact LP lower envelope (\texttt{M12}):} Linear programming over the lower hull of Dataset~B yields
+  \item \textbf{Audited finite-data LP lower envelope (\texttt{M12}):} Linear programming over the lower hull of Dataset~B yields an empirical lower envelope; a rounding audit in Iteration~003 revealed that naive 4-decimal rounding introduces $2$ violations in Dataset~B ($\min \text{margin} = -1.76\times 10^{-5}$ at $a = 2{,}229{,}218 = 2\cdot 257\cdot 4337$), whereas the conservatively rounded bound
   \[
-    F(n) \;\ge\; 6.2886 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))^{1.3924}}{(\log n + 1)^{2.1141}},
+    F(n) \;\ge\; 6.28 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))^{1.3924}}{(\log n + 1)^{2.1142}}
+    \qquad\text{and}\qquad
+    F(n) \;\ge\; 5.6071 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))^{4/3}}{(\log n + 1)^{2}}
   \]
-  which exhibits \textbf{$0$ violations across all $3{,}039{,}633$ rows of Dataset~B} and \textbf{$0$ violations across all $7{,}271$ OOD and adversarial rows of Dataset~C} (median tightness $F/\text{bound} = 4.75$).
+  both exhibit $0$ violations across all $3{,}039{,}633$ rows of Dataset~B and all $7{,}271$ OOD rows of Dataset~C. We emphasize strictly that these are finite-data empirical envelopes, not proved universal inequalities.
 \end{enumerate}
+
+\section{Iteration~003 (\texttt{ML-EXP-003}): Constructive Chains, Prachar's $\omega^*$, Bernoulli Denominators, and New Structural Lemmas}
+In Iteration~003 we shifted from predictive scaling to structural number theory, integrating Prachar's shifted-prime divisor function $\omega^*(m) = \sum_{(p-1)\mid m} 1$~\cite{prachar1955,fan_pomerance2024,fan2024,fan_pollack2025}, Ford's theory of Pratt-closed prime sets~\cite{ford2014}, and Pomerance--Wagstaff's characterization of Bernoulli denominators~\cite{pomerance_wagstaff2021}.
+
+\subsection{Operator Reformulation, Kleene Chain, and Conservation Chains}
+On finite prime sets $S$, let $M(S) = \prod_{p\in S} p(p-1)$ and $T(S) = \{q \in \mathbb{P} : (q-1) \mid M(S)\}$. Then $T$ is extensive ($S \subseteq T(S)$) and monotone, $W(a_S^2) = T(S) \setminus S$, and Pomerance integers correspond to finite fixed points $T(S) = S$, equivalently stabilization of the canonical Kleene chain $S_0 = \varnothing$, $S_{k+1} = T(S_k)$. Exact computation (\texttt{EXP-003-A}) gives $|S_0|=0$, $|S_1|=1$, $|S_2|=2$, $|S_3|=5$, and $|S_4| = 92$ ($\max S_4 = 786{,}241$, $\tau(M(S_4)) \approx 10^{35.83}$), with every $S_k$ Pratt-closed (Ford's condition~(1.1)~\cite{ford2014}). For M.~H.~Alberto's conservation chains $R_k = W(a_{k-1}^2)\setminus\{p_k\}$ and $C_k = W(a_k^2) \cup P_k$ ($P_k = \{p_1,\dots,p_k\}$ disjoint from $S_0$), we obtain the exact order-invariant identity (\texttt{ML-LEM-005})
+\[
+  C_k = T(S_0 \cup P_k) \setminus S_0, \qquad C_k = C_{k-1} \iff B_{p_k}(a_{k-1}) = \varnothing.
+\]
+
+\subsection{Deletion-Lemma Valuation Bound, Zero-Birth Criterion, and Single-Prime Sufficiency}
+\begin{lemma}[\texttt{ML-LEM-006}: Deletion-Lemma $q$-adic Half-Bound]
+Let $S_*$ be the minimal finite fixed point of $T$ with $a_* = \prod_{p\in S_*} p$. Then for every $p \in S_*$, $W((a_*/p)^2) = \{p\}$ (so $F((a_*/p)^2) = 1$ and $p(p-1)^2 \mid \varphi(a_*^2)$), and for every pair of primes $p, q \in S_*$,
+\[
+  v_q(p - 1) \;\le\; \left\lfloor \frac{v_q(\varphi(a_*^2))}{2} \right\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+By minimality of $S_*$, $B = S_* \setminus \{p\}$ cannot be a fixed point, while $B \subseteq T(B) \subseteq T(S_*) = S_*$, forcing $T(B) = S_*$ and $W((a_*/p)^2) = \{p\}$. Thus $(p-1) \mid \varphi((a_*/p)^2)$. For $p \neq q$, taking $q$-adic valuations gives $v_q(p-1) \le v_q(\varphi(a_*^2)) - v_q(p-1)$.
+\end{proof}
+This sharpens Astra's \texttt{LEM-016} on $S_*$: when $Q = q^a$ is the smallest non-divisor of $\varphi(a_*^2)$, no single prime $p \in S_*$ can supply more than $\lfloor (a-1)/2 \rfloor$ of the $q$-adic valuation. Across all $3{,}039{,}633$ squarefree $a \le 5\times 10^6$, only $3{,}735$ ($0.123\%$) are Pratt-closed and only $1{,}981$ ($0.065\%$) also satisfy \texttt{ML-LEM-006}, with $\min F = 3$ (and $\min F \ge 17$ for $\omega \ge 4$).
+
+\begin{lemma}[\texttt{ML-LEM-007} \& \texttt{ML-LEM-008}: Zero-Birth Criterion and Single-Prime Sufficiency]
+\label{lem:single-prime}
+For squarefree $a$ and absorbed witness $p \in W(a^2)$, the newly born witnesses satisfy
+\[
+  B_p(a) := W((ap)^2) \setminus W(a^2) = \{d + 1 \in \mathbb{P} : d \mid \varphi((ap)^2),\ d \nmid \varphi(a^2)\}.
+\]
+Consequently, fixing any single prime $p_0 \in S_3 = \{2, 3, 5, 7, 13\}$ (for instance $p_0 = 3$), if every squarefree $b$ with $W(b^2) = \{p_0\}$ satisfies $B_{p_0}(b) \neq \varnothing$, then no Pomerance integer exists.
+\end{lemma}
+
+\subsection{Cunningham-Chain Refutation of General Odd-Prime Monotonicity (\texttt{ML-FAIL-004})}
+Exploiting Lemma~\ref{lem:single-prime}, we ran an exhaustive parallel Rust scan (\texttt{EXP-003-B}) over $5{,}861{,}630$ pairs $(a, p)$ with odd $p \in W(a^2)$ ($3{,}996{,}745$ complete). This uncovered $29$ exact exhaustive decreases ($\Delta = -1$, $B_p(a) = \varnothing$), independently verified in SymPy:
+\begin{itemize}
+  \item $a = 2693$, $p = 5387 = 2\cdot 2693 + 1$: $W(2693^2) = \{2, 3, 5, 5387\}$ ($F = 4$) $\to$ $W((2693\cdot 5387)^2) = \{2, 3, 5\}$ ($F = 3$, $\Delta = -1$).
+  \item $a = 2878 = 2\cdot 1439$, $p = 2879 = 2\cdot 1439 + 1$: $W = \{3, 5, 2879\}$ ($F = 3$) $\to$ $\{3, 5\}$ ($F = 2$, $\Delta = -1$).
+\end{itemize}
+These refutations expose the \emph{Cunningham-chain absorption mechanism}: when $p = 2q + 1$ with $q \mid a$, the factor $p - 1 = 2q$ introduces no new prime factors into $\varphi$, allowing $B_p(a) = \varnothing$. In contrast, $p_0 = 3$ showed $0$ decreases and $0$ stagnations across all tests.
+
+\subsection{Connections to Prachar's $\omega^*$ and Bernoulli Denominators}
+By definition, $F(a^2) = \omega^*(\varphi(a^2)) - \omega(a)$ (verified with $0$ errors across $3{,}039{,}633$ rows). As highlighted by Fan and Pomerance~\cite{fan_pomerance2024}, $\omega^*$ behaves like $\tau$ rather than $\omega$ in higher moments, explaining our ML feature-importance hierarchy; in the extreme lower tail, $\min_{a>2} \omega^*(\varphi(a^2))/\omega(a) = 5/3$ (at $a = 442{,}082$). By von Staudt--Clausen and Pomerance--Wagstaff~\cite[Proposition~1]{pomerance_wagstaff2021}, $W(a^2) = \varnothing \iff D_{\varphi(a^2)} = a \iff (a \in \mathcal{D} \land \varphi(a^2) \in S_{\lambda(a)})$ (\texttt{ML-LEM-009}). Only $1{,}999$ squarefree integers $d \le 500{,}000$ lie in $\mathcal{D}$, and all satisfy $F(d^2) \ge 3$.
+
+\subsection{Epistemic Attribution: Known vs.\ Potentially Original}
+We strictly separate rediscovered connections---Pomerance's prefix conjecture (\texttt{ML-RES-001}~\cite{pomerance1974}), Ford's Pratt-closure~\cite{ford2014}, Prachar's $\omega^*$~\cite{prachar1955,fan_pomerance2024}, and Pomerance--Wagstaff's Bernoulli denominators~\cite{pomerance_wagstaff2021}---from project-specific structural contributions: the deletion half-bound \texttt{ML-LEM-006}, zero-birth and single-prime sufficiency criteria (\texttt{ML-LEM-007}, \texttt{ML-LEM-008}), and the Cunningham-chain refutation \texttt{ML-FAIL-004}.
 
 \section{Limitations}
 Statistical generalization and finite verification up to $10^6$ do not constitute mathematical proofs. Moreover, $6{,}493$ high-$\omega$ rows of Dataset~C exceeded our $500{,}000$-divisor or $64$-bit divisor threshold and were excluded from training rather than approximated. Finally, even a complete proof of $F(n) \ge 1$ resolves only Pomerance's branch of Carmichael's conjecture, leaving non-Pomerance fibers open.

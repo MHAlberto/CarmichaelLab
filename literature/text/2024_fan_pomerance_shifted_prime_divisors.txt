@@ -1,0 +1,1790 @@
+--- PAGE 1 ---
+arXiv:2401.10427v5  [math.NT]  19 Mar 2024
+SHIFTED-PRIME DIVISORS
+KAI (STEVE) FAN AND CARL POMERANCE
+For Helmut Maier on his seventieth birthday
+Abstract. Let ω∗(n) denote the number of divisors of n that are
+shifted primes, that is, the number of divisors of n of the form p−1,
+with p prime.
+Studied by Prachar in an inﬂuential paper from
+70 years ago, the higher moments of ω∗(n) are still somewhat a
+mystery. This paper addresses these higher moments and considers
+other related problems.
+1. Introduction
+Let ω(n) denote the number of diﬀerent primes that divide n. This
+function has been well-studied, and in particular we know that
+(1)
+1
+x
+X
+n≤x
+ω(n) = log log x + O(1),
+1
+x
+X
+n≤x
+ω(n)2 = (log log x)2 + O(log log x),
+after results of Hardy–Ramanujan and Tur´an. Further, ω(n) obeys a
+normal distribution as given by the Erd˝os–Kac theorem. For extreme
+values, we know that
+(2)
+ω(n) ≤(1 + o(1)) log n/ log log n, n →∞,
+a best-possible result of Ramanujan.
+Consider the analogous function ω∗(n) which counts the number of
+shifted prime divisors of n, that is, the number of divisors of n of the
+form p −1, with p prime. One might guess that assertions like (1) and
+(2) hold as well for ω∗. And in fact, it is easy to prove that
+(3)
+1
+x
+X
+n≤x
+ω∗(n) = log log x + O(1).
+However, the analogy stops here. As it turns out, the function ω∗is
+considerably wilder than ω. In some sense, ω∗is closer to the total
+number τ(n) of divisors of n. For example, after work of Prachar [15]
+Date: March 20, 2024.
+1
+
+--- PAGE 2 ---
+2
+KAI (STEVE) FAN AND CARL POMERANCE
+we have ω∗(n) ≥nc/(log log n)2 for some positive constant c and inﬁnitely
+many n. This was improved in [1, Proposition 10] to
+(4)
+ω∗(n) ≥nc/ log log n
+for a positive constant c and inﬁnitely many n, a result which is clearly
+best possible, but for the choice of c, due to the upper bound
+ω∗(n) ≤τ(n) ≤n(log 2+o(1))/ log log n, n →∞,
+a result due to Wigert. (Also see [2, Section 3].)
+This paper deals with the moments
+Mk(x) := 1
+x
+X
+n≤x
+ω∗(n)k,
+for k = 2 and 3. Prachar [15] showed that
+(5)
+M2(x) ≪(log x)2.
+In a letter to the same journal, Erd˝os [5] proved that
+(6)
+S2(x) := 1
+x
+X
+[p−1,q−1]≤x
+1 ≪(log log x)3,
+and indicated how the exponent 3 could be replaced by 1, and possibly
+even by 0. Here, p, q run over prime numbers and [a, b] denotes the
+least common multiple of a and b. The connection of these results on
+S2(x) to Prachar’s theorem is as follows. We have
+(7)
+M2(x) = 1
+x
+X
+[p−1,q−1]≤x
+
+x
+[p −1, q −1]
+
+,
+so that (6) and a partial summation argument imply that
+(8)
+M2(x) ≪log x(log log x)3,
+with the same remark pertaining to the exponent 3.
+In a recent paper Murty and Murty [11], completed the proof that
+(9)
+M2(x) ≪log x,
+and they showed the lower bound
+(10)
+M2(x) ≫(log log x)3,
+which improves on the trivial bound
+M2(x) ≥
+ 
+1
+x
+X
+n≤x
+1
+!−1 
+1
+x
+X
+n≤x
+ω∗(n)
+!2
+≫(log log x)2
+
+--- PAGE 3 ---
+SHIFTED-PRIME DIVISORS
+3
+implied by (3) and the Cauchy–Schwarz inequality. Further, they made
+the conjecture that there is a positive constant C such that
+(11)
+M2(x) ∼C log x, x →∞.
+The topic was picked up again by Ding [3] who, using the claim
+(12)
+X
+p,q≤x
+1
+[p −1, q −1] =
+X
+[p−1,q−1]≤x
+1
+[p −1, q −1] + O(1)
+from [11, Equation (4.8)] (also see (31) in Section 8), showed that
+(13)
+M2(x) ≫log x.
+Further in [4], Ding, Guo, and Zhang gave a heuristic argument for the
+Murty–Murty conjecture (11) based on the Elliott–Halberstam conjec-
+ture, with C = 2ζ(2)ζ(3)/ζ(6) ≈3.88719.
+However, as it turns out, there is an error in the proof of (12). In
+particular, the error term O(x) there, which results from removing the
+ﬂoor symbol in (7), is only valid for those pairs p, q with [p −1, q −
+1] ≤x and not for all pairs p, q ≤x. We show below in Section 7
+how a modiﬁed version of Ding’s argument [3] can save the proof of
+(13).
+Further, we show that not only is the proof of (12) in error,
+but the assertion is false, see Section 8. This unfortunately seems to
+invalidate the heuristic in [4]. We certainly agree that the Murty–Murty
+conjecture (11) holds, but we think the correct constant is closer to 3.1.
+We give the results of some calculations that support this.
+We conjecture that Mk(x) ≍(log x)2k−k−1 and prove this for the
+third moment M3(x). The proof is considerably more involved than
+the second moment, but hopefully we have presented it in a manner
+that leaves open the possibility of getting analogous results for higher
+moments.
+We also consider the level sets {n : ω∗(n) = j}, showing that for
+each ﬁxed positive integer j, the natural density exists and is positive,
+with the sum of these densities being 1.
+It may be worth pointing out that our methods used to treat the
+moments of ω∗(n) can be used to deal with the natural generalization
+where p −1 is replaced with p + a for a ﬁxed integer a̸ = 0.
+Throughout we let p, q, r, s, ℓrun over prime numbers. We let (m, n)
+denote the greatest common divisor of m, n, and [m, n] their least com-
+mon multiple. We also use the standard order notations ≪, ≍, ≫from
+analytic number theory.
+
+--- PAGE 4 ---
+4
+KAI (STEVE) FAN AND CARL POMERANCE
+2. The constant C in (11)
+In Section 8 we shall prove Theorem 5 which not only shows that the
+correction that we make to Ding’s proof of the lower bound for M2(x)
+is necessary (see Section 7), but it also suggests that the constant
+C = 2ζ(2)ζ(3)/ζ(6) ≈3.8872 for the Murty–Murty conjecture shown
+by the heuristic argument given in [4] is probably incorrect. So, what
+is the correct value of C? We leave this as an unsolved problem, but
+perhaps it is helpful to look at some actual numbers. We have numerical
+calculations of the values of M2(x) = 1
+x
+P
+n≤x ω∗(n)2 with x = 10k and
+2 ≤k ≤10 using Mathematica. In view of the relation
+M2(x) =
+Z x
+1
+S2(t)
+t
+dt + O(1),
+we also calculated the values of S2(x) := (1/x) P
+[p−1,q−1]≤x 1 for x in
+the same range. These values are recorded in the table below.
+Table 1. Numerical values of M2(10k) and S2(10k)
+k
+M2(10k)
+S2(10k)
+3 log 10k −6
+3.2(1 −1/ log 10k)
+2
+9.71
+2.42
+7.82
+2.51
+3
+15.530
+2.624
+14.723
+2.737
+4
+21.9128
+2.8175
+21.6310
+2.8526
+5
+28.49311
+2.88636
+28.53878
+2.92205
+6
+35.261891
+2.950910
+35.446532
+2.968376
+7
+42.1296839
+2.9923851
+42.3542870
+3.0014654
+8
+49.07181351
+3.02166709
+49.26204223
+3.02628221
+9
+56.067311859
+3.043042188
+56.169797511
+3.045584184
+10
+63.1033824202
+3.0595625181
+63.0775527898
+3.0610257658
+The M2 numbers in Table 1 seem to ﬁt nicely with 3 log x −6, and
+the S2 numbers may ﬁt with 3.2(1 −1/ log x). Perhaps C ≈3.1?
+3. The level sets of ω∗(n)
+For x, y ≥1, let N(x, y) := #{n ≤x: ω∗(n) ≥y}. The following
+theorem provides upper and lower bounds for N(x, y).
+Theorem 1. There exists a suitable constant c > 0 such that
+
+x
+yc log log y
+
+≤N(x, y) ≪x log y
+y
+for all x ≥1 and all suﬃciently large y.
+
+--- PAGE 5 ---
+SHIFTED-PRIME DIVISORS
+5
+Proof. The lower bound follows immediately from [1, Proposition 10],
+which asserts that there exists some constant c0 > 0 such that for
+all z > 100, there is some positive integer mz < z with ω∗(mz) >
+ec0 log z/ log log z. Taking z = yc log log y with some suitable constant c > 0,
+we have ω∗(mz) > y and hence
+N(x, y) ≥
+ x
+mz
+
+≥
+
+x
+yc log log y
+
+.
+To prove the upper bound, we ﬁrst note that since the average
+of ω∗(n) for n ≤x is log log x + O(1), it follows that N(x, y) ≪
+x log log x/y. So we have the desired upper bound when y > (log x).05,
+say. Assume now that y ≤(log x).05, and let z = exp(y19), so that
+z ≤exp((log x)0.95) = xo(1). There are two possibilities for n counted
+by N(x, y):
+(1) n is divisible by a shifted prime p −1 > z,
+(2) n is divisible by at least y shifted primes p −1 ≤z.
+By [9, Theorem 1.2], the count of the numbers in (1) is ≪x/(log z)β+o(1),
+where β := 1−(1+log log 2)/ log 2 is the Erd˝os–Ford–Tenenbaum con-
+stant. Since 19β > 1, the count in this case is ≪x log y/y. For (2), let
+ω∗
+z(n) denote the number of shifted primes p−1 ≤z with (p−1) | n. It
+is easily seen that the average value of ω∗
+z(n) for n ≤x is log log z+O(1).
+Thus, the count in this case is ≪x log log z/y ≪x log y/y. Adding up
+the bounds for the counts in both cases yields the desired upper bound
+for N(x, y).
+□
+Now we study the k-level set Lk := {n ∈N: ω∗(n) = k} for each
+k ∈N. It is clear that
+N(x, y) =
+X
+k≥y
+#(Lk ∩[1, x]).
+We shall show that each Lk has a positive natural density δk, which is
+deﬁned by
+(14)
+δk := lim
+x→∞
+#(Lk ∩[1, x])
+x
+.
+Theorem 2. For every k ∈N, the k-level set Lk admits a positive
+natural density δk. Moreover, we have P
+k δk = 1.
+We ﬁrst show that each Lk is nonempty.
+Lemma 1. For every k ∈N, we have Lk̸ = ∅.
+Proof. Note that L1 = N \ 2N and 2 ∈L2. So we may assume that
+k ≥2, so that Lk ⊆2N. We shall show that for any n ∈2N, there
+
+--- PAGE 6 ---
+6
+KAI (STEVE) FAN AND CARL POMERANCE
+exists an integral multiple m ∈N of n such that ω∗(m) = ω∗(n) + 1.
+The lemma would then follow from this result in an inductive manner.
+To prove this, we ﬁx n ∈2N and consider
+P2(x) := {2 < p ≤x: Ω((p −1)/2) ≤2 and P −((p −1)/2) > x3/11}.
+(The notation here is standard, signifying that (p−1)/2 is either prime
+or the product of two primes, and this prime or primes are > x3/11.)
+By [7, Theorem 25.11], we have #P2(x) ≫x/(log x)2 for all suﬃciently
+large x. We wish to ﬁnd some large p ∈P2(x) with ω∗(n(p −1)/2) =
+ω∗(n)+1. To this end, we shall show that the number of those p ∈P2(x)
+which do not have this property is O(x log log x/(log x)3). Note that if
+p ∈P2(x) does not possess this property, then we can ﬁnd a | n and
+b | (p −1)/2 with a, b > 1 such that ab + 1 is a prime not equal to p.
+There are two possibilities: (i) b = (p−1)/2 and ab+1 is prime with
+a > 2 and (ii) p−1 = 2qr with q, r primes in (x3/11, x8/11/2) and aq +1
+is prime.
+Case (i) is simple. Fix a | n with a > 2. The number of integers b ≤x
+with P −(b) > x3/11 and both 2b+1 and ab+1 are prime is ≪x/(log x)3.
+(The implied constant depends on a but there is a bounded number of
+choices for a.)
+Now we consider Case (ii). Again, let us ﬁx a | n. For any prime
+q ∈(x3/11, x8/11/2), the number of primes b < x/2q such that both
+ab + 1 and 2qb + 1 are prime is
+≪
+x
+q(log x)3
+Y
+r|(2q−a)
+
+1 −1
+r
+−1
+≪log log q
+q
+·
+x
+(log x)3.
+Summing this bound over all q ∈(x3/11, x8/11/2) and a | n, we see that
+the number of choices of p with b in Case (ii) is ≪x log log x/(log x)3.
+This completes the proof.
+□
+We are now ready to prove Theorem 2.
+Proof of Theorem 2. The case k = 1 is obvious, since the level set L1
+consists of the odd numbers, so that δ1 = 1/2. Now let us ﬁx k ≥2.
+Then Lk ⊆2N. We deﬁne an equivalence relation ≃on Lk by declaring
+that m ≃n if and only if m and n have exactly the same set of shifted
+prime divisors. Let Ck be the set of all equivalence classes1 ⟨n⟩of Lk
+under ≃. Then
+(15)
+Lk =
+[
+⟨n⟩∈Ck
+⟨n⟩.
+1 In [14], the class containing n is denoted Sn.
+
+--- PAGE 7 ---
+SHIFTED-PRIME DIVISORS
+7
+It is known [6, Theorem 3] that each ⟨n⟩has a positive natural density.
+Thus, if natural density were countably additive, then we would be able
+to conclude that δk exists and equals the sum of the natural densities
+of the sets ⟨n⟩∈Ck. Since Lemma 1 implies that Ck̸ = ∅, we would also
+have δk > 0. Unfortunately, #Ck may be inﬁnite and natural density
+is only ﬁnitely additive.
+To overcome this issue we appeal to the following elementary result.
+Lemma 2. Let A1, A2, . . . be an inﬁnite sequence of pairwise disjoint
+subsets of N, such that each Ai has a natural density δ(Ai). If the
+upper asymptotic density of S
+i>j Ai tends to 0 as j →∞, then the
+density of S
+i≥1 Ai exists and
+δ
+ [
+i≥1
+Ai
+
+=
+X
+i≥1
+δ(Ai).
+This result can be applied to the sets ⟨n⟩∈Ck, since if there are
+inﬁnitely many, then for any ﬁxed y all but ﬁnitely many have n di-
+visible by a shifted prime p −1 > y. Appealing to [6, Theorem 2], the
+union of these sets has upper density tending to 0 as y →∞. Thus, to
+complete the proof, we now have
+δk =
+X
+⟨n⟩∈Ck
+δ(⟨n⟩) and
+X
+k
+δk = 1.
+□
+Here are some exact counts of the level sets Lk for k ≤11.
+Table 2. Exact counts of level sets for k < 12
+k
+104
+106
+108
+1010
+≈δk
+1
+5,000
+500,000
+50,000,000
+5,000,000,000
+.5
+2
+834
+77,696
+7,436,825
+720,726,912
+.070
+3
+965
+91,602
+8,826,498
+859,002,140
+.084
+4
+877
+79,986
+7,691,971
+748,412,490
+.074
+5
+612
+59,518
+5,684,323
+555,900,984
+.055
+6
+456
+40,641
+4,031,009
+401,146,301
+.040
+7
+287
+29,565
+3,016,881
+300,330,932
+.030
+8
+202
+23,190
+2,324,769
+233,611,502
+.023
+9
+153
+17,914
+1,800,298
+182,793,491
+.018
+10
+159
+13,899
+1,401,307
+144,740,573
+.015
+11
+103
+10,487
+1,131,836
+118,302,267
+.012
+≥12
+352
+55,682
+6,654,283
+735,032,408
+
+--- PAGE 8 ---
+8
+KAI (STEVE) FAN AND CARL POMERANCE
+The largest values of k encountered here up to the various bounds:
+104: 28, 106: 86, 108: 247, 1010: 618.
+It is curious that δ2 is apparently smaller than δ3. This is partially
+explained by the fact that C2 is the single equivalence class ⟨2⟩, while C3
+contains ⟨4⟩, ⟨6⟩, ⟨10⟩and inﬁnitely many other classes (see [14, Theo-
+rem 3]). While δ(⟨2⟩) is the largest δ(⟨n⟩) for n even (proved in [14],
+slightly improving an earlier result of Sunseri), the smaller ones appar-
+ently unite to surpass the single larger density. Perhaps though the
+densities δk are monotone for k ≥3. It would be good to have some
+sort of asymptotic inequalities for these densities, and a result in this
+direction is produced in the next section.
+4. A lower bound for δ(⟨n⟩)
+Let n ∈2N and consider the equivalence class ⟨n⟩of N under the
+same relation ≃as introduced in the proof of Theorem 2 above. Sup-
+pose that n = min⟨n⟩. In other words, n is the least common multiple
+of all shifted prime divisors of n. We clearly have δ(⟨n⟩) < 1/n. Erd˝os
+and Wagstaﬀ[6] asked what a positive lower bound could be for δ(⟨n⟩).
+The following theorem provides such a lower bound.
+Theorem 3. Let n ∈2N be such that n = min⟨n⟩. Then
+δ(⟨n⟩) ≥
+1
+nO(τ(n)) .
+Proof. We follow the proof of [6, Theorem 3] on the existence and
+positivity of δ(⟨n⟩). For any a1, ..., ar ∈N, denote by Tn(a1, ..., ar) the
+natural density of the set of multiples of n which are not divisible by
+any ai for 1 ≤i ≤r. Explicitly, we have
+Tn(a1, ..., ar) =
+r
+X
+j=0
+(−1)j
+X
+1≤i1<···<ij≤r
+1
+[n, ai1, ..., aij].
+By [6, Eq. (2), p. 110], we have
+1
+nTn(a1, ..., ar+s) ≥Tn(a1, ..., ar)Tn(ar+1, ..., ar+s)
+for any integers r, s ≥0 and any a1, ..., ar+s ∈N. From this inequality
+with s = 1 it follows immediately by induction that
+(16)
+Tn(a1, ..., ar) ≥1
+n
+rY
+i=1
+
+1 −
+n
+[n, ai]
+1/mi
+,
+where mi := #{1 ≤j ≤r: aj = ai}.
+It suﬃces to prove the theorem for large values of n. Let y ≥1 be a
+parameter depending on n. Let A1 := {[p−1, n]: p−1 ≤y and (p−1) ∤
+
+--- PAGE 9 ---
+SHIFTED-PRIME DIVISORS
+9
+n} and A2 := {[p −1, n]: p −1 > y and (p −1) ∤n}. Denote by B(A2)
+the set of multiples of elements of A2. We arrange the elements of A1
+as a strictly increasing sequence {ai}r
+i=1. The proof of [6, Theorem 3]
+shows that
+1
+nδ(⟨n⟩) ≥Tn(a1, ..., ar)
+1
+n −δ(B(A2))
+
+> 0,
+provided that y is suﬃciently large in terms of n. To get a positive
+lower bound for δ(⟨n⟩), it suﬃces to obtain a positive lower bound for
+Tn(a1, ..., ar) and an upper bound < 1/n for δ(B(A2)). Take y = en1/β.
+By [9, Theorem 1.2] we have
+δ(B(A2)) ≪
+1
+(log y)β√log log y ≪
+1
+n√log n.
+To handle Tn(a1, ..., ar), we appeal to (16) to obtain
+Tn(a1, ..., ar) ≥1
+n
+Y
+d|n
+Y
+p≤y+1
+(p−1,n)=d
+(p−1)∤n
+
+1 −
+d
+p −1
+
+≥1
+n exp
+ 
+−
+X
+d | n
+X
+p≤y+1
+(p−1,n)=d
+(p−1) ∤n
+d
+p −1
+!
+= eω∗(n)
+n
+exp
+ 
+−
+X
+d | n
+X
+p≤y+1
+(p−1,n)=d
+d
+p −1
+!
+.
+If we replace d/(p −1) with d/p, the error created in the double sum
+is ≪σ(n)/n, where σ is the sum-of-divisors function. Thus,
+(17)
+Tn(a1, ..., ar) ≥eω∗(n)
+n
+exp
+ 
+−
+X
+d | n
+X
+p≤y+1
+(p−1,n)=d
+d
+p + O(log log n)
+!
+.
+Lemma 3. For each number A > 0 there is a positive constant κ such
+that for all large x and d < (log x)A, we have
+X
+d<p≤x
+p ≡a (mod d)
+1
+p = log log x
+ϕ(d)
++ E(d) + O(exp(−κ(log x)1/2)),
+for all a coprime to d. The number E(d) satisﬁes |E(d)| ≪log(2d)/ϕ(d).
+
+--- PAGE 10 ---
+10
+KAI (STEVE) FAN AND CARL POMERANCE
+This follows from the Siegel–Walﬁsz theorem, where the estimation
+for E(d) appears in works of Norton and Pomerance, see [11, Lemma
+2.1].
+Consider the double sum in (17). It follows that
+X
+d|n
+d
+X
+p≤y+1
+(p−1,n)=d
+1
+p =
+X
+cd|n
+µ(c)d
+X
+p≤y+1
+p≡1 (mod cd)
+1
+p
+=
+X
+cd|n
+µ(c)d
+ 
+log log y
+ϕ(cd)
++ E(cd) + O(exp(−κ(log y)1/2))
+!
+= τ(n) log log y +
+X
+m | n
+ϕ(m)E(m) + O(n2 exp(−κ(log y)1/2))
+≤τ(n)(log log y + O(log n)) = O(τ(n) log n).
+Hence, we have
+Tn(a1, ..., ar) ≥eω∗(n)
+nO(τ(n)) =
+1
+nO(τ(n)),
+the last estimate coming from ω∗(n) ≤τ(n). Combining the above
+estimate with that for δ(B(A2)) completes the proof.
+□
+5. Higher moments of ω∗(n)
+For every k ∈N, we deﬁne the kth moment of ω∗(n) by
+Mk(x) := 1
+x
+X
+n≤x
+ω∗(n)k.
+By opening the power and reversing the order of summation we have
+(18)
+Mk(x) = 1
+x
+X
+[p1−1,...,pk−1]≤x
+
+x
+[p1 −1, ..., pk −1]
+
+.
+This shows that Mk(x) is closely related to
+Sk(x) := 1
+x
+X
+[p1−1,...,pk−1]≤x
+1.
+In fact, if Sk(x) ≪(log x)ck, then a partial summation argument ap-
+plied to the upper bound in (18) aﬀorded by removing the ﬂoor func-
+tion shows that Mk(x) ≪(log x)ck+1. A similar argument shows that
+a lower bound for Sk(x) implies one for Mk(x).
+
+--- PAGE 11 ---
+SHIFTED-PRIME DIVISORS
+11
+For k ≥2, it is natural to relate the function ω∗(n)k to τ(n)k. It is
+well-known that for every k ≥1, one has
+1
+x
+X
+n≤x
+τ(n)k ∼
+1
+(2k −1)!
+Y
+p
+ 
+1 −1
+p
+2k X
+ν≥0
+(ν + 1)k
+pν
+!
+(log x)2k−1,
+in contrast to
+1
+x
+X
+n≤x
+ω(n)k ∼(log log x)k.
+Comparing ω∗with τ and taking the primality conditions into account,
+one may conjecture that Mk(x) ∼µk(log x)2k−k−1 for every k ≥2,
+where µk > 0 is a constant depending on k. Similarly, one may also
+conjecture that Sk(x) ∼(2k −k −1)µk(log x)2k−k−2 for every k ≥2
+with the same constant µk. As in the case k = 2, we have the upper
+and lower bounds for M3(x) of the conjectured magnitude.
+Theorem 4. We have M3(x) ≍(log x)4 for all x ≥2.
+The upper and lower bounds will be proved by using diﬀerent types
+of arguments. The rest of this section will be devoted to proving the
+upper bound M3(x) ≪(log x)4, with the proof of the lower bound
+M3(x) ≫(log x)4 given in Section 6.
+We begin with some lemmas. The ﬁrst is a variant of [11, Lemma
+2.7].
+Lemma 4. Uniformly for coprime integers e, f in [1, x],
+(19)
+X
+a,b≤x
+(ae,bf)=1
+ae̸=bf
+1
+ab
+Y
+p | ab(ae−bf)
+
+1 + 1
+p
+
+≪(log x)2.
+Proof. First note that the product contributes at most a factor of mag-
+nitude log log x to the sum, so the result holds trivially if either a or b
+is bounded by x1/ log log x. Hence, we may assume that a, b > x1/ log log x.
+Further, every integer n ≤x has < log x prime divisors, so that
+Y
+p | n
+p>(log x)1/2
+
+1 + 1
+p
+
+≪1,
+uniformly. Let u be the product of all primes p ≤(log x)1/2. Thus, we
+may restrict the primes p in the product in the lemma to those that
+
+--- PAGE 12 ---
+12
+KAI (STEVE) FAN AND CARL POMERANCE
+also divide u. We have the expression in (19) is
+(20)
+≪
+X
+x1/ log log x<a,b≤x
+(ae,bf)=1
+ae̸=bf
+1
+ab
+X
+j | u
+j | ab(ae−bf)
+1
+j ≤
+X
+j | u
+1
+j
+X
+j<a,b≤x
+j | ae−bf
+(ae,bf)=1
+ae̸=bf
+1
+ab.
+(Note that we assume here that a, b > j, since they are > x1/ log log x and
+j ≤u ≤exp((1+o(1))(log x)1/2).) For p | j with j | ab(ae−bf), we have
+either a ≡0 (mod p), b ≡0 (mod p), or a ≡bfe−1 (mod p) (if p | e
+then p ∤ae−bf). Since j is squarefree, there are at most 3ω(j)j pairs a, b
+(mod j) with j | ab(ae −bf). For a ﬁxed pair of residues (mod j) that
+we have here, the sum of 1/ab in this class is ≪(log x)2/j2 uniformly,
+so the total contribution in the last sum in (20) is ≪3ω(j)(log x)2/j.
+We thus have the last double sum in (20) is
+≪
+X
+j|u
+3ω(j)(log x)2
+j2
+= (log x)2
+Y
+p≤(log x)1/2
+
+1 + 3
+p2
+
+≪(log x)2,
+which completes the proof of the lemma.
+□
+Lemma 5. Uniformly for 1 ≤u < x we have
+X
+q≤x
+q ≡1 (mod u)
+τ((q −1)/u)
+ϕ((q −1)/u) ≪
+u
+ϕ(u) log x.
+Proof. The result holds trivially when x ≤2 or u ≥x/2, so assume
+that x > 2 and u < x/2. (In fact, the lemma follows from a trivial
+argument if u > x/ exp((log x)1/2), but we won’t use this.) We ﬁrst
+consider
+T =
+X
+q≤x
+q ≡1 (mod u)
+τ((q −1)/u)(q −1)/u
+ϕ((q −1)/u)
+.
+Using that
+n
+ϕ(n) =
+X
+d|n
+µ2(d)
+ϕ(d) ,
+we have
+T ≤
+X
+d<x
+1
+ϕ(d)
+X
+q≤x
+q ≡1 (mod du)
+τ((q −1)/u).
+Using the maximal order of the divisor function and that q is an integer
+that is 1 (mod ud) and > ud, the contribution to T from a particular
+number d is ≪(x/du)(x/u)ǫ, so the contribution to T from numbers
+
+--- PAGE 13 ---
+SHIFTED-PRIME DIVISORS
+13
+d > (x/u)1/4 is ≪(x/u)3/4+ǫ < (x/u)4/5, say. We also use that τ((q −
+1)/u) is at most twice the number of divisors j | (q −1)/u with j ≤
+(x/u)1/2. Thus,
+T ≪
+X
+d≤(x/u)1/4
+1
+ϕ(d)
+X
+j≤(x/u)1/2
+X
+q≤x
+q ≡1 (mod [j,d]u)
+1 + (x/u)4/5.
+We have [j, d] ≤(x/u)3/4 and so x/([j, d]u) ≥(x/u)1/4 and the inner
+sum here is ≪x/(ϕ([j, d]u) log(x/u)). Now [j, d] = jd/i, where i =
+(j, d), so
+T ≪
+X
+d≤(x/u)1/4
+1
+ϕ(d)
+X
+i|d
+X
+k≤(x/u)1/2/i
+x
+ϕ(d)ϕ(u)ϕ(k) log(x/u) + (x/u)4/5.
+The sum of 1/ϕ(k) in the indicated range is ≪log(x/u), so
+T ≪
+X
+d≤(x/u)1/4
+xτ(d)
+ϕ(u)ϕ(d)2 + (x/u)4/5 ≪
+x
+ϕ(u).
+It immediately follows that
+X
+q≤x
+q ≡1 (mod u)
+τ((q −1)/u)(q −1)
+ϕ((q −1)/u)
+≪
+ux
+ϕ(u)
+and the lemma follows by partial summation.
+□
+At this point we ﬁnd it convenient to reprise the upper bound proof
+for k = 2 from [11] since we take a slightly diﬀerent perspective, the
+proof is short, and the case k = 3 follows with similar tools. We show
+that
+(21)
+S2(x) ≪1.
+We are to count pairs of primes p, q with [p −1, q −1] ≤x. Let
+d = (p −1, q −1), p −1 = ad, q −1 = bd.
+The case p = q has the count O(x/ log x), so we may assume that a̸ = b.
+So, we are counting triples a, b, d with (a, b) = 1, a̸ = b, abd ≤x, with
+ad + 1, bd + 1 both prime. First suppose that d = max{a, b, d}. Since
+abd ≤x, we have ab ≤x2/3. For a given choice of a, b, the number of
+choices for d ≤x/ab with ad + 1, bd + 1 both prime is
+≪
+x
+ab(log x)2
+Y
+ℓ| ab(a−b)
+
+1 + 1
+ℓ
+
+,
+
+--- PAGE 14 ---
+14
+KAI (STEVE) FAN AND CARL POMERANCE
+where ℓruns over primes. This follows from the upper bound in either
+Brun’s or Selberg’s sieve. Lemma 4 in the case e = f = 1 completes
+the proof of (21) in this case.
+Now assume that a = max{a, b, d}. Then bd = q −1 ≤x2/3. For a
+given prime q ≤x2/3 + 1 and a divisor d of q −1, we count values of
+a ≤x/(q −1) with ad + 1 prime. By the Brun–Titchmarsh inequality,
+the number of such values of a is
+≪
+d
+ϕ(d)
+x
+(q −1) log x ≤
+x
+ϕ(q −1) log x.
+So, in all, there are ≪τ(q−1)x/(ϕ(q−1) log x) choices for a. Lemma 5
+in the case u = 1 completes the proof of (21) in this case. The last case
+b = max{a, b, d} is completely symmetric with the case just considered,
+so we are done.
+Now we prove the upper bound M3(x) ≪(log x)4 asserted in Theo-
+rem 4. For this it is suﬃcient to prove that
+(22)
+S3(x) = 1
+x
+X
+[p−1, q−1, r−1] ≤x
+1 ≪(log x)3,
+where p, q, r run over prime numbers.
+From the case of the second
+moment, we may assume that p, q, r are distinct. Note that
+[p −1, q −1, r −1] = abcdefg,
+where
+g = gcd(p −1, q −1, r −1),
+dg = gcd(p −1, q −1), eg = gcd(p −1, r −1), fg = gcd(q −1, r −1),
+a = (p −1)/deg, b = (q −1)/dfg, c = (r −1)/efg.
+Note that we have a, b, c pairwise coprime, as well as d, e, f. Also,
+gcd(ae, bf) = 1, gcd(ad, ce) = 1, gcd(bd, cf) = 1.
+To prove (22), we consider 7 cases depending on the largest of a, . . . , g.
+By symmetry these collapse to 3 cases:
+max{a, . . . , g} = a, d, or g.
+Beginning with the max being a, ﬁrst choose a prime r and a factor-
+ization of r −1 as cefg. Next choose a prime q with q ≡1 (mod fg)
+and take a factorization of (q −1)/fg as bd. Finally, let a ≤x/bcdefg
+with adeg + 1 prime. The number of choices for a is
+≪
+x
+bcdefg log x
+deg
+ϕ(deg).
+The number of choices for c, e, f, g is τ4(r −1).
+Given an ordered
+factorization cefg of r −1, let u = ur−1 = fg. The number of choices
+
+--- PAGE 15 ---
+SHIFTED-PRIME DIVISORS
+15
+for b, d is τ((q −1)/u). Thus, the total number of choices in this case
+is
+≪
+X
+r<x
+τ4(r −1)
+ϕ(r−1)
+X
+q<x
+q ≡1 (mod ur−1)
+τ((q −1)/u)
+ϕ((q −1)/u)
+x
+log x.
+Using Lemma 5, we have the number of choices
+(23)
+≪x
+X
+r<x
+τ4(r −1)
+ϕ(r −1)
+u
+ϕ(u) ≤x
+X
+r<x
+τ4(r −1)(r −1)
+ϕ(r −1)2
+.
+We now appeal to [12, Theorem 1.2] or [13, Corollary 1.2] from which
+we see this last sum is ≪(log x)3.
+This completes the proof when
+a = max{a, . . . , g}.
+Now assume that d = max{a, . . . , g}. We choose a prime r < x and
+a factorization cefg of r −1. We then choose a, b with ab(r −1) ≤x6/7.
+We now let d run up to x/(ab(r −1)) with adeg +1 and bdfg +1 prime.
+The number of choices is
+≪
+xτ4(r −1)
+ab(r −1)(log x)2
+Y
+ℓ|abef(bf−ae)
+
+1 + 1
+ℓ
+ Y
+ℓ|g
+
+1 + 1
+ℓ
+
+,
+where ℓruns over prime numbers.
+We can absorb the part of the
+product coming from ℓ| ef and ℓ| g into the main term, getting
+xτ4(r −1)(r −1)
+ϕ(r −1)2ab(log x)2
+Y
+ℓ|ab(bf−ae)
+
+1 + 1
+ℓ
+
+.
+Note that this ﬁnal product is ﬁnite, since (ae, bf) = 1 and ae̸ = bf.
+(If a = b = e = f = 1, then one has p = q, a possibility we ruled out).
+Lemma 4 and then the argument as in (23) completes the proof of the
+case when d is the maximum of a, . . . , g.
+We now consider the case that g = max{a, . . . , g}, which is quite
+similar to the previous case. For a given choice of a, . . . , f, we have
+a . . . f ≤x6/7, so the number of values of g ≤x/a . . . f with adeg +
+1, bdfg + 1, cefg + 1 all prime is
+≪
+x
+A(log x)3
+Y
+ℓ|AE
+
+1 + 2
+ℓ
+
+,
+where
+A = abcdef,
+E = (ae −bf)(ad −cf)(bd −ce).
+Without the product, the sum of 1/A is O((log x)6). We would like to
+show the same estimate holds with the product included. Note however
+that the product is in the worst case O((log log x)2), so our result holds
+trivially if any of a, . . . , f is ≤x1/(log log x)2. We thus assume they are
+
+--- PAGE 16 ---
+16
+KAI (STEVE) FAN AND CARL POMERANCE
+all > x1/(log log x)2. Further, as in the proof of Lemma 4, let u be the
+product of all primes ℓ≤(log x)1/2. We may restrict primes ℓin the
+product to such primes. We wish to estimate
+X
+j|u
+2ω(j)
+j
+X
+a,...,f<x
+j|AE
+1
+a . . . f .
+Note that AE is the product of 9 expressions, so that in the inner sum,
+the 6-tuple (a, . . . , f) lies in ≤9ω(j)j5 residue classes mod j. For each
+one of these classes the inner sum is ≪(log x)6/j6, so we have
+X
+j|u
+2ω(j)
+j
+9ω(j)
+j
+(log x)6 = (log x)6 X
+j|u
+18ω(j)
+j2
+≪(log x)6.
+This completes our proof of the upper bound in Theorem 4.
+6. A lower bound for the third moment
+By (18), we have
+M3(x) ≥1
+2
+X
+[p−1,q−1,r−1]≤x
+1
+[p −1, q −1, r −1].
+Thus, we wish to show that
+(24)
+X
+[p−1,q−1,r−1]≤x
+1
+[p −1, q −1, r −1] ≫(log x)4.
+We restrict to the case that p, q, r are distinct primes, noting that the
+complementary case is negligible. We use the identity
+1
+[p −1, q −1, r −1] =
+X
+u | r−1
+u | [p−1,q−1]
+ϕ(u)
+[p −1, q −1](r −1).
+Let
+(25)
+M2(x; u) :=
+X
+[p−1,q−1]≤x
+u | [p−1,q−1]
+1
+[p −1, q −1].
+We thus have that
+(26)
+M3(x) ≥1
+2
+X
+u≤x1/3
+X
+r≤x1/3
+u | r−1
+1
+r −1M2(x2/3; u).
+Our goal then is to obtain a lower bound for M2(x2/3, u) and use that
+in (26).
+
+--- PAGE 17 ---
+SHIFTED-PRIME DIVISORS
+17
+Helpful will be a tool from [2], namely Theorem 2.1: For each ε > 0
+there are numbers δ > 0 and x0, such that if x > x0, k < xδ, and
+(a, k) = 1, then
+(27)
+
+X
+p≤y
+p ≡a (mod k)
+log p −
+y
+ϕ(k)
+ ≤ε
+y
+ϕ(k),
+for all y ≥x, except possibly for those k divisible by a certain number
+k0(x) > log x.
+If k0(x) should exist and is divisible by a prime > (1/3) log log x, let
+s = s(x) be the largest such prime. Otherwise, let s = s(x) be the least
+prime > (1/3) log log x. Note that if x is suﬃciently large and k0(x)
+exists and is not divisible by any prime > (1/3) log log x, then k0(x)
+must be divisible by the cube of some prime. Indeed
+Y
+ℓ≤(1/3) log log x
+ℓ2 = (log x)2/3+o(1),
+so this product is smaller than k0(x). In particular, if x is large and k
+is cube-free, then (27) holds whenever s ∤k.
+Corollary 1. Suppose that ε = 1/4 and we have the corresponding
+number δ as above. If x is suﬃciently large, k < xδ is cube-free and
+not divisible by s(x), then
+X
+x<p≤x2
+p ≡a (mod k)
+1
+p ≫
+1
+ϕ(k),
+uniformly.
+This follows instantly from the above theorem, namely [2, Theorem
+2.1], by either partial summation or a dyadic summation.
+Let ϕ2(n) be the multiplicative function with value at a prime power
+ℓj equal to ℓj(1 −2/ℓ).
+Proposition 1. Let δ be the corresponding constant for ε = 1/4. Sup-
+pose that x is large and u < xδ/12 is squarefree and not divisible by
+s = s(x1/6). Then
+M2(x2/3; u) ≫log x
+X
+u=u1u2u3
+u1u2 odd
+u3ϕ2(u1u2)
+ϕ(u)2
+,
+uniformly.
+
+--- PAGE 18 ---
+18
+KAI (STEVE) FAN AND CARL POMERANCE
+Proof. We have
+(28)
+M2(x2/3; u) ≥
+X
+u=u1u2u3
+u1u2 odd
+X
+p≤x1/3
+p ≡1 (mod u1u3)
+(p−1,u2s)=1
+X
+q≤x1/3
+q ≡1 (mod u2u3)
+(q−1,u1s)=1
+1
+[p −1, q −1].
+We write 1/[p −1, q −1] as (p −1, q −1)/(p −1)(q −1) and note that
+u3 | (p −1, q −1). Thus,
+1
+[p −1, q −1] = u3
+X
+d | (p−1,q−1)/u3
+ϕ(d)
+(p −1)(q −1).
+Thus, for a given choice of u1, u2, u3, the contribution in (28) is at least
+(29)
+X
+d<x1/12
+d squarefree
+(d,s)=1
+u3ϕ(d)
+X
+p≤x1/3
+p ≡1 (mod du1u3)
+(p−1,u2s)=1
+1
+p −1
+X
+q≤x1/3
+q ≡1 (mod du2u3)
+(q−1,u1s)=1
+1
+q −1.
+For the sum over p we temporarily ignore the condition that s ∤p −1.
+Then p runs over ϕ2(u2) residue classes mod du.
+In each of these
+classes, the sum of 1/(p −1) is ≫1/ϕ(du) by Corollary 1. So, the sum
+over p appears to be ≫ϕ2(u2)/ϕ(du). But, we also need to take into
+account the condition s ∤p −1. For this, we compute an upper bound
+for the sum where s | p −1. An upper bound sieve result shows that
+the contribution is ≪ϕ2(u2)/(ϕ(du) log log x), which justiﬁes ignoring
+the condition s ∤p −1. For the sum over q, the analogous argument
+shows that it is ≫ϕ2(u1)/ϕ(du).
+Thus, the expression in (29) is at least of magnitude
+X
+d<x1/12
+d squarefree
+(d,s)=1
+u3ϕ(d)ϕ2(u1u2)
+ϕ(du)2
+≥
+X
+d<x1/12
+d squarefree
+(d,s)=1
+u3ϕ2(u1u2)
+dϕ(u)2
+≫u3ϕ2(u1u2)
+ϕ(u)2
+log x.
+Thus, the proposition now follows from (28).
+□
+We are now ready to complete the proof of the lower bound in The-
+orem 4, that is, M3(x) ≫(log x)4. From (26) and Proposition 1 we
+have
+M3(x) ≫
+X
+u≤xδ/12
+u squarefree
+s ∤u
+ϕ(u)
+X
+r≤x1/3
+u | r−1
+1
+r −1
+X
+u=u1u2u3
+u1u2 odd
+u3ϕ2(u1u2)
+ϕ(u)2
+log x.
+
+--- PAGE 19 ---
+SHIFTED-PRIME DIVISORS
+19
+It thus follows from Corollary 1 that
+M3(x) ≫
+X
+u≤xδ/12
+u squarefree
+s ∤u
+X
+u=u1u2u3
+u1u2 odd
+u3ϕ2(u1u2)
+ϕ(u)2
+log x.
+We factor the u-expression as
+u3ϕ2(u1u2)
+ϕ(u)2
+= ϕ2(u1)
+ϕ(u1)2
+ϕ2(u2)
+ϕ(u2)2
+u3
+ϕ(u3)2.
+Note that for n odd we have ϕ2(n)/ϕ(n)2 ≫1/n, so that
+M3(x) ≫log x
+ 
+X
+u1≤xδ/36
+u1 odd, squarefree
+s ∤u1
+1
+u1
+!2
+X
+u3≤xδ/36
+u3 squarefree
+s ∤u3
+1
+u3
+≫(log x)4.
+This completes the proof of (24).
+7. The lower bound for the second moment
+As mentioned, the proof in Ding [3] that M2(x) ≫log x is not com-
+plete since it relies on an incorrect statement from [11]. The proof is
+easily correctable, and we give the few details here.
+In view of (18), we will be done if we show that
+(30)
+X
+[p−1,q−1]≤x
+1
+[p −1, q −1] ≫log x.
+Note that the inequality P
+p,q≤x 1/[p −1, q −1] ≫log x is correctly
+proved in [3], and applying this at √x gives (30). We give an alternate
+proof here.
+We may assume that p̸ = q. As before,
+1
+[p −1, q −1] =
+X
+d | (p−1,q−1)
+ϕ(d)
+(p −1)(q −1),
+so that
+X
+[p−1,q−1]≤x
+1
+[p −1, q −1] =
+X
+d≤x
+ϕ(d)
+X
+[p−1,q−1]≤x
+d | (p−1,q−1)
+1
+(p −1)(q −1).
+By placing additional restrictions on d, p, q the expression here only gets
+smaller. We do this as follows. Consider Corollary 1 from the previous
+section with ε = 1/4.
+We assume that d is squarefree, d ≤xδ/4,
+and that s(x1/4) ∤d. We further assume that p, q ∈(x1/4, x1/2]. So,
+
+--- PAGE 20 ---
+20
+KAI (STEVE) FAN AND CARL POMERANCE
+Corollary 1 implies that P
+p 1/(p −1) ≫1/ϕ(d), and the same for the
+sum over q. Thus,
+X
+[p−1,q−1]≤x
+1
+[p −1, q −1] ≫
+X
+d
+1
+ϕ(d) ≥
+X
+d
+1
+d ≫log x.
+This completes the proof of (30).
+A similar proof can show that S2(x) ≫1. Note that the claim that
+S2(x) ≍1 was asserted without proof in [8]. Concerning S3(x), we have
+a proof that it is ≫(log x)3 (and so S3(x) ≍(log x)3 after the result in
+Section 5), but we do not present the details here.
+8. A tail estimate
+In this section we prove the following theorem.
+Theorem 5. We have
+X
+p, q≤x
+[p−1,q−1]>x
+1
+[p −1, q −1] ≫log x.
+Recall that in [11] it is claimed that
+(31)
+X
+p,q≤x
+1
+[p −1, q −1] =
+X
+[p−1,q−1]≤x
+1
+[p −1, q −1] + O(1),
+see the discussion in [11] at the start of Section 4. However, the dif-
+ference between the two sums in (31) is the sum in Theorem 5, so it
+cannot be O(1).
+Proof. We use the full strength of [2, Theorem 2.1] instead of the sim-
+pliﬁed version used in Section 6.
+Let D = D(x) = {d ≤x1/20 :
+d even, gcd(15, d) = 1} with x being suﬃciently large. Let ε = δ = .01,
+and let Dε,δ = Dε,δ(x) be the possible set of exceptional moduli as de-
+scribed in [2, Theorem 2.1]. The set Dε,δ has cardinality Oε,δ(1), and
+the members are all > log x. Let D′ = D′(x) denote the subset of D of
+elements d with 30d not divisible by any member of Dε,δ(x).
+For each d ∈D′ let P = P(x, d) denote the set of primes p with
+• p ≡1 (mod d),
+• p ≤x,
+• gcd(30, (p −1)/d) = 1.
+Since ϕ(30d)/ϕ(d) = 16, it follows from the conditions above that P
+consists of primes p ≤x in precisely 3 of the 16ϕ(d) reduced residue
+classes modulo 30d.
+Indeed, if 2a ∥d, with a ≥1, then p ≡2a +
+1 (mod 2a+1). Also, p ≡2 (mod 3) and p ≡2, 3, or 4 (mod 5).
+
+--- PAGE 21 ---
+SHIFTED-PRIME DIVISORS
+21
+Note that via [2, Theorem 2.1] and partial summation, if x9/10 < t ≤
+x with x suﬃciently large, then
+(32)
+
+X
+p≤t
+p∈P
+1 −
+3t
+16ϕ(d) log t
+ ≤
+6εt
+16ϕ(d) log t.
+With r running over primes, let
+f(n) = f(n, x) =
+X
+7≤r≤x1/20
+r | n
+1
+r −1.
+Note that
+X
+p∈P
+p≤t
+f((p −1)/d) =
+X
+7≤r≤x1/20
+X
+p∈P, p≤t
+r | (p−1)/d
+1
+r −1
+<
+2t
+(16/3)ϕ(d) log(t8/9/30)
+X
+r≥7
+1
+(r −1)2,
+using the explicit version of the Brun–Titchmarsh inequality due to
+Montgomery–Vaughan [10, Theorem 2]. Since the ﬁnal sum here is a
+constant smaller than .063, it follows from (32) that
+(33)
+X
+p∈P
+p≤t
+f((p −1)/d) ≤3
+20
+X
+p∈P
+p≤t
+1
+for x9/10 < t ≤x and x suﬃciently large. Let
+P′ = P′(x, d) = {p ∈P : f((p −1)/d) ≤1/5},
+so that from (33) we see that
+X
+p∈P′
+p≤t
+1 ≥1
+4
+X
+p∈P
+p≤t
+1
+for x suﬃciently large and x9/10 < t ≤x. Combining this with (32)
+and applying partial summation we obtain
+(34)
+X
+p∈P′
+x9/10<p≤x
+1
+p > .0048
+ϕ(d) ≥.0096
+d
+for all d ∈D′ and x beyond some uniform bound.
+For each d ∈D′(x) let
+Q = Q(x, d) = {q ≤x : q ≡1 (mod d)},
+
+--- PAGE 22 ---
+22
+KAI (STEVE) FAN AND CARL POMERANCE
+so that for x9/10 < t ≤x, we have
+(35)
+
+X
+q∈Q
+q≤t
+1 −
+t
+ϕ(d) log t
+ =
+π(t; d, 1) −
+t
+ϕ(d) log t
+ ≤
+2εt
+ϕ(d) log t
+for x suﬃciently large.
+Next, for d ∈D′(x) and p ∈P′(x, d), let
+Q′ = Q′(x, d, p) = {q ∈Q : gcd(q −1, p −1) = d}.
+If gcd(q −1, p −1) > d, then rd | q −1 for some prime r | (p −1)/d
+with r ≥7 (since (p −1)/d is coprime to 30). For x9/10 < t ≤x we
+have (using d ≤x1/20 and π(t; rd, 1) ≤t/rd),
+X
+r | (p−1)/d
+π(t; rd, 1) =
+X
+r | (p−1)/d
+r≤x1/20
+π(t; rd, 1) +
+X
+r | p−1
+r>x1/20
+π(t; rd, 1)
+≤
+X
+r | (p−1)/d
+r≤x1/20
+2t
+ϕ(d)(r −1) log(t/rd) +
+X
+r | p−1
+r>x1/20
+t
+rd
+≤9
+4f((p −1)/d)
+t
+ϕ(d) log t + O
+
+t
+dx1/20
+
+.
+Since f((p −1)/d) ≤1/5, we conclude that
+X
+q≤t
+q∈Q\Q′
+1 ≤
+.46t
+ϕ(d) log t
+for x suﬃciently large and x9/10 < t ≤x. Thus, from (35),
+X
+q≤t
+q∈Q′
+1 ≥
+t
+2ϕ(d) log t,
+so that
+(36)
+X
+q∈Q′
+x9/10<q≤x
+1
+q > .0525
+ϕ(d) ≥.105
+d .
+Now for each pair p, q with p ∈P′(x, d) and q ∈Q′(x, d, p) with
+p, q > x9/10, we have [p −1, q −1] = (p −1)(q −1)/d > x1.75. Further,
+from (34) and (36),
+X
+p,q
+1
+[p −1, q −1] = d
+X
+p
+1
+p −1
+X
+q
+1
+q −1 > .001d
+d2
+= .001
+d .
+
+--- PAGE 23 ---
+SHIFTED-PRIME DIVISORS
+23
+It remains to note that P
+d∈D′ 1/d ≫log x. In fact, since every member
+of Dε,δ(x) exceeds log x, we have
+X
+a∈Dε,δ(x)
+X
+d∈D
+a|30d
+1
+d = Oε,δ(1),
+so that
+X
+p, q≤x
+[p−1,q−1]>x
+1
+[p −1, q −1] > .001
+X
+d∈D
+1
+d + O(1) =
+1
+75000 log x + O(1)
+for all suﬃciently large x. This completes the proof.
+□
+Let
+M2(x) =
+X
+[p−1,q−1]≤x
+1
+[p −1, q −1],
+M′
+2(x) =
+X
+p,q≤x
+1
+[p −1, q −1].
+Note that M2(x) = M2(x) + O(1).2 The sum M′
+2(x) is heuristically
+shown to be ∼2ζ(2)ζ(3)/ζ(6) logx in [4]. We have shown above that
+M′
+2(x) −M2(x) ≫log x. It would be interesting to either prove or
+give a heuristic for M′
+2(x) −M2(x) ∼κ log x for some explicit number
+κ > 0. In lieu of this we provide some numerical experiments. The
+diﬀerence M′
+2(x) −M2(x) does indeed look like it is growing linearly
+in log x with a slope of about 0.69.
+Table 3. Numerical values of M2(10k) and M′
+2(10k)
+k
+M2(10k)
+M′
+2(10k)
+M′
+2(10k) −M2(10k)
+0.69 log(10k) −2.7
+3
+16.6272
+19.0012
+2.3740
+2.0664
+4
+23.0838
+26.9182
+3.8347
+3.6551
+5
+29.7107
+35.0582
+5.3475
+5.2439
+6
+36.5061
+43.3902
+6.8841
+6.8327
+7
+43.3932
+51.8341
+8.4409
+8.4214
+8
+50.3485
+60.3521
+10.0036
+10.0103
+9
+57.3533
+68.9220
+11.5687
+11.5991
+Acknowledgments
+We thank Nathan McNew, Paul Pollack, and the referee for some
+helpful comments.
+2 In fact, we have 0 ≤M2(x) −M2(x) ≤S2(x). If we had S2(x) = C + o(1),
+then we might expect that (M2(x) −M2(x))/S2(x) = 1 −γ + o(1), where γ is the
+Euler–Mascheroni constant. The numbers in Table 1 and Table 3 strongly support
+such a relation.
+
+--- PAGE 24 ---
+24
+KAI (STEVE) FAN AND CARL POMERANCE
+References
+[1] L. M. Adleman, C. Pomerance, and R. S. Rumely, On distinguishing prime
+numbers from composite numbers, Ann. of Math. (2) 117 (1983), 173–206.
+[2] W. R. Alford, A. Granville, and C. Pomerance, There are inﬁnitely many
+Carmichael numbers, Ann. of Math. (2) 139 (1994), 703–722.
+[3] Y. Ding, On a conjecture of M. R. Murty and V. K. Murty, Canad. Math.
+Bull. 66 (2023), 679–681.
+[4] Y. Ding, V. Z. Guo, and Y. Zhang, On a conjecture of M. R. Murty and V. K.
+Murty II, arXiv:2209.01087.
+[5] P. Erd˝os, ¨Uber die Anzahl der L¨osungen von [p −1, q −1] ≤x, (Aus einen
+Brief von P. Erd˝os an K. Prachar), Monatsh. Math. 59 (1955), 318–319.
+[6] P. Erd˝os and S. S. Wagstaﬀ, Jr., The fractional parts of the Bernoulli numbers,
+Illinois J. Math. 24 (1980), 104–112.
+[7] J. Friedlander and H. Iwaniec, Opera de cribro, Amer. Math. Soc. Colloq. Pub.
+57, 2010.
+[8] F. Luca and C. Pomerance, The range of Carmichael’s universal exponent
+function, Acta Arith. 162 (2014), 289–308.
+[9] N. McNew, P. Pollack, and C. Pomerance, Numbers divisible by a large shifted
+prime and large torsion subgroups of CM elliptic curves, Int. Math. Res. Not.
+IMRN (2017), no.18, 5525–5553.
+[10] H. L. Montgormery and R. C. Vaughan, The large sieve, Mathematika 20
+(1973), 119–134.
+[11] M. R. Murty and V. K. Murty, A variant of the Hardy–Ramanujan theorem,
+Hardy–Ramanujan J. 44 (2021), 32–40.
+[12] P. Pollack, A remark on divisor weighted sums, Ramanujan J. 40 (2016), 63–
+69.
+[13] P. Pollack, Nonnegative multiplicative functions on sifted sets, and the square
+roots of −1 modulo shifted primes, Glasg. Math. J. 62 (2020), no.1, 187–199.
+[14] C. Pomerance and S. S. Wagstaﬀ, Jr., The denominators of the Bernoulli
+numbers, Acta Arith. 209 (2023), 1–15.
+[15] K. Prachar, ¨Uber die Anzahl der Teiler einer nat¨urlichen Zahl, welche die Form
+p −1 haben, Monatsh. Math. 59 (1955), 91–97.
+Max-Planck-Institut f¨ur Mathematik, 53111 Bonn, Germany
+Email address: steve.fan@mpim-bonn.mpg.de
+Mathematics Department, Dartmouth College, Hanover, NH 03755,
+USA
+Email address: carlp@math.dartmouth.edu

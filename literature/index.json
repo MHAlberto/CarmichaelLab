@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "generated": "2026-12-13",
-  "count": 18,
-  "downloaded_pdfs": 11,
+  "count": 25,
+  "downloaded_pdfs": 16,
   "papers": [
     {
       "id": "carmichael1907",
@@ -921,6 +921,331 @@
       "pdf_bytes": 336969,
       "text_bytes": 44428,
       "note": "literature/notes/he2026.md"
+    },
+    {
+      "id": "prachar1955",
+      "title": "Uber die Anzahl der Teiler einer naturlichen Zahl, welche die Form p - 1 haben",
+      "authors": [
+        "Karl Prachar"
+      ],
+      "year": 1955,
+      "venue": "Monatshefte fur Mathematik 59, 91-97",
+      "doi": "10.1007/BF01302992",
+      "url": "https://doi.org/10.1007/BF01302992",
+      "publication_status": "peer-reviewed",
+      "access_status": "paywalled (Springer; metadata verified)",
+      "summary": "Introduces omega*(n) = #{p prime : (p-1) | n} and proves omega*(n) > exp(c log n / (log log n)^2) infinitely often, plus upper bounds on its second moment.",
+      "definitions": [
+        "omega*(n) = #{p prime : (p-1) | n}"
+      ],
+      "theorems": [
+        "Prachar lower bound on maximal order of omega*(n); M_2(x) << (log x)^2."
+      ],
+      "lemmas": [],
+      "techniques": [
+        "Sieve methods",
+        "Prime distribution in arithmetic progressions"
+      ],
+      "hypotheses": [
+        "Unconditional and GRH"
+      ],
+      "partial_results": [],
+      "obstacles": [],
+      "open_problems": [
+        "Exact moments and maximal order of omega*(n)"
+      ],
+      "cross_references": [
+        "fan_pomerance2024",
+        "fan_pollack2025"
+      ],
+      "pages": "pp. 91-97",
+      "relevance": "Direct identity F(a^2) = omega*(phi(a^2)) - omega(a) connects PomeranceML to shifted-prime divisor theory.",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": null,
+      "text": null,
+      "sha256": null,
+      "pdf_bytes": 0,
+      "text_bytes": 0
+    },
+    {
+      "id": "ford2014",
+      "title": "Sieving Very Thin Sets of Primes, and Pratt Trees with Missing Primes",
+      "authors": [
+        "Kevin Ford"
+      ],
+      "year": 2014,
+      "venue": "International Mathematics Research Notices 2014(11), 2955-2971 (arXiv:1212.3498)",
+      "doi": "10.1093/imrn/rnt016",
+      "url": "https://arxiv.org/abs/1212.3498",
+      "publication_status": "peer-reviewed",
+      "access_status": "open-access-downloaded",
+      "summary": "Proves that any set P of primes closed under prime factors of p-1 (Pratt-closed) either contains all primes or is very thin: P(x) <= c x^{1-delta(p_0)}.",
+      "definitions": [
+        "Pratt-closed prime sets P: p in P => forall q | (p-1), q in P"
+      ],
+      "theorems": [
+        "Theorem 1: Pratt-closed prime set omitting p_0 satisfies P(x) <= c x^{1-delta}."
+      ],
+      "lemmas": [],
+      "techniques": [
+        "Large-prime sieve",
+        "Artin primitive root techniques"
+      ],
+      "hypotheses": [
+        "Unconditional"
+      ],
+      "partial_results": [
+        "Explicit connection to Carmichael 1922 sets and Pomerance 1974"
+      ],
+      "obstacles": [],
+      "open_problems": [
+        "Infinitude of Carmichael-Klee Pratt-closed sets"
+      ],
+      "cross_references": [
+        "carmichael1922",
+        "pomerance1974",
+        "ford1998"
+      ],
+      "pages": "arXiv:1212.3498 (11 pp.)",
+      "relevance": "Canonical minimal fixed point S_* of operator T is Pratt-closed.",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": "literature/pdf/2014_ford_sieving_very_thin_sets_pratt_trees.pdf",
+      "text": "literature/text/2014_ford_sieving_very_thin_sets_pratt_trees.txt",
+      "sha256": "3de4467e815f088f92462f1c37584a90f7f8d1960fef202f2c62067b61962f42",
+      "pdf_bytes": 158543,
+      "text_bytes": 30819
+    },
+    {
+      "id": "pomerance_wagstaff2021",
+      "title": "The Denominators of the Bernoulli Numbers",
+      "authors": [
+        "Carl Pomerance",
+        "Samuel S. Wagstaff, Jr."
+      ],
+      "year": 2021,
+      "venue": "arXiv:2105.13252 (preprint)",
+      "doi": "10.48550/arXiv.2105.13252",
+      "url": "https://arxiv.org/abs/2105.13252",
+      "publication_status": "preprint",
+      "access_status": "open-access-downloaded",
+      "summary": "Studies Bernoulli denominators D_{2k} = prod_{p-1 | 2k} p via T_m = {p prime : p-1 | m}, proves Proposition 1 (F_d = lambda(d) and D_{lambda(d)} = d), and studies densities of fibers S_n.",
+      "definitions": [
+        "T_m = {p prime : p-1 | m}",
+        "D_{2k} = prod_{p in T_{2k}} p",
+        "Fiber S_n = {m even : D_m = D_n}"
+      ],
+      "theorems": [
+        "Proposition 1: F_d = lambda(d) and D_{lambda(d)} = d for every Bernoulli denominator d."
+      ],
+      "lemmas": [
+        "Lemma 1: Fibers U_n have positive asymptotic density."
+      ],
+      "techniques": [
+        "von Staudt-Clausen theorem",
+        "Carmichael lambda-function"
+      ],
+      "hypotheses": [
+        "Unconditional"
+      ],
+      "partial_results": [],
+      "obstacles": [],
+      "open_problems": [],
+      "cross_references": [
+        "pomerance1974",
+        "prachar1955"
+      ],
+      "pages": "arXiv:2105.13252 (16 pp.)",
+      "relevance": "Establishes exact bridge between Pomerance fixed points W(a^2)=empty and Bernoulli denominator fixed points D_{phi(a^2)} = a.",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": "literature/pdf/2021_pomerance_wagstaff_denominators_bernoulli_numbers.pdf",
+      "text": "literature/text/2021_pomerance_wagstaff_denominators_bernoulli_numbers.txt",
+      "sha256": "413593299ad77b7f0ee83937acc6b4f8bb7d4d47222a260d1d4f6662f40c92c9",
+      "pdf_bytes": 196618,
+      "text_bytes": 32572
+    },
+    {
+      "id": "barthel_muller2022",
+      "title": "A Conjecture on Primes in Arithmetic Progressions and Geometric Intervals",
+      "authors": [
+        "Jim Barthel",
+        "Volker Muller"
+      ],
+      "year": 2022,
+      "venue": "The American Mathematical Monthly 129(10), 979-983",
+      "doi": "10.1080/00029890.2022.2116250",
+      "url": "https://doi.org/10.1080/00029890.2022.2116250",
+      "publication_status": "peer-reviewed",
+      "access_status": "paywalled (Taylor & Francis; metadata verified)",
+      "summary": "Conjectures that every geometric interval [q^t, q^{t+1}] contains a prime in every coprime class mod q; proves it unconditionally for 2 <= q <= 45,000 and connects it directly to Pomerance 1974.",
+      "definitions": [
+        "Geometric interval prime conjecture in [q^t, q^{t+1}]"
+      ],
+      "theorems": [
+        "Verified unconditionally for 2 <= q <= 45,000 and all t >= 1; conditional under ERH for almost all q."
+      ],
+      "lemmas": [],
+      "techniques": [
+        "Primes in arithmetic progressions",
+        "Explicit Chebyshev/ERH bounds"
+      ],
+      "hypotheses": [
+        "Unconditional for q <= 45000; ERH for almost all q"
+      ],
+      "partial_results": [],
+      "obstacles": [],
+      "open_problems": [
+        "General case for all q >= 2"
+      ],
+      "cross_references": [
+        "pomerance1974"
+      ],
+      "pages": "pp. 979-983",
+      "relevance": "Directly connects geometric-interval primes mod q to ruling out Pomerance integers.",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": null,
+      "text": null,
+      "sha256": null,
+      "pdf_bytes": 0,
+      "text_bytes": 0
+    },
+    {
+      "id": "fan_pomerance2024",
+      "title": "Shifted-prime divisors",
+      "authors": [
+        "Kai (Steve) Fan",
+        "Carl Pomerance"
+      ],
+      "year": 2024,
+      "venue": "arXiv:2401.10427 (preprint)",
+      "doi": "10.48550/arXiv.2401.10427",
+      "url": "https://arxiv.org/abs/2401.10427",
+      "publication_status": "preprint",
+      "access_status": "open-access-downloaded",
+      "summary": "Studies higher moments M_k(x) of omega*(n) for k=2,3 and explains why omega*(n) behaves much more like tau(n) than omega(n).",
+      "definitions": [
+        "omega*(n)",
+        "Moments M_k(x)"
+      ],
+      "theorems": [
+        "Sharp bounds on second and third moments of omega*(n)."
+      ],
+      "lemmas": [],
+      "techniques": [
+        "LCM of shifted primes",
+        "Sieve methods"
+      ],
+      "hypotheses": [
+        "Unconditional"
+      ],
+      "partial_results": [],
+      "obstacles": [],
+      "open_problems": [
+        "Exact asymptotic for M_2(x)"
+      ],
+      "cross_references": [
+        "prachar1955",
+        "fan2024",
+        "fan_pollack2025"
+      ],
+      "pages": "arXiv:2401.10427 (24 pp.)",
+      "relevance": "Explains theoretically why F(a^2)=omega*(phi(a^2))-omega(a) tracks tau(phi(a^2)) rather than omega(a).",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": "literature/pdf/2024_fan_pomerance_shifted_prime_divisors.pdf",
+      "text": "literature/text/2024_fan_pomerance_shifted_prime_divisors.txt",
+      "sha256": "fc49597af4598dee299bbe53771ab9d56780c1d887b105001835d47959a88efc",
+      "pdf_bytes": 261712,
+      "text_bytes": 42737
+    },
+    {
+      "id": "fan2024",
+      "title": "The shifted prime-divisor function over shifted primes",
+      "authors": [
+        "Kai (Steve) Fan"
+      ],
+      "year": 2024,
+      "venue": "The Ramanujan Journal 66 (2025), arXiv:2406.05217",
+      "doi": "10.1007/s11139-024-01016-z",
+      "url": "https://arxiv.org/abs/2406.05217",
+      "publication_status": "peer-reviewed",
+      "access_status": "open-access-downloaded",
+      "summary": "Proves asymptotic first moment and sharp order of magnitude for the second moment of omega*_a(p-b) over shifted primes.",
+      "definitions": [
+        "omega*_a(n) evaluated at shifted primes p-b"
+      ],
+      "theorems": [
+        "First and second moments of omega*_a(p-b)."
+      ],
+      "lemmas": [],
+      "techniques": [
+        "Sub-multiplicative functions over LCMs",
+        "Linear sieve"
+      ],
+      "hypotheses": [
+        "Unconditional"
+      ],
+      "partial_results": [],
+      "obstacles": [],
+      "open_problems": [
+        "Conjecture on second moment of omega*_1"
+      ],
+      "cross_references": [
+        "prachar1955",
+        "fan_pomerance2024"
+      ],
+      "pages": "arXiv:2406.05217 (39 pp.)",
+      "relevance": "Directly analyzes omega*(p-1), the single-prime building block of omega*(phi(a^2)).",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": "literature/pdf/2024_fan_shifted_prime_divisor_over_shifted_primes.pdf",
+      "text": "literature/text/2024_fan_shifted_prime_divisor_over_shifted_primes.txt",
+      "sha256": "9696740732eaf164ed8e2db9fccce2c21dbd3f5c8a87a0c8425a99a9201eec87",
+      "pdf_bytes": 397266,
+      "text_bytes": 75779
+    },
+    {
+      "id": "fan_pollack2025",
+      "title": "The maximal order of the shifted-prime divisor function",
+      "authors": [
+        "Kai (Steve) Fan",
+        "Paul Pollack"
+      ],
+      "year": 2025,
+      "venue": "arXiv:2510.14167 (preprint)",
+      "doi": "10.48550/arXiv.2510.14167",
+      "url": "https://arxiv.org/abs/2510.14167",
+      "publication_status": "preprint",
+      "access_status": "open-access-downloaded",
+      "summary": "Improves maximal-order lower bounds for omega*(n) to exp(0.6736 log 2 * log n / log log n) unconditionally and golden-ratio constant under GRH.",
+      "definitions": [
+        "Maximal order of omega*(n)"
+      ],
+      "theorems": [
+        "Unconditional and GRH maximal order improvements for omega*(n)."
+      ],
+      "lemmas": [],
+      "techniques": [
+        "Prachar / APR refinement",
+        "Bombieri-Vinogradov"
+      ],
+      "hypotheses": [
+        "Unconditional and GRH"
+      ],
+      "partial_results": [],
+      "obstacles": [],
+      "open_problems": [
+        "True maximal order constant for omega*(n)"
+      ],
+      "cross_references": [
+        "prachar1955",
+        "fan_pomerance2024"
+      ],
+      "pages": "arXiv:2510.14167 (12 pp.)",
+      "relevance": "Contrasts maximal order of omega*(n) with the extreme lower-tail equality omega*(phi(a^2)) = omega(a).",
+      "note": "ML/LITERATURE_REVIEW.md",
+      "pdf": "literature/pdf/2025_fan_pollack_maximal_order_shifted_prime_divisor.pdf",
+      "text": "literature/text/2025_fan_pollack_maximal_order_shifted_prime_divisor.txt",
+      "sha256": "580b0da64103962a36456a39d1967340541ce639271fcad7da668b47509243aa",
+      "pdf_bytes": 380956,
+      "text_bytes": 25089
     }
   ]
 }
