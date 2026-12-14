@@ -1,0 +1,158 @@
+\chapter{El Lema de Eliminación, Valuaciones Cuadráticas y Testigos Únicos}
+
+Este capítulo construye el puente directo entre el operador $T$ y la hipótesis \Hyp. La idea central ---surgida en el análisis del punto fijo mínimo $S_*$ y formalizada posteriormente por Astra en los módulos Lean \texttt{MLSupport.lean}, \texttt{MLProjection.lean}, \texttt{MLSingleton.lean}, \texttt{MLSix.lean} y \texttt{AbsorptionThree.lean}--- es explotar la \textbf{minimalidad} de $S_*$ eliminando un factor primo a la vez.
+
+\section{El Lema de Eliminación y la cota $q$-ádica de la mitad}
+
+\begin{teorema}[Lema de Eliminación y divisibilidad cuadrática --- \texttt{ML-LEM-006} / \texttt{LEM-034}--\texttt{035}]
+\label{thm:eliminacion}
+Supongamos que existe al menos un entero de Pomerance, y sea $b_* \in \Z_{>0}$ la \textbf{menor base positiva libre de cuadrados} tal que $\Pom(b_*^2)$ (equivalentemente, $S_* = \supp(b_*)$ es el punto fijo mínimo finito de $T$, y $M_* := \varphi(b_*^2)$). Entonces:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Eliminación de un primo (testigo único):} Para todo primo $p \in S_*$,
+  \[
+    W\!\left(\left(\frac{b_*}{p}\right)^2\right) = \{p\}, \qquad F\!\left(\left(\frac{b_*}{p}\right)^2\right) = 1.
+  \]
+  \item \emph{Eliminación generalizada ($r$ primos):} Para todo subconjunto propio $B \subsetneq S_*$ con $|S_* \setminus B| = r \ge 1$, se cumple $\varnothing \neq W(a_B^2) \subseteq S_* \setminus B$, luego
+  \[
+    1 \le F(a_B^2) \le r.
+  \]
+  \item \emph{Divisibilidad cuadrática del predecesor:} Para todo primo $p \in S_*$,
+  \[
+    (p - 1) \mid \varphi\!\left(\left(\frac{b_*}{p}\right)^2\right) \qquad\text{y por tanto}\qquad p(p - 1)^2 \mid M_*.
+  \]
+  En consecuencia, $\mcm_{p \in S_*}(p - 1)^2 \mid M_*$ y, para todo primo $p \in \PP$,
+  \[
+    (p - 1) \mid M_* \implies (p - 1)^2 \mid M_*.
+  \]
+  \item \emph{Cota $q$-ádica de la mitad (puente directo hacia \Hyp):} Para \textbf{todo} par de primos $p, q \in S_*$ (y de hecho para todo primo $p$ con $(p-1) \mid M_*$ y todo primo $q \in \PP$),
+  \[
+    v_q(p - 1) \;\le\; \left\lfloor \frac{v_q(M_*)}{2} \right\rfloor.
+  \]
+  Equivalentemente, si $q \in S_*$, ningún primo $p \in S_*$ puede aportar más de la mitad de la valuación total $v_q(M_*) = 1 + \sum_{\ell \in S_*} v_q(\ell - 1)$:
+  \[
+    v_q(p - 1) \;\le\; 1 + \sum_{\substack{\ell \in S_* \\ \ell \neq p}} v_q(\ell - 1).
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Para (2) (del cual (1) es el caso $r = 1$), sea $B \subsetneq S_*$ un subconjunto propio, de modo que $a_B < b_*$ es libre de cuadrados. Por minimalidad de $b_*$ (o de $S_*$), $B$ no puede ser un punto fijo de $T$, luego $W(a_B^2) = T(B) \setminus B \neq \varnothing$. Por monotonía de $T$, $T(B) \subseteq T(S_*) = S_*$, así que $W(a_B^2) = T(B) \setminus B \subseteq S_* \setminus B$. Esto da $1 \le F(a_B^2) \le |S_* \setminus B| = r$. Cuando $r = 1$ y $B = S_* \setminus \{p\}$, el único subconjunto no vacío de $\{p\}$ es $\{p\}$, probando $W((b_*/p)^2) = \{p\}$.
+
+Para (3), como $p \in W((b_*/p)^2)$, necesariamente $(p - 1) \mid \varphi((b_*/p)^2)$. Al ser $b_*$ libre de cuadrados, $p \nmid (b_*/p)$, por lo que la Proposición~\ref{prop:phi-basico}(6) da
+\[
+  M_* = \varphi(b_*^2) = p(p - 1)\,\varphi\!\left(\left(\frac{b_*}{p}\right)^2\right).
+\]
+Multiplicando la divisibilidad $(p - 1) \mid \varphi((b_*/p)^2)$ por $p(p - 1)$ obtenemos $p(p - 1)^2 \mid M_*$. Además, como $\Pom(b_*^2)$ se cumple, todo primo $p$ con $(p - 1) \mid M_*$ satisface $p \mid b_*$, es decir $p \in S_*$, y por tanto $(p - 1)^2 \mid M_*$.
+
+Para (4), aplicando $v_q$ a $(p - 1)^2 \mid M_*$ mediante la Proposición~\ref{prop:vp-basico}(1)--(2), obtenemos $2\,v_q(p - 1) = v_q((p - 1)^2) \le v_q(M_*)$, lo que equivale a $v_q(p - 1) \le \lfloor v_q(M_*)/2 \rfloor$. Si además $q \in S_*$ y $p \neq q$, sustituyendo $v_q(M_*) = 1 + \sum_{\ell \in S_*} v_q(\ell - 1)$ y restando $v_q(p - 1)$ de ambos lados resulta la segunda desigualdad (y si $p = q$, $v_q(q - 1) = 0$ la satisface trivialmente).
+\end{proof}
+
+\begin{ejemplo}[Efecto de cribado de la clausura de Pratt + \texttt{ML-LEM-006} en \texttt{EXP-003-F}]
+Sobre los $3\,039\,633$ enteros libres de cuadrados $a \le 5 \times 10^6$ de Dataset~B:
+\begin{itemize}[leftmargin=1.8em]
+  \item Solo $3\,735$ ($0.123\%$) son Pratt-cerrados ($\rad(\varphi(a)) \mid a$).
+  \item Solo \textbf{$1\,981$} ($0.065\%$, con $a > 2$) satisfacen \emph{simultáneamente} la clausura de Pratt y la cota $q$-ádica de la mitad de \texttt{ML-LEM-006} (equivalentemente $(p-1)^2 \mid \varphi(a^2)$ para todo $p \mid a$).
+  \item En esos $1\,981$ supervivientes, el mínimo de $F(a^2)$ por número de factores primos $\omega(a)$ salta drásticamente:
+  \[
+    \omega = 2: \min F = 3\ (a=6); \quad \omega = 3: \min F = 6\ (a=4658 = 2\cdot 17\cdot 137); \quad \omega = 4: \min F = 17\ (a=23\,290).
+  \]
+  Todos los enemigos de primos seguros con $F = 2$ (como $a = 442\,082 = 2\cdot 47\cdot 4703$) quedan eliminados al instante.
+\end{itemize}
+\end{ejemplo}
+
+\section{Criterio exacto de cero nacimientos y suficiencia de un primo fijo}
+
+Al absorber un primo $p \in W(a^2)$ en una base libre de cuadrados $a$, la variación de $F$ queda controlada por los divisores genuinamente nuevos del totiente.
+
+\begin{definicion}[Divisores nuevos y nacimientos de testigos]
+Para un entero libre de cuadrados $a \in \Z_{>0}$ y un primo $p \nmid a$, definimos:
+\[
+  \Dnew(a, p) := \{d \in \Z_{>0} : d \mid \varphi((ap)^2) \text{ y } d \nmid \varphi(a^2)\},
+\]
+\[
+  B_p(a) := W((ap)^2) \setminus W(a^2), \qquad D_p(a) := W(a^2) \setminus W((ap)^2).
+\]
+\end{definicion}
+
+\begin{teorema}[Ley exacta de inserción y criterio de cero nacimientos --- \texttt{ML-LEM-007} / \texttt{LEM-030}]
+\label{thm:cero-nacimientos}
+Para todo $a \in \Z_{>0}$ libre de cuadrados y todo primo $p \nmid a$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $D_p(a) = W(a^2) \cap \{p\}$, y por tanto
+  \[
+    F((ap)^2) - F(a^2) = |B_p(a)| - \mathbf{1}_{p \in W(a^2)}.
+  \]
+  \item Si además $p \in W(a^2)$ (absorción de un testigo), entonces
+  \[
+    B_p(a) = \{d + 1 \in \PP : d \in \Dnew(a, p)\}.
+  \]
+  Es decir, ningún divisor nuevo $d \in \Dnew(a, p)$ puede producir un primo ya contenido en $\supp(a) \cup \{p\} \cup W(a^2)$.
+  \item En particular, si $S_* = \supp(b_*)$ es el punto fijo mínimo de $T$, entonces para \textbf{todo} $p \in S_*$ (poniendo $b = b_*/p$), todo divisor $d \in \Dnew(b, p)$ cumple que \textbf{$d + 1$ es compuesto}.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(1) sigue de \texttt{ML-LEM-001}: los únicos elementos de $W(a^2)$ que pueden desaparecer al pasar a $W((ap)^2)$ son los divisores de $ap$ no divisores de $a$, es decir $\{p\}$.
+
+Para (2), sea $d \in \Dnew(a, p)$ tal que $q := d + 1$ sea primo. Si $q \mid a$, entonces $(q - 1) \mid \varphi(a^2)$, contradiciendo $d \nmid \varphi(a^2)$. Si $q = p$, como $p \in W(a^2)$ se tiene $(p - 1) \mid \varphi(a^2)$, otra contradicción. Si $q \in W(a^2)$, de nuevo $(q - 1) \mid \varphi(a^2)$, contradicción. Luego $q \in W((ap)^2) \setminus W(a^2) = B_p(a)$. Recíprocamente, todo $q \in B_p(a)$ cumple $(q - 1) \mid \varphi((ap)^2)$ y $(q - 1) \nmid \varphi(a^2)$ (pues de otro modo $q \in W(a^2)$). El inciso (3) resulta de aplicar (2) al par $(b_*/p, p)$, donde $W((b_*/p)^2) = \{p\}$ y $W(b_*^2) = \varnothing$, lo que fuerza $B_p(b_*/p) = \varnothing$.
+\end{proof}
+
+\begin{teorema}[Equivalencia exacta con la absorción del testigo único $3$ --- \texttt{ML-LEM-008} / \texttt{LEM-039}]
+\label{thm:absorcion-tres}
+Las dos afirmaciones siguientes son lógicamente equivalentes (formalizado en Lean~4 en \texttt{AbsorptionThree.lean}, teorema \texttt{ml\_pom\_iff\_singleton\_three}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item Existe un entero positivo $n$ que satisface la condición de Pomerance $\Pom(n)$.
+  \item Existe un entero libre de cuadrados $x \in \Z_{>0}$ con $3 \nmid x$ tal que
+  \[
+    W(x^2) = \{3\} \qquad\text{y}\qquad B_3(x) = \varnothing \quad (\text{equivalentemente } T_{\varphi(x^2)} = T_{\varphi((3x)^2)}).
+  \]
+\end{enumerate}
+Más explícitamente, escribiendo $\varphi(x^2) = 2^h 3^s u$ con $\mcd(u, 6) = 1$, la condición $B_3(x) = \varnothing$ equivale a que \textbf{todos} los enteros de las dos franjas nuevas
+\[
+  1 + 2^i 3^j z, \qquad 0 \le i \le h + 1,\quad 0 \le j \le s + 1,\quad (i = h + 1 \text{ o } j = s + 1),\quad z \mid u
+\]
+sean compuestos.
+\end{teorema}
+
+\begin{proof}
+$(\Rightarrow)$ Si existe un entero de Pomerance, sea $b_*$ la menor base libre de cuadrados con $\Pom(b_*^2)$. Como $S_2 = \{2, 3\} \subseteq S_*$, tenemos $3 \mid b_*$. Poniendo $x := b_*/3$, $x$ es libre de cuadrados con $3 \nmid x$; por el Teorema~\ref{thm:eliminacion}(1), $W(x^2) = \{3\}$, y por el Teorema~\ref{thm:cero-nacimientos}(1), $0 = F(b_*^2) = F(x^2) + |B_3(x)| - 1 = |B_3(x)|$, luego $B_3(x) = \varnothing$.
+
+$(\Leftarrow)$ Si $W(x^2) = \{3\}$ y $B_3(x) = \varnothing$, entonces por el Teorema~\ref{thm:cero-nacimientos}(1) resulta $F((3x)^2) = F(x^2) + |B_3(x)| - 1 = 1 + 0 - 1 = 0$, es decir $\Pom((3x)^2)$. Finalmente, como $3 \nmid x$, $\varphi((3x)^2) = 6\,\varphi(x^2) = 2^{h+1} 3^{s+1} u$, cuyos divisores nuevos $\Dnew(x, 3)$ son exactamente los $2^i 3^j z$ con $i = h + 1$ o $j = s + 1$.
+\end{proof}
+
+\section{Teoremas positivos verificados en Lean~4 sobre $F(n)$}
+
+El Teorema~\ref{thm:eliminacion}(1) conecta inmediatamente la barrera de Pomerance con la cuestión de caracterizar los valores unitarios $F(n) = 1$ (\texttt{ML-HYP-001}). En la Sesión~6 de \textsc{CarmichaelLab}, Astra demostró formalmente en Lean~4 tres resultados estructurales fundamentales inspirados por \textsc{PomeranceML}:
+
+\begin{teorema}[Equivalencia del testigo único --- \texttt{LEM-036} / \texttt{MLProjection.lean}]
+\label{thm:equiv-F1}
+Son equivalentes las dos proposiciones siguientes:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $\forall n \in \Z_{>0},\quad F(n) = 1 \iff n \in \{1, 2, 4\}$.
+  \item $\forall a \in \Z_{>0}\text{ libre de cuadrados con } a > 2,\quad F(a^2) \ge 2$.
+\end{enumerate}
+Además, cualquiera de ellas implica la inexistencia de enteros de Pomerance.
+\end{teorema}
+
+\begin{proof}[Esquema de prueba (verificada en Lean~4)]
+$(2) \Rightarrow (1)$: Se comprueba directamente $W(1) = W(2) = \{2\}$, $W(3) = \{2, 3\}$ y $W(4) = \{3\}$. Para $n > 4$, sea $b = \rad_2(n)$. Si $b > 2$, el Teorema~\ref{thm:proyeccion-cuadratica} y (2) dan $F(n) \ge F(b^2) \ge 2$. Si $b \le 2$: o bien $4 \nmid n$ (y entonces $2, 3 \in W(n)$ pues $\varphi(n)$ es par para $n > 4$), o bien $4 \mid n$ (escribiendo $n = 2m$ con $m > 2$ par, $4 \mid 2\varphi(m) = \varphi(n)$ da $3, 5 \in W(n)$). En ambos casos $F(n) \ge 2$.
+
+$(1) \Rightarrow (2)$: Por (1), ningún $a > 2$ libre de cuadrados cumple $F(a^2) = 1$. Solo falta descartar $F(a^2) = 0$: si existiera un entero de Pomerance, por el Teorema~\ref{thm:eliminacion}(1) aplicado a $p = 2 \in S_*$ existiría una base impar $a = b_*/2$ con $W(a^2) = \{2\}$ y $F(a^2) = 1$; por (1), $a^2 \in \{1, 2, 4\}$, forzando $a = 1$, pero al añadir $2$ nace el testigo $3 \in W(4)$, contradicción.
+\end{proof}
+
+\begin{teorema}[Cotas incondicionales de Astra para soportes pequeños --- \texttt{LEM-036} y \texttt{LEM-037}]
+\label{thm:cotas-astra}
+Verificados formalmente en Lean~4 (\texttt{MLProjection.lean}, \texttt{MLSix.lean}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Dos testigos garantizados (\texttt{LEM-036}):} Para todo entero $n > 4$ con $|\supp_2(n)| \le 3$ (a lo sumo tres primos distintos cuyo cuadrado divide a $n$, sin límite alguno sobre los primos que dividen a $n$ a la primera potencia), se cumple
+  \[
+    F(n) \ge 2.
+  \]
+  En particular, quedan demostradas infinitas familias estudiadas experimentalmente en \texttt{EXP-003-C}, incluyendo todos los cuadrados $(2p)^2$ y $(2pq)^2$ de primos seguros.
+  \item \emph{Tres testigos garantizados (\texttt{LEM-037}):} Para toda base positiva $a \in \Z_{>0}$ tal que $6 \mid a$ y $\omega(a) \le 6$, se cumple
+  \[
+    F(a^2) \ge 3.
+  \]
+  Esto demuestra teóricamente por qué todos los $1\,999$ denominadores de Bernoulli $d \le 500\,000$ de \texttt{EXP-003-E} tuvieron $F(d^2) \ge 3$.
+\end{enumerate}
+\end{teorema}

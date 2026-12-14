@@ -1,0 +1,168 @@
+\chapter{Anatomía Interna de \texttt{HYP-005}, Reducción \texttt{LEM-038} y Variaciones}
+
+Ahora diseccionamos \Hyp{} con microscopio algebraico y aritmético. Primero demostramos la caracterización exacta por parámetros $(B, j)$ y la reducción a los exponentes $a = 2$ y $a \ge 3$ impar (\texttt{LEM-038}, verificada en Lean~4 en \texttt{PredecessorPairs.lean}); después analizamos por separado los casos $a = 2$ y $a \ge 3$ impar, y finalmente formulamos cuatro variaciones estratégicas de \Hyp{} junto con sus jerarquías lógicas.
+
+\section{Criterio exacto $(B, j)$ y reducción a $a = 2$ y $a$ impar (\texttt{LEM-038})}
+
+\begin{definicion}[Parámetros certificadores de un primo $p$ respecto de $q$]
+Dados un primo impar $q \in \PP_{\ge 3}$ y un primo cualquiera $p \in \PP$, definimos:
+\[
+  j(q, p) := v_q(p - 1), \qquad B(p - 1) := \max\bigl(\{1\} \cup \{r^{v_r(p-1)} : r \in \supp(p - 1)\}\bigr).
+\]
+Decimos que $p$ \emph{certifica} \Hyp{} en el par $(q, a)$ (con $a \ge 2$) si $(p - 1) \mid L(q^a - 1)$ y $q^a \mid (p - 1)^2$.
+\end{definicion}
+
+\begin{teorema}[Criterio exacto e intervalo de cobertura simultánea --- \texttt{LEM-038}]
+\label{thm:lem038}
+Sean $q \in \PP_{\ge 3}$, $p \in \PP$ y $a \in \Z_{\ge 2}$. Entonces:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $p$ certifica \Hyp{} en $(q, a)$ si y solo si
+  \begin{equation}
+  \label{eq:lem038}
+    B(p - 1) < q^a \qquad\text{y}\qquad a \le 2\,j(q, p).
+  \end{equation}
+  En particular, $p = 2$ nunca certifica ningún par (pues $j(q, 2) = 0$), y todo primo certificador cumple necesariamente $j(q, p) \ge \lceil a/2 \rceil \ge 1$ y $q^{j(q,p)} < q^a$ (es decir, $j(q, p) \le a - 1$).
+  \item Sea $a_{\min}(q, p) := \min\{e \in \Z_{\ge 2} : q^e > B(p - 1)\}$. El conjunto de exponentes $a \ge 2$ cubiertos simultáneamente por el mismo primo $p$ es exactamente el intervalo de enteros
+  \[
+    \mathcal{I}(q, p) = \{a \in \Z_{\ge 2} : a_{\min}(q, p) \le a \le 2\,j(q, p)\}.
+  \]
+  \item \emph{Reducción a $a = 2$ y los impares $a \ge 3$ (\texttt{square\_supply\_iff\_two\_or\_odd}):} La hipótesis \Hyp{} para todos los pares $(q, a) \in \PP_{\ge 3} \times \Z_{\ge 2}$ es lógicamente equivalente a su restricción al subconjunto
+  \[
+    a = 2 \qquad\text{o}\qquad a \in \{3, 5, 7, 9, \dots\}\text{ (impar }\ge 3\text{)}.
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Para (1): por el Teorema~\ref{thm:caracterizacion-LN}(3), $(p - 1) \mid L(q^a - 1)$ equivale exactamente a $B(p - 1) < q^a$. Por la Proposición~\ref{prop:vp-basico}(1)--(2), $q^a \mid (p - 1)^2$ equivale a $a \le v_q((p - 1)^2) = 2\,v_q(p - 1) = 2\,j(q, p)$. Además, si $j(q, p) \ge a$, entonces $q^{j(q,p)} \ge q^a$, lo que haría $B(p - 1) \ge q^{j(q,p)} \ge q^a$, violando $B(p - 1) < q^a$; luego todo certificador satisface $\lceil a/2 \rceil \le j(q, p) \le a - 1$.
+
+Para (2): la desigualdad $B(p - 1) < q^a$ es monótona creciente en $a$ (si se cumple para $a_0$, se cumple para todo $a \ge a_0$), mientras que $a \le 2\,j(q, p)$ acota $a$ por arriba. Por tanto el conjunto de soluciones $a \ge 2$ es exactamente el intervalo $[a_{\min}(q, p),\, 2\,j(q, p)] \cap \Z$.
+
+Para (3): la implicación directa es trivial. Recíprocamente, supongamos que \Hyp{} vale para $a = 2$ y para todo impar $a \ge 3$. Sea $a \ge 4$ un exponente \emph{par}. Entonces $a - 1 \ge 3$ es impar, luego por hipótesis existe un primo $p$ que certifica $(q, a - 1)$. Por (1), se cumplen $B(p - 1) < q^{a-1}$ y $a - 1 \le 2\,j(q, p)$. Ahora bien:
+\begin{itemize}[leftmargin=1.8em]
+  \item $B(p - 1) < q^{a-1} < q^a$ se mantiene con holgura;
+  \item como $a - 1$ es impar y $2\,j(q, p)$ es par, la desigualdad $a - 1 \le 2\,j(q, p)$ obliga automáticamente a que $a - 1 < 2\,j(q, p)$, es decir \textbf{$a \le 2\,j(q, p)$}!
+\end{itemize}
+Por (1), el \textbf{mismo primo $p$} certifica también $(q, a)$.
+\end{proof}
+
+\begin{observacion}[Por qué $a = 2$ no puede reducirse a $a = 1$]
+Si intentáramos aplicar el truco anterior a $a = 2$ retrocediendo a $a - 1 = 1$, necesitaríamos $B(p - 1) < q^1 = q$ junto con $j(q, p) \ge 1$, lo cual es imposible porque $j(q, p) \ge 1 \implies q \mid (p - 1) \implies B(p - 1) \ge q$. Por ello el exponente $a = 2$ es irreductible y constituye el primer frente natural de investigación (Tarea~A de \texttt{ML/CONTINUAR\_HYP005.md}).
+\end{observacion}
+
+\begin{ejemplo}[Cobertura simultánea para $q = 3$]
+\leavevmode
+\begin{itemize}[leftmargin=1.8em]
+  \item $p = 7$: $p - 1 = 6 = 2 \cdot 3$, luego $j = 1$, $B = 3$, $a_{\min} = 2$ (pues $3^2 = 9 > 3$), $2j = 2$. Cubre exactamente $\mathcal{I}(3, 7) = \{2\}$.
+  \item $p = 19$: $p - 1 = 18 = 2 \cdot 3^2$, luego $j = 2$, $B = 9$, $a_{\min} = 3$ (pues $3^2 = 9 \not> 9$, $3^3 = 27 > 9$), $2j = 4$. Cubre exactamente $\mathcal{I}(3, 19) = \{3, 4\}$.
+  \item $p = 109$: $p - 1 = 108 = 2^2 \cdot 3^3$, luego $j = 3$, $B = 27$, $a_{\min} = 4$ (pues $3^4 = 81 > 27$), $2j = 6$. Cubre $\mathcal{I}(3, 109) = \{4, 5, 6\}$ (¡tres exponentes con un solo primo!).
+  \item $p = 163$: $p - 1 = 162 = 2 \cdot 3^4$, luego $j = 4$, $B = 81$, $a_{\min} = 5$, $2j = 8$. Cubre $\mathcal{I}(3, 163) = \{5, 6, 7, 8\}$ (¡cuatro exponentes!).
+  \item $p = 37$: $p - 1 = 36 = 2^2 \cdot 3^2$, luego $j = 2$, $B = 9$, cubre $\{3, 4\}$. En cambio $p = 13$ ($p - 1 = 12 = 2^2 \cdot 3$, $j = 1$, $B = 4$) cubre $\{2\}$; y $p = 97$ ($p - 1 = 96 = 2^5 \cdot 3$, $j = 1$, $B = 32$) tiene $a_{\min} = 4 > 2 = 2j$, luego $\mathcal{I}(3, 97) = \varnothing$ (no sirve para ningún exponente).
+\end{itemize}
+\end{ejemplo}
+
+\section{Análisis profundo del caso crítico $a = 2$ (Tarea~A)}
+
+Fijemos un primo impar $q \in \PP_{\ge 3}$ y pongamos $Q = q^2$. Definimos:
+\[
+  L := L(q^2 - 1) = \mcm(1, 2, \dots, q^2 - 1), \qquad H := \frac{L}{q}.
+\]
+Por el Teorema~\ref{thm:caracterizacion-LN}(1), $v_q(L) = \lfloor \log_q(q^2 - 1) \rfloor = 1$, de modo que $q \parallel L$ y por tanto \textbf{$q \nmid H$}.
+
+\begin{proposicion}[Caracterización exacta de \Hyp{} en $a = 2$]
+\label{prop:a2-exacto}
+Para un primo impar $q \in \PP_{\ge 3}$, un entero $p \in \PP$ certifica \Hyp{} en $(q, 2)$ si y solo si existe un entero positivo \textbf{par} $k$ tal que:
+\[
+  p = 1 + q k, \qquad k \mid H \quad \bigl(\text{equivalentemente } q \nmid k \text{ y } B(k) < q^2\bigr).
+\]
+\end{proposicion}
+
+\begin{proof}
+Por el Teorema~\ref{thm:lem038}(1), $p$ certifica $(q, 2)$ si y solo si $B(p - 1) < q^2$ y $2 \le 2\,v_q(p - 1) \iff v_q(p - 1) \ge 1$. Como $B(p - 1) < q^2$, no puede ocurrir $v_q(p - 1) \ge 2$ (pues $q^2 \mid (p - 1)$ daría $B(p - 1) \ge q^2$), luego exactamente $v_q(p - 1) = 1$. Escribiendo $p - 1 = q k$ con $q \nmid k$: como $p > 2$ es primo impar y $q$ es impar, $k$ debe ser par; y como $q < q^2$, la condición $B(qk) < q^2$ equivale a $B(k) < q^2$, que junto con $q \nmid k$ equivale por el Teorema~\ref{thm:caracterizacion-LN} a $k \mid (L/q) = H$.
+\end{proof}
+
+\subsection{Separación de regímenes en $a = 2$: régimen corto vs.\ régimen de productos}
+
+Los divisores pares $k \mid H$ se dividen en dos familias muy distintas:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Régimen corto ($k < q^2$):} Todo entero par $k$ con $2 \le k < q^2$ y $q \nmid k$ satisface automáticamente $B(k) \le k < q^2$, luego $k \mid H$ sin ninguna condición de factorización adicional. El número de candidatos en este régimen es exactamente
+  \[
+    \left|\{k \text{ par} : 2 \le k < q^2,\ q \nmid k\}\right| = \frac{q^2 - 1}{2} - \frac{q - 1}{2} = \frac{q(q - 1)}{2}.
+  \]
+  Los candidatos $p = 1 + qk$ recorren la progresión aritmética $1 \pmod q$ hasta $x = q^3$. Por el teorema de Dirichlet y la heurística de primes en progresiones, el número esperado de primos en este régimen crece como
+  \[
+    \pi(q^3; q, 1) - \pi(q^3; q^2, 1) \;\sim\; \frac{q^3}{\varphi(q)\log(q^3)} \;\approx\; \frac{q^2}{3\log q},
+  \]
+  lo que coincide con enorme precisión con la abundancia empírica del Cuadro~\ref{tab:a2-abundancia} (por ejemplo, para $q = 97$, $\frac{97^2}{3\log 97} \approx 686$ frente a $735$ certificadores reales observados!).
+  \item \textbf{Régimen de productos admisibles ($k \ge q^2$ con $B(k) < q^2$):} Incluso si todos los candidatos del régimen corto fallaran (es decir, si el menor primo de Linnik en $1 \pmod q$ superase $q^3$), \Hyp{} todavía dispone de un universo gigantesco de multiplicadores $k \mid H$ mayores que $q^2$, formados multiplicando potencias primas menores que $q^2$ coprimas entre sí y con $q$!
+  \begin{itemize}
+    \item \emph{Ejemplo manual ($q = 3$):} $H = L(8)/3 = 2^3 \cdot 5 \cdot 7 = 280$. Los divisores pares de $H$ mayores que $9$ son $10, 14, 20, 28, 40, 56, 70, 140, 280$:
+    \[
+      k = 10 \to p = 31;\quad k = 14 \to p = 43;\quad k = 20 \to p = 61;\quad k = 70 \to p = 211.
+    \]
+    En cambio $k = 16$ es par y coprimo con $3$, pero $B(16) = 16 > 9$, luego $16 \nmid H$ (no es admisible).
+    \item \emph{Tamaño del universo $H$:} Por el teorema de los números primos, $\log H = \psi(q^2 - 1) - \log q \sim q^2$, de modo que $H \approx e^{q^2}$ y el número de divisores pares de $H$ crece \emph{super-polinomialmente} en $q$ (de hecho $\log \tau(H) \asymp q^2 / \log q$)!
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Obstrucción de congruencias y por qué fallan las listas fijas (\texttt{FAIL-006})}
+
+Un primo $r \neq q$ divide al candidato $1 + qk$ exactamente cuando
+\[
+  k \equiv -q^{-1} \pmod r.
+\]
+En el régimen de divisores de $H$:
+\begin{itemize}[leftmargin=1.8em]
+  \item Si se fija de antemano cualquier conjunto finito de multiplicadores $\{k_1, \dots, k_m\}$ (por ejemplo $k \in \{2, 4, 6, 8, 10\}$), \texttt{FAIL-006} (\texttt{LEM-015}, verificado en Lean~4) demuestra que existen infinitos primos $q$ para los cuales \textbf{todos} los $1 + k_i q^j$ son compuestos simultáneamente para todo $j \ge 1$: basta elegir $q \equiv 1 \pmod{(K+1)!}$ donde $K = \max k_i$, ya que entonces $q^j \equiv 1 \pmod{k_i + 1}$ y por tanto $(k_i + 1) \mid (1 + k_i q^j)$ con $1 < k_i + 1 < 1 + k_i q^j$.
+  \item \emph{Consecuencia metodológica:} Ningún argumento finito de casos fijos puede probar \Hyp{} en $a = 2$. Es imprescindible explotar una familia de multiplicadores $k \mid H$ \textbf{dependiente de $q$} cuyo tamaño crezca con $q$, y distinguir cuidadosamente entre un divisor primo propio $r \mid (1 + qk)$ (con $r \le \sqrt{1 + qk}$) y el propio candidato $r = 1 + qk$ (primalidad).
+\end{itemize}
+
+\section{Análisis de los exponentes impares $a = 2m + 1 \ge 3$}
+
+Para $a = 2m + 1 \ge 3$ ($m \ge 1$), el Teorema~\ref{thm:lem038}(1) exige $j = v_q(p - 1)$ en el rango
+\[
+  m + 1 = \left\lceil \frac{a}{2} \right\rceil \;\le\; j \;\le\; 2m = a - 1,
+\]
+junto con $B(k) < q^{2m+1}$ para $p - 1 = q^j k$ ($2 \mid k$, $q \nmid k$).
+
+\begin{observacion}[Comparación entre $a = 2$ y $a = 3$ en la escala de Linnik]
+Sea $L_{\mathrm{Lin}}$ la constante de Linnik, definida como el ínfimo de los $L$ tales que toda progresión $a \bmod D$ con $\mcd(a, D) = 1$ contiene un primo $\ll D^L$ (actualmente el mejor resultado incondicional es $L_{\mathrm{Lin}} \le 5$, Xylouris 2011; bajo GRH se tiene $p \ll D^2 (\log D)^2$).
+\begin{itemize}[leftmargin=1.8em]
+  \item En el \textbf{caso $a = 2$} (régimen corto $k < q^2$, módulo $D = q$): el techo de búsqueda es $x = q^3 = D^3$. Como $3 < 5$, el teorema incondicional de Linnik todavía no alcanza el régimen corto $k < q^2$ (aunque la \textbf{conjetura de Barthel--Müller 2022} ---que garantiza un primo en $[q^2, q^3]$--- lo resolvería de golpe, y el teorema de Xylouris $D^5 = q^5$ \emph{sí} alcanza el régimen de productos $k < q^4$, pero exige controlar que $B(k) < q^2$!).
+  \item En el \textbf{caso $a = 3$} ($j = 2$, módulo $D = q^2$, régimen corto $k < q^3$): el techo es $x = q^5 = D^{2.5}$. De nuevo, el régimen corto queda por debajo de $D^5$ pero \textbf{por encima de la cota de GRH $D^2 (\log D)^2$!}
+  \item En general, para \textbf{$a = 2m + 1$ impar} ($j = m + 1$, módulo $D = q^{m+1}$, régimen corto $k < q^{2m+1}$): el techo es
+  \[
+    x = q^{3m+2} = D^{\frac{3m+2}{m+1}} = D^{3 - \frac{1}{m+1}}.
+  \]
+  ¡Obsérvese ese exponente asintótico! Para \emph{todo} $m \ge 1$, el exponente $\frac{3m+2}{m+1}$ está estrictamente entre $2.5$ y $3$ —es decir, **bajo GRH, la versión corta de \Hyp{} es cierta para todo $q^a$ suficientemente grande** (pues $2 < 2.5 \le 3 - \frac{1}{m+1}$), mientras que incondicionalmente el problema reside exactamente en el abismo entre el exponente $2.5$--$3$ y el teorema incondicional de Linnik ($L \le 5$), o bien en aprovechar la riqueza exponencial del régimen de productos $k \mid L(q^a - 1)$!
+\end{itemize}
+\end{observacion}
+
+\section{Cuatro variaciones estratégicas de \texttt{HYP-005}}
+
+Para estructurar la investigación futura, formulamos cuatro variaciones ordenadas por fuerza lógica (de la más fuerte a la más débil/flexible):
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Variación~1 (\texttt{HYP-005-Corta}, régimen lineal $k < q^a$):} Para todo $q \in \PP_{\ge 3}$ y $a \in \{2\} \cup (2\Z_{\ge 1} + 1)$, existe un par $k < q^a$ con $q \nmid k$ tal que $1 + q^{\lceil a/2 \rceil} k \in \PP$.
+  \begin{itemize}
+    \item \emph{Fuerza:} $\texttt{HYP-005-Corta} \implies \Hyp$.
+    \item \emph{Relación con la literatura:} Para $a = 2$, implica y es implicada casi directamente por la conjetura de intervalos geométricos de Barthel--Müller (2022) en $[q^2, q^3]$ (verificada incondicionalmente por ellos para $q \le 45\,000$). En nuestro Capítulo~7 la verificamos con $0$ fallos para $q \le 10\,000$ ($a = 2$) y $q \le 5\,000$ ($a = 3$).
+  \end{itemize}
+
+  \item \textbf{Variación~2 (\texttt{HYP-005-Bilineal}, productos coprimos $k = uv$ de \texttt{STR-004}):} Para $a = 2$, buscar $k = uv$ con $u, v < q^2$ coprimos entre sí y con $q$ (uno par) tal que $1 + q u v \in \PP$.
+  \begin{itemize}
+    \item \emph{Fuerza:} $\texttt{HYP-005-Corta} \implies \texttt{HYP-005-Bilineal} \implies \Hyp$.
+    \item \emph{Ventaja analítica:} Eleva el techo de búsqueda de $q^3$ hasta $q^5 = D^5$, alcanzando exactamente el umbral incondicional de Linnik--Xylouris, a cambio de introducir una estructura bilineal $uv$ (que abre la puerta a sumas bilineales / Bombieri--Vinogradov / criba lineal).
+  \end{itemize}
+
+  \item \textbf{Variación~3 (\texttt{HYP-005-Suave}, divisores de $L(q^a - 1)$):} Es la forma exacta de \Hyp{}: $p - 1 = q^j k$ con $\lceil a/2 \rceil \le j < a$, $q \nmid k$ y $B(k) < q^a$ (es decir, $k$ es $q^a$-suave en potencias primas, sin cota sobre el tamaño total de $k$).
+  \begin{itemize}
+    \item \emph{Ventaja:} Permite que $p$ alcance escalas arbitrariamente altas $q^B$ ($B = 10, 100, \dots$), siempre que los factores primos de $k$ permanezcan por debajo de $q^a$.
+  \end{itemize}
+
+  \item \textbf{Variación~4 (\texttt{HYP-005-Híbrida}, integración con \texttt{STR-005}/\texttt{STR-006}/\texttt{STR-007}):} No hace falta que un mismo método resuelva \emph{todos} los pares $(q, a)$:
+  \begin{itemize}
+    \item Para $Q = q^a \ge R_*$ grande: la estrategia analítica de Astra (\texttt{STR-005}--\texttt{STR-007}, cadenas de primos + criba ponderada para el módulo excepcional de Siegel) ataca el régimen asintótico sin asumir GRH.
+    \item Para $Q = q^a < R_*$ pequeño o mediano: \Hyp{} (mediante \texttt{LEM-038} y certificados explícitos en $a = 2$ y $a$ impar) puede cubrir rangos masivos, y los métodos de Barthel--Müller (2022) cubren ya $q \le 45\,000$ incondicionalmente.
+  \end{itemize}
+\end{enumerate}

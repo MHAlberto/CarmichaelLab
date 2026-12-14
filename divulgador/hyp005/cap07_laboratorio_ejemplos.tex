@@ -1,0 +1,102 @@
+\chapter{Laboratorio Computacional: Tablas Exactas, Ejemplos y Contraejemplos}
+
+En este capítulo reunimos la evidencia computacional verificada sobre \Hyp{} (calculada de forma reproducible mediante el script \texttt{divulgador/hyp005/generar\_ejemplos\_hyp005.py} y almacenada en \texttt{datos\_hyp005.json}), seguida de una galería de ejemplos trabajados a mano y de todos los contraejemplos críticos descubiertos en \textsc{PomeranceML} y en la Sesión~6 de Astra.
+
+\section{Tablas exactas de certificados de \texttt{HYP-005}}
+
+Todas las tablas que siguen han sido generadas directamente desde Python/SymPy con aritmética entera exacta, comprobando en cada fila la condición $B(p - 1) < q^a$ y $a \le 2\,v_q(p - 1)$ del Teorema~\ref{thm:lem038}.
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Cuadro~\ref{tab:hyp005-matriz}:} Matriz de los menores primos certificadores $p_{\min}(q, a)$ en el régimen corto para todos los primos impares $3 \le q \le 47$ y exponentes $a \in \{2, 3, 4, 5, 6, 7\}$. Nótese de manera visual el fenómeno de \texttt{LEM-038}: las columnas $a = 3$ y $a = 4$ son \emph{idénticas}, y las columnas $a = 5$ y $a = 6$ también son \emph{idénticas}.
+  \item \textbf{Cuadro~\ref{tab:hyp005-anatomia}:} Descomposición completa de $p_{\min} - 1$, su techo de potencias primas $B(p_{\min} - 1)$, el cofactor $k$ y el intervalo entero $[a_{\min}, 2j]$ cubierto por cada primo.
+  \item \textbf{Cuadro~\ref{tab:a2-abundancia}:} Número total de certificadores en el régimen corto ($k < q^2$, $2\mid k$, $q \nmid k$) para $a = 2$ y $3 \le q \le 97$. Mientras $q = 3$ tiene solo $2$ certificadores cortos ($7$ y $13$), para $q = 97$ hay ya \textbf{$735$ certificadores cortos}.
+  \item \textbf{Cuadro~\ref{tab:hyp005-dificiles}:} Resultados del barrido exhaustivo de $1\,228$ primos impares $q \le 10\,000$ en $a = 2$ ($0$ fallos; máximo $k_{\min} = 76$ en $q = 5\,227$, apenas $0.0145\,q$ frente al presupuesto $q^2 = 27\,321\,529$) y de $668$ primos impares $q \le 5\,000$ en $a = 3$ ($0$ fallos; máximo $k_{\min} = 120$ en $q = 3\,041$ y $3\,779$).
+  \item \textbf{Cuadro~\ref{tab:hyp005-productos}:} Certificadores del régimen de productos admisibles ($k \ge q^2$ con $B(k) < q^2$) para $a = 2$.
+  \item \textbf{Cuadro~\ref{tab:fail006}:} Primos explícitos $q \equiv 1 \pmod{(K+1)!}$ que ilustran \texttt{FAIL-006} (\texttt{LEM-015}), matando simultáneamente todos los multiplicadores fijos $1 \le k \le K$ en todo exponente $j \ge 1$.
+  \item \textbf{Cuadro~\ref{tab:lem038-ejemplos}:} Ejemplos del criterio de cobertura simultánea \texttt{LEM-038} para $q \in \{3, 5, 7\}$.
+\end{itemize}
+
+\input{tablas_hyp005}
+\clearpage
+
+\section{Controles manuales paso a paso para \texttt{HYP-005}}
+
+Para entrenar la intuición algebraica, verificamos a mano cinco controles clave señalados en \texttt{ML/CONTINUAR\_HYP005.md} y \texttt{STR-008}:
+
+\begin{ejemplo}[Control 1: $q = 3$, $p = 7, 19, 211$]
+\begin{enumerate}[leftmargin=1.8em]
+  \item $p = 7$: $p - 1 = 6 = 2 \cdot 3$, luego $B(6) = 3$ y $j = v_3(6) = 1$.
+  \begin{itemize}
+    \item En $a = 2$: $Q = 9 > 3 = B$ y $2 \le 2j = 2$ $\implies$ \textbf{SIRVE}.
+    \item En $a = 3$: $3 > 2j = 2$ (es decir, $27 \nmid 36$) $\implies$ \textbf{NO SIRVE}.
+  \end{itemize}
+  \item $p = 19$: $p - 1 = 18 = 2 \cdot 3^2$, luego $B(18) = 9$ y $j = v_3(18) = 2$.
+  \begin{itemize}
+    \item En $a = 2$: $Q = 9 \not> 9 = B$ (falla por igualdad: $18 \nmid L(8) = 840$) $\implies$ \textbf{NO SIRVE}.
+    \item En $a = 3$: $Q = 27 > 9$ y $3 \le 2j = 4$ ($27 \mid 324$) $\implies$ \textbf{SIRVE}.
+    \item En $a = 4$: $Q = 81 > 9$ y $4 \le 2j = 4$ ($81 \mid 324$) $\implies$ \textbf{SIRVE}.
+    \item En $a = 5$: $5 > 2j = 4$ ($243 \nmid 324$) $\implies$ \textbf{NO SIRVE}.
+  \end{itemize}
+  \item $p = 211$ (régimen de productos admisibles en $a = 2$): $p - 1 = 210 = 3 \cdot 70 = 2 \cdot 3 \cdot 5 \cdot 7$. Aunque $k = 70 > 9 = q^2$, su techo de potencias primas es $B(210) = 7 < 9$, luego $210 \mid L(8) = 840$ y $9 \mid 210^2$ $\implies$ \textbf{SIRVE en $a = 2$}.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{ejemplo}[Control 2: fallo de la receta fija $k = 2$ y fallo de $k = 16$ en $q = 3$]
+\begin{itemize}[leftmargin=1.8em]
+  \item Para $q = 7$ y $k = 2$: $1 + 2\cdot 7 = 15 = 3 \cdot 5$ es compuesto (y de hecho $1 + 2\cdot 7^j \equiv 1 + 2\cdot 1^j = 3 \equiv 0 \pmod 3$ para \emph{todo} $j \ge 1$!).
+  \item Para $q = 3$ y $k = 16$: aunque $\mcd(16, 3) = 1$, $k$ es par y $1 + 3\cdot 16 = 49 = 7^2$ (o incluso si $1 + 3k$ fuera primo, como $k = 16 \cdot 2 = 32 \to 97$), $k = 16 = 2^4$ tiene $B(16) = 16 > 9 = 3^2$, por lo que $16 \nmid L(8) = 840$ y queda prohibido en $a = 2$.
+\end{itemize}
+\end{ejemplo}
+
+\section{Galería completa de contraejemplos certificados del proyecto}
+
+Una de las mayores fortalezas de \textsc{CarmichaelLab} ha sido refutar implacablemente las conjeturas demasiado optimistas antes de perder tiempo intentando demostrarlas. Recopilamos aquí los seis contraejemplos históricos de nuestra investigación (todos reproducidos y verificados exactamente):
+
+\begin{contraejemplo}[Refutación de $F(a^2) \ge \omega(a)$ --- \texttt{ML-FAIL-001}]
+Parecía natural conjeturar que añadir factores primos a $a$ mantendría al menos $F(a^2) \ge \omega(a)$. En Dataset~B ($a \le 5 \times 10^6$) existen exactamente \textbf{$47$ contraejemplos}, todos de la forma $a = 2 p_1 p_2$ con dos primos seguros ($p_i = 2q_i + 1$), $\omega(a) = 3$, $\tau(\varphi(a^2)) = 64$ y $F(a^2) = 2$. El menor es
+\[
+  a = 442\,082 = 2 \cdot 47 \cdot 4703 \qquad (47 = 2\cdot 23 + 1,\quad 4703 = 2\cdot 2351 + 1),
+\]
+donde $W(a^2) = \{3, 5\}$, luego $F(a^2) = 2 < 3 = \omega(a)$.
+\end{contraejemplo}
+
+\begin{contraejemplo}[Descenso al insertar $p = 2$ --- \texttt{ML-FAIL-002}]
+Multiplicar un entero impar libre de cuadrados $a$ por $p = 2$ reduce $F(a^2)$ en $-1$ en $25\,495$ pares de Dataset~B ($a \le 2.5\times 10^6$). El menor caso es $a = 17$:
+\[
+  W(17^2) = \{2, 3, 5, 137\}\ (F = 4) \longrightarrow W(34^2) = \{3, 5, 137\}\ (F = 3,\ \Delta = -1),
+\]
+porque al multiplicar $\varphi(17^2) = 2^4 \cdot 17$ por $2$ solo se añade la potencia $2^5 = 32$ ($33 = 3\cdot 11$ compuesto) y $2^5\cdot 17 = 544$ ($545 = 5\cdot 109$ compuesto), mientras se absorbe el testigo $2$.
+\end{contraejemplo}
+
+\begin{contraejemplo}[Estancamiento ($\Delta = 0$) y descenso ($\Delta = -1$) para primos impares --- \texttt{ML-FAIL-003} y \texttt{ML-FAIL-004}]
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Estancamiento para $p = 5$ (\texttt{ML-FAIL-003}):} $a = 642\,001 = 401 \cdot 1601$ ($400 = 2^4\cdot 5^2$, $1600 = 2^6\cdot 5^2$) cumple $F(a^2) = F((5a)^2) = 27$ ($\Delta = 0$).
+  \item \emph{Descenso por absorción en cadenas de Cunningham (\texttt{ML-FAIL-004}, \texttt{EXP-003-B}):} Al absorber un testigo impar $p = 2q + 1 \in W(a^2)$ con $q \mid a$, el factor $p - 1 = 2q$ no introduce ningún primo nuevo en $\varphi$, haciendo posible $B_p(a) = \varnothing$. Entre los $29$ descensos exactos hallados en $a \le 150\,000$:
+  \[
+    a = 2693,\ p = 5387 = 2\cdot 2693 + 1: \quad W(2693^2) = \{2, 3, 5, 5387\} \longrightarrow W((2693\cdot 5387)^2) = \{2, 3, 5\}\ (\Delta = -1),
+  \]
+  \[
+    a = 2878 = 2\cdot 1439,\ p = 2879 = 2\cdot 1439 + 1: \quad W = \{3, 5, 2879\} \longrightarrow \{3, 5\}\ (\Delta = -1).
+  \]
+\end{itemize}
+\end{contraejemplo}
+
+\begin{contraejemplo}[Refutación formal en Lean~4 de la monotonía para $p_0 = 3$ --- \texttt{ML-FAIL-005} / \texttt{MLDrop.lean}]
+Aunque en $759\,910$ pares de Dataset~B el primo $p_0 = 3$ no mostró jamás ni un descenso ni un estancamiento, Astra construyó en la Sesión~6 una refutación formal en Lean~4 usando $\ell = 18\,679$ y el primo de Lucas
+\[
+  r = 1 + 2^7 \cdot 3^{17} \cdot \ell = 308\,762\,765\,398\,657, \qquad b = 2r = 617\,525\,530\,797\,314.
+\]
+Entonces $T = \varphi(b^2) = 2^8 3^{17} \ell r$ y $T' = \varphi((3b)^2) = 6T = 2^9 3^{18} \ell r$. Los divisores nuevos $\Dnew(b, 3)$ son exactamente los $4 \cdot (19 + 9) = 112$ enteros $d = 2^i 3^j z$ con $z \in \{1, \ell, r, \ell r\}$ y ($i = 9$ o $j = 18$). Lean~4 verificó que \textbf{los $112$ números $d + 1$ son compuestos}, luego $B_3(b) = \varnothing$ y $F((3b)^2) = F(b^2) - 1$. Crucialmente, como $5, 7 \in W(b^2)$, este contraejemplo \textbf{no refuta} la versión de testigo único $W(b^2) = \{3\}$ (\texttt{ML-OP-02} / \texttt{LEM-039}).
+\end{contraejemplo}
+
+\begin{contraejemplo}[Refutación formal del recíproco de Fermat para $E(n) = 0$ --- \texttt{ML-FAIL-006} / \texttt{MLFermat.lean}]
+Aunque en $[1, 5 \times 10^6]$ los únicos enteros con $E(n) = 0$ son los cinco productos libres de cuadrados $2, 6, 30, 510, 131\,070$, el entero no libre de cuadrados
+\[
+  n = 17\,179\,869\,180 = 2^2 \cdot 3 \cdot 5 \cdot 17 \cdot 257 \cdot 65537
+\]
+tiene $\varphi(n) = 2^{32}$. Como $F_5 = 2^{32} + 1 = 641 \cdot 6\,700\,417$ es compuesto (Euler, 1732), todos los primos candidatos $2, 3, 5, 17, 257, 65537$ dividen a $n$, luego $E(n) = 0$ pese a que $4 \mid n$.
+\end{contraejemplo}
+
+\begin{contraejemplo}[Refutación asintótica de envolventes inferiores con exponente $> 1$ --- \texttt{ML-FAIL-007} / \texttt{FAIL-016}]
+En \texttt{ML-EXP-002}, la programación lineal sobre los $3\,039\,633$ datos finitos de Dataset~B produjo envolventes con exponente $\alpha > 1$ en $t = \taueven(\varphi(a^2))$ (como $\alpha = 1.3924$ o $4/3$). Astra demostró que \textbf{toda} desigualdad universal $F(a^2) \ge c\,t^\alpha / (1 + \log(a^2))^\beta$ con $\alpha > 1$ es asintóticamente imposible: por la Proposición~\ref{prop:prachar-basico}, $F(a^2) \le 1 + t - \omega(a) \le t$ para $a \ge 2$; tomando el primorial $a = p_1\cdots p_k$, $t \ge 2^{k-1}$ crece exponencialmente en $k$ mientras que $\log(a^2) = O(k^2)$ crece polinomialmente, haciendo imposible $c\,t^{\alpha - 1} \le (1 + \log(a^2))^\beta$ para $k$ grande. Restringiendo a $\alpha \le 1$, la mejor envolvente finita admisible actual es $F(a^2) \ge 3.3686\,\taueven(\varphi(a^2)) / (\log(a^2) + 1)^{1.3964}$ ($0$ violaciones en Dataset~B y en los $4\,811$ soportes OOD disjuntos de Dataset~C; estrictamente observación finita, no teorema).
+\end{contraejemplo}

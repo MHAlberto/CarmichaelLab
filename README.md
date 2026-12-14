@@ -10,6 +10,7 @@
 <p>
   <a href="BITACORA.md">Bitácora</a> &middot;
   <a href="ML/README.md">PomeranceML</a> &middot;
+  <a href="divulgador/hyp005/tratado_hyp005.pdf">Tratado HYP-005 (PDF)</a> &middot;
   <a href="divulgador/monografia_carmichael.pdf">Monografía (PDF)</a> &middot;
   <a href="paper/main.tex">Manuscrito (LaTeX)</a> &middot;
   <a href="STATE.md">Estado vivo</a> &middot;
@@ -20,7 +21,7 @@
 
 <p>
   <strong>Estado de la conjetura:</strong> Abierta &nbsp;|&nbsp;
-  <strong>Verificación formal:</strong> 95 teoremas auditados en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
+  <strong>Verificación formal:</strong> 124 declaraciones auditadas en Lean 4.36.0 (0 <code>sorry</code>, 0 axiomas propios)
 </p>
 
 </div>
@@ -58,9 +59,14 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
       <td>Registro cronológico de hitos, tiempos de razonamiento, modelos/suscripciones, estadísticas de teoremas, hipótesis y experimentos.</td>
     </tr>
     <tr>
+      <td><strong>Tratado base HYP-005 (español)</strong></td>
+      <td><a href="divulgador/hyp005/tratado_hyp005.tex">tratado_hyp005.tex</a> &middot; <a href="divulgador/hyp005/tratado_hyp005.pdf">PDF (42 págs.)</a></td>
+      <td>Tratado formal y autocontenido centrado en <code>HYP-005</code>: definiciones desde cero, demostraciones completas, operador $T$, cadenas de conservación, lema de eliminación, <code>LEM-038</code>, variaciones, 7 tablas exactas y contraejemplos certificados.</td>
+    </tr>
+    <tr>
       <td><strong>PomeranceML (Machine Learning)</strong></td>
       <td><a href="ML/README.md">ML/README.md</a> &middot; <a href="ML/paper/main.pdf">Paper ML (PDF)</a></td>
-      <td>Módulo experimental en Rust + Python (1.61M evaluaciones exactas, 7 modelos ML, 12 notebooks ejecutados y descubrimientos sobre $W(n)$).</td>
+      <td>Módulo experimental en Rust + Python (8.04M evaluaciones exactas limpias, 12 modelos ML, 13 notebooks ejecutados y descubrimientos sobre $W(n)$).</td>
     </tr>
     <tr>
       <td><strong>Monografía de estudio y divulgación</strong></td>
@@ -100,7 +106,7 @@ $$A(k) \neq 1 \qquad \text{para todo } k \in \mathbb{Z}_{>0}.$$
     <tr>
       <td><strong>Biblioteca y conocimiento</strong></td>
       <td><a href="LITERATURE_INDEX.md">LITERATURE_INDEX.md</a> &middot; <a href="KNOWLEDGE_INDEX.md">KNOWLEDGE_INDEX.md</a></td>
-      <td>18 trabajos indexados (11 PDFs de acceso abierto descargados), BibTeX y base de conocimiento.</td>
+      <td>25 trabajos indexados (16 PDFs de acceso abierto descargados), BibTeX y base de conocimiento.</td>
     </tr>
     <tr>
       <td><strong>Infraestructura y entorno</strong></td>

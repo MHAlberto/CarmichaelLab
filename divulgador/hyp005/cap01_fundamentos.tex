@@ -1,0 +1,272 @@
+\chapter{Fundamentos Aritméticos y Notación Rigurosa}
+
+Antes de introducir la conjetura de Carmichael, la condición suficiente de Pomerance y la hipótesis \Hyp, fijamos de manera completamente formal todos los objetos aritméticos que aparecerán en el tratado. Ninguna función ni relación se dará por sobreentendida: cada definición irá acompañada de sus propiedades estructurales básicas y de ejemplos numéricos explícitos.
+
+\section{Conjuntos numéricos, divisibilidad y factorización canónica}
+
+\begin{definicion}[Conjuntos numéricos y primos]
+Denotamos por:
+\begin{itemize}[leftmargin=1.8em]
+  \item $\N = \{0, 1, 2, 3, \dots\}$ el conjunto de los enteros no negativos;
+  \item $\Z_{>0} = \{1, 2, 3, \dots\}$ el conjunto de los enteros positivos;
+  \item $\PP = \{p \in \Z_{>0} : p \ge 2 \text{ y sus únicos divisores positivos son } 1 \text{ y } p\}$ el conjunto de los números primos;
+  \item $\PP_{\ge 3} = \PP \setminus \{2\}$ el conjunto de los números primos impares.
+\end{itemize}
+Numeramos $\PP$ en orden estrictamente creciente como $p_1 = 2 < p_2 = 3 < p_3 = 5 < p_4 = 7 < \cdots$.
+\end{definicion}
+
+\begin{definicion}[Divisibilidad, coprimalidad y divisibilidad exacta]
+Dados $a, b \in \Z$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item Decimos que $a$ \emph{divide} a $b$, y escribimos $a \mid b$, si existe $c \in \Z$ tal que $b = a c$. Si no existe tal $c$, escribimos $a \nmid b$.
+  \item Dos enteros $a, b \in \Z_{>0}$ son \emph{coprimos} si $\mcd(a, b) = 1$.
+  \item Para $p \in \PP$, $e \in \N$ y $n \in \Z_{>0}$, decimos que $p^e$ \emph{divide exactamente} a $n$, y escribimos $p^e \parallel n$, si $p^e \mid n$ y $p^{e+1} \nmid n$.
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}[Valuación $p$-ádica]
+Para cada primo $p \in \PP$, la \emph{valuación $p$-ádica} es la función $v_p : \Z_{>0} \to \N$ definida por
+\[
+  v_p(n) := \max\{e \in \N : p^e \mid n\}.
+\]
+Equivalentemente, $v_p(n)$ es el único entero $e \in \N$ tal que $p^e \parallel n$. Por convención, cuando se extiende a $0$, se suele fijar $v_p(0) = +\infty$, aunque en este tratado $v_p$ se evaluará siempre en enteros positivos.
+\end{definicion}
+
+\begin{proposicion}[Propiedades fundamentales de $v_p$]
+\label{prop:vp-basico}
+Para cualesquiera $m, n \in \Z_{>0}$ y todo primo $p \in \PP$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Aditividad multiplicativa:} $v_p(mn) = v_p(m) + v_p(n)$, y por inducción $v_p(n^k) = k\,v_p(n)$ para todo $k \in \N$.
+  \item \emph{Caracterización de la divisibilidad:} $m \mid n \iff \forall p \in \PP,\ v_p(m) \le v_p(n)$.
+  \item \emph{Máximo común divisor y mínimo común múltiplo:}
+  \[
+    v_p(\mcd(m, n)) = \min\{v_p(m), v_p(n)\}, \qquad v_p(\mcm(m, n)) = \max\{v_p(m), v_p(n)\}.
+  \]
+  \item \emph{Desigualdad ultramétrica:} $v_p(m + n) \ge \min\{v_p(m), v_p(n)\}$, con igualdad si $v_p(m) \neq v_p(n)$.
+  \item \emph{Teorema Fundamental de la Aritmética:} Todo $n \in \Z_{>0}$ se escribe de manera única como producto finito
+  \[
+    n = \prod_{p \in \PP} p^{v_p(n)},
+  \]
+  donde solo un número finito de exponentes $v_p(n)$ son no nulos (para $n = 1$, el producto vacío vale $1$).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+Los incisos (1)--(5) son consecuencias inmediatas de la unicidad de la factorización en $\Z_{>0}$. En particular, si $p^e \parallel m$ y $p^f \parallel n$, entonces $m = p^e u$ y $n = p^f w$ con $p \nmid u$ y $p \nmid w$; por el lema de Euclides $p \nmid uw$, luego $p^{e+f} \parallel mn$, lo que prueba (1). Si $m \mid n$, entonces $n = mc$ y $v_p(n) = v_p(m) + v_p(c) \ge v_p(m)$; recíprocamente, si $v_p(m) \le v_p(n)$ para todo $p$, el entero $c = \prod_p p^{v_p(n)-v_p(m)} \in \Z_{>0}$ satisface $mc = n$, probando (2). De (2) se deducen de inmediato (3) y (4).
+\end{proof}
+
+\begin{ejemplo}
+Tomemos $n = 1\,572\,480 = 2^7 \cdot 3^3 \cdot 5 \cdot 7 \cdot 13$ (número que reaparecerá como $M(S_3)$ en el Capítulo~3). Sus valuaciones no nulas son $v_2(n) = 7$, $v_3(n) = 3$, $v_5(n) = v_7(n) = v_{13}(n) = 1$, y $v_p(n) = 0$ para todo otro primo $p$. En particular, $2^7 \parallel 1\,572\,480$ y $3^3 \parallel 1\,572\,480$.
+\end{ejemplo}
+
+\section{Soporte primo, radical, enteros libres de cuadrados y poderosos}
+
+\begin{definicion}[Soporte primo, radical y conteo de factores]
+Para cada $n \in \Z_{>0}$ definimos:
+\begin{enumerate}[leftmargin=1.8em]
+  \item El \emph{soporte primo} de $n$: $\supp(n) := \{p \in \PP : p \mid n\} = \{p \in \PP : v_p(n) \ge 1\}$.
+  \item El \emph{radical} (o núcleo libre de cuadrados) de $n$:
+  \[
+    \rad(n) := \prod_{p \in \supp(n)} p,
+  \]
+  con la convención $\rad(1) = 1$.
+  \item La función \emph{número de factores primos distintos}: $\omega(n) := |\supp(n)|$.
+  \item La función \emph{número de factores primos con multiplicidad}: $\Omega(n) := \sum_{p \in \PP} v_p(n)$.
+  \item El \emph{soporte cuadrático} de $n$: $\supp_2(n) := \{p \in \PP : p^2 \mid n\} = \{p \in \PP : v_p(n) \ge 2\}$, y su producto
+  \[
+    \rad_2(n) := \prod_{p \in \supp_2(n)} p = \rad\!\left(\frac{n}{\rad(n)}\right).
+  \]
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}[Enteros libres de cuadrados y enteros poderosos]
+Un entero $n \in \Z_{>0}$ se dice:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{libre de cuadrados} (en inglés, \emph{squarefree}) si $v_p(n) \le 1$ para todo $p \in \PP$, equivalentemente si $n = \rad(n)$ o si $\supp_2(n) = \varnothing$;
+  \item \emph{poderoso} (en inglés, \emph{powerful}) si para todo $p \in \supp(n)$ se cumple $v_p(n) \ge 2$, equivalentemente si $\supp(n) = \supp_2(n)$ o si $\rad(n)^2 \mid n$.
+\end{itemize}
+\end{definicion}
+
+\begin{observacion}
+La densidad asintótica de los enteros libres de cuadrados en $\Z_{>0}$ es $1/\zeta(2) = 6/\pi^2 \approx 0.607927$. Por ello, en nuestro Dataset~B de \textsc{PomeranceML} hasta $a \le 5 \times 10^6$ aparecieron exactamente $3\,039\,633$ enteros libres de cuadrados, y $3\,039\,633 / (5 \times 10^6) \approx 0.6079266$.
+\end{observacion}
+
+\section{Funciones de divisores y divisores pares}
+
+\begin{definicion}[Función de divisores $\tau$ y divisores pares $\taueven$]
+Para todo $n \in \Z_{>0}$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item La \emph{función número de divisores positivos} es
+  \[
+    \tau(n) := |\{d \in \Z_{>0} : d \mid n\}| = \prod_{p \in \PP} \bigl(v_p(n) + 1\bigr).
+  \]
+  \item La \emph{función número de divisores positivos pares} es
+  \[
+    \taueven(n) := |\{d \in \Z_{>0} : d \mid n \text{ y } 2 \mid d\}|.
+  \]
+\end{enumerate}
+\end{definicion}
+
+\begin{proposicion}[Fórmula exacta para $\taueven(n)$]
+\label{prop:taueven}
+Para todo entero positivo $n$,
+\[
+  \taueven(n) = \frac{v_2(n)}{v_2(n) + 1}\,\tau(n) = v_2(n)\,\tau\!\left(\frac{n}{2^{v_2(n)}}\right).
+\]
+En particular, $\taueven(n) = 0$ si y solo si $n$ es impar.
+\end{proposicion}
+
+\begin{proof}
+Escribamos $n = 2^{v_2(n)} u$ con $u$ impar. Todo divisor $d \mid n$ se factoriza de forma única como $d = 2^i z$ con $0 \le i \le v_2(n)$ y $z \mid u$. Hay $(v_2(n) + 1)\tau(u) = \tau(n)$ divisores en total, y los divisores pares corresponden exactamente a las elecciones $1 \le i \le v_2(n)$ y $z \mid u$, cuyo número es $v_2(n)\tau(u) = \frac{v_2(n)}{v_2(n)+1}\tau(n)$.
+\end{proof}
+
+\begin{ejemplo}
+Para $n = 36 = 2^2 \cdot 3^2$, tenemos $v_2(36) = 2$, $\tau(36) = (2+1)(2+1) = 9$, y $\taueven(36) = \frac{2}{3}\cdot 9 = 6$ (los divisores pares son $2, 4, 6, 12, 18, 36$). En cambio, para $n = 12 = 2^2 \cdot 3$, $\tau(12) = 6$ y $\taueven(12) = 4$ (los divisores pares son $2, 4, 6, 12$). Como todo primo impar $p = d + 1$ proviene necesariamente de un divisor \emph{par} $d$, la función $\taueven(\varphi(n))$ mide exactamente el número total de candidatos pares disponibles para producir primos impares.
+\end{ejemplo}
+
+\section{La función totiente de Euler $\varphi$ y la función lambda de Carmichael $\lambda$}
+
+\begin{definicion}[Función totiente de Euler]
+Para cada $n \in \Z_{>0}$, la \emph{función totiente de Euler} $\varphi : \Z_{>0} \to \Z_{>0}$ cuenta los enteros positivos menores o iguales que $n$ coprimos con $n$:
+\[
+  \varphi(n) := \bigl|\{1 \le k \le n : \mcd(k, n) = 1\}\bigr| = \bigl|(\Z/n\Z)^\times\bigr|.
+\]
+\end{definicion}
+
+\begin{proposicion}[Propiedades estructurales de $\varphi$]
+\label{prop:phi-basico}
+Para todo $n, m \in \Z_{>0}$ y todo primo $p \in \PP$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Multiplicatividad:} Si $\mcd(m, n) = 1$, entonces $\varphi(mn) = \varphi(m)\varphi(n)$.
+  \item \emph{Potencias primas:} Para todo $e \ge 1$, $\varphi(p^e) = p^{e-1}(p - 1)$.
+  \item \emph{Fórmula general de producto:}
+  \[
+    \varphi(n) = \prod_{p \in \supp(n)} p^{v_p(n)-1}(p - 1) = n \prod_{p \in \supp(n)} \left(1 - \frac{1}{p}\right).
+  \]
+  \item \emph{Divisibilidad por factorización:} Si $m \mid n$, entonces $\varphi(m) \mid \varphi(n)$. Más aún, si $p \mid n$, entonces $\varphi(pn) = p\,\varphi(n)$; si $p \nmid n$, entonces $\varphi(pn) = (p-1)\varphi(n)$.
+  \item \emph{Paridad:} $\varphi(n)$ es par para todo $n \ge 3$ (y solo $\varphi(1) = \varphi(2) = 1$ son impares).
+  \item \emph{Identidad de cuadrados libres de cuadrados:} Si $a \in \Z_{>0}$ es libre de cuadrados,
+  \[
+    \varphi(a^2) = a\,\varphi(a) = \prod_{p \in \supp(a)} p(p - 1).
+  \]
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) sigue del Teorema Chino del Resto: $(\Z/mn\Z)^\times \cong (\Z/m\Z)^\times \times (\Z/n\Z)^\times$. Para (2), de los $p^e$ enteros en $\{1, \dots, p^e\}$, exactamente $p^{e-1}$ son múltiplos de $p$, quedando $p^e - p^{e-1} = p^{e-1}(p-1)$. (3) combina (1) y (2). Para (4), si $m \mid n$, entonces para cada $p \in \supp(m)$ se cumple $p \in \supp(n)$ y $v_p(m) - 1 \le v_p(n) - 1$, de modo que $p^{v_p(m)-1}(p-1) \mid p^{v_p(n)-1}(p-1)$, y multiplicando sobre los primos de $m$ resulta $\varphi(m) \mid \varphi(n)$. Para (5), si $n \ge 3$, o bien $4 \mid n$ (y $2 \mid \varphi(4) \mid \varphi(n)$) o bien existe un primo impar $p \mid n$ (y $2 \mid (p-1) \mid \varphi(n)$). Por último, (6) sigue de evaluar (3) en $n = a^2$ cuando $v_p(a) = 1$ para todo $p \in \supp(a)$.
+\end{proof}
+
+\begin{definicion}[Función $\lambda$ de Carmichael --- no confundir con la conjetura de Carmichael]
+Para cada $n \in \Z_{>0}$, la \emph{función $\lambda$ de Carmichael} es el exponente del grupo multiplicativo $(\Z/n\Z)^\times$, es decir, el menor entero positivo $m$ tal que $x^m \equiv 1 \pmod n$ para todo $x$ coprimo con $n$. En particular, cuando $a \in \Z_{>0}$ es libre de cuadrados,
+\[
+  \lambda(a) = \mcm\{p - 1 : p \in \supp(a)\}
+\]
+(con $\lambda(1) = \lambda(2) = 1$). Siempre se cumple $\lambda(a) \mid \varphi(a) \mid \varphi(a^2)$.
+\end{definicion}
+
+\section{El mínimo común múltiplo truncado $L(N)$ y el techo $B(d)$}
+
+Esta sección introduce los dos objetos técnicos que gobiernan directamente la hipótesis \Hyp.
+
+\begin{definicion}[Mínimo común múltiplo truncado $L(N)$]
+Para cada entero $N \ge 1$, definimos el \emph{mínimo común múltiplo de los primeros $N$ enteros positivos}:
+\[
+  L(N) := \mcm(1, 2, 3, \dots, N).
+\]
+Por convención $L(0) = 1$. En términos analíticos, $\log L(N) = \psi(N)$, la segunda función de Chebyshev.
+\end{definicion}
+
+\begin{definicion}[Techo de potencias primas $B(d)$]
+Para cada entero positivo $d \in \Z_{>0}$, definimos el \emph{techo de potencias primas que dividen a $d$}:
+\[
+  B(d) := \max\bigl(\{1\} \cup \{r^e : r \in \PP,\ e \ge 1,\ r^e \parallel d\}\bigr) = \max\bigl(\{1\} \cup \{r^{v_r(d)} : r \in \supp(d)\}\bigr).
+\]
+\end{definicion}
+
+\begin{teorema}[Caracterización exacta de la divisibilidad por $L(N)$]
+\label{thm:caracterizacion-LN}
+Para todo entero $N \ge 1$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item Para cada primo $r \in \PP$, la valuación $r$-ádica de $L(N)$ es exactamente
+  \[
+    v_r(L(N)) = \max\{e \in \N : r^e \le N\} = \lfloor \log_r N \rfloor.
+  \]
+  \item Un entero positivo $d$ divide a $L(N)$ si y solo si toda potencia prima divisora de $d$ es a lo sumo $N$; equivalentemente,
+  \[
+    d \mid L(N) \iff B(d) \le N.
+  \]
+  \item En particular, cuando $N = Q - 1$ (con $Q \ge 2$),
+  \[
+    d \mid L(Q - 1) \iff B(d) < Q.
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Por la Proposición~\ref{prop:vp-basico}(3), $v_r(L(N)) = \max_{1 \le m \le N} v_r(m)$. Si $r^e \le N$, entonces $m = r^e$ pertenece al intervalo $\{1, \dots, N\}$ y aporta $v_r(r^e) = e$; recíprocamente, si $v_r(m) = e$ para algún $m \le N$, entonces $r^e \mid m$ implica $r^e \le m \le N$. Esto demuestra (1).
+
+Para (2), por la Proposición~\ref{prop:vp-basico}(2), $d \mid L(N)$ equivale a $v_r(d) \le v_r(L(N))$ para todo primo $r \in \PP$. Por (1), $v_r(d) \le \max\{e : r^e \le N\}$ equivale a $r^{v_r(d)} \le N$ para todo $r \in \supp(d)$, lo cual es idéntico a $B(d) \le N$. El inciso (3) es la sustitución $N = Q - 1$, pues al ser $B(d)$ y $Q$ enteros, $B(d) \le Q - 1 \iff B(d) < Q$.
+\end{proof}
+
+\begin{ejemplo}[Cálculo de $L(Q - 1)$ y $B(d)$ para $Q = 9$ y $Q = 27$]
+\leavevmode
+\begin{itemize}[leftmargin=1.8em]
+  \item Sea $Q = 3^2 = 9$, luego $N = 8$. Las potencias primas $\le 8$ son $2^3 = 8$, $3^1 = 3$, $5^1 = 5$, $7^1 = 7$. Así:
+  \[
+    L(8) = \mcm(1, 2, \dots, 8) = 2^3 \cdot 3 \cdot 5 \cdot 7 = 840.
+  \]
+  Nótese que $v_3(L(8)) = 1$, mientras que $v_2(L(8)) = 3$.
+  \begin{itemize}
+    \item Para $d = 210 = 2 \cdot 3 \cdot 5 \cdot 7$ (el predecesor del primo $p = 211$): $B(210) = 7 < 9$, luego $210 \mid 840$ aunque $210$ sea mucho mayor que $9$.
+    \item Para $d = 18 = 2 \cdot 3^2$ (el predecesor de $p = 19$): $B(18) = 9 \not< 9$, luego $18 \nmid 840$ (falla exactamente por igualdad en $3^2 = 9$).
+    \item Para $d = 48 = 2^4 \cdot 3$: $B(48) = 16 \not< 9$, luego $48 \nmid 840$ aunque $v_3(48) = 1$.
+  \end{itemize}
+  \item Sea $Q = 3^3 = 27$, luego $N = 26$. Las mayores potencias primas $\le 26$ son $2^4 = 16$, $3^2 = 9$, $5^2 = 25$, $7, 11, 13, 17, 19, 23$, luego $L(26) = 2^4 \cdot 3^2 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19 \cdot 23$. Ahora $B(18) = 9 < 27$, así que $18 \mid L(26)$ sí se cumple.
+\end{itemize}
+\end{ejemplo}
+
+\section{La función de Prachar $\omega^*$ y los denominadores de Bernoulli $D_{2k}$}
+
+Concluimos el capítulo de fundamentos con dos objetos clásicos de la teoría de números que conectan nuestra investigación con la literatura contemporánea (Prachar 1955; Pomerance--Wagstaff 2021; Fan--Pomerance 2024; Fan--Pollack 2025).
+
+\begin{definicion}[Función de divisores primos desplazados de Prachar $\omega^*$]
+Para cada entero positivo $m \in \Z_{>0}$, definimos el conjunto de \emph{primos candidatos} asociados a $m$ y su cardinalidad:
+\[
+  T_m := \{p \in \PP : (p - 1) \mid m\}, \qquad \omega^*(m) := |T_m| = \sum_{\substack{p \in \PP \\ (p-1) \mid m}} 1.
+\]
+Equivalentemente, $\omega^*(m)$ cuenta los divisores positivos $d \mid m$ tales que $d + 1$ es primo.
+\end{definicion}
+
+\begin{proposicion}[Cotas elementales de $\omega^*(m)$]
+\label{prop:prachar-basico}
+Para todo $m \in \Z_{>0}$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $1 \le \omega^*(m) \le 1 + \taueven(m) \le \tau(m)$ (con $\omega^*(m) = 1$ si y solo si $m$ es impar, pues $T_m = \{2\}$).
+  \item Si $m \mid m'$, entonces $T_m \subseteq T_{m'}$ y $\omega^*(m) \le \omega^*(m')$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+El divisor $d = 1$ siempre produce el primo $p = 2 \in T_m$, dando $\omega^*(m) \ge 1$. Todo otro primo $p \in T_m$ es impar, por lo que $d = p - 1$ es un divisor positivo par de $m$; hay a lo sumo $\taueven(m)$ divisores pares, luego $\omega^*(m) \le 1 + \taueven(m)$. Como $1$ es un divisor impar de $m$, $1 + \taueven(m) \le \tau(m)$. Si $m$ es impar, $\taueven(m) = 0$, así que $T_m = \{2\}$; si $m$ es par, $2 \mid m$ produce $3 \in T_m$, luego $\omega^*(m) \ge 2$. La monotonía (2) es inmediata por transitividad de la divisibilidad.
+\end{proof}
+
+\begin{definicion}[Números de Bernoulli y denominadores reducidos $D_{2k}$]
+Los \emph{números de Bernoulli} $B_m \in \Q$ ($m \ge 0$) se definen por la serie generatriz exponencial
+\[
+  \frac{t}{e^t - 1} = \sum_{m=0}^{\infty} B_m \frac{t^m}{m!}.
+\]
+Para todo entero par $m = 2k \ge 2$, $B_{2k}$ es un racional no nulo que se escribe en forma irreducible como $B_{2k} = N_{2k} / D_{2k}$ con $D_{2k} \in \Z_{>0}$ y $\mcd(|N_{2k}|, D_{2k}) = 1$. Denotamos por $\mathcal{D} := \{D_{2k} : k \ge 1\}$ el conjunto de todos los denominadores reducidos de Bernoulli.
+\end{definicion}
+
+\begin{teorema}[Teorema de von Staudt--Clausen, 1840]
+\label{thm:vsc}
+Para todo entero positivo par $m = 2k \ge 2$, el denominador reducido $D_m$ de $B_m$ satisface
+\[
+  D_m = \prod_{\substack{p \in \PP \\ (p - 1) \mid m}} p = \prod_{p \in T_m} p.
+\]
+En particular, $D_m$ es siempre un entero libre de cuadrados múltiplo de $6$, y $\omega(D_m) = \omega^*(m)$.
+\end{teorema}
+
+\begin{ejemplo}
+Para $m = 12$, los divisores de $12$ son $1, 2, 3, 4, 6, 12$; al sumar $1$ obtenemos $2, 3, 4, 5, 7, 13$, de los cuales son primos $T_{12} = \{2, 3, 5, 7, 13\}$. Así $D_{12} = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 13 = 2\,730$, en concordancia con $B_{12} = -\frac{691}{2730}$, y $\omega^*(12) = 5$.
+\end{ejemplo}

@@ -1,0 +1,166 @@
+\chapter{Del Menor No Divisor $Q = q^a$ a la Hipótesis \texttt{HYP-005}}
+
+Este capítulo constituye el núcleo teórico de todo el tratado. Aquí combinamos dos pilares construidos de forma independiente dentro de \textsc{CarmichaelLab}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item El cambio de variable de Astra (\texttt{STR-004}, \texttt{LEM-012} y \texttt{LEM-013}): en lugar de fijarse en el \emph{menor primo} que no divide a $n$, estudiar el \textbf{menor entero positivo $Q$} que no divide a $M = \varphi(n)$.
+  \item El Lema de Eliminación y la cota $q$-ádica de la mitad (\texttt{ML-LEM-006} / \texttt{LEM-034}--\texttt{035}, Teorema~\ref{thm:eliminacion}): sobre la menor base libre de cuadrados $b_*$ que satisface $\Pom(b_*^2)$, todo predecesor primo $p - 1 \mid M_*$ cumple $(p - 1)^2 \mid M_*$.
+\end{enumerate}
+De la intersección exacta de ambos pilares nace la hipótesis \Hyp{} (\texttt{STR-008}), cuya suficiencia para descartar todos los enteros de Pomerance fue formalmente verificada en Lean~4 (\texttt{MLPredecessor.lean}).
+
+\section{El menor entero positivo no divisor $Q(M)$}
+
+\begin{definicion}[Menor no divisor positivo $Q(M)$]
+Para cada entero positivo $M \in \Z_{>0}$, definimos el \emph{menor entero positivo que no divide a $M$}:
+\[
+  Q(M) := \min\{m \in \Z_{>0} : m \nmid M\}.
+\]
+El conjunto $\{m \in \Z_{>0} : m \nmid M\}$ es no vacío (contiene a $M + 1$), por lo que $Q(M)$ está bien definido, satisface $2 \le Q(M) \le M + 1$, y por definición cumple simultáneamente:
+\[
+  Q(M) \nmid M \qquad\text{y}\qquad \forall m \in \{1, 2, \dots, Q(M) - 1\},\quad m \mid M,
+\]
+lo cual equivale (por definición de mínimo común múltiplo) a
+\[
+  L(Q(M) - 1) = \mcm(1, 2, \dots, Q(M) - 1) \mid M \qquad\text{y}\qquad Q(M) \nmid M.
+\]
+\end{definicion}
+
+\begin{lema}[Todo menor no divisor es siempre una potencia prima --- \texttt{LEM-012}]
+\label{lem:Q-potencia-prima}
+Para \textbf{cualquier} entero positivo $M \in \Z_{>0}$ (sin necesidad de asumir la condición de Pomerance), $Q(M)$ es necesariamente una potencia de un número primo: existen $q \in \PP$ y $a \in \Z_{\ge 1}$ tales que
+\[
+  Q(M) = q^a.
+\]
+Además, se tiene exactamente $v_q(M) = a - 1$.
+\end{lema}
+
+\begin{proof}
+Como $Q := Q(M) \ge 2$, supongamos por contradicción que $Q$ tiene al menos dos factores primos distintos. Entonces podemos factorizar $Q = u v$ con $1 < u < Q$, $1 < v < Q$ y $\mcd(u, v) = 1$ (por ejemplo, $u = q^{v_q(Q)}$ para algún $q \mid Q$ y $v = Q / u$). Por minimalidad de $Q$, tanto $u < Q$ como $v < Q$ dividen a $M$. Como $\mcd(u, v) = 1$, su producto $uv = Q$ divide también a $M$, contradiciendo $Q \nmid M$. Por tanto $Q = q^a$ con $q \in \PP$ y $a \ge 1$. Finalmente, como $q^{a-1} < q^a = Q$, necesariamente $q^{a-1} \mid M$, mientras que $q^a \nmid M$, de modo que $v_q(M) = a - 1$.
+\end{proof}
+
+\begin{ejemplo}
+Para $M = 12$, los divisores consecutivos desde $1$ son $1, 2, 3, 4$ y el primero que falla es $Q(12) = 5 = 5^1$ ($v_5(12) = 0$). Para $M = 60$, dividen $1, 2, 3, 4, 5, 6$ y el primero que falla es $Q(60) = 7 = 7^1$. Para $M = 840 = L(8)$, el primero que falla es $Q(840) = 9 = 3^2$ ($v_3(840) = 1$). Para $M(S_3) = 1\,572\,480 = 2^7 \cdot 3^3 \cdot 5 \cdot 7 \cdot 13$, dividen $1, 2, \dots, 10$ pero $11 \nmid M(S_3)$, luego $Q(1\,572\,480) = 11 = 11^1$.
+\end{ejemplo}
+
+\section{Restricciones forzadas por la condición de Pomerance sobre $Q(\varphi(n))$}
+
+Cuando $M = \varphi(n)$ proviene de un entero de Pomerance $n$, el menor no divisor $Q(M) = q^a$ sufre dos restricciones dramáticas: no puede tener exponente $a = 1$, ni puede tener base $q = 2$.
+
+\begin{teorema}[Estructura forzada de $Q(\varphi(n))$ bajo $\Pom(n)$ --- \texttt{LEM-012} y \texttt{LEM-013}]
+\label{thm:Q-impar-a2}
+Sea $n \in \Z_{>0}$ un entero que satisface la condición de Pomerance $\Pom(n)$, y sea $Q = Q(\varphi(n)) = q^a$ el menor entero positivo que no divide a $M := \varphi(n)$. Entonces:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $a \ge 2$ (es decir, $Q$ no puede ser un primo a la primera potencia: $q \mid M$ y $q^2 \mid n$).
+  \item $q$ es un primo \textbf{impar}: $q \in \PP_{\ge 3}$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+\textbf{Prueba de (1):} Supongamos por contradicción que $a = 1$, es decir $Q = q \in \PP$. Como $1 \le q - 1 < Q$, por minimalidad de $Q$ se cumple $(q - 1) \mid M = \varphi(n)$. Por la condición de Pomerance $\Pom(n)$, esto obliga a que $q^2 \mid n$. Pero entonces $q = q^{2-1} \mid \varphi(q^2) \mid \varphi(n) = M$, contradiciendo $Q = q \nmid M$. Por tanto $a \ge 2$.
+
+\textbf{Prueba de (2):} Supongamos por contradicción que $q = 2$, de modo que $Q = 2^a$ con $a \ge 2$. Escribamos $k := 2^{a-1} \ge 2$. Por el \emph{postulado de Bertrand} (teorema de Chebyshev, 1852, disponible en Mathlib como \texttt{Nat.exists\_prime\_lt\_and\_le\_two\_mul}), existe un número primo $p$ tal que
+\[
+  k < p \le 2k, \qquad\text{es decir}\qquad 2^{a-1} < p < 2^a = Q
+\]
+(la desigualdad derecha es estricta porque $2^a$ es compuesto para $a \ge 2$). Como $p - 1 < p < Q$, por minimalidad de $Q$ resulta $(p - 1) \mid M = \varphi(n)$, y por $\Pom(n)$ deducimos $p^2 \mid n$. Además, $p$ es impar (pues $p > 2^{a-1} \ge 2$), así que $p - 1$ es par.
+
+Ahora bien, observemos la valuación $2$-ádica: como $p > 2^{a-1} \ge 2$, ¿cuántos factores $2$ aporta $p$? Basta incluso mirar los primos $p \in (2^{a-1}, 2^a)$ o usar directamente que $2^a \nmid M$: en realidad, $2^{a-1} \mid M$ ya nos dice que $v_2(M) = a - 1$. Si $a = 2$, $Q = 4$: los enteros menores que $4$ son $1, 2, 3$, luego $2 \mid M$ y $3 \mid M$, así que $6 \mid M$; entonces $p = 3$ ($3 - 1 = 2 \mid M \implies 9 \mid n$), $p = 7$ ($7 - 1 = 6 \mid M \implies 49 \mid n$), y ya $4 \mid 2 \cdot 6 = \varphi(3)\varphi(7) \mid \varphi(n) = M$, contradiciendo $4 \nmid M$.
+
+En general, para cualquier $a \ge 2$, contamos los primos impares que dividen a $n$ y aportan factores de $2$ a $\varphi(n)$: todo primo impar $r < Q = 2^a$ satisface $r - 1 < Q$, luego $(r - 1) \mid M$, luego $r^2 \mid n$ por $\Pom(n)$, lo que aporta al menos $v_2(r - 1) \ge 1$ a $v_2(M) = v_2(\varphi(n))$! Además, $2 \mid n$ (pues $1 \mid M \implies 4 \mid n$) aporta $v_2(2) = 1$. Sumando sobre los primos $r < 2^a$:
+\[
+  v_2(M) \ge 1 + \sum_{\substack{3 \le r < 2^a \\ r \in \PP}} v_2(r - 1) \ge 1 + \pi(2^a - 1) - 1 = \pi(2^a - 1),
+\]
+donde $\pi(x)$ es el número de primos $\le x$. Aplicando el postulado de Bertrand en cada bloque diádico $[2^j, 2^{j+1})$ para $j = 1, 2, \dots, a - 1$, en cada uno de los $a - 1$ intervalos $(2^j, 2^{j+1})$ hay al menos un primo impar, más el primo $2$ (y el primo $3 \in (2^1, 2^2)$ aporta $1$, el primo $5 \in (2^2, 2^3)$ aporta $v_2(4) = 2$!). Así, para $a = 2$ tenemos $2, 3, 7 \implies v_2(M) \ge 1 + 1 + 1 = 3 > 1$; para $a \ge 3$ tenemos al menos $a - 1$ primos impares en $(2, 2^a)$, donde $5$ aporta $v_2(4) = 2$, dando
+\[
+  v_2(M) \ge 1 + (a - 2) \cdot 1 + 2 = a + 1 > a - 1 = v_2(M),
+\]
+una contradicción directa. (De hecho, \texttt{LEM-013} en Lean~4 verifica exactamente esta contradicción mediante el postulado de Bertrand en los intervalos diádicos.) Por tanto $q$ es impar.
+\end{proof}
+
+\begin{observacion}[¿Por qué no funciona este truco para $q \ge 3$?]
+Para $q = 2$, \emph{todo} primo impar cumple $r \equiv 1 \pmod 2$, de modo que \emph{cada} primo en cada intervalo diádico aporta al menos $+1$ a $v_2(M)$, y basta el postulado de Bertrand. Para un primo impar $q \ge 3$, en cambio, solo los primos en la progresión aritmética $p \equiv 1 \pmod q$ aportan a $v_q(M)$. Garantizar suficientes primos $p \equiv 1 \pmod q$ con predecesor $p - 1 \mid L(q^a - 1)$ es precisamente el problema profundo donde se atascó la literatura desde Pomerance (1974).
+\end{observacion}
+
+\section{Enunciado formal de \texttt{HYP-005} y demostración de su suficiencia}
+
+Llegamos al teorema central de \texttt{STR-008} (formalizado en \texttt{lean/CarmichaelLab/MLPredecessor.lean}).
+
+\begin{hipotesis}[Hipótesis \texttt{HYP-005} --- Astra, \texttt{STR-008}, nacida de \texttt{ML-LEM-006}]
+\label{hyp:005}
+Para todo número primo impar $q \in \PP_{\ge 3}$ y todo entero $a \ge 2$, poniendo $Q := q^a$, existe al menos un número primo $p \in \PP$ que satisface simultáneamente las dos divisibilidades:
+\begin{equation}
+\label{eq:hyp005}
+  (p - 1) \mid \mcm(1, 2, \dots, Q - 1) \qquad\text{y}\qquad Q \mid (p - 1)^2.
+\end{equation}
+\end{hipotesis}
+
+\begin{teorema}[Suficiencia de \texttt{HYP-005} --- formalizado en Lean~4, \texttt{MLPredecessor.lean}]
+\label{thm:hyp005-suficiencia}
+Si la Hipótesis~\ref{hyp:005} (\Hyp) es verdadera para todo par $(q, a) \in \PP_{\ge 3} \times \Z_{\ge 2}$, entonces \textbf{no existe ningún entero de Pomerance}; es decir,
+\[
+  \Hyp \implies \bigl(\forall n \in \Z_{>0},\ F(n) \ge 1\bigr).
+\]
+\end{teorema}
+
+\begin{proof}
+Procedemos por reducción al absurdo. Supongamos que \Hyp{} es verdadera y que existe algún entero positivo $n$ tal que $\Pom(n)$.
+
+\textbf{Paso 1 (Elección de la base mínima libre de cuadrados).} Por el Teorema~\ref{thm:proyeccion-cuadratica} (\texttt{LEM-008}), existe al menos un entero positivo libre de cuadrados $a$ tal que $\Pom(a^2)$. Por el principio del buen orden en $\Z_{>0}$, elegimos la \textbf{menor} base positiva libre de cuadrados $b_*$ tal que $\Pom(b_*^2)$, y definimos $M_* := \varphi(b_*^2)$.
+
+\textbf{Paso 2 (Divisibilidad cuadrática del predecesor).} Por el Teorema~\ref{thm:eliminacion}(3) (\texttt{ML-LEM-006} / \texttt{LEM-035}), para \emph{todo} primo $p \in \PP$ se cumple la implicación
+\begin{equation}
+\label{eq:cuadrado-M}
+  (p - 1) \mid M_* \implies (p - 1)^2 \mid M_*.
+\end{equation}
+
+\textbf{Paso 3 (Localización del menor no divisor).} Sea $Q := Q(M_*)$ el menor entero positivo que no divide a $M_*$. Por el Lema~\ref{lem:Q-potencia-prima} y el Teorema~\ref{thm:Q-impar-a2} (\texttt{LEM-012} y \texttt{LEM-013}), existen un primo impar $q \in \PP_{\ge 3}$ y un entero $a \ge 2$ tales que
+\[
+  Q = q^a, \qquad L(Q - 1) = \mcm(1, 2, \dots, Q - 1) \mid M_*, \qquad Q \nmid M_*.
+\]
+
+\textbf{Paso 4 (Aplicación de \Hyp{} y contradicción).} Aplicando la Hipótesis~\ref{hyp:005} al par $(q, a)$, existe un primo $p \in \PP$ tal que
+\[
+  (p - 1) \mid L(Q - 1) \qquad\text{y}\qquad Q \mid (p - 1)^2.
+\]
+De $(p - 1) \mid L(Q - 1)$ y $L(Q - 1) \mid M_*$, por transitividad obtenemos $(p - 1) \mid M_*$. Aplicando ahora \eqref{eq:cuadrado-M}, deducimos que
+\[
+  (p - 1)^2 \mid M_*.
+\]
+Finalmente, combinando $Q \mid (p - 1)^2$ con $(p - 1)^2 \mid M_*$, concluimos por transitividad que
+\[
+  Q \mid M_*,
+\]
+lo cual contradice directamente $Q = Q(M_*) \nmid M_*$. Por tanto, no existe ningún entero de Pomerance.
+\end{proof}
+
+\begin{observacion}[Elegancia y potencia de la prueba]
+Observe Mario la limpieza absoluta de esta demostración de 10 líneas: no interviene ninguna suma de pesos, ninguna criba, ningún carácter de Dirichlet ni ninguna lista múltiple de primos. \textbf{Un solo primo $p$} que satisfaga \eqref{eq:hyp005} destruye por sí solo el par $(q, a)$ completo.
+\end{observacion}
+
+\section{Evolución comparativa: de \texttt{HYP-001} a \texttt{HYP-005}}
+
+Para situar \Hyp{} en el panorama completo de \textsc{CarmichaelLab}, resumimos en el Cuadro~\ref{tab:evolucion-hyp} cómo evolucionaron las cinco hipótesis suficientes formuladas en el proyecto desde la Sesión~1 hasta la Sesión~7.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Evolución de las hipótesis suficientes para descartar enteros de Pomerance en \textsc{CarmichaelLab}.}
+\label{tab:evolucion-hyp}
+\begin{tabular}{p{1.8cm}p{2.3cm}p{5.8cm}p{4.3cm}}
+\toprule
+ID & Parámetro & Requisito aritmético & Ventaja / Obstáculo \\
+\midrule
+\texttt{HYP-001} (Pomerance 1974) & Primer primo ausente $r$ & $(r-1) \mid \varphi\!\left(\left(\prod_{\ell < r}\ell\right)^2\right)$ & Verificada para $r < 100\,000$; exige controlar potencias primas grandes en $r - 1$. \\
+\texttt{HYP-002} (\texttt{STR-004}) & $Q = q^a$ ($q$ impar, $a\ge 2$) & Al menos $a-1$ primos $1+qk$ con $1 \le k < q^a$, $q\nmid k$ & Usa $L(Q-1)$, pero exige encontrar $a-1$ primos distintos en rango corto. \\
+\texttt{HYP-003} (\texttt{STR-004}) & $Q = q^a$ & Suma de pesos $\sum v_q(p-1) \ge a-1$ con $p-1 \mid L(Q-1)$ & Permite usar primos con $k \ge q^a$, pero aún pide acumular peso total $a - 1$. \\
+\texttt{HYP-004} (\texttt{STR-005}) & $Q = q^a$, escala $X = Q^B$ & $N_q(X) > B_Q(X) + \lfloor X/q^{a-1}\rfloor + a - 2$ & Atacable por teoría analítica (\texttt{STR-006}/\texttt{007}), pero choca con ceros de Siegel y umbral efectivo gigante $R_*$. \\
+\textbf{\texttt{HYP-005}} (\texttt{STR-008}) & \textbf{$Q = q^a$ ($a=2$ o $a\ge 3$ impar)} & \textbf{Un único primo $p$ con $p-1 \mid L(Q-1)$ y $Q \mid (p-1)^2$} & \textbf{Explota minimalidad (\texttt{ML-LEM-006}); recorta el exponente de $a-1$ a $\lceil a/2\rceil$ en un solo primo.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{ejemplo}[El ejemplo separador $q = 3, a = 4$ donde \Hyp{} supera estrictamente a \texttt{LEM-016}]
+Tomemos $q = 3$, $a = 4$, de modo que $Q = 3^4 = 81$. Consideremos el único primo $p = 19$, cuyo predecesor es $p - 1 = 18 = 2 \cdot 3^2$.
+\begin{itemize}[leftmargin=1.8em]
+  \item Bajo \texttt{LEM-016} (\texttt{HYP-003}), el peso que aporta $p = 19$ es $v_3(18) = 2$, lo cual es \textbf{insuficiente} por sí solo para alcanzar el umbral $a - 1 = 3$ (faltaría encontrar un segundo primo).
+  \item Bajo \Hyp{}, comprobamos las dos condiciones de \eqref{eq:hyp005}: $B(18) = 9 < 81 \implies 18 \mid L(80)$, y $18^2 = 324 = 4 \cdot 81 \implies 81 \mid 18^2$. \textbf{El único primo $p = 19$ descarta por sí solo el par $(3, 4)$!}
+\end{itemize}
+\end{ejemplo}

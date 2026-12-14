@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2.5cm,top=2.7cm,bottom=2.7cm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Tratado de Investigación: La Hipótesis HYP-005 y la Condición de Pomerance},
+  pdfauthor={CarmichaelLab — Cuaderno Base para M. H. Alberto}
+}
+
+% Entornos formales en español
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{conjetura}[teorema]{Conjetura}
+\newtheorem{hipotesis}[teorema]{Hipótesis}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{contraejemplo}[teorema]{Contraejemplo}
+\newtheorem{problema}[teorema]{Problema Abierto}
+
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+
+% Macros matemáticas consistentes
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\mcm}{\operatorname{mcm}}
+\newcommand{\mcd}{\operatorname{mcd}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\taueven}{\tau_{\mathrm{par}}}
+\newcommand{\Dnew}{D_{\mathrm{nuevo}}}
+\newcommand{\Hyp}{\texttt{HYP-005}}
+\newcommand{\Pom}{\mathcal{P}}
+
+\title{%
+  \vspace{-1.2cm}
+  {\Large\scshape CarmichaelLab · Línea de Investigación Base}\\[0.6cm]
+  {\Huge\bfseries Predecesores Primos, Eliminación de Soportes y la Hipótesis \texttt{HYP-005}}\\[0.4cm]
+  {\Large Tratado Formal y Autocontenido sobre la Condición de Pomerance en la Conjetura de Carmichael}%
+}
+\author{%
+  M. H. Alberto \quad $\cdot$ \quad Infraestructura y Síntesis: CarmichaelLab (Astra \& Gemini)%
+}
+\date{13 de diciembre de 2026 · Versión Base 1.0 (124 declaraciones verificadas en Lean 4)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este tratado constituye la base técnica, formal y autocontenida de la línea de investigación centrada en la hipótesis \texttt{HYP-005}, nacida dentro del proyecto \textsc{CarmichaelLab} a partir de la síntesis entre el análisis del menor no divisor $Q = q^a$ de $\varphi(n)$ (Astra, \texttt{STR-004}--\texttt{STR-008}) y la teoría de conjuntos de obstrucciones, cadenas de conservación y lemas de eliminación descubiertos en \textsc{PomeranceML} (\texttt{ML-EXP-001}--\texttt{003}).
+
+A diferencia de un artículo breve destinado a especialistas, este documento está redactado expresamente como un manual de investigación completo y riguroso para M.\,H.\,Alberto: cada concepto aritmético---desde las valuaciones $p$-ádicas, el mínimo común múltiplo truncado $L(N)$ y la función de Prachar $\omega^*$, hasta los denominadores de Bernoulli $D_{2k}$, la clausura de Pratt, el lema de eliminación y el criterio \texttt{LEM-038}---se define formalmente desde cero, se acompaña de demostraciones detalladas, ejemplos numéricos verificados por computadora, variaciones estructuradas y contraejemplos certificados (tanto en Python/Rust como formalmente en Lean~4).
+
+Mantenemos una disciplina epistemológica estricta en todo el documento: la conjetura de Carmichael y la hipótesis \texttt{HYP-005} permanecen \textbf{abiertas}; demostrar \texttt{HYP-005} universalmente excluiría todos los enteros de Pomerance (teorema ya verificado en Lean~4), pero resolver la conjetura completa de Carmichael requeriría adicionalmente construir compañeros totientes para posibles contraejemplos fuera de la condición de Pomerance.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{cap01_fundamentos}
+\input{cap02_carmichael_pomerance}
+\input{cap03_operador_cadenas}
+\input{cap04_eliminacion_valuaciones}
+\input{cap05_hipotesis_005}
+\input{cap06_anatomia_variaciones}
+\input{cap07_laboratorio_ejemplos}
+\input{cap08_mapa_futuro}
+
+\end{document}

@@ -1,0 +1,186 @@
+\chapter{La Conjetura de Carmichael y la Barrera de Pomerance}
+
+En este capítulo introducimos formalmente la conjetura de Carmichael, demostramos por completo el teorema de Pomerance de 1974 que da origen a nuestra línea de investigación, definimos con precisión las funciones de obstrucción de \textsc{PomeranceML} y trazamos la frontera exacta entre excluir enteros de Pomerance y resolver la conjetura general.
+
+\section{Multiplicidad de preimágenes y enunciado de Carmichael}
+
+\begin{definicion}[Función de multiplicidad totiente $A(k)$]
+Para cada entero positivo $k \in \Z_{>0}$, definimos la \emph{preimagen totiente} de $k$ y su cardinalidad:
+\[
+  \varphi^{-1}(k) := \{m \in \Z_{>0} : \varphi(m) = k\}, \qquad A(k) := |\varphi^{-1}(k)|.
+\]
+\end{definicion}
+
+\begin{observacion}
+El conjunto $\varphi^{-1}(k)$ es siempre finito, pues para todo $m \ge 1$ se cumple $\varphi(m) \ge \sqrt{m/2}$ (de hecho, $\varphi(m) \gg m / \log\log m$). Si $A(k) = 0$, $k$ se llama \emph{no-totiente} (por ejemplo, $k = 14$, pues ningún entero cumple $\varphi(m) = 14$).
+\end{observacion}
+
+\begin{conjetura}[Conjetura de Carmichael, 1907 / 1922]
+\label{conj:carmichael}
+Para todo entero positivo $n \in \Z_{>0}$ existe un entero positivo $m \neq n$ tal que $\varphi(m) = \varphi(n)$. Equivalentemente,
+\[
+  \forall k \in \Z_{>0}, \qquad A(k) \neq 1.
+\]
+\end{conjetura}
+
+\begin{observacion}[Contexto histórico y estado actual]
+En 1907, R.\,D.\,Carmichael anunció una demostración de esta afirmación que contenía un salto lógico no justificado; en 1922 retractó la prueba, formuló el problema como conjetura y demostró que cualquier contraejemplo satisface $n > 10^{37}$. Posteriores refinamientos del método de divisores forzados elevaron la cota inferior a $10^{400}$ (Klee, 1947), $10^{10\,000}$ (Masai--Valette, 1982), $10^{10\,000\,000}$ (Schlafly--Wagon, 1994) y finalmente $10^{10^{10}}$ (Ford, 1998). Por otro lado, Erd\H{o}s (1958) probó que si existe un solo $k$ con $A(k) = 1$, entonces existen infinitos, y Ford (1999) demostró la conjetura de Sierpi\'nski: todo entero $c \ge 2$ pertenece a la imagen de $A$. Así, $c = 1$ es la única multiplicidad cuya realizabilidad permanece abierta.
+\end{observacion}
+
+\begin{ejemplo}[Pares triviales y pares no triviales con igual totiente]
+\leavevmode
+\begin{itemize}[leftmargin=1.8em]
+  \item Si $n$ es impar, $\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)$ con $2n \neq n$. Si $2 \parallel n$, escribiendo $n = 2u$ con $u$ impar se tiene $\varphi(u) = \varphi(n)$ con $u \neq n$. Por tanto, todo posible contraejemplo a la Conjetura~\ref{conj:carmichael} cumple necesariamente $4 \mid n$.
+  \item Un intercambio simple de un primo aparece en $n = 36 = 2^2 \cdot 3^2$: $\varphi(36) = 12$. Como $13 - 1 = 12$, tenemos $\varphi(13) = 12 = \varphi(36)$ (y además $\varphi(21) = \varphi(26) = \varphi(28) = \varphi(42) = 12$, luego $A(12) = 6$).
+  \item Un intercambio \emph{mixto} no elemental, verificado formalmente en Lean~4 dentro de \textsc{CarmichaelLab}, aparece en la base de Sylvester $1806 = 2 \cdot 3 \cdot 7 \cdot 43$:
+  \[
+    n_1 = 1806^2 = 3\,261\,636 = 2^2 \cdot 3^2 \cdot 7^2 \cdot 43^2, \qquad
+    n_2 = 2\,355\,626 = 2 \cdot 7^2 \cdot 13 \cdot 43^2,
+  \]
+  que cumplen $\varphi(n_1) = 2 \cdot 6 \cdot 42 \cdot 1806 = 910\,224 = 1 \cdot 42 \cdot 12 \cdot 1806 = \varphi(n_2)$, sustituyendo simultáneamente $2^2 \cdot 3^2$ por $2 \cdot 13$.
+\end{itemize}
+\end{ejemplo}
+
+\section{La condición suficiente de Pomerance (1974)}
+
+En un artículo de solo dos páginas, Carl Pomerance (1974) aisló una condición puramente aritmética que \emph{garantiza} que un entero $n$ sea un contraejemplo a la conjetura de Carmichael.
+
+\begin{definicion}[Condición de Pomerance $\Pom(n)$]
+Decimos que un entero positivo $n \in \Z_{>0}$ satisface la \emph{condición de Pomerance}, y escribimos $\Pom(n)$, si para todo número primo $p \in \PP$ se cumple la implicación
+\[
+  (p - 1) \mid \varphi(n) \implies p^2 \mid n.
+\]
+Un entero $n \in \Z_{>0}$ tal que $\Pom(n)$ se denomina un \emph{entero de Pomerance}.
+\end{definicion}
+
+\begin{teorema}[Teorema de Pomerance, 1974 --- \texttt{THM-005} / \texttt{LEM-007}]
+\label{thm:pomerance1974}
+Si $n \in \Z_{>0}$ satisface la condición de Pomerance $\Pom(n)$, entonces la ecuación $\varphi(m) = \varphi(n)$ tiene como única solución a $m = n$. Es decir,
+\[
+  \Pom(n) \implies A(\varphi(n)) = 1.
+\]
+\end{teorema}
+
+\begin{proof}
+Supongamos que $n$ satisface $\Pom(n)$ y sea $m \in \Z_{>0}$ tal que $\varphi(m) = \varphi(n)$. Queremos demostrar que $m = n$, para lo cual basta probar que $v_p(m) = v_p(n)$ para todo primo $p \in \PP$, o equivalentemente que $\frac{m}{\varphi(m)} = \frac{n}{\varphi(n)}$ y más directamente comparar el producto $\prod_{p \mid m} p$ con $n$.
+
+\textbf{Paso 1 (Inclusión de soportes).} Sea $p \in \supp(m)$. Como $p \mid m$, tenemos $(p - 1) \mid \varphi(m) = \varphi(n)$. Por la hipótesis $\Pom(n)$, deducimos que $p^2 \mid n$, y en particular $p \mid n$. Por tanto $\supp(m) \subseteq \supp(n)$.
+
+\textbf{Paso 2 (Cota $m \le n$ vía el cociente $\varphi(m)/m$).} Escribamos la igualdad $\varphi(m) = \varphi(n)$ usando la Proposición~\ref{prop:phi-basico}(3):
+\[
+  m \prod_{p \in \supp(m)} \frac{p - 1}{p} = \varphi(m) = \varphi(n) = n \prod_{p \in \supp(n)} \frac{p - 1}{p}.
+\]
+Como $\supp(m) \subseteq \supp(n)$ y $0 < \frac{p - 1}{p} < 1$ para todo primo $p$, tenemos
+\[
+  \prod_{p \in \supp(n)} \frac{p - 1}{p} \le \prod_{p \in \supp(m)} \frac{p - 1}{p},
+\]
+con igualdad si y solo si $\supp(m) = \supp(n)$. Dividiendo la ecuación $\varphi(m) = \varphi(n)$ por el producto mayor obtenemos inmediatamente que
+\[
+  m \le n, \qquad\text{con igualdad } m = n \iff \supp(m) = \supp(n).
+\]
+
+\textbf{Paso 3 (Igualdad de soportes usando $p^2 \mid n$).} Supongamos por contradicción que existe algún primo $p \in \supp(n) \setminus \supp(m)$ --- o más simplemente probemos que $n \mid m$! Observemos el cociente exacto:
+\[
+  \frac{n}{\varphi(n)} = \prod_{p \in \supp(n)} \frac{p}{p - 1} \implies n\,\prod_{p \in \supp(n)} (p - 1) = \varphi(n) \prod_{p \in \supp(n)} p.
+\]
+Pero hay una vía todavía más directa y clásica (la prueba original de Pomerance, formalizada en \texttt{LEM-007} de Lean~4): multipliquemos la desigualdad anterior o usemos el \emph{factor de cola} $n / \rad(n)$. De $\varphi(n) = \prod_{p \in \supp(n)} p^{v_p(n)-1}(p-1)$ y $\varphi(m) = \prod_{p \in \supp(m)} p^{v_p(m)-1}(p-1)$, supongamos que $m \neq n$ y sea $q$ el \emph{mayor} primo para el cual $v_q(m) \neq v_q(n)$!
+
+Evaluemos la valuación $q$-ádica en la igualdad $\varphi(m) = \varphi(n)$:
+\[
+  v_q(\varphi(m)) = v_q(\varphi(n)).
+\]
+Para cualquier primo $p \in \PP$, si $q \mid (p - 1)$ entonces necesariamente $p > q$. Por la elección maximal de $q$, para todo primo $p > q$ se cumple $v_p(m) = v_p(n)$, y en particular $p \in \supp(m) \iff p \in \supp(n)$. Luego la contribución de los factores $(p - 1)$ con $p > q$ a $v_q(\varphi(m))$ y a $v_q(\varphi(n))$ es \textbf{idéntica}:
+\[
+  \sum_{p \in \supp(m)} v_q(p - 1) = \sum_{\substack{p \in \supp(m) \\ p > q}} v_q(p - 1) = \sum_{\substack{p \in \supp(n) \\ p > q}} v_q(p - 1) = \sum_{p \in \supp(n)} v_q(p - 1).
+\]
+Cancelando esta suma idéntica en $v_q(\varphi(m)) = v_q(\varphi(n))$, obtenemos la igualdad de las contribuciones directas del propio primo $q$:
+\[
+  \max\{0, v_q(m) - 1\} = \max\{0, v_q(n) - 1\}.
+\]
+Ahora bien, como $v_q(m) \neq v_q(n)$ y $\supp(m) \subseteq \supp(n)$, necesariamente $q \in \supp(n)$, por lo que la hipótesis $\Pom(n)$ (usando $(q - 1) \mid \varphi(n)$) garantiza que $v_q(n) \ge 2$! Por tanto $\max\{0, v_q(n) - 1\} = v_q(n) - 1 \ge 1$. Como $\max\{0, v_q(m) - 1\} = v_q(n) - 1 \ge 1$, necesariamente $v_q(m) - 1 \ge 1$, lo que obliga a $v_q(m) - 1 = v_q(n) - 1$, es decir $v_q(m) = v_q(n)$: \textbf{contradicción}. En consecuencia, $m = n$.
+\end{proof}
+
+\begin{observacion}[Por qué es imprescindible $p^2 \mid n$ en el Paso 3]
+La demostración anterior revela con claridad cristalina el papel exacto del exponente $2$: la igualdad $\max\{0, v_q(m) - 1\} = \max\{0, v_q(n) - 1\}$ admite el único caso degenerado $\{v_q(m), v_q(n)\} = \{0, 1\}$, que corresponde precisamente a la simetría elemental $\varphi(u) = \varphi(2u)$ o a sustituir un primo simple $q \parallel n$ por un producto de primos menores. Al exigir $v_q(n) \ge 2$ para todo candidato $q$, se cierra por completo la salida $0 \leftrightarrow 1$.
+\end{observacion}
+
+\section{El conjunto de obstrucciones $W(n)$ y las funciones de \textsc{PomeranceML}}
+
+Para estudiar cuantitativamente cuán lejos está cualquier entero positivo $n$ de cumplir la condición de Pomerance, definimos las funciones de obstrucción introducidas en \textsc{PomeranceML}.
+
+\begin{definicion}[Conjunto de obstrucciones de Pomerance y funciones asociadas]
+Para todo entero positivo $n \in \Z_{>0}$ definimos:
+\begin{enumerate}[leftmargin=1.8em]
+  \item El \emph{conjunto de obstrucciones} (o \emph{testigos} de fallo de Pomerance):
+  \[
+    W(n) := \{p \in \PP : (p - 1) \mid \varphi(n) \text{ y } p^2 \nmid n\} = T_{\varphi(n)} \setminus \supp_2(n).
+  \]
+  \item La \emph{función de conteo de obstrucciones}: $F(n) := |W(n)|$.
+  \item Los \emph{testigos externos} e \emph{internos}:
+  \[
+    W_{\mathrm{ext}}(n) := \{p \in W(n) : p \nmid n\}, \qquad E(n) := |W_{\mathrm{ext}}(n)|,
+  \]
+  \[
+    W_{\mathrm{int}}(n) := \{p \in W(n) : p \parallel n\}, \qquad I(n) := |W_{\mathrm{int}}(n)|.
+  \]
+  Claramente $W(n) = W_{\mathrm{ext}}(n) \sqcup W_{\mathrm{int}}(n)$ y $F(n) = E(n) + I(n)$.
+  \item Cuando $W(n) \neq \varnothing$, el \emph{menor} y el \emph{mayor testigo}:
+  \[
+    G(n) := \min W(n), \qquad H(n) := \max W(n).
+  \]
+\end{enumerate}
+\end{definicion}
+
+\begin{proposicion}[Identidades exactas inmediatas]
+\label{prop:W-identidades}
+Para todo $n \in \Z_{>0}$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $\Pom(n) \iff W(n) = \varnothing \iff F(n) = 0$.
+  \item \emph{Puente con Prachar:} $F(n) = \omega^*(\varphi(n)) - |\supp_2(n)|$. En particular, si $n = a^2$ con $a$ libre de cuadrados, entonces $\supp_2(a^2) = \supp(a)$, $I(a^2) = 0$, $E(a^2) = F(a^2)$ y
+  \[
+    F(a^2) = \omega^*(\varphi(a^2)) - \omega(a).
+  \]
+  \item \emph{Testigos automáticos pequeños:} Si $4 \nmid n$, entonces $2 \in W(n)$ (luego $G(n) = 2$ y $F(n) \ge 1$). Si $4 \mid n$ y $9 \nmid n$, entonces $2 \mid \varphi(n)$ implica $3 \in W(n)$ (luego $G(n) = 3$ y $F(n) \ge 1$).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) es la definición de $\Pom(n)$. Para (2), como todo $p \in \supp_2(n)$ satisface $p \mid n$ y por ende $(p-1)\mid \varphi(n)$, tenemos $\supp_2(n) \subseteq T_{\varphi(n)}$; así $|W(n)| = |T_{\varphi(n)} \setminus \supp_2(n)| = \omega^*(\varphi(n)) - |\supp_2(n)|$. Cuando $n = a^2$ con $a$ libre de cuadrados, ningún primo divide exactamente a $a^2$ con exponente $1$, luego $W_{\mathrm{int}}(a^2) = \varnothing$ y $\supp_2(a^2) = \supp(a)$. Para (3), $2 - 1 = 1 \mid \varphi(n)$ siempre, así que $4 \nmid n \implies 2 \in W(n)$; si $4 \mid n$, entonces $2 = \varphi(4) \mid \varphi(n)$, luego $3 - 1 = 2 \mid \varphi(n)$ y $9 \nmid n \implies 3 \in W(n)$.
+\end{proof}
+
+\begin{ejemplo}[Cálculo detallado de $W(n)$ para enteros pequeños]
+\begin{center}
+\footnotesize
+\begin{tabular}{rlrrlrrr}
+\toprule
+$n$ & Factorización & $\varphi(n)$ & $T_{\varphi(n)}$ & $W(n)$ & $F(n)$ & $E(n)$ & $I(n)$ \\
+\midrule
+$1$ & $1$ & $1$ & $\{2\}$ & $\{2\}$ & $1$ & $1$ & $0$ \\
+$2$ & $2$ & $1$ & $\{2\}$ & $\{2\}$ & $1$ & $0$ & $1$ \\
+$4$ & $2^2$ & $2$ & $\{2, 3\}$ & $\{3\}$ & $1$ & $1$ & $0$ \\
+$6$ & $2 \cdot 3$ & $2$ & $\{2, 3\}$ & $\{2, 3\}$ & $2$ & $0$ & $2$ \\
+$36$ & $2^2 \cdot 3^2$ & $12$ & $\{2, 3, 5, 7, 13\}$ & $\{5, 7, 13\}$ & $3$ & $3$ & $0$ \\
+$900$ & $2^2 \cdot 3^2 \cdot 5^2$ & $240$ & $\{2,3,5,7,11,13,17,31,41,61,241\}$ & $T_{240}\setminus\{2,3,5\}$ & $8$ & $8$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ejemplo}
+
+\section{Frontera epistemológica: la barrera de Pomerance vs.\ Carmichael}
+
+\begin{observacion}[Lo que demuestra y lo que NO demuestra refutar $\Pom(n)$]
+Por el Teorema~\ref{thm:pomerance1974}, existe la implicación lógica unidireccional
+\[
+  \Bigl(\exists n \in \Z_{>0},\ \Pom(n)\Bigr) \implies \Bigl(\text{La Conjetura de Carmichael es FALSA}\Bigr),
+\]
+o en su forma contrapositiva:
+\[
+  \Bigl(\text{La Conjetura de Carmichael es CIERTA}\Bigr) \implies \Bigl(\forall n \in \Z_{>0},\ F(n) \ge 1\Bigr).
+\]
+Por consiguiente:
+\begin{enumerate}[leftmargin=1.8em]
+  \item Demostrar $\forall n \in \Z_{>0},\ F(n) \ge 1$ (objetivo directo de \Hyp) es una \textbf{condición necesaria} para demostrar la conjetura de Carmichael y elimina completamente la familia de contraejemplos de Pomerance.
+  \item Sin embargo, \textbf{no basta por sí sola} para probar la conjetura de Carmichael: podría concebirse un entero $n$ con $W(n) \neq \varnothing$ (por ejemplo, con algún testigo $p \in W(n)$ tal que $(p - 1) \mid \varphi(n)$ y $p^2 \nmid n$) para el cual $\varphi(n)/(p-1)$ \emph{no} sea a su vez un valor de $\varphi$ de ningún entero coprimo con $p$, impidiendo construir un compañero simple $m = p \cdot d$. En tal caso harían falta transformaciones compuestas como las estudiadas en \texttt{LEM-009}.
+\end{enumerate}
+Mantendremos esta distinción nítida en todos los capítulos restantes.
+\end{observacion}

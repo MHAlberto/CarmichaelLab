@@ -1,0 +1,173 @@
+\chapter{Reducción al Cuadrado del Radical, Operador $T$ y Cadenas Constructivas}
+
+El primer paso para despojar la condición de Pomerance de detalles irrelevantes consiste en eliminar todos los exponentes mayores que $2$ en la factorización prima de $n$. Esto nos lleva de la aritmética de enteros arbitrarios a la teoría de conjuntos finitos de primos y de operadores monótonos.
+
+\section{Reducción a cuadrados de enteros libres de cuadrados (\texttt{LEM-008} y \texttt{LEM-036})}
+
+\begin{teorema}[Proyección al soporte cuadrático --- \texttt{LEM-036} / \texttt{MLProjection.lean}]
+\label{thm:proyeccion-cuadratica}
+Para todo entero positivo $n \in \Z_{>0}$, sea $b = \rad_2(n) = \prod_{p^2 \mid n} p$ el producto de los primos cuyo cuadrado divide a $n$. Entonces $b$ es libre de cuadrados, $b^2 \mid n$, y se cumple la inclusión
+\[
+  W(b^2) \subseteq W(n), \qquad\text{y por tanto}\qquad F(b^2) \le F(n).
+\]
+En particular (\texttt{LEM-008}), si $n$ satisface $\Pom(n)$, entonces $n$ es poderoso ($b = \rad(n)$) y $b^2$ también satisface $\Pom(b^2)$:
+\[
+  \bigl(\exists n \in \Z_{>0},\ \Pom(n)\bigr) \iff \bigl(\exists a \in \Z_{>0}\text{ libre de cuadrados},\ \Pom(a^2)\bigr).
+\]
+\end{teorema}
+
+\begin{proof}
+Por definición, $b$ es producto de primos distintos, luego es libre de cuadrados. Para cada $p \mid b$, se tiene $p^2 \mid n$; como los cuadrados $p^2$ son coprimos dos a dos, su producto $b^2$ divide a $n$. Por la Proposición~\ref{prop:phi-basico}(4), $b^2 \mid n$ implica $\varphi(b^2) \mid \varphi(n)$, de modo que $T_{\varphi(b^2)} \subseteq T_{\varphi(n)}$. Además, por construcción $\supp_2(b^2) = \supp(b) = \supp_2(n)$. Restando este mismo conjunto de ambos miembros obtenemos
+\[
+  W(b^2) = T_{\varphi(b^2)} \setminus \supp_2(b^2) \subseteq T_{\varphi(n)} \setminus \supp_2(n) = W(n).
+\]
+Si $\Pom(n)$ se cumple, entonces $W(n) = \varnothing$, lo que fuerza $W(b^2) = \varnothing$, es decir $\Pom(b^2)$. Además, para todo $p \in \supp(n)$, $(p-1)\mid\varphi(n)$ obliga a $p^2 \mid n$, de modo que $n$ es poderoso y $b = \rad(n)$. La implicación recíproca es trivial tomando $n = a^2$.
+\end{proof}
+
+\begin{observacion}[Cuidado con el radical completo vs.\ $\rad_2(n)$]
+En el Teorema~\ref{thm:proyeccion-cuadratica} es esencial proyectar sobre $b = \rad_2(n)$ y no sobre $\rad(n)$ cuando $W(n) \neq \varnothing$. Por ejemplo, para $n = 6 = 2\cdot 3$, $\rad(6) = 6$, pero $7 \in W(36) = \{5, 7, 13\}$ mientras que $W(6) = \{2, 3\}$ no contiene al $7$; en cambio, $\rad_2(6) = 1$ y $W(1^2) = \{2\} \subseteq \{2, 3\} = W(6)$. Esta sutileza quedó formalizada en \texttt{LEM-036} de Astra.
+\end{observacion}
+
+\section{Reformulación mediante el operador de conjuntos $T$}
+
+Gracias al Teorema~\ref{thm:proyeccion-cuadratica}, estudiar la existencia de enteros de Pomerance equivale exactamente a estudiar conjuntos finitos de números primos.
+
+\begin{definicion}[Operador de Pomerance $T$ sobre $\mathcal{P}_{\mathrm{fin}}(\PP)$]
+Sea $\mathcal{P}_{\mathrm{fin}}(\PP)$ la familia de todos los subconjuntos finitos de $\PP$, parcialmente ordenada por inclusión $\subseteq$. Para cada $S \in \mathcal{P}_{\mathrm{fin}}(\PP)$ definimos:
+\[
+  a_S := \prod_{p \in S} p, \qquad M(S) := \varphi(a_S^2) = \prod_{p \in S} p(p - 1), \qquad T(S) := T_{M(S)} = \{q \in \PP : (q - 1) \mid M(S)\}.
+\]
+(Por convención, para el conjunto vacío $S = \varnothing$ ponemos $a_\varnothing = 1$, $M(\varnothing) = 1$, y por tanto $T(\varnothing) = \{2\}$.)
+\end{definicion}
+
+\begin{proposicion}[Propiedades de orden del operador $T$]
+\label{prop:T-orden}
+Para cualesquiera $A, B, S \in \mathcal{P}_{\mathrm{fin}}(\PP)$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Finitud:} $T(S) \in \mathcal{P}_{\mathrm{fin}}(\PP)$, con $|T(S)| = \omega^*(M(S)) \le \tau(M(S)) < \infty$.
+  \item \emph{Extensividad:} $S \subseteq T(S)$.
+  \item \emph{Monotonía:} $A \subseteq B \implies M(A) \mid M(B) \implies T(A) \subseteq T(B)$.
+  \item \emph{No idempotencia:} $T$ no es idempotente; por ejemplo, $T(\{2\}) = \{2, 3\} \subsetneq \{2, 3, 5, 7, 13\} = T(T(\{2\}))$.
+  \item \emph{Caracterización por puntos fijos:} $W(a_S^2) = T(S) \setminus S$, de modo que
+  \[
+    \Pom(a_S^2) \iff W(a_S^2) = \varnothing \iff T(S) = S.
+  \]
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) sigue de que $M(S) \ge 1$ tiene un número finito de divisores. Para (2), si $p \in S$, entonces $p(p-1) \mid M(S)$, luego $(p-1) \mid M(S)$ y $p \in T(S)$. Para (3), si $A \subseteq B$, entonces $M(B) = M(A)\prod_{p \in B \setminus A} p(p-1)$, así que $M(A) \mid M(B)$ y todo primo $q$ con $(q-1)\mid M(A)$ cumple $(q-1)\mid M(B)$. Finalmente, (5) resulta de que $\supp_2(a_S^2) = S$ y $T_{\varphi(a_S^2)} = T(S)$.
+\end{proof}
+
+\section{La cadena canónica de factores obligatorios $S_k$ y la clausura de Pratt}
+
+\begin{definicion}[Cadena canónica $S_k$]
+Definimos recursivamente la sucesión creciente de conjuntos finitos de primos $(S_k)_{k \ge 0}$ por
+\[
+  S_0 := \varnothing, \qquad S_{k+1} := T(S_k) \quad (k \ge 0).
+\]
+Equivalentemente, en términos de enteros libres de cuadrados $a_k := a_{S_k}$,
+\[
+  a_0 = 1, \qquad a_{k+1} = a_k \prod_{p \in W(a_k^2)} p = D_{\varphi(a_k^2)} \quad (\text{para } k \ge 1).
+\]
+\end{definicion}
+
+\begin{teorema}[Minimalidad, criterio de estabilización y clausura de Pratt de $S_k$]
+\label{thm:cadena-canonica}
+La cadena canónica $(S_k)_{k \ge 0}$ satisface las siguientes propiedades:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Monotonicidad:} $S_0 \subseteq S_1 \subseteq S_2 \subseteq \cdots$.
+  \item \emph{Factores obligatorios:} Si $S_* \in \mathcal{P}_{\mathrm{fin}}(\PP)$ es \textbf{cualquier} punto fijo finito de $T$, entonces $S_k \subseteq S_*$ para todo $k \ge 0$.
+  \item \emph{Equivalencia de estabilización:} Existe un entero de Pomerance si y solo si existe un índice $k_0 \in \N$ tal que $S_{k_0} = S_{k_0+1}$. En tal caso, $S_* := S_{k_0}$ es el \textbf{único punto fijo mínimo} de $T$.
+  \item \emph{Clausura de Pratt (condición (1.1) de Ford, 2014):} Para todo $k \ge 0$, todo $p \in S_k$ y todo primo $q \mid (p - 1)$, se cumple $q \in S_k$. En particular, si $S_*$ es el punto fijo mínimo y $a_* = a_{S_*}$, entonces
+  \[
+    \rad(\varphi(a_*)) \mid a_* \qquad\text{y}\qquad \rad(\varphi(a_*^2)) = a_*.
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(1) se sigue de la extensividad $S_k \subseteq T(S_k) = S_{k+1}$. Para (2), procedemos por inducción en $k$: $S_0 = \varnothing \subseteq S_*$, y si $S_k \subseteq S_*$, la monotonía de $T$ da $S_{k+1} = T(S_k) \subseteq T(S_*) = S_*$. Para (3), si $S_{k_0} = S_{k_0+1} = T(S_{k_0})$, entonces $S_{k_0}$ es un punto fijo finito y por (2) está contenido en todo otro punto fijo finito; recíprocamente, si existe un punto fijo finito $S$, la cadena creciente $S_0 \subseteq S_1 \subseteq \cdots \subseteq S$ contenida en el conjunto finito $S$ debe estabilizarse en a lo sumo $|S|$ pasos.
+
+Para (4), probamos por inducción en $k$ que $p \in S_k \land q \mid (p-1) \implies q \in S_k$. Para $k = 0$ es vacuamente cierto. Supongamos válida la propiedad para $S_{k-1}$ y sea $p \in S_k = T(S_{k-1})$ con $q \in \PP$ tal que $q \mid (p - 1)$. Como $(p - 1) \mid M(S_{k-1}) = \prod_{\ell \in S_{k-1}} \ell(\ell - 1)$, por el lema de Euclides existe $\ell \in S_{k-1}$ tal que $q \mid \ell$ o $q \mid (\ell - 1)$. En el primer caso $q = \ell \in S_{k-1} \subseteq S_k$; en el segundo caso, la hipótesis inductiva aplicada a $\ell \in S_{k-1}$ da $q \in S_{k-1} \subseteq S_k$. Por último, como $\varphi(a_*) = \prod_{p \in S_*} (p - 1)$, la clausura de Pratt equivale a $\supp(\varphi(a_*)) \subseteq S_*$, es decir $\rad(\varphi(a_*)) \mid a_*$, y de $\varphi(a_*^2) = a_*\varphi(a_*)$ resulta $\rad(\varphi(a_*^2)) = a_*$.
+\end{proof}
+
+\begin{observacion}[Cautela sobre puntos fijos arbitrarios y retículos]
+Obsérvese con cuidado que la prueba de (4) aplica específicamente a la cadena canónica $(S_k)$ y al punto fijo mínimo $S_*$; no presupone que un punto fijo arbitrario $S \supsetneq S_*$ sea automáticamente Pratt-cerrado. Asimismo, para (3) no hace falta invocar el teorema general de Knaster--Tarski sobre retículos completos (pues $\mathcal{P}_{\mathrm{fin}}(\PP)$ carece de máximo global): basta el principio elemental de que toda cadena creciente acotada dentro de un conjunto finito $S$ se estabiliza.
+\end{observacion}
+
+\begin{ejemplo}[Cómputo exacto de $S_0, S_1, S_2, S_3, S_4$ en \texttt{EXP-003-A}]
+Los cinco primeros términos de la cadena canónica son completamente explícitos:
+\begin{itemize}[leftmargin=1.8em]
+  \item $S_0 = \varnothing$, $a_0 = 1$, $M(S_0) = 1$, $\tau(M(S_0)) = 1$.
+  \item $S_1 = \{2\}$, $a_1 = 2$, $M(S_1) = 2$, $\tau(M(S_1)) = 2$.
+  \item $S_2 = \{2, 3\}$, $a_2 = 6$, $M(S_2) = 12 = 2^2 \cdot 3$, $\tau(M(S_2)) = 6$.
+  \item $S_3 = \{2, 3, 5, 7, 13\}$, $a_3 = 2\,730$, $M(S_3) = 1\,572\,480 = 2^7 \cdot 3^3 \cdot 5 \cdot 7 \cdot 13$, $\tau(M(S_3)) = 256$.
+  \item $S_4 = T(S_3)$ consta exactamente de \textbf{$92$ primos}:
+  \[
+    S_4 = \{2, 3, 5, 7, 11, 13, 17, 19, 29, 31, 37, 41, 43, \dots, 393\,121, 786\,241\}.
+  \]
+  Obsérvese que $S_4$ \emph{salta el primo $23$}, porque $23 - 1 = 2 \cdot 11$ y $11 \notin S_3$, de modo que $11 \nmid M(S_3) = 1\,572\,480$. En el paso siguiente $S_5 = T(S_4)$, al haber entrado $11 \in S_4$, el primo $23$ entra obligatoriamente. Además, $\log_{10} a_4 \approx 278.93$, las mayores valuaciones en $M(S_4)$ son $2^{318}, 3^{142}, 7^{48}, 5^{47}, 13^{40}$, y el número de divisores explota a $\tau(M(S_4)) \approx 10^{35.83}$.
+\end{itemize}
+\end{ejemplo}
+
+\section{Cadenas de conservación de M.\,H.\,Alberto ($R_k$ y $C_k$)}
+
+Partiendo de la ley de inserción elemental \texttt{ML-LEM-001} ($W(a^2)\setminus\{p\} \subseteq W((ap)^2)$), M.\,H.\,Alberto propuso estudiar la inserción paso a paso de primos nuevos $p_1, p_2, \dots$ fuera de un soporte inicial $S_0 = \supp(a)$.
+
+\begin{definicion}[Cadenas de conservación $R_k$ y $C_k$]
+Sea $a_0 = a \in \Z_{>0}$ libre de cuadrados con soporte $S_0 = \supp(a)$, y sean $p_1, \dots, p_k \in \PP \setminus S_0$ primos distintos dos a dos. Ponemos $P_k := \{p_1, \dots, p_k\}$, $a_k := a\,p_1\cdots p_k$, y definimos para $1 \le j \le k$:
+\[
+  R_j := W(a_{j-1}^2) \setminus \{p_j\}, \qquad C_j := W(a_j^2) \cup \{p_1, \dots, p_j\} \qquad (C_0 := W(a^2)).
+\]
+\end{definicion}
+
+\begin{teorema}[Conservación sucesiva e invarianza al orden --- \texttt{ML-LEM-005}]
+\label{thm:cadenas-alberto}
+Bajo las definiciones anteriores:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Conservación sucesiva:} $R_j \subseteq W(a_j^2)$, $R_j \setminus \{p_{j+1}\} \subseteq R_{j+1}$, y por inducción
+  \[
+    W(a^2) \setminus P_k \subseteq W(a_k^2).
+  \]
+  En particular, si $W(a_k^2) = \varnothing$, entonces necesariamente $W(a^2) \subseteq P_k$: toda obstrucción inicial es factor primo obligatorio de cualquier extensión de Pomerance de $a$.
+  \item \emph{Forma cerrada e invarianza al orden de $C_k$:} Se cumple la igualdad exacta de conjuntos
+  \[
+    C_k = T(S_0 \cup P_k) \setminus S_0.
+  \]
+  Por consiguiente, $C_0 \subseteq C_1 \subseteq \cdots \subseteq C_k$ es creciente y $C_k$ depende \textbf{únicamente del conjunto no ordenado $P_k$}, siendo totalmente independiente del orden en que se inserten $p_1, \dots, p_k$.
+  \item \emph{Criterio exacto de estabilización:} $C_k = C_{k-1} \iff T(S_0 \cup P_k) = T(S_0 \cup P_{k-1})$. Cuando $p_k \in W(a_{k-1}^2)$, esto equivale a $B_{p_k}(a_{k-1}) := W(a_k^2)\setminus W(a_{k-1}^2) = \varnothing$ (ausencia de nuevos testigos nacidos).
+  \item \emph{Potencial de cardinalidad:} $|C_k| = F(a_k^2) + k$, luego alcanzar $F(a_k^2) = 0$ equivale a la igualdad $|C_k| = k$ (es decir, $C_k = P_k$).
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(1) es inducción directa a partir de \texttt{ML-LEM-001}: como $\varphi(a_{j-1}^2) \mid \varphi(a_j^2)$ y $\supp(a_j) = \supp(a_{j-1}) \cup \{p_j\}$, todo $q \in W(a_{j-1}^2)\setminus\{p_j\}$ pertenece a $W(a_j^2)$.
+
+Para (2), como $P_k \cap S_0 = \varnothing$ y $P_k \subseteq S_0 \cup P_k \subseteq T(S_0 \cup P_k)$, tenemos
+\[
+  C_k = W(a_k^2) \cup P_k = \bigl(T(S_0 \cup P_k) \setminus (S_0 \cup P_k)\bigr) \cup P_k = T(S_0 \cup P_k) \setminus S_0.
+\]
+De aquí resultan inmediatamente la monotonía (por monotonía de $T$), la invarianza al orden (pues $S_0 \cup P_k$ no depende del orden de $P_k$) y (3), porque $S_0 \subseteq T(S_0 \cup P_{k-1}) \subseteq T(S_0 \cup P_k)$, de modo que sus diferencias con $S_0$ coinciden si y solo si ambos conjuntos coinciden. Finalmente, como $W(a_k^2)$ y $P_k$ son disjuntos (pues $P_k \subseteq \supp(a_k)$), $|C_k| = |W(a_k^2)| + |P_k| = F(a_k^2) + k$.
+\end{proof}
+
+\section{Conexión exacta con los denominadores de Bernoulli (\texttt{ML-LEM-009})}
+
+Combinando el Teorema~\ref{thm:vsc} (von Staudt--Clausen) con la Proposición~1 de Pomerance y Wagstaff (2021) obtenemos una reformulación clásica sumamente elegante de la condición de Pomerance.
+
+\begin{teorema}[Fibras de denominadores de Bernoulli --- \texttt{ML-LEM-009}]
+\label{thm:bernoulli-fibra}
+Para todo $d \in \mathcal{D}$ (denominador reducido de algún $B_{2k}$), sea $S_{\lambda(d)} := \{m \in 2\Z_{>0} : D_m = d\}$ la fibra de índices pares con denominador $d$. Entonces para todo entero libre de cuadrados $a \ge 2$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $a \mid D_{\varphi(a^2)}$ y $F(a^2) = \omega\!\left(D_{\varphi(a^2)} / a\right)$.
+  \item $\Pom(a^2) \iff D_{\varphi(a^2)} = a \iff \bigl(a \in \mathcal{D} \;\land\; \varphi(a^2) \in S_{\lambda(a)}\bigr)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Para $a \ge 2$, $\varphi(a^2)$ es par (si $a = 2$, $\varphi(4) = 2$; si $a$ tiene un primo impar $p$, $2 \mid (p-1) \mid \varphi(a^2)$). Por el Teorema~\ref{thm:vsc}, $D_{\varphi(a^2)} = \prod_{p \in T_{\varphi(a^2)}} p = a \prod_{p \in W(a^2)} p$, de donde salen (1) y la primera equivalencia de (2). Si $D_{\varphi(a^2)} = a$, entonces $a \in \mathcal{D}$; por Pomerance--Wagstaff (2021, Prop.~1), todo $d \in \mathcal{D}$ satisface $D_{\lambda(d)} = d$ (y $6 \mid d$, luego $\lambda(a)$ es par), así que $D_{\varphi(a^2)} = a = D_{\lambda(a)}$ significa precisamente $\varphi(a^2) \in S_{\lambda(a)}$. El recíproco es inmediato.
+\end{proof}
+
+\begin{ejemplo}[Censo de $\mathcal{D}$ hasta $500\,000$ en \texttt{EXP-003-E}]
+De los $3\,039\,633$ enteros libres de cuadrados hasta $5\times 10^6$, en el tramo $d \le 500\,000$ existen exactamente \textbf{$1\,999$ denominadores de Bernoulli} $d \in \mathcal{D}$ (todos múltiplos de $6$: $6, 30, 42, 66, 138, 282, 330, \dots$). En todos ellos $F(d^2) \ge 3$ (mediana $17$, máximo $520$), con mínimo $F = 3$ alcanzado en $d = 6$ ($B_{12} = -691/2730$, $D_{12}/6 = 455 = 5\cdot 7\cdot 13$) y en triples $d = 6p$ con primos seguros como $d = 45\,642 = 6 \cdot 7607$. En el Capítulo~4 veremos la demostración formal en Lean~4 de Astra (\texttt{LEM-037}) que explica por qué todo $6 \mid a$ con $\omega(a) \le 6$ cumple obligatoriamente $F(a^2) \ge 3$.
+\end{ejemplo}

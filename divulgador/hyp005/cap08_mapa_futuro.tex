@@ -1,0 +1,81 @@
+\chapter{Obstáculos Profundos, Mapa de Verificación en Lean~4 y Hoja de Ruta}
+
+Cerramos este tratado reuniendo en un solo lugar las lecciones negativas aprendidas (qué estrategias murieron y por qué), el mapa lógico exacto de las \textbf{124 declaraciones verificadas en Lean~4} de \textsc{CarmichaelLab}, y un cuaderno de preguntas abiertas y ejercicios diseñados específicamente para que M.\,H.\,Alberto pueda iterar sobre \Hyp{} y registrar ideas originales en \texttt{paper/hyp005/APORTES\_MARIO.md}.
+
+\section{Cementerio razonado de estrategias descartadas}
+
+Conocer con precisión qué caminos fallan ahorra semanas de trabajo estéril:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Cierre exclusivo por predecesores libres de cuadrados (\texttt{FAIL-001}--\texttt{004}):} Refutado por la base de Sylvester $1806 = 2\cdot 3\cdot 7\cdot 43$, que exhibe el intercambio mixto $\varphi(3\,261\,636) = \varphi(2\,355\,626) = 910\,224$.
+  \item \textbf{Multiplicar divisores de $M$ sin coprimalidad (\texttt{FAIL-005}):} Si $Q = q^a \nmid M$, tomar $k = q^{a-1} < Q$ produce $qk = Q \nmid M$ aunque ambos factores dividan a $M$. Siempre debe exigirse $q \nmid k$.
+  \item \textbf{Listas finitas fijas de multiplicadores (\texttt{FAIL-006} / \texttt{LEM-015}):} Ningún conjunto finito $\{k_1, \dots, k_m\}$ cubre todos los primos $q$, pues cualquier primo $q \equiv 1 \pmod{(\max k_i + 1)!}$ hace que $(k_i + 1) \mid (1 + k_i q^j)$ para todo $j \ge 1$.
+  \item \textbf{Cierre de $2q^2 + 1$ (\texttt{STR-002}):} Se cierra trivialmente módulo $3$ (solo $q = 3$ da $2\cdot 9 + 1 = 19$ primo; para todo otro primo $q > 3$, $q^2 \equiv 1 \pmod 3 \implies 2q^2 + 1 \equiv 0 \pmod 3$).
+  \item \textbf{Monotonía universal de $F(a^2)$ al insertar primos (\texttt{ML-FAIL-001}--\texttt{005}):} Falsa para $p = 2$ ($a = 17$), falsa para primos impares en general por cadenas de Cunningham ($a = 2693, p = 5387$), y falsa incluso para $p_0 = 3$ sin la hipótesis de testigo único ($b = 617\,525\,530\,797\,314$ en Lean~4).
+  \item \textbf{Envolventes inferiores con exponente $\alpha > 1$ en $\taueven(\varphi)$ (\texttt{ML-FAIL-007} / \texttt{FAIL-016}):} Asintóticamente imposibles porque $F(a^2) \le \taueven(\varphi(a^2))$ para todo $a \ge 2$.
+  \item \textbf{Inferir cotas inferiores universales a partir de momentos o del orden maximal de $\omega^*$:} Los resultados de Prachar (1955), Fan--Pomerance (2024), Fan (2024) y Fan--Pollack (2025) controlan promedios y máximos de $\omega^*(m)$; la condición de Pomerance $\omega^*(\varphi(a^2)) = \omega(a)$ vive en la cola inferior extrema.
+\end{enumerate}
+
+\section{Arquitectura formal en Lean~4 (124 declaraciones auditadas)}
+
+A fecha del 13 de diciembre de 2026, el proyecto \texttt{lean/CarmichaelLab/} compila íntegramente con \texttt{lake build} y \texttt{audit\_axioms.lean} registra \textbf{124 declaraciones públicas verificadas}, con $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{sorryAx}, $0$ \texttt{native\_decide} y únicamente los tres axiomas estándar de Lean~4 (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). El Cuadro~\ref{tab:mapa-lean} resume cómo se articulan los módulos hacia \Hyp{}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Mapa lógico de los módulos clave de Lean~4 en \textsc{CarmichaelLab} que sustentan la línea \texttt{HYP-005}.}
+\label{tab:mapa-lean}
+\begin{tabular}{p{3.6cm}p{2.4cm}p{8.2cm}}
+\toprule
+Módulo Lean~4 & Referencias & Contenido formalmente certificado \\
+\midrule
+\texttt{Conjecture.lean}, \texttt{KnownResults.lean} & \texttt{LEM-005}--\texttt{009} & Enunciado exacto de Carmichael, suficiencia de Pomerance (\texttt{LEM-007}), reducción a $a^2$ libre de cuadrados (\texttt{LEM-008}), intercambio de soportes (\texttt{LEM-009}). \\
+\texttt{FirstGap.lean} & \texttt{LEM-010} & Obstrucción del primer primo ausente $r - 1 \nmid \varphi((\prod_{\ell < r}\ell)^2)$ (\texttt{HYP-001}). \\
+\texttt{SmallestNonDivisor.lean} & \texttt{LEM-011}--\texttt{016} & Estructura $Q(\varphi(n)) = q^a$ ($q$ primo impar, $a \ge 2$), cota de pesos en \texttt{LEM-016} y \texttt{FAIL-006} (\texttt{LEM-015}). \\
+\texttt{MLWitness.lean}, \texttt{MLSingleton.lean} & \texttt{LEM-030}--\texttt{031} & Definición de $W(n)$, ley exacta de inserción, equivalencia con testigo único $2$ y criterio de cero nacimientos. \\
+\texttt{MLPrime.lean}, \texttt{MLDrop.lean} & \texttt{FAIL-014} & Certificado de Lucas para $r = 308\,762\,765\,398\,657$, los $112$ candidatos compuestos y $F((3b)^2) = F(b^2) - 1$. \\
+\texttt{MLFermat.lean} & \texttt{LEM-032}, \texttt{FAIL-015} & Criterio diádico de $E(n)=0$ y contraejemplo $n = 17\,179\,869\,180$. \\
+\texttt{MLSupport.lean}, \texttt{MLProjection.lean}, \texttt{MLSix.lean} & \texttt{LEM-033}--\texttt{037} & Lema de eliminación, $F(n) \ge 2$ si $|\supp_2(n)| \le 3$, equivalencia \texttt{ML-OP-01}, y $F(a^2) \ge 3$ si $6 \mid a, \omega(a) \le 6$. \\
+\texttt{MLPredecessor.lean} & \texttt{STR-008} & Elección de la base mínima $b_*$ y demostración completa de $\Hyp \implies \neg\exists n\,\Pom(n)$. \\
+\texttt{PredecessorPairs.lean} & \texttt{LEM-038} & Criterio $B(p-1) < q^a \land a \le 2j$ y reducción \texttt{square\_supply\_iff\_two\_or\_odd} ($a = 2$ y $a \ge 3$ impar). \\
+\texttt{AbsorptionThree.lean} & \texttt{LEM-039} & Equivalencia exacta \texttt{ml\_pom\_iff\_singleton\_three} entre $\exists n\,\Pom(n)$ y la absorción del testigo único $3$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hoja de ruta abierta y cuaderno de trabajo para Mario}
+
+Para avanzar desde esta base sólida hacia resultados demostrables nuevos, la investigación se divide en cuatro frentes muy concretos:
+
+\begin{problema}[Frente 1 --- El caso $a = 2$ de \Hyp{} (Tarea~A de \texttt{ML/CONTINUAR\_HYP005.md})]
+Fijado un primo impar $q$, sea $H = L(q^2 - 1)/q$. Demostrar que existe un divisor par $k \mid H$ tal que $1 + qk \in \PP$.
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Subproblema 1A (Régimen bilineal):} Estudiar si la subfamilia $k = uv$ con $u, v < q^2$ coprimos entre sí y con $q$ (alcanzando el umbral $q^5$ de Linnik--Xylouris) permite probar la existencia de un primo $1 + quv$ mediante métodos de criba bilineal o estimaciones de Bombieri--Vinogradov.
+  \item \emph{Subproblema 1B (Puente condicional con GRH):} Formalizar y cuantificar explícitamente a partir de qué $q_0$ la Hipótesis de Riemann Generalizada garantiza \texttt{HYP-005-Corta} tanto para $a = 2$ como para todo impar $a \ge 3$ (usando el exponente $3 - \frac{1}{m+1} \ge 2.5 > 2$ del Capítulo~6).
+  \item \emph{Subproblema 1C (Cobertura efectiva pequeña):} Comprobar hasta qué cota $q \le Q_0$ el resultado incondicional de Barthel--Müller ($q \le 45\,000$) combinado con certificados explícitos cierra completamente el caso $a = 2$ para primos medianos.
+\end{itemize}
+\end{problema}
+
+\begin{problema}[Frente 2 --- Exponentes impares $a = 2m + 1 \ge 3$ y puente con \texttt{STR-005}--\texttt{007}]
+Determinar si los pares $(q, a)$ con $a \ge 3$ impar pueden atacarse con una estimación individual para la progresión $1 \pmod{q^{\lceil a/2 \rceil}}$ que elimine las dos constantes indeterminadas $(\alpha, x_*)$ del lema~2.4 de Ford--Luca--Pomerance en \texttt{STR-007}, o mediante una criba ponderada en el régimen de productos $k \mid L(q^a - 1)$.
+\end{problema}
+
+\begin{problema}[Frente 3 --- Absorción del testigo único $3$ (\texttt{ML-OP-02} / \texttt{LEM-039}, Tarea~B)]
+Para un entero libre de cuadrados $x > 2$ con $W(x^2) = \{3\}$ (por lo que $2 \mid x$, $3 \nmid x$, y por \texttt{LEM-036} necesariamente $\omega(x) \ge 4$), escribir $\varphi(x^2) = 2^h 3^s u$ con $\mcd(u, 6) = 1$. Encontrar una restricción estructural adicional que $W(x^2) = \{3\}$ imponga sobre $(h, s, u)$ ---por ejemplo, acotando la paridad o los factores de $u$--- que impida que todos los candidatos de las dos franjas $1 + 2^{h+1} 3^j z$ y $1 + 2^i 3^{s+1} z$ ($z \mid u$) sean compuestos simultáneamente.
+\end{problema}
+
+\begin{problema}[Frente 4 --- Más allá de la barrera de Pomerance]
+Recordar siempre que resolver los Frentes~1--3 descarta únicamente los enteros que satisfacen $\Pom(n)$. La conjetura completa de Carmichael exigirá, además, desarrollar una teoría sistemática de transformaciones compuestas preservadoras de $\varphi$ (\texttt{LEM-009}) capaz de construir un compañero $m \neq n$ para todo entero $n$ con $W(n) \neq \varnothing$ cuyas sustituciones simples fallen.
+\end{problema}
+
+\section{Ejercicios guiados de exploración para Mario}
+
+Como punto de partida práctico para experimentar a mano o con el script \texttt{paper/hyp005/check\_examples.py} y registrar hallazgos en \texttt{paper/hyp005/APORTES\_MARIO.md}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Cobertura simultánea máxima:} Para $q = 5$ y $q = 7$, encuentra el menor primo $p$ cuyo intervalo $\mathcal{I}(q, p) = [a_{\min}, 2j]$ cubra al menos \textbf{cuatro exponentes consecutivos}. ¿Qué relación existe entre $j = v_q(p-1)$ y el tamaño mínimo de $k$ para lograrlo?
+  \item \textbf{Productos admisibles sin régimen corto:} Supón que alguien te prohibiera usar cualquier $k < q^2$ en el caso $a = 2$. Para $q = 5$ ($q^2 = 25$) y $q = 7$ ($q^2 = 49$), construye a mano los tres menores multiplicadores pares $k > q^2$ con $B(k) < q^2$ que produzcan un primo $p = 1 + qk$, y compáralos con el Cuadro~\ref{tab:hyp005-productos}.
+  \item \textbf{Anatomía de $a = 3$:} En el caso $a = 3$, el exponente obligatorio es $j = 2$, luego $p = 1 + q^2 k$. Comprueba a mano para $q = 3, 5, 7, 11$ que $k = 2$ funciona en $q = 3$ ($p = 19$), mientras que en $q = 7$ falla ($1 + 2\cdot 49 = 99 = 9\cdot 11$) y hay que pasar a $k = 4$ ($p = 197$ primo). ¿Qué congruencia módulo $3$ impide que $k = 2$ funcione cuando $q \neq 3$? \emph{(Pista: para todo primo $q > 3$, $q^2 \equiv 1 \pmod 3$, así que $1 + 2q^2 \equiv 3 \equiv 0 \pmod 3$ es siempre divisible por $3$; por eso en $a = 3$, para $q > 3$, $k = 2$ falla siempre y el primer candidato posible es $k = 4$.)}
+  \item \textbf{Generalización del truco módulo $3$:} Extiende el cálculo anterior a $a = 2m + 1$ arbitrario: cuando $j = m + 1$ es par ($a = 3, 7, 11, \dots$), $q^j \equiv 1 \pmod 3$ para todo $q > 3$, prohibiendo todo $k \equiv 2 \pmod 3$; cuando $j = m + 1$ es impar ($a = 5, 9, 13, \dots$), la clase prohibida depende de $q \bmod 3$. ¿Qué ocurre módulo $5$ y módulo $7$?
+\end{enumerate}
+
+\bigskip
+\noindent\textbf{Estado final del tratado:} La hipótesis \Hyp{} y la conjetura de Carmichael permanecen abiertas. Este documento sirve como fundamento técnico vivo de \textsc{CarmichaelLab} y se actualizará conforme se demuestren nuevos lemas, se formalicen en Lean~4 o se incorporen aportaciones de M.\,H.\,Alberto.
