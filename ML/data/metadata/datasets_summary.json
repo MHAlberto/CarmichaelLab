@@ -28,14 +28,15 @@
   "C": {
     "file": "dataset_c.csv",
     "rows_total": 25000,
-    "rows_complete": 7271,
-    "rows_incomplete": 17729,
+    "rows_complete": 7259,
+    "rows_incomplete": 17741,
     "validated_vs_sympy": 200,
     "mismatches": 0,
+    "structural_support_errors": 0,
     "min_failure_count": 1,
     "max_failure_count": 20159,
     "pomerance_hits": 0,
-    "parquet_bytes": 6190036,
+    "parquet_bytes": 6199393,
     "sample_rows": 500
   }
 }

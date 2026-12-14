@@ -104,6 +104,13 @@ def main() -> None:
     df_c = pd.read_parquet(proc / "dataset_c.parquet", columns=["family"] + cols)
     df_c = df_c[(df_c["computation_complete"] == 1) & (df_c["failure_count"] >= 1)].reset_index(drop=True)
 
+    # Strictly disjoint OOD filter: exclude EVERY a in Dataset C that also appears in Dataset B!
+    b_a_str_set = set(df_b["a"].astype(str).tolist())
+    c_total_before_disjoint = int(len(df_c))
+    df_c = df_c[~df_c["a"].astype(str).isin(b_a_str_set)].reset_index(drop=True)
+    c_overlap_removed = c_total_before_disjoint - int(len(df_c))
+    print(f"Disjoint OOD Dataset C: kept {len(df_c)} unseen supports (removed {c_overlap_removed} overlapping with Dataset B)", flush=True)
+
     a_b = df_b["a"].astype(np.int64).to_numpy()
     train_mask = a_b <= 2_500_000
     val_mask = (a_b > 2_500_000) & (a_b <= 3_750_000)
@@ -136,7 +143,9 @@ def main() -> None:
             "train_sampled": int(len(tr_idx)),
             "val_sampled": int(len(va_idx)),
             "test_large_sampled": int(len(te_idx)),
-            "ood_dataset_c": int(len(df_c)),
+            "ood_dataset_c_total_complete": c_total_before_disjoint,
+            "ood_dataset_c_overlap_with_B_removed": c_overlap_removed,
+            "ood_dataset_c_strictly_disjoint": int(len(df_c)),
             "full_dataset_b_for_envelope": int(len(df_b)),
         },
         "features": feat_cols,
@@ -310,9 +319,9 @@ def main() -> None:
 
     A_ub = np.column_stack([np.ones(len(hull_min)), hull_min["x1"].to_numpy(), hull_min["x2"].to_numpy()])
     b_ub = hull_min["y"].to_numpy()
-    # Objective: maximize mean(b0 + b1*x1 + b2*x2) => minimize -mean(...)
+    # Objective: maximize mean(b0 + b1*x1 + b2*x2) subject to b1 <= 1.0 (asymptotic admissibility: F(n) <= tau(phi(n)))
     c_obj = -np.array([1.0, float(np.mean(x1_all)), float(np.mean(x2_all))])
-    lp = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=[(None, None), (0.0, 2.0), (-3.0, 0.0)], method="highs")
+    lp = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=[(None, None), (0.0, 1.0), (-3.0, 0.0)], method="highs")
     b0, beta1, beta2 = lp.x.tolist()
     # Exact safety shift across ALL 3.04M rows so violations == 0 strictly!
     pred_env_all = b0 + beta1 * x1_all + beta2 * x2_all

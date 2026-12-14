@@ -146,29 +146,27 @@ Our experiments further motivate three open candidate conjectures (strictly clas
 \begin{conjecture}[\texttt{ML-HYP-001}]
 $F(n) = 1$ if and only if $n \in \{1, 2, 4\}$.
 \end{conjecture}
-\begin{conjecture}[\texttt{ML-HYP-002c} (refined in Iteration~003 after \texttt{ML-FAIL-004})]
-For $p_0 = 3$ and every squarefree $b$ with $3 \nmid b$, $F((3b)^2) \ge F(b^2) + 1$ (weak form sufficient to rule out Pomerance integers by Lemma~\ref{lem:single-prime}: $W(b^2) = \{3\} \implies B_3(b) \neq \varnothing$; verified with $0$ decreases and $0$ stagnations across $759{,}910$ pairs). General odd-prime non-decreasing monotonicity was refuted in Iteration~003 (\texttt{ML-FAIL-004}) via Cunningham-chain absorption ($29$ exact decreases, smallest $a = 2693$, $p = 5387 = 2\cdot 2693 + 1$, $F: 4 \to 3$).
+\begin{conjecture}[\texttt{ML-OP-02} (singleton form, surviving Astra's Lean~4 refutation \texttt{ML-FAIL-005})]
+For every squarefree $b > 2$ with $3 \nmid b$ and unique witness $W(b^2) = \{3\}$, we have $B_3(b) \neq \varnothing$ (sufficient by Lemma~\ref{lem:single-prime} to rule out all Pomerance integers). Both general odd-prime monotonicity (\texttt{ML-FAIL-004}: Cunningham-chain counterexample $a = 2693, p = 5387$) and the non-singleton $p_0 = 3$ form (\texttt{ML-FAIL-005}: Astra's Lean~4 proof in \texttt{MLDrop.lean} for $b = 617{,}525{,}530{,}797{,}314$, where $F((3b)^2) = F(b^2) - 1$) have been refuted.
 \end{conjecture}
-\begin{conjecture}[\texttt{ML-HYP-003}]
-For all squarefree $a \ge 2$, $F(a^2)$ satisfies a power-law lower envelope in $\tau_{\mathrm{even}}(\varphi(a^2))$ and $\log(a^2) + 1$.
+\begin{conjecture}[\texttt{HYP-005} (Astra \texttt{STR-008}, Lean-verified sufficiency in \texttt{MLPredecessor.lean})]
+For every odd prime $q$ and integer $a \ge 2$ ($Q = q^a$), there exists a single prime $p$ satisfying $p - 1 \mid \operatorname{lcm}(1, \dots, Q - 1)$ and $Q \mid (p - 1)^2$ ($v_q(p - 1) \ge \lceil a/2 \rceil$).
 \end{conjecture}
 
-\section{Iteration~002 Expansion (\texttt{ML-EXP-002}): $8.04\text{M}$ Evaluations, 12 Models, and Lower-Envelope Optimization}
-In a second iteration (\texttt{ML-EXP-002}), we resumed our Rust checkpoint engine to $5\times$ scale: $1 \le n \le 5\times 10^6$ (Dataset~A, $5{,}000{,}000$ complete rows), all squarefree $1 \le a \le 5\times 10^6$ (Dataset~B, $3{,}039{,}633$ complete rows, $n = a^2 \le 2.5\times 10^{13}$), and $25{,}000$ Dataset~C supports ($7{,}271$ complete rows) augmented with adversarial safe-prime ($p = 2q+1$) and $p \equiv 11 \pmod{12}$ families, totaling $8{,}046{,}904$ complete exact evaluations with $600/600$ exact SymPy matches and $0$ Pomerance integers.
+\section{Iteration~002 Expansion (\texttt{ML-EXP-002}, Post-Audit Clean): $8.04\text{M}$ Evaluations and 12 Models}
+In a second iteration (\texttt{ML-EXP-002}), we resumed our Rust checkpoint engine to $5\times$ scale: $1 \le n \le 5\times 10^6$ (Dataset~A, $5{,}000{,}000$ complete rows), all squarefree $1 \le a \le 5\times 10^6$ (Dataset~B, $3{,}039{,}633$ complete rows, $n = a^2 \le 2.5\times 10^{13}$), and $25{,}000$ Dataset~C supports ($7{,}259$ complete rows after fixing a greedy-closure clamping bug detected during Astra's Session~6 audit; $0$ structural errors across all $25{,}000$ rows) augmented with adversarial safe-prime ($p = 2q+1$) and $p \equiv 11 \pmod{12}$ families, totaling $8{,}046{,}892$ clean complete exact evaluations with $600/600$ exact SymPy matches and $0$ Pomerance integers.
 
-Key findings from the 12-model suite and 12-property battery include:
+Key findings from the 12-model suite (with OOD evaluation strictly restricted to the $4{,}811$ Dataset~C supports disjoint from Dataset~B) and 12-property battery include:
 \begin{enumerate}
-  \item \textbf{Persistence at $3\text{M}+$ scale:} $G(a^2) = \text{first\_missing\_prime}(a)$ holds across all $3{,}046{,}904$ squarefree squares in Datasets~B and~C ($0$ exceptions; note this universal statement is equivalent to Pomerance's 1974 divisibility conjecture~\cite{pomerance1974}), and $F(n) = 1 \iff n \in \{1, 2, 4\}$ persists across all $8{,}046{,}904$ evaluations.
-  \item \textbf{Two additional proven lemmas (\texttt{ML-LEM-003}, \texttt{ML-LEM-004}):} Direct verification confirms $(r - 1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ (implying any Pomerance integer exceeds $10^{86{,}585}$, paralleling the small-modulus verifications of Barthel and M\"uller~\cite{barthel_muller2022}). Furthermore, for the five Fermat primes $F_i = 2^{2^i}+1$ ($i=0,\dots,4$), setting $n_k = 2\prod_{i=0}^k F_i$ yields $\varphi(n_k) = 2^{2^{k+1}-1}$, whose divisors $2^m$ produce only $2$ and $F_j$ ($j \le k$), proving rigorously that $E(n_k) = 0$ for all $k \le 4$ (including $n_4 = 8{,}589{,}934{,}590$).
+  \item \textbf{Persistence at $3\text{M}+$ scale:} $G(a^2) = \text{first\_missing\_prime}(a)$ holds across all $3{,}039{,}633$ rows of Dataset~B and all $7{,}259$ clean rows of Dataset~C ($0$ exceptions; equivalent universally to Pomerance's 1974 conjecture~\cite{pomerance1974}, and deduced on these finite ranges from the verified small prime prefix via \texttt{LEM-010}).
+  \item \textbf{Two additional proven lemmas (\texttt{ML-LEM-003}, \texttt{ML-LEM-004}):} Direct verification confirms $(r - 1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ (implying any Pomerance integer exceeds $10^{86{,}585}$, paralleling Barthel and M\"uller~\cite{barthel_muller2022}). Furthermore, for the five Fermat primes $F_i = 2^{2^i}+1$ ($i=0,\dots,4$), $n_k = 2\prod_{i=0}^k F_i$ satisfies $E(n_k) = 0$ for all $k \le 4$ (formalized by Astra in \texttt{MLFermat.lean}, which also refutes the squarefree-only converse via $n = 17{,}179{,}869{,}180 = 4\cdot 3\cdot 5\cdot 17\cdot 257\cdot 65537$, where $\varphi(n) = 2^{32}$ and $F_5$ is composite).
   \item \textbf{Parity mechanism confirmed via $\tau_{\mathrm{even}}(\varphi(n))$:} Replacing $\log\tau(\varphi)$ by $\log\tau_{\mathrm{even}}(\varphi) = \log\!\left(\frac{v_2(\varphi)}{v_2(\varphi)+1}\tau(\varphi)\right)$ drives the $\omega(\varphi)$ regression coefficient from $-0.0989$ to $+0.0064 \approx 0$.
-  \item \textbf{MLP predictive ceiling vs.\ OOD extrapolation:} A neural MLP achieves $R^2_{\log} = 0.9852$ in-distribution (within $+0.0096$ of the 4-term symbolic law's $0.9756$) but collapses OOD ($R^2_{\log} = 0.2259$), whereas the 4-term symbolic law achieves OOD $R^2 = 0.9884$.
-  \item \textbf{Audited finite-data LP lower envelope (\texttt{M12}):} Linear programming over the lower hull of Dataset~B yields an empirical lower envelope; a rounding audit in Iteration~003 revealed that naive 4-decimal rounding introduces $2$ violations in Dataset~B ($\min \text{margin} = -1.76\times 10^{-5}$ at $a = 2{,}229{,}218 = 2\cdot 257\cdot 4337$), whereas the conservatively rounded bound
+  \item \textbf{Strictly disjoint OOD extrapolation:} On the $4{,}811$ completely unseen supports of Dataset~C, the 4-term symbolic law achieves OOD $R^2 = 0.9881$ ($R^2_{\log} = 0.9771$), whereas a neural MLP (which reaches $R^2_{\log} = 0.9852$ in-distribution) collapses to OOD $R^2_{\log} = 0.0716$.
+  \item \textbf{Admissible finite-data LP lower envelope (\texttt{M12}):} Because $F(n) \le \tau(\varphi(n))$ identically, any universal lower bound with exponent $\beta > 1$ on $\tau_{\mathrm{even}}(\varphi(n))$ is asymptotically impossible (Astra \texttt{FAIL-016}). Constraining $\beta \le 1$ yields the finite-data empirical envelope
   \[
-    F(n) \;\ge\; 6.28 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))^{1.3924}}{(\log n + 1)^{2.1142}}
-    \qquad\text{and}\qquad
-    F(n) \;\ge\; 5.6071 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))^{4/3}}{(\log n + 1)^{2}}
+    F(n) \;\ge\; 3.3686 \cdot \frac{\tau_{\mathrm{even}}(\varphi(n))}{(\log n + 1)^{1.3964}},
   \]
-  both exhibit $0$ violations across all $3{,}039{,}633$ rows of Dataset~B and all $7{,}271$ OOD rows of Dataset~C. We emphasize strictly that these are finite-data empirical envelopes, not proved universal inequalities.
+  which achieves $0$ violations across all $3{,}039{,}633$ rows of Dataset~B and all $4{,}811$ strictly disjoint OOD rows of Dataset~C (median tightness $7.42$; strictly a finite-data observation, not a proved universal inequality).
 \end{enumerate}
 
 \section{Iteration~003 (\texttt{ML-EXP-003}): Constructive Chains, Prachar's $\omega^*$, Bernoulli Denominators, and New Structural Lemmas}

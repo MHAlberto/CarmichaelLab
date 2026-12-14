@@ -12,10 +12,13 @@
 - **Evidence:** Verified across `8,046,904` complete evaluations (Datasets A, B, C v2) + `76,245` safe-prime triples up to $n \approx 6 \times 10^{18}$ + `78,497` values $a = 2p$ ($p < 10^6$) + all `63` Fermat-prime subsets (`EXP-003-C`).
 - **Obstruction:** Safe-prime triples $a = 2 p_1 p_2$ easily reach $F(a^2) = 2$ (4,066 cases in `EXP-003-C`), showing the margin above $1$ is tight in the low-$\tau(\varphi)$ regime.
 
-### `ML-OP-02` — Single-Prime Absorption Problem for $p_0 = 3$ (`ML-LEM-008` / `ML-HYP-002c`)
-> **Problem:** Prove that for every squarefree integer $b > 2$ with $3 \nmid b$ and $W(b^2) = \{3\}$, we have $B_3(b) \neq \varnothing$ (or stronger: for every squarefree $b$ with $3 \nmid b$, $F((3b)^2) \ge F(b^2) + 1$).
-- **Why it suffices:** By `ML-LEM-008`, since $3 \in S_2 \subseteq S_*$, proving $B_3(b) \neq \varnothing$ whenever $W(b^2) = \{3\}$ completely rules out Pomerance integers!
-- **Why $p_0 = 3$ is special:** Unlike arbitrary odd primes (where Cunningham-chain absorption $q \mapsto 2q+1$ yields $\Delta_p = -1$ in `ML-FAIL-004`), for $p_0 = 3$ our scans over **759,910 pairs** (`ML-EXP-002`) found **0 decreases and 0 stagnations** (`min_delta = +1`). Multiplying by $3$ injects $6 = 2\cdot 3$ into $\varphi$, forcing both $v_2(\varphi)$ and $v_3(\varphi)$ to jump simultaneously (`ML-LEM-007`).
+### `ML-OP-02` — Singleton Absorption Problem for $p_0 = 3$ (`ML-LEM-008`, survives `ML-FAIL-005`)
+> **Problem:** Prove that for every squarefree integer $b > 2$ with $3 \nmid b$ and **$W(b^2) = \{3\}$** (unique witness), we have $B_3(b) \neq \varnothing$.
+- **Important update (Astra Session 6 — `MLDrop.lean`):** The stronger non-singleton version (`ML-HYP-002c`: $F((3b)^2) \ge F(b^2)$ for all $3 \nmid b$) was **refuted formally in Lean 4** via $b = 617{,}525{,}530{,}797{,}314 = 2\cdot 308{,}762{,}765{,}398{,}657$ (which has $F((3b)^2) = F(b^2) - 1$, but $5, 7 \in W(b^2)$). The restricted singleton version `ML-OP-02` **remains open** and suffices to rule out all Pomerance integers by `ML-LEM-008`.
+
+### `ML-OP-00` — Astra's `HYP-005` (`STR-008`, Lean-verified sufficiency in `MLPredecessor.lean`)
+> **Problem:** For every odd prime $q$ and integer $a \ge 2$ ($Q = q^a$), prove the existence of a single prime $p$ satisfying $p - 1 \mid \operatorname{lcm}(1, \dots, Q - 1)$ and $Q \mid (p - 1)^2$ ($v_q(p - 1) \ge \lceil a/2 \rceil$).
+- **Origin:** Direct synthesis of `ML-LEM-006` with Astra's `STR-004`/`STR-005`. Proved in Lean 4 (`MLPredecessor.lean`) to exclude all Pomerance integers.
 
 ### `ML-OP-03` — Non-Stabilization of the Canonical Kleene Chain $S_k$
 > **Problem:** Identify an invariant or potential function proving $S_k \subsetneq S_{k+1}$ for all $k \ge 0$, where $S_0 = \varnothing$ and $S_{k+1} = T(S_k)$.
@@ -32,15 +35,15 @@
 ### `ML-OP-05` — Rigorous Lower-Tail Bounds on Prachar's $\omega^*(\varphi(a^2))$
 > **Problem:** Establish unconditional lower bounds on $\omega^*(\varphi(a^2)) - \omega(a)$ for structured inputs $\varphi(a^2)$ (e.g. Pratt-closed $a$ or $a \in \mathcal{D}$). Current literature (`prachar1955`, `fan_pomerance2024`, `fan2024`, `fan_pollack2025`) only controls moments and maximal orders of $\omega^*$.
 
-### `ML-OP-06` — Rigorous Status of Finite-Data Lower Envelopes (`ML-HYP-003` / `M12`)
-> **Problem:** Determine whether any power-law lower bound of the form $F(a^2) \ge c\,\tau_{\mathrm{even}}(\varphi(a^2))^\alpha / (\log(a^2)+1)^\beta$ holds universally, or whether adversarial families (such as products of safe primes + Fermat primes $2 \cdot F_i \cdot p$) drive the ratio to $0$ as $a \to \infty$. *(Strict reminder: `M12` is an empirical finite-data envelope, NOT a proved inequality.)*
+### `ML-OP-06` — Rigorous Status of Admissible Lower Envelopes ($\beta \le 1$)
+> **Problem:** Determine whether any power-law lower bound of the form $F(a^2) \ge c\,\tau_{\mathrm{even}}(\varphi(a^2))^\beta / (\log(a^2)+1)^\gamma$ with **admissible exponent $0 < \beta \le 1$** holds universally. *(Update — Astra `FAIL-016`: all envelopes with $\beta > 1$ are asymptotically impossible because $F(n) \le \tau(\varphi(n))$ identically.)*
 
 ---
 
 ## Tier 3 — Auxiliary Structural Questions & Full Carmichael Conjecture
 
-### `ML-OP-07` — Converse of the Fermat-Prime Zero-External-Witness Lemma (`ML-HYP-004`)
-> **Problem:** Prove (or refute) that $E(n) = 0$ implies $n = 2\prod_{i=0}^k F_i$ for consecutive Fermat primes $F_i$ (verified up to $n \le 5 \times 10^6$: only $\{2, 6, 30, 510, 131{,}070\}$).
+### `ML-OP-07` — Classification of $E(n) = 0$ *(updated after Astra `MLFermat.lean` / `ML-FAIL-006`)*
+> **Problem:** Classify all $n \ge 1$ with $E(n) = 0$. Astra refuted the squarefree-only converse `ML-HYP-004` via $n = 17{,}179{,}869{,}180 = 4\cdot 3\cdot 5\cdot 17\cdot 257\cdot 65537$ ($\varphi(n) = 2^{32}$, $F_5$ composite) and classified the power-of-2 totient case in `LEM-032`. Whether any $n$ with odd prime factors in $\varphi(n)$ can satisfy $E(n) = 0$ remains open.
 
 ### `ML-OP-08` — Non-Pomerance Counterexamples to Carmichael's Conjecture
 > **Reminder:** Even a complete proof of `ML-OP-01`, `ML-OP-02`, or `ML-OP-03` resolves **only** Pomerance's sufficient condition ($W(n) = \varnothing$). Proving Carmichael's conjecture in full additionally requires constructing a totient-preserving partner $m \neq n$ ($\varphi(m) = \varphi(n)$) for every integer $n$ with $W(n) \neq \varnothing$ that avoids elementary single-prime swaps (cf. Astra's `LEM-009` and `FAIL-001..004`, e.g. the mixed swap $\varphi(3261636) = \varphi(2355626)$).

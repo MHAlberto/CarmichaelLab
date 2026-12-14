@@ -56,7 +56,7 @@ Define $S_0 = \varnothing$ and $S_{k+1} = T(S_k)$. By Knaster–Tarski / Kleene 
 | $4$ | **92** | **$786{,}241$** | **$\approx 10^{35.83}$** | **Yes** | $2^{318}, 3^{142}, 7^{48}, 5^{47}, 13^{40}, 11^1, 17^1, \dots$ |
 
 **Key structural observation on $S_4$:**
-- Notice the **missing prime gap already inside $S_4$**: $S_4$ contains $2, 3, 5, 7, 11, 13, 17, 19$, **skips $23$** (because $23 - 1 = 2 \cdot 11$ and $11 \notin S_3$, so $11 \nmid M(S_3) = 786{,}240$!), and then includes $29, 31, 37, 41, 43, \dots, 786{,}241$!
+- Notice the **missing prime gap already inside $S_4$**: $S_4$ contains $2, 3, 5, 7, 11, 13, 17, 19$, **skips $23$** (because $23 - 1 = 2 \cdot 11$ and $11 \notin S_3$, so $11 \nmid M(S_3) = 1{,}572{,}480$!), and then includes $29, 31, 37, 41, 43, \dots, 786{,}241$!
 - Then at step $S_5 = T(S_4)$, since $11 \in S_4$, $22 \mid M(S_4)$ forces **$23 \in S_5$**!
 - Even more dramatically, $M(S_4)$ already has $v_2 = 318$, $v_3 = 142$, $v_7 = 48$, $v_5 = 47$, $v_{13} = 40$, and $87$ additional primes at exponent $1$, yielding $\tau(M(S_4)) \approx 6.8 \times 10^{35}$ divisors!
 

@@ -2,6 +2,6 @@
   "dataset": "C",
   "last_completed_end": 25000,
   "total_rows": 25000,
-  "incomplete_rows": 17729,
-  "elapsed_seconds": 33.9390921
+  "incomplete_rows": 17741,
+  "elapsed_seconds": 36.9987532
 }

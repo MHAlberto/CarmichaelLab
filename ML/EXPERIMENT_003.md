@@ -36,7 +36,7 @@ Using the exact zero-birth reduction `ML-LEM-007` ($B_p(a) = \{d+1 \in \mathbb{P
 ### `EXP-003-C` — Targeted Search for Unitary Values $F(a^2) = 1$
 - **Safe-prime triples $a = 2 p_1 p_2$ ($p_1 < p_2 < 50{,}000$, $n \le 6\times 10^{18}$):** `76,245` tested, `76,245` complete, `4,066` achieve $F = 2$, **`0` achieve $F \le 1$**.
 - **Semiprimes $a = 2p$ ($p < 10^6$):** `78,497` tested, **`0` achieve $F \le 1$**.
-- **All 63 non-empty Fermat-prime subsets of $\{2, 3, 5, 17, 257, 65537\}$:** Only $\{2\}$ achieves $F = 1$ (next smallest: $\{2, 257, 65537\}$ with $F = 3$).
+- **All 63 non-empty Fermat-prime subsets of $\{2, 3, 5, 17, 257, 65537\}$:** Only $\{2\}$ achieves $F = 1$ (next smallest: $\{3\}$ with $F(3^2) = 2$, and among even subsets $\{2, 3\}, \{2, 5\}, \{2, 17\}, \{2, 257\}, \{2, 257, 65537\}$ with $F = 3$).
 - **Primorials $p_k\#$ ($k = 1..12$):** Complete for $k \le 10$ ($F = 1, 3, 8, 27, 83, 271, 667, 1926, 5383, 16420$); $k = 11, 12$ exceed 64-bit divisors and are explicitly marked incomplete (`false`).
 
 ### `EXP-003-D` — Prachar's Shifted-Prime Divisor Function $\omega^*(\varphi(a^2))$

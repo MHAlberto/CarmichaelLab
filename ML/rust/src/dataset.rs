@@ -230,16 +230,22 @@ pub fn generate_dataset_c(
         for _step in 0..6 {
             let fac_n: Vec<(u64, u32)> = sup.iter().map(|&p| (p, 2)).collect();
             let phi_fac = totient_factorization(&fac_n, &sieve);
-            let pom = compute_pomerance_obstructions(&fac_n, &phi_fac, &sieve, 50_000, false);
+            let pom = compute_pomerance_obstructions(&fac_n, &phi_fac, &sieve, 50_000, true);
             if !pom.computation_complete || pom.first_failure_prime == 0 || sup.len() >= 10 {
                 break;
             }
             let next_p = if trial % 2 == 0 {
                 pom.first_failure_prime
             } else {
-                pom.last_failure_prime.min(100_000)
+                // Pick the largest ACTUAL prime witness <= 100_000 (never clamp a prime to composite 100_000!)
+                pom.witnesses
+                    .iter()
+                    .rev()
+                    .copied()
+                    .find(|&w| w <= 100_000 && sieve.is_prime_fast(w))
+                    .unwrap_or(0)
             };
-            if next_p == 0 || sup.contains(&next_p) {
+            if next_p == 0 || !sieve.is_prime_fast(next_p) || sup.contains(&next_p) {
                 break;
             }
             sup.push(next_p);
@@ -344,6 +350,9 @@ pub fn generate_dataset_c(
     let rows: Vec<_> = configs
         .into_par_iter()
         .map(|(fam, sup)| {
+            for &p in &sup {
+                assert!(sieve.is_prime_fast(p), "Non-prime {} leaked into Dataset C support {:?}", p, sup);
+            }
             let fac_n: Vec<(u64, u32)> = sup.iter().map(|&p| (p, 2)).collect();
             let a_big = crate::totient::eval_biguint(&sup.iter().map(|&p| (p, 1)).collect::<Vec<_>>());
             build_feature_row("C", fam, &fac_n, a_big.to_string(), &sieve, max_divisors, true)

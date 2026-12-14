@@ -341,21 +341,24 @@ def main() -> None:
     x2_b = np.log(log_n_b[vb] + 1.0)
     y_b = np.log(f_b[vb].astype(np.float64))
 
-    v2_c = v2_series(df_c["phi"])
-    te_c = df_c["phi_tau"].astype(np.float64).to_numpy() * (v2_c / (v2_c + 1.0))
+    # Filter Dataset C strictly disjoint from Dataset B
+    b_a_set = set(df_b["a"].astype(str).tolist())
+    df_c_ood = df_c[~df_c["a"].astype(str).isin(b_a_set)].reset_index(drop=True)
+    v2_c = v2_series(df_c_ood["phi"])
+    te_c = df_c_ood["phi_tau"].astype(np.float64).to_numpy() * (v2_c / (v2_c + 1.0))
     vc = te_c > 0
     x1_c = np.log(te_c[vc])
-    x2_c = np.log(df_c["log_n"].astype(np.float64).to_numpy()[vc] + 1.0)
-    y_c = np.log(df_c["failure_count"].astype(np.float64).to_numpy()[vc])
+    x2_c = np.log(df_c_ood["log_n"].astype(np.float64).to_numpy()[vc] + 1.0)
+    y_c = np.log(df_c_ood["failure_count"].astype(np.float64).to_numpy()[vc])
 
-    # Load exact unrounded M12 from models_v2_summary.json
+    # Load exact unrounded admissible M12 (b1 <= 1.0) from models_v2_summary.json
     m2 = json.loads((ML_ROOT / "reports" / "models_v2_summary.json").read_text(encoding="utf-8"))
     env_info = m2["models"]["12_exact_lower_envelope_lp"]
     b0_exact = math.log(env_info["const_C"])
     b1_exact = env_info["exp_tau_even"]
     b2_exact = env_info["exp_logn_plus_1"]
 
-    # Audit BOTH unrounded and 4-decimal rounded coefficients!
+    # Audit unrounded and conservatively rounded admissible coefficients (b1 <= 1.0)
     def audit_bound(b0: float, b1: float, b2: float) -> dict:
         mb = y_b - (b0 + b1 * x1_b + b2 * x2_b)
         mc = y_c - (b0 + b1 * x1_c + b2 * x2_c)
@@ -364,27 +367,30 @@ def main() -> None:
             "viol_B_3M": int(np.sum(mb < 0.0)),
             "min_margin_log_B": float(mb.min()),
             "arg_min_a_B": int(a_b[vb][int(np.argmin(mb))]),
-            "viol_C_OOD": int(np.sum(mc < 0.0)),
+            "viol_C_OOD_disjoint": int(np.sum(mc < 0.0)),
+            "ood_disjoint_rows": int(len(y_c)),
             "min_margin_log_C": float(mc.min()),
             "median_ratio_F_over_bound_B": float(np.median(np.exp(mb))),
         }
 
-    # Test clean rational-exponent lower bounds: b1 = 4/3, b2 = -2; b1 = 1, b2 = -1; b1 = 5/4, b2 = -2
+    # Test clean admissible rational-exponent lower bounds (beta <= 1.0, since F(n) <= tau(phi(n)) forbids beta > 1)
     rational_audits = {}
     for label, b1_r, b2_r in [
         ("exp_1_minus1", 1.0, -1.0),
-        ("exp_4_3_minus2", 4.0 / 3.0, -2.0),
-        ("exp_5_4_minus2", 1.25, -2.0),
-        ("exp_7_5_minus21_10", 1.4, -2.1),
+        ("exp_1_minus3_2", 1.0, -1.5),
+        ("exp_3_4_minus1", 0.75, -1.0),
+        ("exp_1_minus2", 1.0, -2.0),
     ]:
         # Tightest constant C with 0 violations on B
         b0_r = float(np.min(y_b - (b1_r * x1_b + b2_r * x2_b))) - 1e-9
         rational_audits[label] = audit_bound(b0_r, b1_r, b2_r)
 
+    b0_cons = math.floor(b0_exact * 1000.0) / 1000.0
+    b1_cons = math.floor(b1_exact * 10000.0) / 10000.0
+    b2_cons = math.floor(b2_exact * 10000.0) / 10000.0
     exp_f = {
         "m12_unrounded_audit": audit_bound(b0_exact, b1_exact, b2_exact),
-        "m12_rounded_4dec_audit": audit_bound(1.8387, 1.3924, -2.1141),
-        "m12_conservative_rounded_audit": audit_bound(math.log(6.28), 1.3924, -2.1142),
+        "m12_conservative_rounded_audit": audit_bound(b0_cons, b1_cons, b2_cons),
         "rational_exponent_envelopes": rational_audits,
         "pratt_closed_screening_up_to_5M": {
             "total_squarefree_a_up_to_5M": int(len(df_b)),
@@ -413,8 +419,8 @@ def main() -> None:
         "D_arg_min_a": exp_d["dataset_b_omega_star_phi_a2"]["arg_min_a"],
         "E_bern_denoms_500k": exp_e["bernoulli_denominators_up_to_500k"]["count"],
         "E_bern_min_F": exp_e["bernoulli_denominators_up_to_500k"]["min_F_d2"],
-        "F_m12_unrounded_viol_B_C": (exp_f["m12_unrounded_audit"]["viol_B_3M"], exp_f["m12_unrounded_audit"]["viol_C_OOD"]),
-        "F_m12_rounded4_viol_B_C": (exp_f["m12_rounded_4dec_audit"]["viol_B_3M"], exp_f["m12_rounded_4dec_audit"]["viol_C_OOD"]),
+        "F_m12_unrounded_viol_B_C": (exp_f["m12_unrounded_audit"]["viol_B_3M"], exp_f["m12_unrounded_audit"]["viol_C_OOD_disjoint"]),
+        "F_m12_cons_viol_B_C": (exp_f["m12_conservative_rounded_audit"]["viol_B_3M"], exp_f["m12_conservative_rounded_audit"]["viol_C_OOD_disjoint"]),
         "F_pratt_closed_5M": exp_f["pratt_closed_screening_up_to_5M"]["pratt_closed_count"],
         "F_pratt_del_ok_5M": exp_f["pratt_closed_screening_up_to_5M"]["pratt_closed_and_deletion_val_ok_gt_2_count"],
         "F_pratt_min_F": exp_f["pratt_closed_screening_up_to_5M"]["min_F_on_pratt_closed_gt_2"],

@@ -1,34 +1,34 @@
 # HYPOTHESES.md — Lemmas, Open Hypotheses, and Refutations (`ML-LEM`, `ML-HYP`, `ML-FAIL`)
 
-## Proven Candidate Lemmas (Full Proofs in [NEW_LEMMAS.md](NEW_LEMMAS.md))
+*Synchronized with Astra Session 6 Lean 4 audit (`research/proofs/auditoria-sesion-6.md`, 119 audited theorems, 0 `sorry`).*
 
-- **`ML-LEM-001` [Demostrado — consecuencia elemental]:** $W(a^2) \setminus \{p\} \subseteq W((ap)^2)$, $F((ap)^2) \ge F(a^2) - \mathbf{1}_{p \in W(a^2)}$.
-- **`ML-LEM-002` [Demostrado — consecuencia elemental]:** For powerful $n$ and $p \mid n$, $W(n) \subseteq W(pn)$ and $F(pn) \ge F(n)$ (`0/4,496` violations).
-- **`ML-LEM-003` [Verificado computacionalmente — método de Pomerance 1974]:** $(r-1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ ($n > 10^{86{,}585}$).
-- **`ML-LEM-004` [Demostrado — consecuencia elemental]:** $E(2\prod_{i=0}^k F_i) = 0$ for all five Fermat primes ($k \in \{-1, 0, 1, 2, 3, 4\}$, verified on $n_4 = 8{,}589{,}934{,}590$).
-- **`ML-LEM-005` [Demostrado — reformulación estructural (M. H. Alberto)]:** $W(a^2) \setminus P_k \subseteq W(a_k^2)$ and $C_k = T(S_0 \cup P_k) \setminus S_0$ (order-invariant; $C_k = C_{k-1} \iff B_{p_k}(a_{k-1}) = \varnothing$).
-- **`ML-LEM-006` [Demostrado — potencialmente original (afilado sobre $S_*$)]:** Deletion Lemma ($W((a_*/p)^2) = \{p\}$), generalized deletion ($1 \le F(a_B^2) \le r$), quadratic divisibility ($p(p-1)^2 \mid \varphi(a_*^2)$), and pointwise half-bound $2v_q(p-1) \le v_q(\varphi(a_*^2))$ for all $p, q \in S_*$.
-- **`ML-LEM-007` [Demostrado — reducción potencialmente original]:** For absorbed $p \in W(a^2)$, $B_p(a) = \{d + 1 \in \mathbb{P} : d \in D_{\mathrm{new}}(a, p)\}$; on $S_*$, every $d \in D_{\mathrm{new}}(a_*/p, p)$ has $d + 1$ composite for every $p \in S_*$.
-- **`ML-LEM-008` [Demostrado — reducción potencialmente original]:** Fixing any single $p_0 \in S_3 = \{2, 3, 5, 7, 13\}$ (e.g. $p_0 = 3$), ruling out $B_{p_0}(b) = \varnothing$ on $W(b^2) = \{p_0\}$ rules out all Pomerance integers.
-- **`ML-LEM-009` [Demostrado — reformulación (Pomerance 1974 + Pomerance–Wagstaff 2021)]:** $W(a^2) = \varnothing \iff D_{\varphi(a^2)} = a \iff (a \in \mathcal{D} \land \varphi(a^2) \in S_{\lambda(a)})$.
+## Proven Lemmas (Prose + Astra Lean 4 Formalizations)
 
-## Open Hypotheses (`ML-HYP`)
+- **`ML-LEM-001` & `ML-LEM-002` [Formalized in Lean 4 by Astra — `LEM-030`]:** Prime-addition lower bound $W(a^2)\setminus\{p\} \subseteq W((ap)^2)$ and powerful monotonicity $W(n) \subseteq W(pn)$ (strengthened by Astra: $p^2 \mid n$ alone suffices!).
+- **`ML-LEM-003` [Verified computationally — Pomerance 1974 method]:** $(r-1) \mid \varphi((\prod_{\ell < r}\ell)^2)$ for all $9{,}592$ primes $r < 100{,}000$ ($n > 10^{86{,}585}$).
+- **`ML-LEM-004` [Formalized in Lean 4 by Astra — `MLFermat.lean`, `LEM-032`]:** $E(2\prod_{i=0}^k F_i) = 0$ for all five Fermat primes ($k \in \{-1, 0, 1, 2, 3, 4\}$). *(Note: converse refuted in `ML-FAIL-006`!)*
+- **`ML-LEM-005` [Proved — M. H. Alberto]:** $W(a^2)\setminus P_k \subseteq W(a_k^2)$ and exact order-invariant identity $C_k = T(S_0 \cup P_k)\setminus S_0$.
+- **`ML-LEM-006` [Formalized in Lean 4 by Astra — `LEM-033`, `LEM-034`, `MLSupport.lean`, `MLPredecessor.lean`]:** Deletion Lemma ($W((a_*/p)^2) = \{p\}$, $p(p-1)^2 \mid \varphi(a_*^2)$, $2v_q(p-1) \le v_q(\varphi(a_*^2))$). Directly motivated Astra's **`HYP-005`** (`STR-008`).
+- **`ML-LEM-007` & `ML-LEM-008` [Formalized in Lean 4 by Astra — `MLSingleton.lean`]:** Exact Zero-Birth Criterion ($B_p(a) = \{d+1 \in \mathbb{P} : d \in D_{\mathrm{new}}(a, p)\}$) and Single-Prime Absorption Sufficiency.
+- **`ML-LEM-009` [Proved — Pomerance 1974 + Pomerance–Wagstaff 2021]:** $W(a^2) = \varnothing \iff D_{\varphi(a^2)} = a \iff (a \in \mathcal{D} \land \varphi(a^2) \in S_{\lambda(a)})$.
+- **Astra Session 6 Formal Theorems derived from `PomeranceML`:**
+  - **`LEM-036` (`MLProjection.lean`):** Every $n > 4$ with at most 3 distinct primes whose square divides $n$ satisfies $F(n) \ge 2$ (proves `EXP-003-C` safe-prime triples & $2p$ for all infinitely many cases!).
+  - **`LEM-037` (`MLSix.lean`):** If $6 \mid a$ and $\omega(a) \le 6$, then $F(a^2) \ge 3$ (proves why all 1,999 Bernoulli denominators in `EXP-003-E` had $F \ge 3$).
+  - **Equivalence Theorem (`MLProjection.lean`):** $(F(n) = 1 \iff n \in \{1, 2, 4\}) \iff (\forall a > 2 \text{ sqfree},\ F(a^2) \ge 2)$.
 
-- **`ML-HYP-001` [Hipótesis abierta — suficiente para descartar Pomerance por `ML-LEM-006(1)`]:** $F(n) = 1 \iff n \in \{1, 2, 4\}$ (restricted form: $F(a^2) \ge 2$ for all squarefree $a > 2$).  
-  *Evidence (`ML-EXP-003`):* Verified across `8,046,904` rows (A, B, C v2) + `76,245` safe-prime triples up to $n \approx 6\times 10^{18}$ + `78,497` values $2p$ ($p < 10^6$) + all `63` Fermat subsets.
-- **`ML-HYP-002c` [Hipótesis abierta — refinamiento tras `ML-FAIL-004`, suficiente por `ML-LEM-008`]:** For $p_0 = 3$ and every squarefree $b$ with $3 \nmid b$, $F((3b)^2) \ge F(b^2) + 1$ (weak form sufficient for Pomerance: $W(b^2) = \{3\} \implies B_3(b) \neq \varnothing$).  
-  *Evidence (`ML-EXP-002` + `ML-EXP-003`):* **0 decreases and 0 stagnations** (`min_delta = +1`) across **759,910 pairs** for $p_0 = 3$ (and 0 decreases in all 3,996,745 complete absorbed-witness checks of `EXP-003-B`).
-- **`ML-HYP-003` [Observación experimental / hipótesis abierta — NO demostrada]:** Finite-data lower-envelope bounds such as $F(a^2) \ge 6.28\,\tau_{\mathrm{even}}(\varphi(a^2))^{1.3924}/(\log(a^2)+1)^{2.1142}$ and $5.6071\,\tau_{\mathrm{even}}(\varphi)^{4/3}/(\log(a^2)+1)^2$ hold with 0 violations in Dataset B (`3.04M`) and Dataset C (`7,271`); asymptotic validity as $a \to \infty$ remains open.
-- **`ML-HYP-004` [Hipótesis abierta]:** $E(n) = 0 \iff n = 2 \prod_{i=0}^{k} F_i$ (converse of `ML-LEM-004`; verified up to $n \le 5\times 10^6$).
+## Active Open Hypotheses (`ML-HYP` & Astra `HYP-005`)
 
-## Refuted Hypotheses (`ML-FAIL`)
+- **`HYP-005` [Priority Open Problem — Astra `STR-008`, Lean-verified sufficiency in `MLPredecessor.lean`]:** For every odd prime $q$ and integer $a \ge 2$, setting $Q = q^a$, there exists a single prime $p$ such that $p - 1 \mid \operatorname{lcm}(1, \dots, Q - 1)$ and $Q \mid (p - 1)^2$ ($v_q(p - 1) \ge \lceil a/2 \rceil$). Proving `HYP-005` universally rules out all Pomerance integers.
+- **`ML-HYP-001` [Open — partially proved by `LEM-036` for $\le 3$ squared primes]:** $F(n) = 1 \iff n \in \{1, 2, 4\}$ (equivalently $F(a^2) \ge 2$ for all squarefree $a > 2$).
+- **`ML-OP-02` [Open — restricted singleton version of `ML-HYP-002c`]:** For every squarefree $b > 2$ with $W(b^2) = \{3\}$ (unique witness), $B_3(b) \neq \varnothing$. *(General non-singleton form refuted in `ML-FAIL-005`!)*
+- **`ML-HYP-003b` [Strictly empirical finite-data envelope with admissible exponent $\le 1$]:** Only envelopes with exponent $\le 1$ on $\tau_{\mathrm{even}}(\varphi)$ are asymptotically admissible (since $F(n) \le \tau(\varphi(n))$); see re-trained `M12` in `RESULTS.md`.
 
-- **`ML-FAIL-001` [Refutada]:** $F(a^2) \ge \omega(a)$ fails for **47 integers** in $a \le 5\times 10^6$ (all $\omega = 3, F = 2, \tau(\varphi) = 64$, smallest $a = 442{,}082 = 2\cdot 47\cdot 4703$).
-- **`ML-FAIL-002` [Refutada]:** Multiplying odd squarefree $a$ by $p = 2$ decreases $F(a^2)$ by $-1$ in **25,495** of 1,013,217 pairs (smallest $a = 17$, $F: 4 \to 3$).
-- **`ML-FAIL-003` [Refutada — era `ML-HYP-002`]:** $F((ap)^2) \ge F(a^2) + 1$ for all odd $p \nmid a$ fails with $\Delta = 0$ at $p = 5$ ($a = 642{,}001$, $F = 27$) and $p = 4703$ ($a = 94$, $F = 2$).
-- **`ML-FAIL-004` [Refutada — era `ML-HYP-002b` parte 1]:** *«For every squarefree $a \ge 1$ and every odd prime $p \nmid a$, $F((ap)^2) \ge F(a^2)$.»*  
-  *Refutation (`EXP-003-B`, SymPy-verified):* **29 exact decreases** ($\Delta = -1$, $B_p(a) = \varnothing$) in exhaustive search $a \le 150{,}000$ (plus 28 in adversarial scan). Smallest counterexamples (Cunningham-chain absorption $q \mapsto 2q+1$):
-  - **$a = 2693$, $p = 5387 = 2\cdot 2693 + 1$:** $W(2693^2) = \{2, 3, 5, 5387\}$ ($F = 4$) $\to$ $W((2693\cdot 5387)^2) = \{2, 3, 5\}$ ($F = 3$, $\Delta = -1$).
-  - **$a = 2878 = 2\cdot 1439$, $p = 2879 = 2\cdot 1439 + 1$:** $W = \{3, 5, 2879\}$ ($F = 3$) $\to$ $\{3, 5\}$ ($F = 2$, $\Delta = -1$).
-  - **$a = 4126 = 2\cdot 2063$, $p = 4127 = 2\cdot 2063 + 1$:** $W = \{3, 5, 4127\}$ ($F = 3$) $\to$ $\{3, 5\}$ ($F = 2$, $\Delta = -1$).
-  - **$a = 15586 = 2\cdot 7793$, $p = 1949$:** $F: 6 \to 5$, $\Delta = -1$.
+## Refuted Hypotheses (`ML-FAIL-001` .. `ML-FAIL-007`)
+
+- **`ML-FAIL-001` [Refuted — `EXP-001/002`]:** $F(a^2) \ge \omega(a)$ fails for 47 integers in $a \le 5\times 10^6$ (smallest $a = 442{,}082 = 2\cdot 47\cdot 4703$, $\omega = 3, F = 2$).
+- **`ML-FAIL-002` [Refuted — `EXP-001/002`]:** Multiplying odd squarefree $a$ by $p = 2$ decreases $F(a^2)$ by $-1$ in 25,495 pairs (smallest $a = 17$, $F: 4 \to 3$).
+- **`ML-FAIL-003` [Refuted — `EXP-002`]:** Strict odd-prime increase $F((ap)^2) \ge F(a^2) + 1$ fails with $\Delta = 0$ at $p = 5$ ($a = 642{,}001$) and $p = 4703$ ($a = 94$).
+- **`ML-FAIL-004` [Refuted — `EXP-003-B`]:** General odd-prime non-decreasing monotonicity fails with $\Delta = -1$ via Cunningham-chain absorption (29 exact decreases, smallest $a = 2693, p = 5387 = 2\cdot 2693 + 1$, $F: 4 \to 3$).
+- **`ML-FAIL-005` [Refuted in Lean 4 by Astra — `MLDrop.lean`, `FAIL-014`]:** `ML-HYP-002c` (*«for every squarefree $b$ with $3 \nmid b$, $F((3b)^2) \ge F(b^2)$»*) is **FALSE**. Counterexample certified in Lean 4 (Lucas primality + 112 new composite candidates): **$b = 617{,}525{,}530{,}797{,}314 = 2 \cdot 308{,}762{,}765{,}398{,}657$**, where $F((3b)^2) = F(b^2) - 1$. *(Does not refute `ML-OP-02`, since $5, 7 \in W(b^2)$.)*
+- **`ML-FAIL-006` [Refuted in Lean 4 by Astra — `MLFermat.lean`, `FAIL-015`]:** `ML-HYP-004` (*«$E(n) = 0 \implies n = 2\prod_{i=0}^k F_i$ squarefree»*) is **FALSE**. Counterexample certified in Lean 4: **$n = 17{,}179{,}869{,}180 = 4 \cdot 3 \cdot 5 \cdot 17 \cdot 257 \cdot 65537$** ($\varphi(n) = 2^{32}$, and $2^{32}+1 = 641 \cdot 6700417$ is composite, so $E(n) = 0$ despite $4 \mid n$).
+- **`ML-FAIL-007` [Refuted asymptotically by Astra — `FAIL-016`]:** Every `M12` lower envelope with exponent $\beta > 1$ on $\tau_{\mathrm{even}}(\varphi(n))$ (including `1.3924` and `4/3`) is **asymptotically impossible** as a universal inequality because $F(n) \le \tau(\varphi(n))$ identically.

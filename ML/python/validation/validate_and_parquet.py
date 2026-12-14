@@ -52,6 +52,22 @@ def validate_df_against_sympy(df: pd.DataFrame, file_name: str, sample_size: int
                 mismatches += 1
                 print(f"MISMATCH n={n} col={k}: rust={got} vs sympy={v}")
                 break
+
+    # Full structural support/totient integrity check for Dataset C (all rows, including n > 10^12!)
+    structural_errors = 0
+    if file_name.lower() == "dataset_c.csv":
+        import math
+        for _, row in df.iterrows():
+            factors = [tuple(map(int, x.split("^"))) for x in row["support"].split("*") if x]
+            sup = [p for p, _ in factors]
+            if not sup or len(sup) != len(set(sup)) or not all(sympy.isprime(p) and e == 2 for p, e in factors):
+                structural_errors += 1
+                continue
+            a_exp = math.prod(sup)
+            n_exp = a_exp * a_exp
+            phi_exp = math.prod(p * (p - 1) for p in sup)
+            if str(a_exp) != row["a"] or str(n_exp) != row["n"] or str(phi_exp) != row["phi"]:
+                structural_errors += 1
     return {
         "file": file_name,
         "rows_total": int(len(df)),
@@ -59,6 +75,7 @@ def validate_df_against_sympy(df: pd.DataFrame, file_name: str, sample_size: int
         "rows_incomplete": int(len(df) - len(comp)),
         "validated_vs_sympy": int(len(check_df)),
         "mismatches": mismatches,
+        "structural_support_errors": structural_errors,
         "min_failure_count": int(comp["failure_count"].min()) if len(comp) else None,
         "max_failure_count": int(comp["failure_count"].max()) if len(comp) else None,
         "pomerance_hits": int(comp["satisfies_pomerance"].sum()) if len(comp) else 0,
@@ -101,14 +118,16 @@ def csv_to_parquet_and_sample(tag: str, raw_csv: Path) -> dict:
 
 
 def main() -> None:
-    summary = {}
-    for tag in ("a", "b", "c"):
+    import sys
+    meta_out = ML_ROOT / "data" / "metadata" / "datasets_summary.json"
+    summary = json.loads(meta_out.read_text(encoding="utf-8")) if meta_out.exists() else {}
+    tags = [t.lower() for t in sys.argv[1:]] if len(sys.argv) > 1 else ["a", "b", "c"]
+    for tag in tags:
         raw = ML_ROOT / "data" / "raw" / f"dataset_{tag}.csv"
         if raw.exists():
             print(f"Validating & converting Dataset {tag.upper()} ({raw.name})...")
             summary[tag.upper()] = csv_to_parquet_and_sample(tag, raw)
             print(json.dumps(summary[tag.upper()], indent=2))
-    meta_out = ML_ROOT / "data" / "metadata" / "datasets_summary.json"
     meta_out.parent.mkdir(parents=True, exist_ok=True)
     meta_out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"Saved metadata to {meta_out}")
